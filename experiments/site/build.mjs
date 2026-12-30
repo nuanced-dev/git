@@ -44,6 +44,7 @@ writeFileSync('public/index.html', `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/mark.svg">
 <link rel="stylesheet" href="/style.css">
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <main>
