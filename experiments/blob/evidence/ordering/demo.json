@@ -1,0 +1,118 @@
+[
+  [
+    0.0,
+    "$ python3 experiments/blob/trees/witness.py"
+  ],
+  [
+    0.02,
+    "Strict keys [b'a\\x00', b'a.c\\x00', b'a/'], adjacent names differ, repeated raw name b'a' at 0 and 2"
+  ],
+  [
+    0.02,
+    "$ bash experiments/blob/trees/replay.sh negative"
+  ],
+  [
+    0.48,
+    "git version 2.98.0"
+  ],
+  [
+    14.65,
+    "[17 / 22] Checking the theorem of //trees:trees; 3s processwrapper-sandbox"
+  ],
+  [
+    14.65,
+    "error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` \u2014 `grind` found no proof."
+  ],
+  [
+    14.65,
+    "INFO: Elapsed time: 13.179s, Critical Path: 9.54s"
+  ],
+  [
+    14.65,
+    "ERROR: Build did NOT complete successfully"
+  ],
+  [
+    14.7,
+    "Expected proof failure confirmed. Restoring the raw-name comparison."
+  ],
+  [
+    14.7,
+    "$ bash experiments/blob/trees/replay.sh"
+  ],
+  [
+    15.21,
+    "git version 2.98.0"
+  ],
+  [
+    15.98,
+    "Checking //trees:candidate"
+  ],
+  [
+    21.48,
+    "[17 / 22] Checking the theorem of //trees:trees; 1s processwrapper-sandbox"
+  ],
+  [
+    30.52,
+    "[19 / 22] Checking the verdict of //trees:candidate; 1s processwrapper-sandbox"
+  ],
+  [
+    35.64,
+    "INFO: Elapsed time: 19.535s, Critical Path: 18.40s"
+  ],
+  [
+    35.64,
+    "INFO: Build completed successfully, 10 total actions"
+  ],
+  [
+    35.72,
+    "0400e856296b7f9f57f7a47d7a7e0f1d833c835562e761ed5c0c2fed858954ed  bazel-bin/trees/candidate"
+  ],
+  [
+    35.72,
+    "0400e856296b7f9f57f7a47d7a7e0f1d833c835562e761ed5c0c2fed858954ed  bazel-bin/trees/candidate.verdict"
+  ],
+  [
+    35.73,
+    "f27f16cad7c3b6470a9cf5fe2d3f2eb0707315a3c71f380b451e5547e4283fb2  bazel-bin/trees/trees.theorem"
+  ],
+  [
+    35.77,
+    "PASS trees executable matches verdict byte for byte"
+  ],
+  [
+    35.77,
+    "Comparing trees with compiled Git"
+  ],
+  [
+    37.25,
+    "PASS 8 edge cases including file a / file a.c / directory a rejection"
+  ],
+  [
+    40.96,
+    "Compared 44/132 pairs"
+  ],
+  [
+    44.69,
+    "Compared 88/132 pairs"
+  ],
+  [
+    48.04,
+    "Compared 132/132 pairs"
+  ],
+  [
+    157.14,
+    "PASS 132 ordered pairs vs upstream base_name_compare with unique names, exact bodies and Git tree IDs, 8 edge cases"
+  ],
+  [
+    157.14,
+    "PASS 1728 triples including repeats, 160 accepted in Git order"
+  ],
+  [
+    159.18,
+    "PASS 9999/10000 in both modes, 302-entry order and distant duplicate, late inversion, identical pairs, 24 malformed inputs"
+  ],
+  [
+    159.2,
+    "Done"
+  ]
+]

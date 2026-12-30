@@ -3,30 +3,21 @@ use std::io::{self, Read, Write};
 fn main() {
     let mut input = Vec::new();
     io::stdin().read_to_end(&mut input).unwrap();
-    let mut data = &input[..];
+
+    // Predict allocation sizes only. The verified driver independently
+    // consumes the complete wire input and checks both buffer sizes.
     let mut ops = Vec::new();
     let mut size = 0usize;
-    let mut names: Vec<&[u8]> = Vec::new();
-    let mut prev = Vec::new();
+    let mut data = &input[..];
     while !data.is_empty() {
-        if data.len() < 22 || data[0] > 1 { std::process::exit(2); }
+        if data.len() < 2 { std::process::exit(2); }
         let n = data[1] as usize;
-        if n == 0 || data.len() < 22+n { std::process::exit(2); }
-        let name = &data[2..2+n];
-        if name.contains(&0) || name.contains(&47) || names.contains(&name) { std::process::exit(2); }
-        names.push(name);
-        let mut sort = vec![0u8;256];
-        let dir = data[0] == 1;
-        let key = trees::checked_key(dir,name,&mut sort);
-        if trees::order(&prev[..], key) != std::cmp::Ordering::Less { std::process::exit(2); }
-        prev.clear();
-        prev.extend_from_slice(key);
-        ops.push(trees::Entry::Item(dir,name,&data[2+n..22+n]));
-        size += n + if dir { 27 } else { 28 };
-        if size > 9999 { std::process::exit(2); }
+        size += n + if data[0] == 1 { 27 } else { 28 };
+        if size > 9999 || data.len() < 22+n { std::process::exit(2); }
+        ops.push(trees::Entry::Item(false, b"", b""));
         data = &data[22+n..];
     }
     let mut body = vec![0u8;size];
-    trees::checked(&ops, &mut body);
+    if !trees::serialize(&input, &mut ops, &mut body) { std::process::exit(2); }
     io::stdout().write_all(&body).unwrap();
 }

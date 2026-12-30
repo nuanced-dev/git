@@ -1,0 +1,139 @@
+error: `before` has goals that its tactic doesn't prove
+   --> /tmp/dev/src/lib.rt:114:1
+    |
+114 | fn before(a: &Entry<'_>, b: &Entry<'_>) -> bool
+    | ^
+      this-call : ThisCall
+      args : { a : RefValue Entry-Value; b : RefValue Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      fields_of-a : { field-0 : Bool; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; is : args.a.now ≡ Entry-make-Item fields_of-a.field-0 fields_of-a.field-1 fields_of-a.field-2; }
+      ranges-fields_of-a : { a-field-1-length : (2 * (length fields_of-a.field-1.now)) < (address_space target); a-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-a.field-1.now; a-field-2-length : (2 * (length fields_of-a.field-2.now)) < (address_space target); a-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-a.field-2.now; }
+      fields_of-b : { field-0 : Bool; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; is : args.b.now ≡ Entry-make-Item fields_of-b.field-0 fields_of-b.field-1 fields_of-b.field-2; }
+      ranges-fields_of-b : { b-field-1-length : (2 * (length fields_of-b.field-1.now)) < (address_space target); b-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-b.field-1.now; b-field-2-length : (2 * (length fields_of-b.field-2.now)) < (address_space target); b-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-b.field-2.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-a.field-1, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-gt255-6 : { branch :
+      | inl way
+        after-if-len-gt255-7 : { branch :
+        | inl way
+          if-len-gt255 : { is : 255 < len.result; }
+        | inr way
+          if-len-gt255 : { is : len.result ≤ 255; }
+          len-else-len-gt255 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-b.field-1, result = len-else-len-gt255.result; }; range : len-else-len-gt255.result < (address_space target); }
+          if-len-gt255-else-len-gt255 : { is : 255 < len-else-len-gt255.result; }
+        }
+      | inr way
+        if-len-gt255 : { is : len.result ≤ 255; }
+        len-else-len-gt255 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-b.field-1, result = len-else-len-gt255.result; }; range : len-else-len-gt255.result < (address_space target); }
+        if-len-gt255-else-len-gt255 : { is : len-else-len-gt255.result ≤ 255; }
+        eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = fields_of-a.field-1; }, other = { now = fields_of-b.field-1; }, result = eq.result; }; }
+        if-eq : { is : eq.result ≡ true; }
+      }
+      -- no longer known: after-if-len-gt255-6
+      if-len-gt255 : { is : len.result ≤ 255; }
+      len-else-len-gt255 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-b.field-1, result = len-else-len-gt255.result; }; range : len-else-len-gt255.result < (address_space target); }
+      if-len-gt255-else-len-gt255 : { is : len-else-len-gt255.result ≤ 255; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = fields_of-a.field-1; }, other = { now = fields_of-b.field-1; }, result = eq.result; }; }
+      if-eq : { is : eq.result ≡ false; }
+      borrow-key : { new : List ℕ; }
+      key-x : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦result.now ≡ specs.key dir name.now⟧ where dir = fields_of-a.field-0, name = fields_of-a.field-1, result = key-x.result; }; range-length : (2 * (length key-x.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) key-x.result.now; }
+      borrow-key-2 : { new : List ℕ; }
+      key-y : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦result.now ≡ specs.key dir name.now⟧ where dir = fields_of-b.field-0, name = fields_of-b.field-1, result = key-y.result; }; range-length; range-items; }
+      order : { result : cmp-Ordering-Value; ensures : { value : ⟦result ≡ specs.list_cmp specs.nat_cmp a.now b.now⟧ where a = key-x.result, b = key-y.result, result = order.result; }; }
+      ranges-returned-right : { right-length : length borrow-key-2.new ≡ 256; right-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-key-2.new; }
+      ranges-returned-left : { left-length : length borrow-key.new ≡ 256; left-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-key.new; }
+      eq-2 : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = order.result; }, other = { now = cmp-Ordering-make-Less; }, result = eq-2.result; }; }
+    goal returns, line 128 : ⟦result ≡ true → specs.before a.now b.now⟧ where a = args.a, b = args.b, result = eq-2.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.trees.crate.needs use before-returns-goal
+      pub before-returns {𝓁} : before-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      before-returns known = grind_qf
+
+error: `parse` has goals that its tactic doesn't prove
+   --> /tmp/dev/src/lib.rt:156:1
+    |
+156 | fn parse<'a>(data: &'a [u8], ops: &mut [Entry<'a>]) -> bool
+    | ^
+      this-call : ThisCall
+      args : { data : slice-RefSlice-Value ℕ; ops : slice-MutSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { data-length : (2 * (length args.data.now)) < (address_space target); data-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.data.now; ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = { now = args.ops.old; }, result = is_empty.result; }; }
+      if-is_empty : { is : is_empty.result ≡ true; }
+      is_empty-then-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.data, result = is_empty-then-is_empty.result; }; }
+      end-ops : args.ops.new ≡ args.ops.old
+      -- no longer known: if-is_empty, is_empty-then-is_empty, end-ops
+      if-is_empty : { is : is_empty.result ≡ false; }
+      split_first-flag : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.data, result = split_first-flag.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) → (split_first-flag.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) this-field-0) → BothFacts (this-field-0.0.now < (2 ^ 8)) (BothFacts ((2 * (length this-field-0.1.now)) < (address_space target)) (EachItem ℕ (λ item. item < (2 ^ 8)) this-field-0.1.now)); }; }
+      in-None : { is : split_first-flag.result ≡ option-Option-make-None (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); }
+      end-ops : args.ops.new ≡ args.ops.old
+      -- no longer known: in-None, end-ops
+      in-Some : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first-flag.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some.field-0; }
+      ranges-flag : { flag : in-Some.field-0.0.now < (2 ^ 8); }
+      ranges-bytes : { bytes-length : (2 * (length in-Some.field-0.1.now)) < (address_space target); bytes-items : EachItem ℕ (λ item. item < (2 ^ 8)) in-Some.field-0.1.now; }
+      split_first-width : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = in-Some.field-0.1, result = split_first-width.result; }; range-variants; }
+      in-None-split_first : { is : split_first-width.result ≡ option-Option-make-None (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); }
+      end-ops : args.ops.new ≡ args.ops.old
+      -- no longer known: in-None-split_first, end-ops
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first-width.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some-split_first.field-0; }
+      ranges-width : { width : in-Some-split_first.field-0.0.now < (2 ^ 8); }
+      ranges-bytes-2 : { bytes-length; bytes-items; }
+      n : { result : ℕ; is : n.result ≡ in-Some-split_first.field-0.0.now; range : n.result < (address_space target); }
+      if-flag-gt1 : { is : in-Some.field-0.0.now ≤ 1; }
+      if-n-eq0 : { is : ¬ (n.result ≡ 0); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = in-Some-split_first.field-0.1, result = len.result; }; range : len.result < (address_space target); }
+      -- no longer known: if-flag-gt1, if-n-eq0, len
+      after-if-flag-gt1-2 : { branch :
+      | inl way
+        after-if-flag-gt1-3 : { branch :
+        | inl way
+          if-flag-gt1 : { is : 1 < in-Some.field-0.0.now; }
+        | inr way
+          if-flag-gt1 : { is : in-Some.field-0.0.now ≤ 1; }
+          if-n-eq0 : { is : n.result ≡ 0; }
+        }
+      | inr way
+        if-flag-gt1 : { is : in-Some.field-0.0.now ≤ 1; }
+        if-n-eq0 : { is : ¬ (n.result ≡ 0); }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = in-Some-split_first.field-0.1, result = len.result; }; range : len.result < (address_space target); }
+        if-len-n : { is : len.result < (n.result + 20); }
+      }
+      end-ops : args.ops.new ≡ args.ops.old
+      -- no longer known: after-if-flag-gt1-2, end-ops
+      if-flag-gt1 : { is : in-Some.field-0.0.now ≤ 1; }
+      if-n-eq0 : { is : ¬ (n.result ≡ 0); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = in-Some-split_first.field-0.1, result = len.result; }; range : len.result < (address_space target); }
+      if-len-n : { is : (n.result + 20) ≤ len.result; }
+      split_at-name : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = in-Some-split_first.field-0.1, middle = n.result, result = split_at-name.result; range-field-0-length : (2 * (length split_at-name.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-name.result.0.now; range-field-1-length : (2 * (length split_at-name.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-name.result.1.now; }
+      split_at-oid : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-name.result.1, middle = 20, result = split_at-oid.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      clean : { result : Bool; ensures : { value : ⟦result ≡ true → specs.clean name.now⟧ where name = split_at-name.result.0, result = clean.result; }; }
+      if-not-clean : { is : clean.result ≡ false; }
+      end-ops : args.ops.new ≡ args.ops.old
+      -- no longer known: if-not-clean, end-ops
+      if-not-clean : { is : clean.result ≡ true; }
+      borrow-split_at_mut : { new : List Entry-Value; length : length borrow-split_at_mut.new ≡ length args.ops.old; }
+      split_at_mut-slot : { result : TupleOf (cons (slice-MutSlice-Value Entry-Value) (cons (slice-MutSlice-Value Entry-Value) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.ops.old; new = borrow-split_at_mut.new; }, middle = 1, result = split_at_mut-slot.result; range-field-0-last_length : length split_at_mut-slot.result.0.new ≡ length split_at_mut-slot.result.0.old; range-field-0-length; range-field-1-last_length : length split_at_mut-slot.result.1.new ≡ length split_at_mut-slot.result.1.old; range-field-1-length; }
+      element-slot : { value : Entry-Value; is : get_elem? split_at_mut-slot.result.0.old 0 ≡ Some element-slot.value; }
+      borrow-parse : { new : List Entry-Value; length : length borrow-parse.new ≡ length split_at_mut-slot.result.1.old; }
+      parse : { result : Bool; ensures : ⟦value : result ≡ true → specs.wire ops.new ≡ data.now; result ≡ true → specs.profile ops.new⟧ where data = split_at-oid.result.1, ops = { old = split_at_mut-slot.result.1.old; new = borrow-parse.new; }, result = parse.result; }
+      ranges-returned-rest : { rest-length : (length borrow-parse.new) < (address_space target); }
+      end-rest : split_at_mut-slot.result.1.new ≡ borrow-parse.new
+      end-slot : split_at_mut-slot.result.0.new ≡ set split_at_mut-slot.result.0.old 0 (Entry-make-Item (eqb in-Some.field-0.0.now 1) split_at-name.result.0 split_at-oid.result.0)
+      ranges-returned-ops : { ops-length : (length borrow-split_at_mut.new) < (address_space target); }
+      end-ops : args.ops.new ≡ borrow-split_at_mut.new
+    goal returns, line 170 : ⟦result ≡ true → specs.wire ops.new ≡ data.now⟧ where data = args.data, ops = args.ops, result = parse.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.trees.crate.needs use parse-returns-goal
+      pub parse-returns {𝓁} : parse-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      parse-returns known = grind_qf
+
+found 2 errors

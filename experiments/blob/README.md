@@ -93,33 +93,16 @@ independent ID oracle. Rejection concerns our wire grammar alone.
 [invariants](trees/proofs/Invariants.antt) · [preservation](trees/proofs/Lib.antt) ·
 [driver](trees/main.rs) · [tests](trees/test.py)
 
-Package `trees` accepts a sequence of directory flag (0 or 1), one-byte
-name length, raw name and 20-byte ID. The driver accepts nonempty names
-without slash or NUL, rejects repeated names even across modes, and requires
-strictly increasing keys. Output is the uncompressed body, at most 9999
-bytes. Modes are 100644 and 40000. No executable, symlink or gitlink mode.
+The [ordering proof and trust report](evidence/ordering/README.md) covers
+wire reconstruction, strictly ordered Git keys and distinct raw names for
+every pair, including file and directory names separated by other entries.
+[Download the offline replay](evidence/ordering/demo.html) or read the
+[checked run](evidence/ordering/checked.log).
 
-The total key function adds a virtual slash for directories and NUL for
-files. The total comparator returns lexicographic byte order. This follows
-Silmaril's directory convention with fixed SHA-1 width. The uniqueness
-and ordering checks over the entire input sequence are driver code.
-The total encoder takes entries in supplied order and an exact-size
-destination. Its loop consumes one entry per step. The remaining slice
-must fit exactly the specified suffix and writing that suffix must finish
-the entire specified body. Its invariant and preservation argument adapt
-the delta experiment. The size validator checks the name and ID widths
-before summation, resolving the [overflow goal](evidence/t3.log).
-
-Git's unmodified tree.c supplies base_name_compare through a small test
-shim. Python independently assembles body bytes and the tree frame, then
-compares the trusted library ID to compiled Git hash-object -t tree --stdin.
-Object existence, path safety, fsck and repository semantics are outside
-the claim. The encoder produces bodies. Framing for the ID is tested.
-
-[Final body verdict](evidence/tree-body.log) and [comparison](evidence/tree-body-tests.log)
-supersede the earlier entry-only run. 132 ordered pairs and eight edge cases
-passed, including the empty tree, the a.c / a directory / a0 example,
-nonadjacent duplicate names and overflow of the size profile.
+The earlier [body verdict](evidence/tree-body.log) and
+[comparison](evidence/tree-body-tests.log) covered exact serialization
+with ordering enforced by the adapter. The current adapter delegates
+validation to the total serialize function after predicting buffer sizes.
 
 ### Commits · root, single-parent and two-parent bodies
 

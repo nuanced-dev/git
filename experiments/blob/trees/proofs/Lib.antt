@@ -3,7 +3,9 @@ mod proofs ⦃this_target : ThisTarget⦄ where
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 
 from Rattle.trees.crate.needs use encode-loop-op-preserved-goal
-from native.List use lengths
+from native.List use lengths, take-append-drop
+from Rattle.core.specs.Lemmas.Text.Pattern use same_bytes
+from Rattle.trees.crate.needs use before-returns-goal, parse-returns-goal
 
 -- Keep the bound and size for the tail. Given its final bytes, discharge
 -- the preceding iteration's write-back implication using the copied head.
@@ -11,3 +13,12 @@ pub encode-loop-op-preserved {𝓁} : encode-loop-op-preserved-goal {𝓁}
 encode-loop-op-preserved known =
     (grind lengths, grind lengths,
         λ tail. known.loop-op.invariant.2 (grind lengths))
+
+pub before-returns {𝓁} : before-returns-goal {𝓁}
+before-returns known =
+    grind (same_bytes known.fields_of-a.field-1.now known.fields_of-b.field-1.now)
+
+pub parse-returns {𝓁} : parse-returns-goal {𝓁}
+parse-returns known =
+    grind (lengths, take-append-drop known.n.result known.in-Some-split_first.field-0.1.now,
+           take-append-drop 20 known.split_at-name.result.1.now)

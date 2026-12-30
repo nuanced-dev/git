@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verified Git · tree serialization</title>
+<style>
+body{margin:5% auto;padding:0 4%;max-width:1020px;background:#101820;color:#edf3f6;font:16px system-ui}
+h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.04em;margin-bottom:6px}
+p,output{color:#b9cbd5}button,select{font:inherit;color:inherit;background:#243a47;border:0;border-radius:6px;padding:8px 14px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}input{flex:1;min-width:80px;accent-color:#61e4b8}
+pre{border-top:1px solid #395061;padding-top:18px;font:clamp(12px,1.45vw,16px)/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+b{color:#68e0bb}i{color:#ffc17b;font-style:normal}strong{color:#8acafd}
+</style>
+<h1>Verified Git · Tree serialization</h1>
+<p>Recorded Rattle and Git output · selected lines · original seconds at left · idle gaps shortened</p>
+<nav><button id="toggle">Pause</button><input aria-label="Replay seconds" type="range" min="0" step=".01">
+<select aria-label="Playback speed"><option selected>1</option><option>2</option><option>4</option><option>8</option></select>×
+<output></output></nav>
+<h2></h2>
+<pre></pre>
+<script>
+const lines=[[0.0, "$ python3 experiments/blob/trees/witness.py"], [0.02, "Strict keys [b'a\\x00', b'a.c\\x00', b'a/'], adjacent names differ, repeated raw name b'a' at 0 and 2"], [0.02, "$ bash experiments/blob/trees/replay.sh negative"], [0.48, "git version 2.98.0"], [14.65, "[17 / 22] Checking the theorem of //trees:trees; 3s processwrapper-sandbox"], [14.65, "error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` \u2014 `grind` found no proof."], [14.65, "INFO: Elapsed time: 13.179s, Critical Path: 9.54s"], [14.65, "ERROR: Build did NOT complete successfully"], [14.7, "Expected proof failure confirmed. Restoring the raw-name comparison."], [14.7, "$ bash experiments/blob/trees/replay.sh"], [15.21, "git version 2.98.0"], [15.98, "Checking //trees:candidate"], [21.48, "[17 / 22] Checking the theorem of //trees:trees; 1s processwrapper-sandbox"], [30.52, "[19 / 22] Checking the verdict of //trees:candidate; 1s processwrapper-sandbox"], [35.64, "INFO: Elapsed time: 19.535s, Critical Path: 18.40s"], [35.64, "INFO: Build completed successfully, 10 total actions"], [35.72, "0400e856296b7f9f57f7a47d7a7e0f1d833c835562e761ed5c0c2fed858954ed  bazel-bin/trees/candidate"], [35.72, "0400e856296b7f9f57f7a47d7a7e0f1d833c835562e761ed5c0c2fed858954ed  bazel-bin/trees/candidate.verdict"], [35.73, "f27f16cad7c3b6470a9cf5fe2d3f2eb0707315a3c71f380b451e5547e4283fb2  bazel-bin/trees/trees.theorem"], [35.77, "PASS trees executable matches verdict byte for byte"], [35.77, "Comparing trees with compiled Git"], [37.25, "PASS 8 edge cases including file a / file a.c / directory a rejection"], [40.96, "Compared 44/132 pairs"], [44.69, "Compared 88/132 pairs"], [48.04, "Compared 132/132 pairs"], [157.14, "PASS 132 ordered pairs vs upstream base_name_compare with unique names, exact bodies and Git tree IDs, 8 edge cases"], [157.14, "PASS 1728 triples including repeats, 160 accepted in Git order"], [159.18, "PASS 9999/10000 in both modes, 302-entry order and distant duplicate, late inversion, identical pairs, 24 malformed inputs"], [159.2, "Done"]], get=s=>document.querySelector(s);
+let end=0, prev=0;
+for(const row of lines){
+  end=Math.round(100*(end+Math.min(2.4,Math.max(.55,row[0]-prev))))/100;
+  prev=row[0];
+  row.push(end);
+}
+const slider=get('input'), btn=get('button'), pane=get('pre');
+let t=0, playing=true, last=performance.now(), shown=-1;
+slider.max=end;
+function draw(){
+  slider.value=t;
+  get('output').textContent=t.toFixed(1)+' / '+end.toFixed(1)+' s';
+  const current=lines.filter(row=>row[2]<=t);
+  if(shown===current.length)return;
+  shown=current.length;
+  const seen=prefix=>current.some(row=>row[1].startsWith(prefix));
+  get('h2').textContent=seen('Done')?'All tree checks passed':
+    seen('Comparing')?'Compare order, bytes and IDs with Git':
+    seen('Expected')?'Restore the guard and verify the executable':
+    seen('$ bash')?'Remove the name check and watch the proof fail':
+    'Can two entries named “a” hide in a sorted tree?';
+  pane.replaceChildren();
+  for(const [at,line] of current.slice(-14)){
+    const tag=line.startsWith('$')?'strong':/^(error|ERROR|Expected)/.test(line)?'i':/^(PASS|Done|INFO: Build completed)/.test(line)?'b':'span';
+    const node=document.createElement(tag);
+    node.textContent=at.toFixed(1).padStart(6)+'  '+line+'\n';
+    pane.append(node);
+  }
+}
+function playback(active){playing=active;btn.textContent=active?'Pause':t>=end?'Replay':'Play'}
+btn.onclick=()=>{if(t>=end)t=0;playback(!playing);draw()};
+slider.oninput=()=>{t=Number(slider.value);playback(false);draw()};
+function tick(now){
+  if(playing){t=Math.min(end,t+(now-last)*Number(get('select').value)/1000);draw();if(t>=end)playback(false)}
+  last=now;requestAnimationFrame(tick);
+}
+draw();requestAnimationFrame(tick);
+</script>

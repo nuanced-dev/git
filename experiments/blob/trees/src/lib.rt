@@ -109,3 +109,91 @@ pub fn checked_key<'a>(dir: bool, name: &[u8], sort: &'a mut [u8]) -> &'a [u8] {
     if name.len() >= sort.len() { panic!("size"); }
     key(dir, name, sort)
 }
+
+#[total]
+fn before(a: &Entry<'_>, b: &Entry<'_>) -> bool
+    ensures { result ≡ true → specs.before a.now b.now }
+{
+    match a {
+        Entry::Item(d, n, _) => match b {
+            Entry::Item(e, m, _) => {
+                if n.len() > 255 || m.len() > 255 || *n == *m { return false; }
+                let mut left = [0u8; 256];
+                let mut right = [0u8; 256];
+                let x = key(*d, n, &mut left);
+                let y = key(*e, m, &mut right);
+                order(x, y) == std::cmp::Ordering::Less
+            }
+        }
+    }
+}
+
+#[total]
+fn precedes(a: &Entry<'_>, rest: &[Entry<'_>]) -> bool
+    ensures { result ≡ true → specs.precedes a.now rest.now }
+{
+    let Some((b, tail)) = rest.split_first() else { return true; };
+    before(a, b) && precedes(a, tail)
+}
+
+#[total]
+fn ordered(ops: &[Entry<'_>]) -> bool
+    ensures { result ≡ true → specs.ordered ops.now }
+{
+    let Some((a, rest)) = ops.split_first() else { return true; };
+    precedes(a, rest) && ordered(rest)
+}
+
+#[total]
+fn clean(name: &[u8]) -> bool
+    ensures { result ≡ true → specs.clean name.now }
+{
+    let Some((b, rest)) = name.split_first() else { return true; };
+    *b != 0 && *b != 47 && clean(rest)
+}
+
+#[total]
+fn parse<'a>(data: &'a [u8], ops: &mut [Entry<'a>]) -> bool
+    ensures { result ≡ true → specs.wire ops.new ≡ data.now }
+    ensures { result ≡ true → specs.profile ops.new }
+{
+    if ops.is_empty() { return data.is_empty(); }
+    let Some((flag, bytes)) = data.split_first() else { return false; };
+    let Some((width, bytes)) = bytes.split_first() else { return false; };
+    let n = *width as usize;
+    if *flag > 1 || n == 0 || bytes.len() < n+20 { return false; }
+    let (name, bytes) = bytes.split_at(n);
+    let (oid, tail) = bytes.split_at(20);
+    if !clean(name) { return false; }
+    let (slot, rest) = ops.split_at_mut(1);
+    slot[0] = Entry::Item(*flag == 1, name, oid);
+    parse(tail, rest)
+}
+
+#[total]
+fn fits(ops: &[Entry<'_>], n: usize) -> bool
+    ensures { result ≡ true → length (specs.output ops.now) ≡ n }
+{
+    let Some((a, rest)) = ops.split_first() else { return n == 0; };
+    match a {
+        Entry::Item(_, name, oid) => {
+            if name.len() > 255 || oid.len() != 20 { return false; }
+        }
+    }
+    let k = size(a);
+    k <= n && fits(rest, n-k)
+}
+
+#[total]
+pub fn serialize<'a>(data: &'a [u8], ops: &mut [Entry<'a>], out: &mut [u8]) -> bool
+    ensures { result ≡ true → specs.wire ops.new ≡ data.now }
+    ensures { result ≡ true → specs.profile ops.new }
+    ensures { result ≡ true → specs.ordered ops.new }
+    ensures { result ≡ true → length out.new < 10000 }
+    ensures { result ≡ true → out.new ≡ specs.output ops.new }
+{
+    if out.len() >= 10000 || !parse(data, ops) { return false; }
+    if !fits(ops, out.len()) || !ordered(ops) { return false; }
+    encode(ops, out);
+    true
+}

@@ -1,0 +1,8 @@
+error: if an item after the call belongs to its list, put it inside the list's parentheses, as in `rw (f x, g) t` or `omega (h, f x)`; or bind it with a typed `let x : T = grind … in …`
+  --> /tmp/dev/proofs/Lib.antt:23:5
+   |
+23 |     grind (take-append-drop known.n.result known.in-Some-split_first.field-0.1.now)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` can only be checked against a known type, and nothing at this position supplies one (as the head of an application, or as the value of a `let` with no type, it has none). A call takes the items after it for as long as it has a place for them: this one took 1
+
+found 1 error

@@ -1,0 +1,16 @@
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> /tmp/dev/proofs/Lib.antt:19:5
+   |
+19 |     grind (same_bytes known.fields_of-a.field-1.now known.fields_of-b.field-1.now)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `length known.borrow-key-2.new`, `length known.borrow-key.new`, `2 ^ this_target.target.are_powers.0`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `⊥`, at `known.eq.result` = `true`, `known.args.a.now` =
+        `item known.fields_of-a.field-0 known.fields_of-a.field-1.now known.fields_of-a.field-2.now`
+      `known.args.b.now` = `item known.fields_of-b.field-0 known.fields_of-b.field-1.now known.fields_of-b.field-2.now`, `length known.borrow-key-2.new` = `256`, `length known.borrow-key.new` = `256`
+      `known.order.result` = `Less`, `compare (suc (rank known.order.result)) 0` = `gt`, `ltb (rank known.order.result) 0` = `false`, `compare 1 (rank known.order.result)` = `gt`, `ltb 0 (rank known.order.result)` = `false`, `cond (ltb 0 (rank known.order.result)) Greater Equal` = `Equal`, `ordering_cmp known.order.result (cmp-Ordering-make-Less {𝓁})`
+      = `Equal`, and 23 more terms
+      the first search took no instance of `known.ranges-returned-right.right-items`, `known.ranges-returned-left.left-items`, `known.key-y.range-items` (if the goal needs one, list it with its arguments)
+      long terms are shown computed here, as a hole's goal is
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Prim.Native.Nat use compare, gt, suc; from Rattle.core.contracts use cmp-Ordering-make-Less; from Rattle.core.specs.Traits.Cmp use Equal, Greater, Less, ordering_cmp, rank; from Rattle.trees.specs use item; from RattleGenerated.Prelude use cond, false, ltb, true, ◌^◌; from native.List use length)
+
+found 1 error

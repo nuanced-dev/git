@@ -1,0 +1,16 @@
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> /tmp/dev/proofs/Lib.antt:23:5
+   |
+23 |     grind (take-append-drop known.n.result known.in-Some-split_first.field-0.1.now,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `length_in {𝓁} ℕ known.split_at-name.result.0.now`, `take known.n.result known.in-Some-split_first.field-0.1.now ++ drop known.n.result known.in-Some-split_first.field-0.1.now`
+      `take known.n.result known.in-Some-split_first.field-0.1.now`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `Path ℕ (length_in {𝓁} ℕ known.split_at-name.result.0.now) known.in-Some-split_first.field-0.0.now`
+      at `known.in-Some-split_first.field-0.0.now` = `1`, `length_in {𝓁} ℕ known.split_at-name.result.0.now` = `2`, `known.n.result` = `1`, `known.split_at-name.result.1.now` = `[]`, `take 20 known.split_at-name.result.1.now` = `[]`, `drop 20 known.split_at-name.result.1.now` = `[]`, `known.parse.result` = `true`, `known.args.ops.new` =
+        `item (eqb known.in-Some.field-0.0.now 1) known.split_at-name.result.0.now known.split_at-oid.result.0.now ∷ known.split_at_mut-slot.result.1.new`
+      `known.args.data.now` = `known.in-Some.field-0.0.now ∷ known.in-Some.field-0.1.now`, `known.split_at_mut-slot.result.0.new` = `item (eqb known.in-Some.field-0.0.now 1) known.split_at-name.result.0.now known.split_at-oid.result.0.now ∷ []`
+      `known.split_at_mut-slot.result.0.old` = `x3 ∷ []`, `compare known.in-Some.field-0.0.now 1` = `lt`, and 42 more terms
+      the first search took no instance of `known.split_at-oid.range-field-0-items`, `known.split_at-oid.range-field-1-items`, `known.split_at-name.range-field-0-items` (if the goal needs one, list it with its arguments)
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Prim.Native.Nat use compare, lt; from Rattle.trees.specs use item; from RattleGenerated.Prelude use [], eqb, true, ℕ, ◌++◌, ◌∷◌; from RattleTyping.Ranges use length_in; from native.List use drop, take)
+
+found 1 error

@@ -1,0 +1,46 @@
+/tmp/src.tgz: OK
+git version 2.98.0
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+f4d725fd666417d916d2dbc576930875210a0f3f3357304ca32eb97b98281575  /git/tree.c
+/rt/rattle/build/rattle: OK
+/tmp/bazel: OK
+Checking //trees:candidate
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //trees:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //trees:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //trees:candidate (2 packages loaded, 15 targets configured).
+[14 / 22] Checking the contracts of //trees:trees; 1s processwrapper-sandbox
+[15 / 22] [Prepa] Checking the theorem of //trees:trees
+[17 / 22] Checking the theorem of //trees:trees; 1s processwrapper-sandbox
+[18 / 22] [Prepa] Checking the typing of //trees:trees
+[18 / 22] Checking the typing of //trees:trees; 1s processwrapper-sandbox
+[19 / 22] Checking the verdict of //trees:candidate; 1s processwrapper-sandbox
+[20 / 22] [Prepa] RattlePublish trees/candidate
+INFO: Found 1 target...
+Target //trees:candidate up-to-date:
+  bazel-bin/trees/candidate
+INFO: Elapsed time: 19.535s, Critical Path: 18.40s
+INFO: 10 processes: 12 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions
+07af557fef7ff8a166cdcadfec8b3550df6f66d37f30289008ab1503e69d3738  trees/BUILD.bazel
+534188104ba4c3572d9757a2854e66013dd3be3c9bccc6692d4a985d790b56d7  trees/main.rs
+21ac26cdef6930fb16a97a0daf6f071ede600699471532d9025d40bc3c4018b2  trees/src/lib.rt
+cfa0a36cb49e798fc598e7670ea40b4c13f2033f4d7e7665c96301c8403e2851  trees/specs/Lib.antt
+a7a37b71a3f26146bbd3d5cbdc8281b0529981a2cff16c7fb6c363a8a4167cff  trees/proofs/Invariants.antt
+8a26c0beeb90d0072a8f78e8947999b61a9ae7bfed8067d9cc2c6de1307b5bb0  trees/proofs/Lib.antt
+573b456df6033f9f76b0259ded1fac3a4f0b0a56952e5d352a5409dccf1eada2  trees/test.py
+0400e856296b7f9f57f7a47d7a7e0f1d833c835562e761ed5c0c2fed858954ed  bazel-bin/trees/candidate
+0400e856296b7f9f57f7a47d7a7e0f1d833c835562e761ed5c0c2fed858954ed  bazel-bin/trees/candidate.verdict
+f27f16cad7c3b6470a9cf5fe2d3f2eb0707315a3c71f380b451e5547e4283fb2  bazel-bin/trees/trees.theorem
+PASS trees executable matches verdict byte for byte
+Comparing trees with compiled Git
+PASS 8 edge cases including file a / file a.c / directory a rejection
+Compared 44/132 pairs
+Compared 88/132 pairs
+Compared 132/132 pairs
+PASS 132 ordered pairs vs upstream base_name_compare with unique names, exact bodies and Git tree IDs, 8 edge cases
+PASS 1728 triples including repeats, 160 accepted in Git order
+PASS 9999/10000 in both modes, 302-entry order and distant duplicate, late inversion, identical pairs, 24 malformed inputs

@@ -1,7 +1,11 @@
 pub from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp
-from Prim.Native.Nat use ℕ
-from std.Bool use Bool, cond
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.Bool use Bool, cond, true
 from std.List use List, [], ◌++◌, ◌∷◌
+from Rattle.core.specs.Traits.Cmp use Less
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length
 
 abbrev pub mode : Bool → List ℕ
 mode dir = cond dir [ 52,48,48,48,48,32 ] [ 49,48,48,54,52,52,32 ]
@@ -21,3 +25,29 @@ piece (item d n o) = entry d n o
 abbrev pub output : List Entry → List ℕ
 output [] = []
 output (e ∷ rest) = piece e ++ output rest
+
+abbrev pub before : Entry → Entry → Type 0
+before (item d n _) (item e m _) =
+    (list_cmp nat_cmp (key d n) (key e m) ≡ Less) × (n ≢ m)
+
+-- The head must satisfy both conditions against every later entry.
+abbrev pub precedes : Entry → List Entry → Type 0
+precedes _ [] = true ≡ true
+precedes x (y ∷ ys) = before x y × precedes x ys
+
+abbrev pub ordered : List Entry → Type 0
+ordered [] = true ≡ true
+ordered (x ∷ xs) = precedes x xs × ordered xs
+
+abbrev pub clean : List ℕ → Type 0
+clean [] = true ≡ true
+clean (b ∷ bs) = (b ≢ 0) × (b ≢ 47) × clean bs
+
+abbrev pub profile : List Entry → Type 0
+profile [] = true ≡ true
+profile (item _ n o ∷ xs) =
+    (0 < length n) × (length n < 256) × (length o ≡ 20) × clean n × profile xs
+
+abbrev pub wire : List Entry → List ℕ
+wire [] = []
+wire (item d n o ∷ xs) = cond d 1 0 ∷ length n ∷ (n ++ (o ++ wire xs))

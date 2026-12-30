@@ -1,0 +1,7 @@
+error: a `from` line stands at the top of its file, above every declaration, fixity line and block, so that a name means the same all the way down; move this line there
+  --> /tmp/dev/specs/Lib.antt:25:1
+   |
+25 | from Rattle.core.specs.Traits.Cmp use Less
+   | ^^^^
+
+found 1 error

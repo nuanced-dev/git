@@ -1,11 +1,12 @@
 from RattleGenerated.Prelude use ThisTarget
 mod invariants ⦃this_target : ThisTarget⦄ where
-
 from Rattle.trees.crate.given use encode-given, checked-given
-from Rattle.trees.specs use output
-from Prim.Native.Nat use ◌<◌
+from Rattle.trees.specs use Entry, output
+from Prim.Native.Nat use ℕ, ◌<◌
 from native.List use length
 from std.Path use ◌≡◌
+from RattleOwnership.References use MutValue, RefValue
+from std.List use List
 
 abbrev pub encode {𝓁} : encode-given {𝓁, _}
 encode = record {
@@ -17,10 +18,24 @@ encode = record {
   loop-op-measure = λ now. length now.op-iterator;
 }
 
-
 abbrev pub checked {𝓁} : checked-given {𝓁, _}
 checked = record {
   loop-op = λ now.
       now.n ≡ length (output now.op-iterator)
       → (length now.out.old ≡ length (output now.ops.now));
 }
+
+abbrev pub precedes-size : RefValue Entry → RefValue (List Entry) → ℕ
+precedes-size _ rest = length rest.now
+
+abbrev pub ordered-size : RefValue (List Entry) → ℕ
+ordered-size ops = length ops.now
+
+abbrev pub clean-size : RefValue (List ℕ) → ℕ
+clean-size name = length name.now
+
+abbrev pub parse-size : RefValue (List ℕ) → MutValue (List Entry) → ℕ
+parse-size _ ops = length ops.old
+
+abbrev pub fits-size : RefValue (List Entry) → ℕ → ℕ
+fits-size ops _ = length ops.now
