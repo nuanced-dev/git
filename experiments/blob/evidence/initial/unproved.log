@@ -1,0 +1,17 @@
+        return join(&[98,108,111,98,32,t,t,0], b, out);
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //blob:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //blob:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //blob:candidate (1 packages loaded, 8 targets configured).
+INFO: From Running the build step of //blob:candidate:
+note: this build checks no proof, so no theorem covers it
+INFO: Found 1 target...
+Target //blob:candidate up-to-date:
+  bazel-bin/blob/candidate
+INFO: Elapsed time: 1.228s, Critical Path: 0.53s
+INFO: 5 processes: 6 action cache hit, 2 internal, 3 processwrapper-sandbox.
+INFO: Build completed successfully, 5 total actions
+5a7c366d107c37050c25ff641dd6a40a35709fb36e200b3826bec1f07a31dfce  /tmp/mutant

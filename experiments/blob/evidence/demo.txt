@@ -1,0 +1,32 @@
+Git oracle and upstream stdin check
+git version 2.98.0
+ok 9 - hash from stdin
+# passed all 44 test(s)
+4 expensive tests skipped
+Proof build and executable identity
+INFO: Build completed successfully, 7 total actions
+96af66e1a5752e27b72f96d3a30aa6722d8f80a165c8dd83124059305d7cdaa9  bazel-bin/blob/blob.theorem
+4fef0d05293979e2ccfa843b64412c323f39f8bbad3a0d1a9498cf6cc9c6c871  bazel-bin/blob/candidate.verdict
+4fef0d05293979e2ccfa843b64412c323f39f8bbad3a0d1a9498cf6cc9c6c871  /tmp/b1/candidate
+Byte count, serialized header and SHA-1
+0 b'blob 0\x00' e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+3 b'blob 3\x00' f2ba8f84ab5c1bce84a7b441cb1959cfc7093b7f
+9 b'blob 9\x00' 00ee5ed2fa100e98f225c6bf81dea030e15474db
+10 b'blob 10\x00' c0542ee043cbbadf100dd99679d771c32de1b19e
+100 b'blob 100\x00' 8ccaf9c247b838b678daeb438ccf4fa9c29cad0f
+1000 b'blob 1000\x00' b519de5e3b6453185e59769f34f5e6f3de9edaf7
+9999 b'blob 9999\x00' 798422066c9f691a446548643337c133199c4dd2
+PASS 10120 exact frames and adapter IDs/status vs Git, 120 CLI checks, empty cwd, rejected 10000.
+Change the units digit to the tens digit for two-digit lengths
+error: `serialize` has goals that its tactic doesn't prove
+FAIL case=1 n=10 status=0 Git=b'ad471007bd7f5983d273b9584e5629230150fd54\n' adapter=b'193275a5620bc2a3e5fc1ce43570278c0a4afa48\n'
+expected=b'blob 10\x000123' actual=b'blob 11\x000123'
+Detected ten-byte corruption
+Restored proof and repeated comparison
+PASS 10120 exact frames and adapter IDs/status vs Git, 120 CLI checks, empty cwd, rejected 10000.
+Blob decode, ordered tree bodies and commit bodies
+PASS 81 canonical round trips and Git IDs, 405 malformed frames rejected
+PASS 132 ordered pairs vs upstream base_name_compare with unique names, exact bodies and Git tree IDs, 8 edge cases
+PASS 27 commit bodies and Git IDs, parent order, 9999 bytes, 9 rejections
+PASS compiled Git independently rejects NUL message with nulInCommit
+Byte-level contracts only. Hash libraries and IO are trusted.

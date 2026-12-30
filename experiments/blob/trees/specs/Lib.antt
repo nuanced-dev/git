@@ -1,0 +1,23 @@
+pub from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp
+from Prim.Native.Nat use ℕ
+from std.Bool use Bool, cond
+from std.List use List, [], ◌++◌, ◌∷◌
+
+abbrev pub mode : Bool → List ℕ
+mode dir = cond dir [ 52,48,48,48,48,32 ] [ 49,48,48,54,52,52,32 ]
+
+abbrev pub key : Bool → List ℕ → List ℕ
+key dir name = name ++ [ cond dir 47 0 ]
+
+abbrev pub entry : Bool → List ℕ → List ℕ → List ℕ
+entry dir name oid = mode dir ++ (name ++ (0 ∷ oid))
+
+pub data Entry : Type 0 where
+  item : Bool → List ℕ → List ℕ → Entry
+
+abbrev pub piece : Entry → List ℕ
+piece (item d n o) = entry d n o
+
+abbrev pub output : List Entry → List ℕ
+output [] = []
+output (e ∷ rest) = piece e ++ output rest

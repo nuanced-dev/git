@@ -1,0 +1,166 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //commits:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //commits:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commits:candidate (1 packages loaded, 8 targets configured).
+[9 / 16] [Prepa] Checking the theorem of //commits:commits
+[9 / 16] Checking the theorem of //commits:commits; 1s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //commits:commits; 4s processwrapper-sandbox ... (2 actions, 1 running)
+ERROR: /rt/rattle/commits/BUILD.bazel:3:15: Checking the theorem of //commits:commits failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //commits:commits) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name commits --output bazel-out/k8-fastbuild/bin/commits/commits.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 112 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `parent` has goals that its tactic doesn't prove
+  --> commits/src/lib.rt:13:1
+   |
+13 | fn parent<'a>(out: &'a mut [u8], id: &[u8]) -> &'a mut [u8]
+   | ^
+      this-call : ThisCall
+      args : { out : slice-MutSlice-Value ℕ; id : slice-RefSlice-Value ℕ; }
+      requires : ⟦length (specs.parent id.now) ≤ length out.old⟧ where out = args.out, id = args.id
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.id, result = is_empty.result; }; }
+      if-is_empty : { is : is_empty.result ≡ true; }
+      borrow-out : { new : List ℕ; length : length borrow-out.new ≡ length args.out.old; }
+      end-out : args.out.new ≡ borrow-out.new
+      -- no longer known: if-is_empty, borrow-out, end-out
+      if-is_empty : { is : is_empty.result ≡ false; }
+      borrow-put : { new : List ℕ; length : length borrow-put.new ≡ length args.out.old; }
+      put-out : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = args.out.old; new = borrow-put.new; }, bytes = { now = (&parent-string-0).now; }, result = put-out.result; range-last_length : length put-out.result.new ≡ length put-out.result.old; range-length : (2 * (length put-out.result.old)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) put-out.result.old; }
+      borrow-put-2 : { new : List ℕ; length : length borrow-put-2.new ≡ length put-out.result.old; }
+      put-out-2 : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = put-out.result.old; new = borrow-put-2.new; }, bytes = args.id, result = put-out-2.result; range-last_length; range-length; range-items; }
+      borrow-put-3 : { new : List ℕ; length : length borrow-put-3.new ≡ length put-out-2.result.old; }
+      put : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = put-out-2.result.old; new = borrow-put-3.new; }, bytes = { now = (&parent-string-1).now; }, result = put.result; range-last_length; range-length; range-items; }
+      borrow : { new : List ℕ; length : length borrow.new ≡ length put.result.old; }
+      end-value : put.result.new ≡ borrow.new
+      end-out : put-out-2.result.new ≡ borrow-put-3.new
+      end-out-2 : put-out.result.new ≡ borrow-put-2.new
+      borrow-2 : { new : List ℕ; length : length borrow-2.new ≡ length put.result.old; }
+      end-value-2 : borrow.new ≡ borrow-2.new
+      end-out-3 : args.out.new ≡ borrow-put.new
+    goal returns-clause-unnamed-2, line 21 : ⟦out.new ≡ specs.parent id.now ++ result.new⟧ where out = args.out, id = args.id, result = { old = put.result.old; new = borrow-2.new; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.commits.crate.needs use parent-returns-clause-unnamed-2-goal
+      pub parent-returns-clause-unnamed-2 {𝓁} : parent-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      parent-returns-clause-unnamed-2 known = grind_qf
+
+error: `encode` has goals that its tactic doesn't prove
+  --> commits/src/lib.rt:25:1
+   |
+25 | pub fn encode(tree: &[u8], first: &[u8], second: &[u8], author: &[u8], committer: &[u8], msg: &[u8], out: &mut [u8])
+   | ^
+      this-call : ThisCall
+      args : { tree : slice-RefSlice-Value ℕ; first : slice-RefSlice-Value ℕ; second : slice-RefSlice-Value ℕ; author : slice-RefSlice-Value ℕ; committer : slice-RefSlice-Value ℕ; msg : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length (specs.body tree.now first.now second.now author.now committer.now msg.now)⟧ where tree = args.tree, first = args.first, second = args.second, author = args.author, committer = args.committer, msg = args.msg, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { tree-length : (2 * (length args.tree.now)) < (address_space target); tree-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tree.now; first-length : (2 * (length args.first.now)) < (address_space target); first-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.first.now; second-length : (2 * (length args.second.now)) < (address_space target); second-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.second.now; author-length : (2 * (length args.author.now)) < (address_space target); author-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.author.now; committer-length : (2 * (length args.committer.now)) < (address_space target); committer-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.committer.now; msg-length : (2 * (length args.msg.now)) < (address_space target); msg-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.msg.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-put : { new : List ℕ; length : length borrow-put.new ≡ length args.out.old; }
+      put-rest : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = args.out.old; new = borrow-put.new; }, bytes = { now = (&encode-string-0).now; }, result = put-rest.result; range-last_length : length put-rest.result.new ≡ length put-rest.result.old; range-length : (2 * (length put-rest.result.old)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) put-rest.result.old; }
+      borrow-put-2 : { new : List ℕ; length : length borrow-put-2.new ≡ length put-rest.result.old; }
+      put-rest-2 : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = put-rest.result.old; new = borrow-put-2.new; }, bytes = args.tree, result = put-rest-2.result; range-last_length; range-length; range-items; }
+      borrow-put-3 : { new : List ℕ; length : length borrow-put-3.new ≡ length put-rest-2.result.old; }
+      put-rest-3 : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = put-rest-2.result.old; new = borrow-put-3.new; }, bytes = { now = (&encode-string-1).now; }, result = put-rest-3.result; range-last_length; range-length; range-items; }
+      borrow-parent : { new : List ℕ; length : length borrow-parent.new ≡ length put-rest-3.result.old; }
+      parent-rest : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length (specs.parent id.now) ≡ length out.old; out.new ≡ specs.parent id.now ++ result.new⟧ where out = { old = put-rest-3.result.old; new = borrow-parent.new; }, id = args.first, result = parent-rest.result; range-last_length; range-length; range-items; }
+      borrow-parent-2 : { new : List ℕ; length : length borrow-parent-2.new ≡ length parent-rest.result.old; }
+      parent-rest-2 : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length (specs.parent id.now) ≡ length out.old; out.new ≡ specs.parent id.now ++ result.new⟧ where out = { old = parent-rest.result.old; new = borrow-parent-2.new; }, id = args.second, result = parent-rest-2.result; range-last_length; range-length; range-items; }
+      borrow-put-4 : { new : List ℕ; length : length borrow-put-4.new ≡ length parent-rest-2.result.old; }
+      put-rest-4 : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = parent-rest-2.result.old; new = borrow-put-4.new; }, bytes = { now = (&encode-string-2).now; }, result = put-rest-4.result; range-last_length; range-length; range-items; }
+      borrow-put-5 : { new : List ℕ; length : length borrow-put-5.new ≡ length put-rest-4.result.old; }
+      put-rest-5 : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = put-rest-4.result.old; new = borrow-put-5.new; }, bytes = args.author, result = put-rest-5.result; range-last_length; range-length; range-items; }
+      borrow-put-6 : { new : List ℕ; length : length borrow-put-6.new ≡ length put-rest-5.result.old; }
+      put-rest-6 : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = put-rest-5.result.old; new = borrow-put-6.new; }, bytes = { now = (&encode-string-3).now; }, result = put-rest-6.result; range-last_length; range-length; range-items; }
+      borrow-put-7 : { new : List ℕ; length : length borrow-put-7.new ≡ length put-rest-6.result.old; }
+      put-rest-7 : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = put-rest-6.result.old; new = borrow-put-7.new; }, bytes = args.committer, result = put-rest-7.result; range-last_length; range-length; range-items; }
+      borrow-put-8 : { new : List ℕ; length : length borrow-put-8.new ≡ length put-rest-7.result.old; }
+      put-rest-8 : { result : slice-MutSlice-Value ℕ; ensures : ⟦value : length result.old + length bytes.now ≡ length out.old; out.new ≡ bytes.now ++ result.new⟧ where out = { old = put-rest-7.result.old; new = borrow-put-8.new; }, bytes = { now = (&encode-string-4).now; }, result = put-rest-8.result; range-last_length; range-length; range-items; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length put-rest-8.result.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = put-rest-8.result.old; new = borrow-copy_from_slice.new; }, source = args.msg; }; }
+      ranges-returned-rest : { rest-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); rest-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+      end-rest : put-rest-8.result.new ≡ borrow-copy_from_slice.new
+      ranges-returned-rest-2 : { rest-length; rest-items; }
+      end-rest-2 : put-rest-7.result.new ≡ borrow-put-8.new
+      ranges-returned-rest-3 : { rest-length; rest-items; }
+      end-rest-3 : put-rest-6.result.new ≡ borrow-put-7.new
+      ranges-returned-rest-4 : { rest-length; rest-items; }
+      end-rest-4 : put-rest-5.result.new ≡ borrow-put-6.new
+      ranges-returned-rest-5 : { rest-length; rest-items; }
+      end-rest-5 : put-rest-4.result.new ≡ borrow-put-5.new
+      ranges-returned-rest-6 : { rest-length; rest-items; }
+      end-rest-6 : parent-rest-2.result.new ≡ borrow-put-4.new
+      ranges-returned-rest-7 : { rest-length; rest-items; }
+      end-rest-7 : parent-rest.result.new ≡ borrow-parent-2.new
+      ranges-returned-rest-8 : { rest-length; rest-items; }
+      end-rest-8 : put-rest-3.result.new ≡ borrow-parent.new
+      ranges-returned-rest-9 : { rest-length; rest-items; }
+      end-rest-9 : put-rest-2.result.new ≡ borrow-put-3.new
+      ranges-returned-rest-10 : { rest-length; rest-items; }
+      end-rest-10 : put-rest.result.new ≡ borrow-put-2.new
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-put.new
+    goal returns, line 39 : ⟦out.new ≡ specs.body tree.now first.now second.now author.now committer.now msg.now⟧ where tree = args.tree, first = args.first, second = args.second, author = args.author, committer = args.committer, msg = args.msg, out = args.out
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.commits.crate.needs use encode-returns-goal
+      pub encode-returns {𝓁} : encode-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns known = grind_qf
+
+error: `checked` has goals that its tactic doesn't prove
+  --> commits/src/lib.rt:50:1
+   |
+50 | pub fn checked(tree: &[u8], first: &[u8], second: &[u8], author: &[u8], committer: &[u8], msg: &[u8], out: &mut [u8]) {
+   | ^
+      this-call : ThisCall
+      args : { tree : slice-RefSlice-Value ℕ; first : slice-RefSlice-Value ℕ; second : slice-RefSlice-Value ℕ; author : slice-RefSlice-Value ℕ; committer : slice-RefSlice-Value ℕ; msg : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { tree-length : (2 * (length args.tree.now)) < (address_space target); tree-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tree.now; first-length : (2 * (length args.first.now)) < (address_space target); first-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.first.now; second-length : (2 * (length args.second.now)) < (address_space target); second-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.second.now; author-length : (2 * (length args.author.now)) < (address_space target); author-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.author.now; committer-length : (2 * (length args.committer.now)) < (address_space target); committer-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.committer.now; msg-length : (2 * (length args.msg.now)) < (address_space target); msg-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.msg.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.tree, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ne40 : { is : len.result ≡ 40; }
+      len-else-len-ne40 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.author, result = len-else-len-ne40.result; }; range : len-else-len-ne40.result < (address_space target); }
+      if-len-gt255 : { is : len-else-len-ne40.result ≤ 255; }
+      len-else-len-gt255 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.committer, result = len-else-len-gt255.result; }; range : len-else-len-gt255.result < (address_space target); }
+      if-len-gt255-else-len-gt255 : { is : len-else-len-gt255.result ≤ 255; }
+      len-else-len-gt255-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.msg, result = len-else-len-gt255-2.result; }; range : len-else-len-gt255-2.result < (address_space target); }
+      if-len-gt9999 : { is : len-else-len-gt255-2.result ≤ 9999; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.out.old; }, result = len-2.result; }; range : len-2.result < (address_space target); }
+      parent_len : { result : ℕ; ensures : { value : ⟦result ≡ length (specs.parent id.now)⟧ where id = args.first, result = parent_len.result; }; range : parent_len.result < (address_space target); }
+      parent_len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length (specs.parent id.now)⟧ where id = args.second, result = parent_len-2.result; }; range : parent_len-2.result < (address_space target); }
+    goal overflow_add-parent_len-2, line 52 : ((66 + parent_len.result) + parent_len-2.result) < (address_space target)
+      -- a `usize` may have 32 bits here, unless the crate has #![targets("x86_64-linux")]
+      len-3 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.author, result = len-3.result; }; range : len-3.result < (address_space target); }
+    goal overflow_add-parent_len-3, line 52 : (((66 + parent_len.result) + parent_len-2.result) + len-3.result) < (address_space target)
+      -- a `usize` may have 32 bits here, unless the crate has #![targets("x86_64-linux")]
+      len-4 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.committer, result = len-4.result; }; range : len-4.result < (address_space target); }
+    goal overflow_add-parent_len-4, line 52 : ((((66 + parent_len.result) + parent_len-2.result) + len-3.result) + len-4.result) < (address_space target)
+      -- a `usize` may have 32 bits here, unless the crate has #![targets("x86_64-linux")]
+      len-5 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.msg, result = len-5.result; }; range : len-5.result < (address_space target); }
+    goal overflow_add-parent_len-5, line 52 : (((((66 + parent_len.result) + parent_len-2.result) + len-3.result) + len-4.result) + len-5.result) < (address_space target)
+      -- a `usize` may have 32 bits here, unless the crate has #![targets("x86_64-linux")]
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.commits.crate.needs use checked-overflow_add-parent_len-2-goal
+      pub checked-overflow_add-parent_len-2 {𝓁} : checked-overflow_add-parent_len-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      checked-overflow_add-parent_len-2 known = grind_qf
+
+found 3 errors
+INFO: Found 1 target...
+Target //commits:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.522s, Critical Path: 5.69s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,50 @@
+#[total]
+pub fn decode<'a>(x: &'a [u8], scratch: &mut [u8]) -> (bool, &'a [u8])
+    requires { 10009 ≤ length scratch.old }
+    ensures { result.0 ≡ true → length result.1.now < 10000 }
+    ensures { result.0 ≡ true → specs.serialize result.1.now ≡ x.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.payload x.now }
+    ensures { length (specs.payload x.now) < 10000 → specs.serialize (specs.payload x.now) ≡ x.now → result.0 ≡ true }
+{
+    let n = x.len();
+    if n < 7 || n > 10009 { return (false, x); }
+    let skip = if n < 17 { 7 } else if n < 108 { 8 } else if n < 1009 { 9 } else { 10 };
+    let b = &x[skip..];
+    let canonical = blob::serialize(b, scratch);
+    (same(x, canonical), b)
+}
+
+#[total]
+pub fn round_trip<'a>(b: &[u8], out: &'a mut [u8], scratch: &mut [u8]) -> (bool, &'a [u8])
+    requires { length b.now < 10000 }
+    requires { 10009 ≤ length out.old }
+    requires { 10009 ≤ length scratch.old }
+    ensures { result.0 ≡ true }
+    ensures { result.1.now ≡ b.now }
+    ensures { specs.payload (specs.serialize b.now) ≡ b.now }
+{
+    let x = blob::serialize(b, out);
+    decode(x, scratch)
+}
+
+pub fn checked<'a>(x: &'a [u8], scratch: &mut [u8]) -> (bool, &'a [u8]) {
+    if scratch.len() < 10009 { panic!("scratch"); }
+    decode(x, scratch)
+}
+
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+// A left inverse rules out two payloads sharing the same frame.
+#[total]
+pub fn injective(b: &[u8], c: &[u8])
+    requires { length b.now < 10000 }
+    requires { length c.now < 10000 }
+    requires { specs.serialize b.now ≡ specs.serialize c.now }
+    ensures { b.now ≡ c.now }
+{
+}

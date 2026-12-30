@@ -1,0 +1,46 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //trees:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //trees:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //trees:candidate (1 packages loaded, 9 targets configured).
+[9 / 16] [Prepa] Checking the theorem of //trees:trees
+[9 / 16] Checking the theorem of //trees:trees; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/trees/BUILD.bazel:3:15: Checking the theorem of //trees:trees failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //trees:trees) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name trees --output bazel-out/k8-fastbuild/bin/trees/trees.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `checked_size` has goals that its tactic doesn't prove
+  --> trees/src/lib.rt:85:1
+   |
+85 | fn checked_size(e: &Entry<'_>) -> usize
+   | ^
+      this-call : ThisCall
+      args : { e : RefValue Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      fields_of-e : { field-0 : Bool; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; is : args.e.now ≡ Entry-make-Item fields_of-e.field-0 fields_of-e.field-1 fields_of-e.field-2; }
+      ranges-fields_of-e : { e-field-1-length : (2 * (length fields_of-e.field-1.now)) < (address_space target); e-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-e.field-1.now; e-field-2-length : (2 * (length fields_of-e.field-2.now)) < (address_space target); e-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-e.field-2.now; }
+      mode : { result : slice-RefSlice-Value ℕ; ensures : ⟦value : result.now ≡ specs.mode dir; length result.now ≤ 7⟧ where dir = fields_of-e.field-0, result = mode.result; range-length : (2 * (length mode.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) mode.result.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = mode.result, result = len.result; }; range : len.result < (address_space target); }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-e.field-1, result = len-2.result; }; range : len-2.result < (address_space target); }
+      len-3 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-e.field-2, result = len-3.result; }; range : len-3.result < (address_space target); }
+    goal overflow_add-result-3, line 89 : (((len.result + len-2.result) + 1) + len-3.result) < (address_space target)
+      -- a `usize` may have 32 bits here, unless the crate has #![targets("x86_64-linux")]
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.trees.crate.needs use checked_size-overflow_add-result-3-goal
+      pub checked_size-overflow_add-result-3 {𝓁} : checked_size-overflow_add-result-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      checked_size-overflow_add-result-3 known = grind_qf
+
+found 1 error
+[11 / 16] Checking the theorem of //trees:candidate; 3s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: Found 1 target...
+Target //trees:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.076s, Critical Path: 5.15s
+INFO: 9 processes: 3 action cache hit, 2 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

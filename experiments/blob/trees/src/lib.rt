@@ -1,0 +1,111 @@
+#[total]
+fn mode(dir: bool) -> &'static [u8]
+    ensures { result.now ≡ specs.mode dir }
+    ensures { length result.now ≤ 7 }
+{
+    if dir { b"40000 " } else { b"100644 " }
+}
+
+#[total]
+pub fn key<'a>(dir: bool, name: &[u8], out: &'a mut [u8]) -> &'a [u8]
+    requires { length name.now < length out.old }
+    ensures { result.now ≡ specs.key dir name.now }
+{
+    let (used, _) = out.split_at_mut(name.len()+1);
+    let (prefix, last) = used.split_at_mut(name.len());
+    prefix.copy_from_slice(name);
+    last.copy_from_slice(&[if dir { 47 } else { 0 }]);
+    used
+}
+
+
+
+#[total]
+pub fn order(a: &[u8], b: &[u8]) -> std::cmp::Ordering
+    ensures { result ≡ specs.list_cmp specs.nat_cmp a.now b.now }
+{
+    a.cmp(&b)
+}
+
+use std::marker::Model;
+
+#[derive(Drop)]
+pub enum Entry<'a> {
+    Item(bool, &'a [u8], &'a [u8]),
+}
+
+impl<'a> Model for Entry<'a> {
+    ghost Value = { specs.Entry };
+    ghost Item = { λ d n o. specs.item d n.now o.now };
+}
+
+#[total]
+fn write(e: &Entry<'_>, out: &mut [u8])
+    requires { length (specs.piece e.now) ≡ length out.old }
+    ensures { out.new ≡ specs.piece e.now }
+{
+    match e {
+        Entry::Item(dir, name, oid) => {
+            let m = mode(*dir);
+            let (a, rest) = out.split_at_mut(m.len());
+            let (b, rest) = rest.split_at_mut(name.len());
+            let (nul, c) = rest.split_at_mut(1);
+            a.copy_from_slice(m);
+            b.copy_from_slice(name);
+            nul.copy_from_slice(&[0]);
+            c.copy_from_slice(oid);
+        }
+    }
+}
+
+#[total]
+fn size(e: &Entry<'_>) -> usize
+    requires { length (specs.piece e.now) < 10000 }
+    ensures { result ≡ length (specs.piece e.now) }
+{
+    match e {
+        Entry::Item(dir, name, oid) => mode(*dir).len()+name.len()+1+oid.len(),
+    }
+}
+
+#[total]
+pub fn encode(ops: &[Entry<'_>], out: &mut [u8])
+    requires { length out.old ≡ length (specs.output ops.now) }
+    requires { length out.old < 10000 }
+    ensures { out.new ≡ specs.output ops.now }
+{
+    let mut rest = out;
+    for op in ops {
+        let (front, tail) = rest.split_at_mut(size(op));
+        write(op, front);
+        rest = tail;
+    }
+}
+
+fn checked_size(e: &Entry<'_>) -> usize
+    ensures { result ≡ length (specs.piece e.now) }
+{
+    match e {
+        Entry::Item(dir, name, oid) => {
+            if name.len() > 255 || oid.len() != 20 { panic!("invalid entry"); }
+            size(e)
+        }
+    }
+}
+
+pub fn checked(ops: &[Entry<'_>], out: &mut [u8]) {
+    if out.len() >= 10000 { panic!("size"); }
+    let mut n = out.len();
+    for op in ops {
+        let k = checked_size(op);
+        if k > n { panic!("size"); }
+        n -= k;
+    }
+    if n != 0 { panic!("size"); }
+    encode(ops, out);
+}
+
+pub fn checked_key<'a>(dir: bool, name: &[u8], sort: &'a mut [u8]) -> &'a [u8] {
+    if name.len() >= sort.len() { panic!("size"); }
+    key(dir, name, sort)
+}

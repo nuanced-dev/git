@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌++◌, ◌∷◌
+
+abbrev pub parent : List ℕ → List ℕ
+parent [] = []
+parent (h ∷ t) = [ 112,97,114,101,110,116,32 ] ++ (h ∷ t) ++ [ 10 ]
+
+abbrev pub body : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ
+body tree first second author committer msg =
+  [ 116,114,101,101,32 ] ++ tree ++ [ 10 ] ++ parent first ++ parent second ++
+  [ 97,117,116,104,111,114,32 ] ++ author ++ [ 10 ] ++
+  [ 99,111,109,109,105,116,116,101,114,32 ] ++ committer ++ [ 10,10 ] ++ msg

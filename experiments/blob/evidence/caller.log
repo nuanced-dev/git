@@ -1,0 +1,56 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //blob:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //blob:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //blob:candidate (1 packages loaded, 8 targets configured).
+[9 / 16] [Prepa] Checking the theorem of //blob:blob
+[9 / 16] Checking the theorem of //blob:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //blob:candidate; 2s processwrapper-sandbox ... (2 actions, 1 running)
+ERROR: /rt/rattle/blob/BUILD.bazel:8:14: Checking the theorem of //blob:candidate failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //blob:candidate) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name candidate --output bazel-out/k8-fastbuild/bin/blob/candidate.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 108 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `main` has goals that proofs/ doesn't answer
+ --> blob/main.rs:3:1
+  |
+3 | fn main() {
+  | ^
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      enter_main : { result : ⊤; }
+      new-b : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-b.result; }; range-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) new-b.result; }
+      stdin : { result : io-input-Stdin-Value; }
+      borrow-read_to_end : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      borrow-read_to_end-2 : { new : io-input-Stdin-Value; }
+      read_to_end : { result : result-Result-Value ℕ io-error-Error-Value; ensures : { value : ⟦read_to_end_gives self.old bytes.old bytes.new result self.new⟧ where self = { old = stdin.result; new = borrow-read_to_end-2.new; }, bytes = { old = new-b.result; new = borrow-read_to_end.new; }, result = read_to_end.result; }; range-variants : { Ok : (this-field-0 : ℕ) → (read_to_end.result ≡ result-Result-make-Ok ℕ io-error-Error-Value this-field-0) → this-field-0 < (address_space target); }; }
+      ranges-returned-b : { b-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) borrow-read_to_end.new; }
+      unwrap : { result : ℕ; ensures : { value : ⟦holds self result⟧ where self = read_to_end.result, result = unwrap.result; }; range : unwrap.result < (address_space target); }
+      drop-value : ⟦dropped self⟧ where self = borrow-read_to_end-2.new
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = borrow-read_to_end.new; }, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge10000 : { is : len.result < 10000; }
+      vec!from_zero-out : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = 0, len = 10009, result = vec!from_zero-out.result; range-facts; }
+      deref : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = borrow-read_to_end.new; }, result = deref.result; }; range-length : (2 * (length deref.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) deref.result.now; }
+      borrow-deref_mut : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value ℕ; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = vec!from_zero-out.result; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length; range-items; }
+    goal serialize-bytes-requires, line 8 : ⟦length b.now < 10000; length b.now + 10 ≤ length out.old⟧ where b = deref.result, out = deref_mut.result
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.candidate.crate.needs use main-serialize-bytes-requires-goal
+      pub main-serialize-bytes-requires {𝓁} : main-serialize-bytes-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-serialize-bytes-requires known = grind_qf
+
+found 1 error
+[12 / 16] Checking the typing of //blob:blob; 1s processwrapper-sandbox
+INFO: Found 1 target...
+Target //blob:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.357s, Critical Path: 5.63s
+INFO: 7 processes: 6 action cache hit, 2 internal, 5 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

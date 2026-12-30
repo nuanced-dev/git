@@ -1,0 +1,25 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //blob:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //blob:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //blob:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //blob:blob; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //blob:blob; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish blob/candidate
+INFO: Found 1 target...
+Target //blob:candidate up-to-date:
+  bazel-bin/blob/candidate
+INFO: Elapsed time: 4.699s, Critical Path: 3.96s
+INFO: 8 processes: 8 action cache hit, 2 internal, 6 processwrapper-sandbox.
+INFO: Build completed successfully, 8 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+29c6b81cca4c2c17ca8c858e1b128d7d0b58d95b906985f89b8e51b3ce9d9c48  blob/main.rs
+96af66e1a5752e27b72f96d3a30aa6722d8f80a165c8dd83124059305d7cdaa9  bazel-bin/blob/blob.theorem
+8f00e4385586e497e57e77a405ed6490dab8242421eb64a293bec30b1fd51781  bazel-bin/blob/candidate.verdict
+8f00e4385586e497e57e77a405ed6490dab8242421eb64a293bec30b1fd51781  /tmp/candidate

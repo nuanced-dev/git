@@ -1,0 +1,50 @@
+#[total]
+fn digit(x: usize) -> u8
+    ensures { result ≡ specs.digit x }
+{
+    48 + (x % 10) as u8
+}
+
+#[total]
+fn join<'a>(header: &[u8], b: &[u8], out: &'a mut [u8]) -> &'a [u8]
+    requires { length header.now + length b.now ≤ length out.old }
+    ensures { result.now ≡ header.now ++ b.now }
+{
+    let n = header.len() + b.len();
+    let (used, _) = out.split_at_mut(n);
+    let (head, body) = used.split_at_mut(header.len());
+    head.copy_from_slice(header);
+    body.copy_from_slice(b);
+    used
+}
+
+#[total]
+pub fn serialize<'a>(b: &[u8], out: &'a mut [u8]) -> &'a [u8]
+    requires { length b.now < 10000 }
+    requires { length b.now + 10 ≤ length out.old }
+    ensures { result.now ≡ specs.serialize b.now }
+{
+    let n = b.len();
+    let u = digit(n);
+    if n < 10 {
+        return join(&[98,108,111,98,32,u,0], b, out);
+    }
+    let t = digit(n / 10);
+    if n < 100 {
+        return join(&[98,108,111,98,32,t,u,0], b, out);
+    }
+    let h = digit(n / 100);
+    if n < 1000 {
+        return join(&[98,108,111,98,32,h,t,u,0], b, out);
+    }
+    join(&[98,108,111,98,32,digit(n / 1000),h,t,u,0], b, out)
+}
+
+// Establish slice preconditions at the driver boundary.
+pub fn checked<'a>(b: &[u8], out: &'a mut [u8]) -> &'a [u8]
+    ensures { result.now ≡ specs.serialize b.now }
+{
+    if b.len() >= 10000 { panic!("blob too large"); }
+    if out.len() < 10009 { panic!("buffer too small"); }
+    serialize(b, out)
+}

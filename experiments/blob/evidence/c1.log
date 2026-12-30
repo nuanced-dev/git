@@ -1,0 +1,24 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //commits:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //commits:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commits:candidate (1 packages loaded, 8 targets configured).
+ERROR: /rt/rattle/commits/BUILD.bazel:3:15: Checking the contracts of //commits:commits failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //commits:commits) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name commits --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/commits/commits.contracts --threads 12 ... (remaining 112 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `,` cannot continue the declaration here (note: `[112` was read as one name
+ --> commits/specs/Lib.antt:6:22
+  |
+6 | parent (h ∷ t) = [112,97,114,101,110,116,32] ++ (h ∷ t) ++ [10]
+  |                      ^
+      `[` and `]` are name characters; the brackets of lists, systems and `elim` cases need spaces inside, `[ a, b ]`; a tactic's list stands in parentheses)
+
+found 1 error
+INFO: Found 1 target...
+Target //commits:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.114s, Critical Path: 1.45s
+INFO: 9 processes: 5 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

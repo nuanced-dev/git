@@ -1,0 +1,27 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //trees:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //trees:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //trees:candidate (1 packages loaded, 8 targets configured).
+[9 / 16] [Prepa] Checking the theorem of //trees:trees
+[9 / 16] Checking the theorem of //trees:candidate; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/trees/BUILD.bazel:3:15: Checking the theorem of //trees:trees failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //trees:trees) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name trees --output bazel-out/k8-fastbuild/bin/trees/trees.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 111 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: the function around this uses `std::process::exit`, which may do any IO
+  --> trees/src/lib.rt:40:85
+   |
+40 |     if name.len() > 255 || oid.len() != 20 || out.len() < 283 || sort.len() < 256 { std::process::exit(2); }
+   |                                                                                     ^^^^^^^^^^^^^^^^^^^^^
+    mark the function `#[unconfined]`
+
+found 1 error
+[11 / 16] Checking the theorem of //trees:candidate; 3s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: Found 1 target...
+Target //trees:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 5.999s, Critical Path: 5.09s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

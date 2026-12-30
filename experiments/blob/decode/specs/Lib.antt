@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from native.List use length, drop
+from std.Bool use cond
+from std.List use List
+pub from Rattle.blob.specs use serialize
+
+abbrev pub payload : List ℕ → List ℕ
+payload x = drop (cond (ltb (length x) 17) 7
+  (cond (ltb (length x) 108) 8 (cond (ltb (length x) 1009) 9 10))) x

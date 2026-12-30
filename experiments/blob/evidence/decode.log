@@ -1,0 +1,21 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //decode:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //decode:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //decode:candidate (1 packages loaded, 8 targets configured).
+[9 / 16] [Prepa] Checking the theorem of //decode:decode
+[9 / 16] Checking the theorem of //decode:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //decode:decode; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //decode:decode; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //decode:candidate; 0s processwrapper-sandbox
+INFO: Found 1 target...
+Target //decode:candidate up-to-date:
+  bazel-bin/decode/candidate
+INFO: Elapsed time: 11.349s, Critical Path: 10.64s
+INFO: 11 processes: 5 action cache hit, 1 internal, 10 processwrapper-sandbox.
+INFO: Build completed successfully, 11 total actions
+074681a21255e98ac9d42ef100f33c9433e139d9000c07f100e294e92887b02a  candidate
+074681a21255e98ac9d42ef100f33c9433e139d9000c07f100e294e92887b02a  candidate.verdict
+d8c8adb09b04fa9440ca0f09e34dba527fe444123dbd9d372c03b27fff63b6de  decode.theorem

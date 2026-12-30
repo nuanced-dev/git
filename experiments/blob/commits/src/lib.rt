@@ -1,0 +1,55 @@
+#[total]
+fn put<'a>(out: &'a mut [u8], bytes: &[u8]) -> &'a mut [u8]
+    requires { length bytes.now ≤ length out.old }
+    ensures { length result.old + length bytes.now ≡ length out.old }
+    ensures { out.new ≡ bytes.now ++ result.new }
+{
+    let (front, tail) = out.split_at_mut(bytes.len());
+    front.copy_from_slice(bytes);
+    tail
+}
+
+#[total]
+fn parent<'a>(out: &'a mut [u8], id: &[u8]) -> &'a mut [u8]
+    requires { length (specs.parent id.now) ≤ length out.old }
+    ensures { length result.old + length (specs.parent id.now) ≡ length out.old }
+    ensures { out.new ≡ specs.parent id.now ++ result.new }
+{
+    if id.is_empty() { return out; }
+    let out = put(out, b"parent ");
+    let out = put(out, id);
+    put(out, b"\n")
+}
+
+#[total]
+pub fn encode(tree: &[u8], first: &[u8], second: &[u8], author: &[u8], committer: &[u8], msg: &[u8], out: &mut [u8])
+    requires { length out.old ≡ length (specs.body tree.now first.now second.now author.now committer.now msg.now) }
+    ensures { out.new ≡ specs.body tree.now first.now second.now author.now committer.now msg.now }
+{
+    let rest = put(out, b"tree ");
+    let rest = put(rest, tree);
+    let rest = put(rest, b"\n");
+    let rest = parent(rest, first);
+    let rest = parent(rest, second);
+    let rest = put(rest, b"author ");
+    let rest = put(rest, author);
+    let rest = put(rest, b"\ncommitter ");
+    let rest = put(rest, committer);
+    let rest = put(rest, b"\n\n");
+    rest.copy_from_slice(msg);
+}
+
+fn parent_len(id: &[u8]) -> usize
+    ensures { result ≡ length (specs.parent id.now) }
+    ensures { result ≤ 48 }
+{
+    if id.is_empty() { return 0; }
+    if id.len() != 40 { panic!("parent"); }
+    48
+}
+
+pub fn checked(tree: &[u8], first: &[u8], second: &[u8], author: &[u8], committer: &[u8], msg: &[u8], out: &mut [u8]) {
+    if tree.len() != 40 || author.len() > 255 || committer.len() > 255 || msg.len() > 9999 { panic!("size"); }
+    if out.len() != 66 + parent_len(first) + parent_len(second) + author.len() + committer.len() + msg.len() { panic!("size"); }
+    encode(tree,first,second,author,committer,msg,out);
+}

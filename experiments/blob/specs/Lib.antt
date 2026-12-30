@@ -1,0 +1,27 @@
+from native.Bool use ltb
+from std.Bool use cond
+from Prim.Native.Nat use ℕ, ◌+◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from native.List use length
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use ap, ◌≡◌
+
+abbrev pub digit : ℕ → ℕ
+digit x = 48 + (x % 10)
+
+abbrev pub frame : List ℕ → List ℕ → List ℕ
+frame ds b = 98 ∷ 108 ∷ 111 ∷ 98 ∷ 32 ∷ (ds ++ (0 ∷ b))
+
+
+abbrev pub decimal : ℕ → List ℕ
+decimal n =
+  cond (ltb n 10) [ digit n ]
+    (cond (ltb n 100) [ digit (n / 10), digit n ]
+      (cond (ltb n 1000) [ digit (n / 100), digit (n / 10), digit n ]
+        [ digit (n / 1000), digit (n / 100), digit (n / 10), digit n ]))
+
+abbrev pub serialize : List ℕ → List ℕ
+serialize b = frame (decimal (length b)) b
+
+pub hash_agrees : (h : List ℕ → List ℕ) (actual b : List ℕ) →
+  actual ≡ serialize b → h actual ≡ h (serialize b)
+hash_agrees h actual b eq = ap h eq

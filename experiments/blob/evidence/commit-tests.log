@@ -1,0 +1,2 @@
+PASS 27 commit bodies and Git IDs, parent order, 9999 bytes, 9 rejections
+PASS compiled Git independently rejects NUL message with nulInCommit

@@ -1,0 +1,4 @@
+0 b'blob 0\x00' e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+3 b'blob 3\x00' f2ba8f84ab5c1bce84a7b441cb1959cfc7093b7f
+FAIL case=3 n=18 status=0 Git=b'ddd3f836d3e3fbb7ae289aa9ae83536f76956399\n' adapter=b'ad9fe2b399e8d1863b8f639df2a8681231b71f02\n'
+expected=b'blob 18\x00This' actual=b'blob 11\x00This'

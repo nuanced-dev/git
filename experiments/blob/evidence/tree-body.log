@@ -1,0 +1,22 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //trees:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //trees:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //trees:candidate (1 packages loaded, 9 targets configured).
+[10 / 16] [Prepa] Checking the theorem of //trees:trees
+[11 / 16] Checking the theorem of //trees:trees; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //trees:trees
+[13 / 16] [Prepa] Checking the verdict of //trees:candidate
+[13 / 16] Checking the verdict of //trees:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish trees/candidate
+INFO: Found 1 target...
+Target //trees:candidate up-to-date:
+  bazel-bin/trees/candidate
+INFO: Elapsed time: 10.966s, Critical Path: 10.27s
+INFO: 10 processes: 6 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions
+cdfd08674000158455fe1ad9c1482cab5363982c04aa6c4f60950506d2c9dd82  candidate
+cdfd08674000158455fe1ad9c1482cab5363982c04aa6c4f60950506d2c9dd82  candidate.verdict
+c0fd99291bc5ddc9edbfa5151508244b5d7b4fde4e52c3842b456865df880742  trees.theorem

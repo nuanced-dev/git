@@ -1,0 +1,22 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //commits:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //commits:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commits:candidate (1 packages loaded, 8 targets configured).
+[9 / 16] [Prepa] Checking the theorem of //commits:commits
+[11 / 16] Checking the theorem of //commits:commits; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //commits:commits
+[13 / 16] [Prepa] Checking the verdict of //commits:candidate
+[13 / 16] Checking the verdict of //commits:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish commits/candidate
+INFO: Found 1 target...
+Target //commits:candidate up-to-date:
+  bazel-bin/commits/candidate
+INFO: Elapsed time: 11.237s, Critical Path: 10.59s
+INFO: 10 processes: 6 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions
+fc368d169506463f158e26e08c1f701fb7d5c7435bbe63581b6bdb2cd50e2154  candidate
+fc368d169506463f158e26e08c1f701fb7d5c7435bbe63581b6bdb2cd50e2154  candidate.verdict
+eff67d531334bf1ac339be1a7103483382e3b8784dce6487861efdf254889dae  commits.theorem

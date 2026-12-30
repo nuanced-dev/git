@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.commits.crate.needs use parent-returns-clause-unnamed-2-goal, encode-returns-goal
+from std.List use append_assoc
+
+pub parent-returns-clause-unnamed-2 {𝓁} : parent-returns-clause-unnamed-2-goal {𝓁}
+parent-returns-clause-unnamed-2 known = grind append_assoc
+
+pub encode-returns {𝓁} : encode-returns-goal {𝓁}
+encode-returns known = grind append_assoc

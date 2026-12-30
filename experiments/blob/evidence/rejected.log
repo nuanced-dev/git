@@ -1,0 +1,54 @@
+        return join(&[98,108,111,98,32,t,t,0], b, out);
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //blob:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //blob:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //blob:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //blob:blob; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //blob:blob; 0s processwrapper-sandbox
+ERROR: /rt/rattle/blob/BUILD.bazel:3:15: Checking the theorem of //blob:blob failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //blob:blob) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name blob --output bazel-out/k8-fastbuild/bin/blob/blob.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `serialize` has goals that its tactic doesn't prove
+  --> blob/src/lib.rt:22:1
+   |
+22 | pub fn serialize<'a>(b: &[u8], out: &'a mut [u8]) -> &'a [u8]
+   | ^
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length b.now < 10000; length b.now + 10 ≤ length out.old⟧ where b = args.b, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      len-n : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len-n.result; }; range : len-n.result < (address_space target); }
+      digit-u : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result, result = digit-u.result; }; range : digit-u.result < (2 ^ 8); }
+      if-n-lt10 : { is : len-n.result < 10; }
+      borrow-join : { new : List ℕ; length : length borrow-join.new ≡ length args.out.old; }
+      join : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦result.now ≡ header.now ++ b.now⟧ where header = { now = 98 ∷ (108 ∷ (111 ∷ (98 ∷ (32 ∷ (digit-u.result ∷ (0 ∷ [])))))); }, b = args.b, result = join.result; }; range-length : (2 * (length join.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) join.result.now; }
+      end-out : args.out.new ≡ borrow-join.new
+      -- no longer known: if-n-lt10, borrow-join, join, end-out
+      if-n-lt10 : { is : 10 ≤ len-n.result; }
+      digit-t : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 10, result = digit-t.result; }; range : digit-t.result < (2 ^ 8); }
+      if-n-lt100 : { is : len-n.result < 100; }
+      borrow-join-then-n-lt100 : { new : List ℕ; length : length borrow-join-then-n-lt100.new ≡ length args.out.old; }
+      join-then-n-lt100 : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦result.now ≡ header.now ++ b.now⟧ where header = { now = 98 ∷ (108 ∷ (111 ∷ (98 ∷ (32 ∷ (digit-t.result ∷ (digit-t.result ∷ (0 ∷ []))))))); }, b = args.b, result = join-then-n-lt100.result; }; range-length; range-items; }
+      end-out : args.out.new ≡ borrow-join-then-n-lt100.new
+    goal returns-then-n-lt100, line 34 : ⟦result.now ≡ specs.serialize b.now⟧ where b = args.b, result = join-then-n-lt100.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.blob.crate.needs use serialize-returns-then-n-lt100-goal
+      pub serialize-returns-then-n-lt100 {𝓁} : serialize-returns-then-n-lt100-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      serialize-returns-then-n-lt100 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //blob:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 5.260s, Critical Path: 4.55s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

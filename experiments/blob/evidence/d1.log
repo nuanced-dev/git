@@ -1,0 +1,87 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //decode:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //decode:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //decode:candidate (1 packages loaded, 8 targets configured).
+[9 / 16] [Prepa] Checking the theorem of //decode:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //decode:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //decode:decode; 2s processwrapper-sandbox
+ERROR: /rt/rattle/decode/BUILD.bazel:3:15: Checking the theorem of //decode:decode failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //decode:decode) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name decode --output bazel-out/k8-fastbuild/bin/decode/decode.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 111 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decode` has goals that its tactic doesn't prove
+ --> decode/src/lib.rt:2:1
+  |
+2 | pub fn decode<'a>(x: &'a [u8], scratch: &mut [u8]) -> (bool, &'a [u8])
+  | ^
+      this-call : ThisCall
+      args : { x : slice-RefSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; }
+      requires : ⟦10009 ≤ length scratch.old⟧ where scratch = args.scratch
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { x-length : (2 * (length args.x.now)) < (address_space target); x-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.x.now; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; }
+      len-n : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.x, result = len-n.result; }; range : len-n.result < (address_space target); }
+      after-if-n-lt7-2 : { branch :
+      | inl way
+        if-n-lt7 : { is : len-n.result < 7; }
+      | inr way
+        if-n-lt7 : { is : 7 ≤ len-n.result; }
+        if-n-gt10009 : { is : 10009 < len-n.result; }
+      }
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: after-if-n-lt7-2, end-scratch
+      if-n-lt7 : { is : 7 ≤ len-n.result; }
+      if-n-gt10009 : { is : len-n.result ≤ 10009; }
+      if-n-lt17 : { skip : ℕ; branch :
+      | inl way
+        if-n-lt17 : { is : len-n.result < 17; }
+        skip-is : if-n-lt17.skip ≡ 7
+      | inr way
+        if-n-lt17 : { is : 17 ≤ len-n.result; }
+        if-n-lt108 : { skip : ℕ; branch :
+        | inl way
+          if-n-lt108 : { is : len-n.result < 108; }
+          skip-is : if-n-lt108.skip ≡ 8
+        | inr way
+          if-n-lt108 : { is : 108 ≤ len-n.result; }
+          if-n-lt1009 : { skip : ℕ; branch :
+          | inl way
+            if-n-lt1009 : { is : len-n.result < 1009; }
+            skip-is : if-n-lt1009.skip ≡ 9
+          | inr way
+            if-n-lt1009 : { is : 1009 ≤ len-n.result; }
+            skip-is : if-n-lt1009.skip ≡ 10
+          }
+          ranges-if-n-lt1009 : { skip : if-n-lt1009.skip < (address_space target); }
+          skip-is : if-n-lt108.skip ≡ if-n-lt1009.skip
+        }
+        ranges-if-n-lt108 : { skip : if-n-lt108.skip < (address_space target); }
+        skip-is : if-n-lt17.skip ≡ if-n-lt108.skip
+      }
+      ranges-if-n-lt17 : { skip : if-n-lt17.skip < (address_space target); }
+      index-b : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦picks self slice result⟧ where self = { start = if-n-lt17.skip; }, slice = args.x, result = index-b.result; }; range-length : (2 * (length index-b.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) index-b.result.now; }
+      borrow-serialize : { new : List ℕ; length : length borrow-serialize.new ≡ length args.scratch.old; }
+      serialize-canonical : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦result.now ≡ specs.serialize b.now⟧ where b = index-b.result, result = serialize-canonical.result; }; range-length; range-items; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = args.x; }, other = { now = serialize-canonical.result; }, result = eq.result; }; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      end-scratch : args.scratch.new ≡ borrow-serialize.new
+    goal returns-clause-unnamed-2, line 14 : ⟦result.0 ≡ true → specs.serialize result.1.now ≡ x.now⟧ where x = args.x, result = (eq.result, index-b.result)
+    goal returns-clause-unnamed-4, line 14 : ⟦length (specs.payload x.now) < 10000 → specs.serialize (specs.payload x.now) ≡ x.now → result.0 ≡ true⟧ where x = args.x, result = (eq.result, index-b.result)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.decode.crate.needs use decode-returns-clause-unnamed-2-goal
+      pub decode-returns-clause-unnamed-2 {𝓁} : decode-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decode-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //decode:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 5.790s, Critical Path: 4.74s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

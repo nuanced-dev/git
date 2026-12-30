@@ -1,0 +1,77 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //blob:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //blob:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //blob:candidate (0 packages loaded, 0 targets configured).
+[3 / 61] Running the interface step of //library/core:core; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[9 / 61] Action bazel/stated_logic.hashes; 1s processwrapper-sandbox ... (2 actions running)
+[12 / 62] Action bazel/logic.hashes; 0s processwrapper-sandbox ... (2 actions running)
+[14 / 62] Checking the logic of //bazel:checked_logic; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[14 / 62] Checking the logic of //bazel:checked_logic; 11s processwrapper-sandbox ... (2 actions, 1 running)
+[14 / 62] Checking the logic of //bazel:checked_logic; 27s processwrapper-sandbox ... (2 actions running)
+[20 / 62] Running the bodies step of //library/std:std; 0s processwrapper-sandbox ... (2 actions running)
+[24 / 62] Checking the contracts of //library/core:core; 1s processwrapper-sandbox ... (2 actions running)
+[25 / 62] Checking the contracts of //library/core:core; 11s processwrapper-sandbox ... (2 actions, 1 running)
+[25 / 62] Checking the contracts of //library/core:core; 12s processwrapper-sandbox ... (2 actions, 1 running)
+[25 / 62] Checking the contracts of //library/core:core; 22s processwrapper-sandbox ... (2 actions, 1 running)
+[25 / 62] Checking the contracts of //library/core:core; 52s processwrapper-sandbox ... (2 actions, 1 running)
+[25 / 62] Checking the contracts of //library/core:core; 55s processwrapper-sandbox ... (2 actions running)
+[27 / 62] [Prepa] Checking the theorem of //library/os:os.tests
+[27 / 62] Checking the theorem of //library/core:core; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[27 / 62] Checking the theorem of //library/core:core; 11s processwrapper-sandbox ... (2 actions, 1 running)
+[27 / 62] Checking the theorem of //library/core:core; 41s processwrapper-sandbox ... (2 actions, 1 running)
+[27 / 62] Checking the theorem of //library/core:core; 101s processwrapper-sandbox ... (2 actions, 1 running)
+[27 / 62] Checking the theorem of //library/core:core; 161s processwrapper-sandbox ... (2 actions, 1 running)
+[27 / 62] Checking the theorem of //library/core:core; 184s processwrapper-sandbox ... (2 actions running)
+[28 / 62] Checking the theorem of //library/core:core; 186s processwrapper-sandbox ... (2 actions running)
+[30 / 62] Checking the theorem of //library/global:global.tests; 0s processwrapper-sandbox ... (2 actions running)
+[31 / 62] Checking the typing of //library/core:core; 1s processwrapper-sandbox ... (2 actions running)
+[32 / 62] Checking the typing of //library/core:core; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[32 / 62] Checking the typing of //library/core:core; 7s processwrapper-sandbox ... (2 actions running)
+[33 / 62] Checking the typing of //library/core:core; 8s processwrapper-sandbox ... (2 actions, 1 running)
+[33 / 62] Checking the typing of //library/core:core; 10s processwrapper-sandbox ... (2 actions running)
+[36 / 62] Checking the contracts of //library/access:access; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[37 / 62] Checking the contracts of //library/access:access; 2s processwrapper-sandbox ... (2 actions running)
+[40 / 62] Checking the contracts of //library/alloc:alloc; 0s processwrapper-sandbox ... (2 actions running)
+[41 / 62] Checking the contracts of //library/alloc:alloc; 1s processwrapper-sandbox ... (2 actions running)
+[42 / 62] Checking the contracts of //library/alloc:alloc; 2s processwrapper-sandbox ... (2 actions running)
+[43 / 62] Checking the contracts of //library/alloc:alloc; 4s processwrapper-sandbox ... (2 actions running)
+[44 / 62] Checking the contracts of //library/alloc:alloc; 5s processwrapper-sandbox ... (2 actions running)
+[45 / 62] Checking the theorem of //library/heap:heap; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[45 / 62] Checking the theorem of //library/heap:heap; 3s processwrapper-sandbox ... (2 actions running)
+[45 / 62] Checking the theorem of //library/heap:heap; 13s processwrapper-sandbox ... (2 actions running)
+[46 / 62] Checking the theorem of //library/alloc:alloc; 14s processwrapper-sandbox ... (2 actions, 1 running)
+[46 / 62] Checking the theorem of //library/alloc:alloc; 15s processwrapper-sandbox ... (2 actions, 1 running)
+[46 / 62] Checking the theorem of //library/alloc:alloc; 19s processwrapper-sandbox ... (2 actions running)
+[48 / 62] Checking the typing of //library/heap:heap; 0s processwrapper-sandbox ... (2 actions running)
+[49 / 62] Checking the typing of //library/alloc:alloc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[50 / 62] Checking the contracts of //library/std:std; 1s processwrapper-sandbox
+[50 / 62] Checking the contracts of //library/std:std; 11s processwrapper-sandbox
+[51 / 62] [Prepa] Checking the theorem of //library/std:std
+[52 / 62] Checking the theorem of //library/std:std; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[52 / 62] Checking the theorem of //library/std:std; 11s processwrapper-sandbox ... (2 actions, 1 running)
+[52 / 62] Checking the theorem of //library/std:std; 41s processwrapper-sandbox ... (2 actions, 1 running)
+[52 / 62] Checking the theorem of //library/std:std; 101s processwrapper-sandbox ... (2 actions, 1 running)
+[52 / 62] Checking the theorem of //library/std:std; 161s processwrapper-sandbox ... (2 actions, 1 running)
+[52 / 62] Checking the theorem of //library/std:std; 177s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/blob/BUILD.bazel:3:15: Checking the contracts of //blob:blob failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //blob:blob) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name blob --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/blob/blob.contracts --threads 12 --logic-hashes ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: a `from` line stands at the top of its file, above every declaration, fixity line and block, so that a name means the same all the way down; move this line there
+  --> blob/specs/Lib.antt:12:1
+   |
+12 | from native.Bool use ltb
+   | ^^^^
+
+found 1 error
+[57 / 62] Checking the theorem of //library/std:std; 179s processwrapper-sandbox
+[59 / 62] [Prepa] Checking the typing of //library/std:std
+[61 / 62] Checking the typing of //library/std:std; 1s processwrapper-sandbox
+INFO: Found 1 target...
+Target //blob:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 545.787s, Critical Path: 325.21s
+INFO: 55 processes: 2 internal, 53 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

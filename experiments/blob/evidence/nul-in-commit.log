@@ -1,0 +1,14 @@
+error: object fails fsck: nulInCommit: NUL byte in the commit object body
+fatal: refusing to create malformed object
+Traceback (most recent call last):
+  File "/tmp/commits.py", line 27, in <module>
+    check(parents,msg)
+  File "/tmp/commits.py", line 21, in check
+    git = subprocess.check_output(["/git/git","hash-object","-t","commit","--stdin"], input=body)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/git/git', 'hash-object', '-t', 'commit', '--stdin']' returned non-zero exit status 128.

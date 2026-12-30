@@ -1,0 +1,10 @@
+  PID     ELAPSED COMMAND
+    1       12:36 dumb-init
+    2       12:36 bash
+  233       12:06 java
+15020       01:11 python3
+27492       00:27 python3
+40571       00:00 bash
+40575       00:00 ps
+40577       00:00 head
+CompletedProcess(args=['./candidate'], returncode=-4, stdout=b'', stderr=b'')

@@ -1,0 +1,3 @@
+FAIL case=1 n=10 status=0 Git=b'ad471007bd7f5983d273b9584e5629230150fd54\n' adapter=b'193275a5620bc2a3e5fc1ce43570278c0a4afa48\n'
+expected=b'blob 10\x000123' actual=b'blob 11\x000123'
+Detected ten-byte corruption

@@ -1,0 +1,153 @@
+# Verified Git object serialization
+
+See [SPEC.md](SPEC.md) for the bounded profile and trust assumptions.
+Run `bash experiments/blob/demo.sh` from the repository root to replay
+the recorded four-milestone results. For a fresh Linux/amd64 Docker
+environment run `bash experiments/blob/verify.sh` for B1 in a disposable
+checkout. It requires network access for pinned build inputs and
+overwrites B1 logs. The Git oracle uses dec13ab65fd1479d0d70a320aeac692fd289dcf2.
+The [manifest](evidence/manifest.log) records the four checked builds.
+
+## B1 · blob
+
+[Git build](reference.sh) runs upstream t1007 unchanged in a disposable
+Linux tree. [Upstream results](evidence/upstream.log) show 40 passes
+including test 9 and four expensive skips. Only upstream tests exercise
+object writes. The [differential harness](compare.py) invokes the compiled
+Git binary without -w outside a repository. Its independent Python framing
+oracle uses decimal formatting. The CLI adapter uses hashlib SHA-1 on the
+[driver](main.rs) output. The [serializer](src/lib.rt) must meet the
+[AnTT specification](specs/Lib.antt) using [automatic proofs](proofs/Lib.antt).
+
+### Proof and review trail
+
+The specification expands the base-ten positional formula for the four
+possible widths. The total function `digit` reduces modulo ten before
+narrowing. The total `join` borrows exactly the prefix it needs, splits
+it at the header length and copies both pieces. The total `serialize`
+postcondition equates the entire returned slice with the canonical list.
+The caller supplies ten spare bytes. The separate `hash_agrees` lemma
+transports this equality through any pure byte-list function by congruence.
+It does not verify Python's invocation of hashlib or the hash implementation.
+
+1. The [cold build](evidence/attempt2.log) checked dependencies and caught
+   misplaced AnTT imports. The next [driver goal](evidence/caller.log)
+   needed slice preconditions. A checked wrapper now supplies them.
+2. The [initial verdict](evidence/initial/checked.log) still allowed an
+   [abort](evidence/initial/boundary.log) for unsupported lengths outside
+   the proof. The [first comparison](evidence/initial/comparison.log)
+   rejected that behavior. The driver now exits 2 before calling the kernel
+   for 10,000 or more bytes. It still buffers stdin before checking length.
+3. [Checked executable](evidence/checked.log) includes source, compiler,
+   theorem and verdict hashes. The executable is compared with the verdict
+   before testing. The checker uses cached dependencies after warmup.
+4. Duplicating the tens digit for two-digit lengths first surfaced on the
+   [18-byte upstream example](evidence/earlier-mismatch.log). The dedicated
+   control now uses ten bytes so an earlier discrepancy cannot mask the
+   intended witness.
+
+### B1 result · both gates passed
+
+Run `bash experiments/blob/demo.sh` from the root for the offline
+[recorded demo](evidence/demo.txt). Reviewed the replay against the source
+logs, including the skips, verdict identity, decimal transitions, failing
+digit and restored result. The script reproduced the transcript exactly.
+
+- [Comparison](evidence/comparison.log) covered every length from 0 through
+  9999 with seeded binary data plus 120 cases including literal examples,
+  all byte values and decimal transitions. Every frame matched Python.
+  Adapter output and status matched compiled Git for all 10,120 inputs.
+  The first 120 also exercised the CLI subprocess. Length 10000 returned 2
+  without output. Exhaustive length coverage does not exhaust byte strings.
+- [Proof rejection](evidence/rejected.log) at the two-digit return and
+  [unproved build](evidence/unproved.log) produced the expected
+  [counterexample](evidence/mutation.log). The restored [verdict](evidence/rechecked.log)
+  and [second run](evidence/restored.log) matched the originals. The two
+  runs overlapped using byte-identical executables. The mutation ran from
+  a separate file. Replay scripts run these steps sequentially.
+### B2 · decode
+
+[Kernel](decode/src/lib.rt) · [spec](decode/specs/Lib.antt) ·
+[equality proof](decode/proofs/Lib.antt) · [verdict](evidence/decode.log) ·
+[tests](decode/test.py) · [results](evidence/decode-tests.log)
+
+The bounded decoder selects a tentative payload by total length (header
+widths 7, 8, 9, 10). Requiring a byte-identical B1 re-encoding rejects
+length gaps and alternate spellings. Scratch needs 10009 bytes. Discard
+the second field on false. The [first goals](evidence/d1.log) needed a
+[bridge](evidence/d2.log) from slice equality to list identity. The
+same_bytes lemma supplied it. Total decode proves soundness on success.
+Total round_trip calls the encoder then decoder and proves success and
+payload identity for every supported payload. The injective lemma proves
+equality of payloads given equal frames, independently of hashing.
+
+Unlike Mochi's multi-kind codec this covers only B1's bounded blobs.
+Unlike a first-NUL argument, total length determines a candidate boundary
+before full frame validation. 81 accepted frames round-tripped and matched
+Git IDs. 405 malformed frames returned 2 with no stdout. Git is the
+independent ID oracle. Rejection concerns our wire grammar alone.
+
+### Trees · ordered bodies
+
+[Kernel](trees/src/lib.rt) · [model](trees/specs/Lib.antt) ·
+[invariants](trees/proofs/Invariants.antt) · [preservation](trees/proofs/Lib.antt) ·
+[driver](trees/main.rs) · [tests](trees/test.py)
+
+Package `trees` accepts a sequence of directory flag (0 or 1), one-byte
+name length, raw name and 20-byte ID. The driver accepts nonempty names
+without slash or NUL, rejects repeated names even across modes, and requires
+strictly increasing keys. Output is the uncompressed body, at most 9999
+bytes. Modes are 100644 and 40000. No executable, symlink or gitlink mode.
+
+The total key function adds a virtual slash for directories and NUL for
+files. The total comparator returns lexicographic byte order. This follows
+Silmaril's directory convention with fixed SHA-1 width. The uniqueness
+and ordering checks over the entire input sequence are driver code.
+The total encoder takes entries in supplied order and an exact-size
+destination. Its loop consumes one entry per step. The remaining slice
+must fit exactly the specified suffix and writing that suffix must finish
+the entire specified body. Its invariant and preservation argument adapt
+the delta experiment. The size validator checks the name and ID widths
+before summation, resolving the [overflow goal](evidence/t3.log).
+
+Git's unmodified tree.c supplies base_name_compare through a small test
+shim. Python independently assembles body bytes and the tree frame, then
+compares the trusted library ID to compiled Git hash-object -t tree --stdin.
+Object existence, path safety, fsck and repository semantics are outside
+the claim. The encoder produces bodies. Framing for the ID is tested.
+
+[Final body verdict](evidence/tree-body.log) and [comparison](evidence/tree-body-tests.log)
+supersede the earlier entry-only run. 132 ordered pairs and eight edge cases
+passed, including the empty tree, the a.c / a directory / a0 example,
+nonadjacent duplicate names and overflow of the size profile.
+
+### Commits · root, single-parent and two-parent bodies
+
+[Kernel](commits/src/lib.rt) · [model](commits/specs/Lib.antt) ·
+[proofs](commits/proofs/Lib.antt) · [driver](commits/main.rs) ·
+[verdict](evidence/commits.log) · [tests](commits/test.py) ·
+[results](evidence/commit-tests.log)
+
+Package `commits` takes 40 lowercase SHA-1 hex bytes for the tree,
+one byte of parent count (0–2), that many 40-byte IDs in order,
+two one-byte-length-prefixed identity lines (author then committer)
+and the remaining message bytes. Identity lines are nonempty without
+NUL or LF. The message excludes NUL. Maximum body size is 9999 bytes.
+No additional headers, signatures, time normalization or ID resolution.
+
+Total encode writes an exact-size body. A borrowed tail records where
+each field ends. Associativity of append joins those field guarantees.
+The [initial goals](evidence/c2.log) also motivated an explicit 48-byte
+upper bound on a parent line. Python independently constructs expected
+bodies and compares their framed SHA-1 values to compiled Git using
+hash-object -t commit --stdin. 27 cases passed, including swapped parent
+order and a 9999-byte body. Nine driver rejections passed.
+
+The [first Git comparison](evidence/nul-in-commit.log) rejected an exact
+serialization with a NUL message. The driver now excludes this byte and
+the harness preserves Git's rejection as a negative test. Byte equality
+does not prove semantic Git validity. Identity grammar, timestamps,
+references and history are unchecked. Unlike Mochi, this work implements
+no tree or commit decoder. The restricted fields follow the Silmaril
+example with tighter parent and size limits.
+
