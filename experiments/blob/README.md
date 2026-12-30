@@ -104,6 +104,15 @@ The earlier [body verdict](evidence/tree-body.log) and
 with ordering enforced by the adapter. The current adapter delegates
 validation to the total serialize function after predicting buffer sizes.
 
+### Milestone 6 · tree body round trips
+
+The [reader](trees/read.rs) takes raw Git tree bodies on stdin. It returns
+the original serializer's entry records. The [proof and trust report](evidence/tree-codec/README.md)
+explains why decoding succeeds on serialized trees, how accepted bytes
+are recovered exactly and why equal successful serializations imply equal
+inputs. [Watch the offline replay](evidence/tree-codec/demo.html) or read
+the [Git comparisons and executable verdicts](evidence/tree-codec/checked.log).
+
 ### Commits · root, single-parent and two-parent bodies
 
 [Kernel](commits/src/lib.rt) · [model](commits/specs/Lib.antt) ·
@@ -130,7 +139,6 @@ The [first Git comparison](evidence/nul-in-commit.log) rejected an exact
 serialization with a NUL message. The driver now excludes this byte and
 the harness preserves Git's rejection as a negative test. Byte equality
 does not prove semantic Git validity. Identity grammar, timestamps,
-references and history are unchecked. Unlike Mochi, this work implements
-no tree or commit decoder. The restricted fields follow the Silmaril
+references and history are unchecked. This package has no commit decoder.
+The restricted fields follow the Silmaril
 example with tighter parent and size limits.
-

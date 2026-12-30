@@ -1,0 +1,41 @@
+/tmp/src.tgz: OK
+git version 2.98.0
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+f4d725fd666417d916d2dbc576930875210a0f3f3357304ca32eb97b98281575  /git/tree.c
+/rt/rattle/build/rattle: OK
+/tmp/bazel: OK
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //trees:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //trees:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //trees:candidate (2 packages loaded, 15 targets configured).
+[14 / 22] Checking the contracts of //trees:trees; 1s processwrapper-sandbox
+[17 / 22] [Prepa] Checking the theorem of //trees:trees
+[17 / 22] Checking the theorem of //trees:trees; 1s processwrapper-sandbox
+ERROR: /rt/rattle/trees/BUILD.bazel:3:15: Checking the theorem of //trees:trees failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //trees:trees) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name trees --output bazel-out/k8-fastbuild/bin/trees/trees.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> trees/proofs/Lib.antt:40:5
+   |
+40 |     grind (same_bytes known.fields_of-a.field-1.now known.fields_of-b.field-1.now)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `length known.borrow-key-2.new`, `length known.borrow-key.new`, `2 ^ this_target.target.are_powers.0`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `⊥`, at `known.eq-2.result` = `true`, `known.args.a.now` =
+        `item known.fields_of-a.field-0 known.fields_of-a.field-1.now known.fields_of-a.field-2.now`
+      `known.args.b.now` = `item known.fields_of-b.field-0 known.fields_of-b.field-1.now known.fields_of-b.field-2.now`, `length known.borrow-key-2.new` = `256`, `length known.borrow-key.new` = `256`
+      `known.order.result` = `Less`, `compare (suc (rank known.order.result)) 0` = `gt`, `ltb (rank known.order.result) 0` = `false`, `compare 1 (rank known.order.result)` = `gt`, `ltb 0 (rank known.order.result)` = `false`, `cond (ltb 0 (rank known.order.result)) Greater Equal` = `Equal`, `ordering_cmp known.order.result (cmp-Ordering-make-Less {𝓁})`
+      = `Equal`, and 25 more terms
+      the first search took no instance of `known.ranges-returned-right.right-items`, `known.ranges-returned-left.left-items`, `known.key-y.range-items` (if the goal needs one, list it with its arguments)
+      long terms are shown computed here, as a hole's goal is
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Prim.Native.Nat use compare, gt, ◌^◌; from Rattle.core.contracts use cmp-Ordering-make-Less; from Rattle.core.specs.Traits.Cmp use Equal, Greater, Less, ordering_cmp, rank; from RattleGenerated.Prelude use ltb; from std.Bool use cond)
+
+found 1 error
+INFO: Found 1 target...
+Target //trees:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.935s, Critical Path: 8.42s
+INFO: 6 processes: 12 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

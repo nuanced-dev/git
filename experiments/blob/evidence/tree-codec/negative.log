@@ -1,0 +1,106 @@
+/tmp/src.tgz: OK
+git version 2.98.0
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+f4d725fd666417d916d2dbc576930875210a0f3f3357304ca32eb97b98281575  /git/tree.c
+/rt/rattle/build/rattle: OK
+/tmp/bazel: OK
+Mutation: reject even a canonical body
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //trees:reader (1 packages loaded, 0 targets configured)
+Analyzing: target //trees:reader (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //trees:reader (2 packages loaded, 15 targets configured).
+[17 / 22] Checking the theorem of //trees:trees; 1s processwrapper-sandbox
+ERROR: /rt/rattle/trees/BUILD.bazel:3:15: Checking the theorem of //trees:trees failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //trees:trees) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name trees --output bazel-out/k8-fastbuild/bin/trees/trees.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decode` has goals that its tactic doesn't prove
+   --> trees/src/lib.rt:266:1
+    |
+266 | pub fn decode<'a>(body: &'a [u8], ops: &mut [Entry<'a>], scratch: &mut [u8]) -> (bool, usize)
+    | ^
+      this-call : ThisCall
+      args : { body : slice-RefSlice-Value ℕ; ops : slice-MutSlice-Value Entry-Value; scratch : slice-MutSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-ge10000-2 : { branch :
+      | inl way
+        if-len-ge10000 : { is : 10000 ≤ len.result; }
+      | inr way
+        if-len-ge10000 : { is : len.result < 10000; }
+        len-else-len-ge10000 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len-else-len-ge10000.result; }; range : len-else-len-ge10000.result < (address_space target); }
+        len-else-len-ge10000-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.scratch.old; }, result = len-else-len-ge10000-2.result; }; range : len-else-len-ge10000-2.result < (address_space target); }
+        if-len-len : { is : len-else-len-ge10000-2.result < len-else-len-ge10000.result; }
+      }
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-ops : args.ops.new ≡ args.ops.old
+      -- no longer known: after-if-len-ge10000-2, end-scratch, end-ops
+      if-len-ge10000 : { is : len.result < 10000; }
+      len-else-len-ge10000 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len-else-len-ge10000.result; }; range : len-else-len-ge10000.result < (address_space target); }
+      len-else-len-ge10000-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.scratch.old; }, result = len-else-len-ge10000-2.result; }; range : len-else-len-ge10000-2.result < (address_space target); }
+      if-len-len : { is : len-else-len-ge10000.result ≤ len-else-len-ge10000-2.result; }
+      borrow-project : { new : List Entry-Value; length : length borrow-project.new ≡ length args.ops.old; }
+      project-count : { result : ℕ; ensures : ⟦value : result ≤ length ops.old; take result ops.new ≡ specs.unpack (length ops.old) body.now⟧ where body = args.body, ops = { old = args.ops.old; new = borrow-project.new; }, result = project-count.result; range : project-count.result < (address_space target); }
+      ranges-returned-ops : { ops-length : (length borrow-project.new) < (address_space target); }
+      index-entries : { result : slice-RefSlice-Value Entry-Value; ensures : { value : ⟦picks self slice result⟧ where self = { end = project-count.result; }, slice = { now = borrow-project.new; }, result = index-entries.result; }; range-length : (length index-entries.result.now) < (address_space target); }
+      valid_entries : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.profile ops.now⟧ where ops = index-entries.result, result = valid_entries.result; }; }
+      after-if-not-valid_entries-2 : { branch :
+      | inl way
+        after-if-not-valid_entries-3 : { branch :
+        | inl way
+          if-not-valid_entries : { is : valid_entries.result ≡ false; }
+        | inr way
+          if-not-valid_entries : { is : valid_entries.result ≡ true; }
+          len-else-not-valid_entries : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len-else-not-valid_entries.result; }; range : len-else-not-valid_entries.result < (address_space target); }
+          fits : { result : Bool; ensures : ⟦value : result ≡ true → length (specs.output ops.now) ≡ n; specs.profile ops.now → length (specs.output ops.now) ≡ n → result ≡ true⟧ where ops = index-entries.result, n = len-else-not-valid_entries.result, result = fits.result; }
+          if-not-fits : { is : fits.result ≡ false; }
+        }
+      | inr way
+        if-not-valid_entries : { is : valid_entries.result ≡ true; }
+        len-else-not-valid_entries : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len-else-not-valid_entries.result; }; range : len-else-not-valid_entries.result < (address_space target); }
+        fits : { result : Bool; ensures : ⟦value : result ≡ true → length (specs.output ops.now) ≡ n; specs.profile ops.now → length (specs.output ops.now) ≡ n → result ≡ true⟧ where ops = index-entries.result, n = len-else-not-valid_entries.result, result = fits.result; }
+        if-not-fits : { is : fits.result ≡ true; }
+        ordered : { result : Bool; ensures : ⟦value : result ≡ true → specs.ordered ops.now; specs.profile ops.now → specs.ordered ops.now → result ≡ true⟧ where ops = index-entries.result, result = ordered.result; }
+        if-not-ordered : { is : ordered.result ≡ false; }
+      }
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-ops : args.ops.new ≡ borrow-project.new
+      -- no longer known: after-if-not-valid_entries-2, end-scratch, end-ops
+      if-not-valid_entries : { is : valid_entries.result ≡ true; }
+      len-else-not-valid_entries : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len-else-not-valid_entries.result; }; range : len-else-not-valid_entries.result < (address_space target); }
+      fits : { result : Bool; ensures : ⟦value : result ≡ true → length (specs.output ops.now) ≡ n; specs.profile ops.now → length (specs.output ops.now) ≡ n → result ≡ true⟧ where ops = index-entries.result, n = len-else-not-valid_entries.result, result = fits.result; }
+      if-not-fits : { is : fits.result ≡ true; }
+      ordered : { result : Bool; ensures : ⟦value : result ≡ true → specs.ordered ops.now; specs.profile ops.now → specs.ordered ops.now → result ≡ true⟧ where ops = index-entries.result, result = ordered.result; }
+      if-not-ordered : { is : ordered.result ≡ true; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len-2.result; }; range : len-2.result < (address_space target); }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.scratch.old; }
+      split_at_mut-out : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.scratch.old; new = borrow-split_at_mut.new; }, middle = len-2.result, result = split_at_mut-out.result; range-field-0-last_length : length split_at_mut-out.result.0.new ≡ length split_at_mut-out.result.0.old; range-field-0-length : (2 * (length split_at_mut-out.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-out.result.0.old; range-field-1-last_length : length split_at_mut-out.result.1.new ≡ length split_at_mut-out.result.1.old; range-field-1-length : (2 * (length split_at_mut-out.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-out.result.1.old; }
+      end-value-field-1 : split_at_mut-out.result.1.new ≡ split_at_mut-out.result.1.old
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length split_at_mut-out.result.0.old; }
+      encode : { result : ⊤; ensures : { value : ⟦out.new ≡ specs.output ops.now⟧ where ops = index-entries.result, out = { old = split_at_mut-out.result.0.old; new = borrow-encode.new; }; }; }
+      ranges-returned-out : { out-length : (2 * (length borrow-encode.new)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-encode.new; }
+      end-out : split_at_mut-out.result.0.new ≡ borrow-encode.new
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      end-scratch : args.scratch.new ≡ borrow-split_at_mut.new
+      end-ops : args.ops.new ≡ borrow-project.new
+    goal returns-clause-unnamed-8, line 290 : ⟦length body.now < 10000 → length body.now ≤ length scratch.old → specs.profile (specs.unpack (length ops.old) body.now) → specs.ordered (specs.unpack (length ops.old) body.now) → specs.output (specs.unpack (length ops.old) body.now) ≡ body.now → result.0 ≡ true⟧ where body = args.body, ops = args.ops, scratch = args.scratch, result = (false, project-count.result)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.trees.crate.needs use decode-returns-clause-unnamed-8-goal
+      pub decode-returns-clause-unnamed-8 {𝓁} : decode-returns-clause-unnamed-8-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decode-returns-clause-unnamed-8 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //trees:reader failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.470s, Critical Path: 6.13s
+INFO: 2 processes: 16 action cache hit, 2 internal.
+ERROR: Build did NOT complete successfully

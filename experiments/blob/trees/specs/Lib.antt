@@ -1,11 +1,12 @@
 pub from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp
-from Prim.Native.Nat use ℕ, ◌<◌
+from Prim.Native.Nat use ℕ, ◌<◌, suc, zero, ◌≤◌
 from std.Bool use Bool, cond, true
 from std.List use List, [], ◌++◌, ◌∷◌
 from Rattle.core.specs.Traits.Cmp use Less
 from std.Path use ◌≡◌
 from std.Logic use ◌≢◌
-from native.List use length
+from native.List use length, take, drop
+from native.Bool use eqb
 
 abbrev pub mode : Bool → List ℕ
 mode dir = cond dir [ 52,48,48,48,48,32 ] [ 49,48,48,54,52,52,32 ]
@@ -43,11 +44,37 @@ abbrev pub clean : List ℕ → Type 0
 clean [] = true ≡ true
 clean (b ∷ bs) = (b ≢ 0) × (b ≢ 47) × clean bs
 
+abbrev pub valid : Entry → Type 0
+valid (item _ n o) = (0 < length n) × (length n < 256) × (length o ≡ 20) × clean n
+
 abbrev pub profile : List Entry → Type 0
 profile [] = true ≡ true
-profile (item _ n o ∷ xs) =
-    (0 < length n) × (length n < 256) × (length o ≡ 20) × clean n × profile xs
+profile (x ∷ xs) = valid x × profile xs
 
 abbrev pub wire : List Entry → List ℕ
 wire [] = []
 wire (item d n o ∷ xs) = cond d 1 0 ∷ length n ∷ (n ++ (o ++ wire xs))
+
+-- A bounded projection, including on malformed bodies. The executable
+-- validates the profile and compares the canonical encoding before success.
+abbrev pub width : ℕ → List ℕ → ℕ
+width zero _ = 0
+width (suc _) [] = 0
+width (suc k) (b ∷ bs) = cond (eqb b 0) 0 (suc (width k bs))
+
+abbrev pub fields : Bool → List ℕ → List ℕ
+fields d body = drop (length (mode d)) body
+
+abbrev pub ids : List ℕ → List ℕ
+ids bs = drop 1 (drop (width 256 bs) bs)
+
+abbrev pub head_entry : Bool → List ℕ → Entry
+head_entry d bs = item d (take (width 256 bs) bs) (take 20 (ids bs))
+
+abbrev pub unpack : ℕ → List ℕ → List Entry
+unpack zero _ = []
+unpack (suc _) [] = []
+unpack (suc k) (b ∷ bs) =
+    let d = eqb b 52 in
+    let rest = fields d (b ∷ bs) in
+    head_entry d rest ∷ unpack k (drop 20 (ids rest))

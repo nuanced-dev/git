@@ -1,0 +1,42 @@
+error: `before` has goals that its tactic doesn't prove
+   --> /tmp/m6/src/lib.rt:114:1
+    |
+114 | fn before(a: &Entry<'_>, b: &Entry<'_>) -> bool
+    | ^
+      this-call : ThisCall
+      args : { a : RefValue Entry-Value; b : RefValue Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      fields_of-a : { field-0 : Bool; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; is : args.a.now ≡ Entry-make-Item fields_of-a.field-0 fields_of-a.field-1 fields_of-a.field-2; }
+      ranges-fields_of-a : { a-field-1-length : (2 * (length fields_of-a.field-1.now)) < (address_space target); a-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-a.field-1.now; a-field-2-length : (2 * (length fields_of-a.field-2.now)) < (address_space target); a-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-a.field-2.now; }
+      fields_of-b : { field-0 : Bool; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; is : args.b.now ≡ Entry-make-Item fields_of-b.field-0 fields_of-b.field-1 fields_of-b.field-2; }
+      ranges-fields_of-b : { b-field-1-length : (2 * (length fields_of-b.field-1.now)) < (address_space target); b-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-b.field-1.now; b-field-2-length : (2 * (length fields_of-b.field-2.now)) < (address_space target); b-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-b.field-2.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-a.field-1, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-gt255-6 : { branch :
+      | inl way
+        after-if-len-gt255-7 : { branch :
+        | inl way
+          if-len-gt255 : { is : 255 < len.result; }
+        | inr way
+          if-len-gt255 : { is : len.result ≤ 255; }
+          len-else-len-gt255 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-b.field-1, result = len-else-len-gt255.result; }; range : len-else-len-gt255.result < (address_space target); }
+          if-len-gt255-else-len-gt255 : { is : 255 < len-else-len-gt255.result; }
+        }
+      | inr way
+        if-len-gt255 : { is : len.result ≤ 255; }
+        len-else-len-gt255 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-b.field-1, result = len-else-len-gt255.result; }; range : len-else-len-gt255.result < (address_space target); }
+        if-len-gt255-else-len-gt255 : { is : len-else-len-gt255.result ≤ 255; }
+        eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = fields_of-a.field-1; }, other = { now = fields_of-b.field-1; }, result = eq.result; }; }
+        if-eq : { is : eq.result ≡ true; }
+      }
+    goal returns-then-eq-clause-unnamed-2, line 121 : ⟦specs.valid a.now → specs.valid b.now → specs.before a.now b.now → result ≡ true⟧ where a = args.a, b = args.b, result = false
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.trees.crate.needs use before-returns-then-eq-clause-unnamed-2-goal
+      pub before-returns-then-eq-clause-unnamed-2 {𝓁} : before-returns-then-eq-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      before-returns-then-eq-clause-unnamed-2 known = grind_qf
+
+found 1 error

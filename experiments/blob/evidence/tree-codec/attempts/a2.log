@@ -1,0 +1,13 @@
+error: this is neither a signature `f : A` nor a definition `f … = e`: no `:` right after `scan-size` or after one group of levels (`f {ℓ κ} : A`), and no `=` before `data` (note: `data` is a reserved word; if it was meant as a name, rename it, or write it escaped wherever it is a name: `«data»`)
+  --> /tmp/m6/proofs/Invariants.antt:44:1
+   |
+44 | scan-size _ data = length data.now
+   | ^^^^^^^^^
+
+error: module `Rattle.trees.crate.needs`: rests on module `Rattle.trees.crate.invariants`, which has errors (this is neither a signature `f : A` nor a definition `f … = e`: no `:` right after `scan-size` or after one group of levels (`f {ℓ κ} : A`), and no `=` before `data` (note: `data` is a reserved word; if it was meant as a name, rename it, or write it escaped wherever it is a name: `«data»`))
+ --> /tmp/m6/proofs/Lib.antt:5:6
+  |
+5 | from Rattle.trees.crate.needs use encode-loop-op-preserved-goal
+  |      ^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 2 errors

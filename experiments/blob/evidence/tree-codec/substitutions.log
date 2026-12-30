@@ -1,0 +1,4 @@
+3cff0ee58ca53676d16c5cb066a00ef1407c0e47e2e224007a802b363f01e30a  reader
+cb026f4853817d1393406a9792b4469ca54431e6bd9c3b647cf32f28a5d5404e  substitutions.py
+PASS 40000 single-byte changes: 5353 accepted, 1787 rejected
+PASS 100644 single-byte changes: 5353 accepted, 2042 rejected

@@ -1,0 +1,23 @@
+error: `cut` has goals that its tactic doesn't prove
+   --> /tmp/m6/src/lib.rt:213:1
+    |
+213 | fn cut(bytes: &[u8], n: usize) -> (&[u8], &[u8])
+    | ^
+      this-call : ThisCall
+      args : { bytes : slice-RefSlice-Value ℕ; n : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { bytes-length : (2 * (length args.bytes.now)) < (address_space target); bytes-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bytes.now; n : args.n < (address_space target); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len.result; }; range : len.result < (address_space target); }
+      if-n-len : { is : len.result < args.n; }
+    goal returns-then-n-len, line 217 : ⟦result.0.now ≡ take n bytes.now⟧ where bytes = args.bytes, n = args.n, result = (args.bytes, { now = []; })
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.trees.crate.needs use cut-returns-then-n-len-goal
+      pub cut-returns-then-n-len {𝓁} : cut-returns-then-n-len-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      cut-returns-then-n-len known = grind_qf
+
+found 1 error

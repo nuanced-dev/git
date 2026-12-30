@@ -1,0 +1,122 @@
+[
+  [
+    0.0,
+    "$ bash experiments/blob/trees/replay.sh codec-negative"
+  ],
+  [
+    0.43,
+    "git version 2.98.0"
+  ],
+  [
+    1.27,
+    "Mutation: reject even a canonical body"
+  ],
+  [
+    8.89,
+    "[17 / 22] Checking the theorem of //trees:trees; 1s processwrapper-sandbox"
+  ],
+  [
+    8.89,
+    "error: `decode` has goals that its tactic doesn't prove"
+  ],
+  [
+    8.89,
+    "INFO: Elapsed time: 7.470s, Critical Path: 6.13s"
+  ],
+  [
+    8.89,
+    "ERROR: Build did NOT complete successfully"
+  ],
+  [
+    8.95,
+    "Expected proof failure confirmed. Restoring the byte comparison."
+  ],
+  [
+    8.95,
+    "$ bash experiments/blob/trees/replay.sh codec"
+  ],
+  [
+    9.39,
+    "git version 2.98.0"
+  ],
+  [
+    10.08,
+    "Checking //trees:reader and //trees:candidate"
+  ],
+  [
+    15.45,
+    "[23 / 31] Checking the theorem of //trees:trees; 1s processwrapper-sandbox"
+  ],
+  [
+    19.65,
+    "INFO: Elapsed time: 9.466s, Critical Path: 8.62s"
+  ],
+  [
+    19.65,
+    "INFO: Build completed successfully, 6 total actions"
+  ],
+  [
+    19.7,
+    "f9f6d083094f48e47a4bc573bf421e5b247bb39cc9a01cf5115a43e697c9ccf8  bazel-bin/trees/trees.theorem"
+  ],
+  [
+    19.7,
+    "3cff0ee58ca53676d16c5cb066a00ef1407c0e47e2e224007a802b363f01e30a  bazel-bin/trees/reader"
+  ],
+  [
+    19.7,
+    "3cff0ee58ca53676d16c5cb066a00ef1407c0e47e2e224007a802b363f01e30a  bazel-bin/trees/reader.verdict"
+  ],
+  [
+    19.7,
+    "b803dd347bf743d8f324c64b524e3798b58172fd2f5b7e29ef2b346c7667c998  bazel-bin/trees/candidate"
+  ],
+  [
+    19.7,
+    "b803dd347bf743d8f324c64b524e3798b58172fd2f5b7e29ef2b346c7667c998  bazel-bin/trees/candidate.verdict"
+  ],
+  [
+    19.77,
+    "PASS reader test copy matches verdict byte for byte"
+  ],
+  [
+    19.82,
+    "PASS candidate test copy matches verdict byte for byte"
+  ],
+  [
+    19.82,
+    "Comparing both directions with compiled Git"
+  ],
+  [
+    20.13,
+    "PASS empty Git body decodes to zero entries and re-encodes to zero bytes"
+  ],
+  [
+    20.53,
+    "PASS Git mktree / cat-file / ls-tree, empty, a.c < a/ < a0, binary names and IDs"
+  ],
+  [
+    21.3,
+    "PASS both modes at 9999/10000 bytes, 302 entries, distant duplicate, late inversion"
+  ],
+  [
+    21.5,
+    "PASS 353 directories including every permitted one-byte name"
+  ],
+  [
+    26.36,
+    "PASS truncated records, malformed names and modes, extra bytes, duplicates and inversions"
+  ],
+  [
+    26.76,
+    "PASS Git accepts executable, symlink and gitlink modes excluded by the profile"
+  ],
+  [
+    35.96,
+    "PASS 55 Git tree round trips, 90 rejections with empty stdout, 1 valid prefix"
+  ],
+  [
+    35.98,
+    "Done"
+  ]
+]

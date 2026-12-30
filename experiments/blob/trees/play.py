@@ -1,13 +1,17 @@
 """Make a self-contained browser replay from recorded terminal lines."""
 import json
 from pathlib import Path
+import sys
 
-out = Path(__file__).resolve().parents[1] / "evidence/ordering"
+if sys.argv[1:] not in ([], ["codec"]):
+    raise SystemExit("usage: python3 trees/play.py [codec]")
+codec = len(sys.argv) > 1
+out = Path(__file__).resolve().parents[1] / "evidence" / ("tree-codec" if codec else "ordering")
 events = json.loads((out / "demo.json").read_text())
 page = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verified Git · tree serialization</title>
+<title>Verified Git · TITLE</title>
 <style>
 body{margin:5% auto;padding:0 4%;max-width:1020px;background:#101820;color:#edf3f6;font:16px system-ui}
 h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.04em;margin-bottom:6px}
@@ -16,7 +20,7 @@ nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}input{flex:1;min-wid
 pre{border-top:1px solid #395061;padding-top:18px;font:clamp(12px,1.45vw,16px)/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 b{color:#68e0bb}i{color:#ffc17b;font-style:normal}strong{color:#8acafd}
 </style>
-<h1>Verified Git · Tree serialization</h1>
+<h1>Verified Git · TITLE</h1>
 <p>Recorded Rattle and Git output · selected lines · original seconds at left · idle gaps shortened</p>
 <nav><button id="toggle">Pause</button><input aria-label="Replay seconds" type="range" min="0" step=".01">
 <select aria-label="Playback speed"><option selected>1</option><option>2</option><option>4</option><option>8</option></select>×
@@ -42,6 +46,10 @@ function draw(){
   shown=current.length;
   const seen=prefix=>current.some(row=>row[1].startsWith(prefix));
   get('h2').textContent=seen('Done')?'All tree checks passed':
+    seen('Mutation:')?(
+      seen('Comparing')?'Check both directions against Git':
+      seen('Expected')?'Restore the decoder and check both binaries':
+      'Would a decoder that always fails pass the proof?'):
     seen('Comparing')?'Compare order, bytes and IDs with Git':
     seen('Expected')?'Restore the guard and verify the executable':
     seen('$ bash')?'Remove the name check and watch the proof fail':
@@ -50,7 +58,8 @@ function draw(){
   for(const [at,line] of current.slice(-14)){
     const tag=line.startsWith('$')?'strong':/^(error|ERROR|Expected)/.test(line)?'i':/^(PASS|Done|INFO: Build completed)/.test(line)?'b':'span';
     const node=document.createElement(tag);
-    node.textContent=at.toFixed(1).padStart(6)+'  '+line+'\\n';
+    const label=line.replace(/^([a-f0-9]{16})[a-f0-9]{48}  /,'$1…  ');
+    node.textContent=at.toFixed(1).padStart(6)+'  '+label+'\\n';
     pane.append(node);
   }
 }
@@ -64,4 +73,6 @@ function tick(now){
 draw();requestAnimationFrame(tick);
 </script>
 """
+title = "Tree body round trips" if codec else "Tree serialization"
+page = page.replace("TITLE", title)
 (out / "demo.html").write_text(page.replace("EVENTS", json.dumps(events).replace("<", r"\u003c")))

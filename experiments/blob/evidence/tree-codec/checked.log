@@ -1,0 +1,44 @@
+/tmp/src.tgz: OK
+git version 2.98.0
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+f4d725fd666417d916d2dbc576930875210a0f3f3357304ca32eb97b98281575  /git/tree.c
+/rt/rattle/build/rattle: OK
+/tmp/bazel: OK
+Checking //trees:reader and //trees:candidate
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (2 packages loaded, 18 targets configured).
+[18 / 31] Checking the contracts of //trees:trees; 1s processwrapper-sandbox
+[20 / 31] [Prepa] Checking the theorem of //trees:trees
+[23 / 31] Checking the theorem of //trees:trees; 1s processwrapper-sandbox
+INFO: Found 2 targets...
+INFO: Elapsed time: 9.466s, Critical Path: 8.62s
+INFO: 6 processes: 25 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+07db2057ce8e681b3c61755f4a93f1497bf1663f5f18551a19afde72ee686dca  trees/BUILD.bazel
+534188104ba4c3572d9757a2854e66013dd3be3c9bccc6692d4a985d790b56d7  trees/main.rs
+a7079a548668c13d19a186f02308352ef2efd470ad5a7874f5e400763f5ed2c2  trees/read.rs
+8b1634d03bc76151dffe86dfa59edf16362494b646b0af6473da6ce877179d44  trees/src/lib.rt
+4933ca6d9bb35962c324df3175e92a4c4c082e52f98b5054028987127d8b3240  trees/specs/Lib.antt
+1428c1bd6338dbb631fb0f1b7ecf344db499bbcf3722174a4052cd1a9dd29915  trees/proofs/Invariants.antt
+a86e26d55dec57a290f65fc2f4496c6aa6a2df1261702fa289071092251279b6  trees/proofs/Lib.antt
+4321c6dcb20586cbd7827fb002a6ab49f2e76a158cceb5b21241bf0ba5eb6b29  trees/codec.py
+f9f6d083094f48e47a4bc573bf421e5b247bb39cc9a01cf5115a43e697c9ccf8  bazel-bin/trees/trees.theorem
+3cff0ee58ca53676d16c5cb066a00ef1407c0e47e2e224007a802b363f01e30a  bazel-bin/trees/reader
+3cff0ee58ca53676d16c5cb066a00ef1407c0e47e2e224007a802b363f01e30a  bazel-bin/trees/reader.verdict
+b803dd347bf743d8f324c64b524e3798b58172fd2f5b7e29ef2b346c7667c998  bazel-bin/trees/candidate
+b803dd347bf743d8f324c64b524e3798b58172fd2f5b7e29ef2b346c7667c998  bazel-bin/trees/candidate.verdict
+PASS reader test copy matches verdict byte for byte
+PASS candidate test copy matches verdict byte for byte
+Comparing both directions with compiled Git
+PASS empty Git body decodes to zero entries and re-encodes to zero bytes
+PASS Git mktree / cat-file / ls-tree, empty, a.c < a/ < a0, binary names and IDs
+PASS both modes at 9999/10000 bytes, 302 entries, distant duplicate, late inversion
+PASS 353 directories including every permitted one-byte name
+PASS truncated records, malformed names and modes, extra bytes, duplicates and inversions
+PASS Git accepts executable, symlink and gitlink modes excluded by the profile
+PASS 55 Git tree round trips, 90 rejections with empty stdout, 1 valid prefix

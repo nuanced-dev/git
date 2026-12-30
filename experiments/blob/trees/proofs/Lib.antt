@@ -2,10 +2,31 @@ from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 
-from Rattle.trees.crate.needs use encode-loop-op-preserved-goal
-from native.List use lengths, take-append-drop
+from Rattle.trees.crate.needs use
+    before-returns-goal,
+    before-returns-then-eq-clause-unnamed-2-goal,
+    cut-returns-then-n-len-goal,
+    decode-returns-clause-unnamed-6-goal,
+    encode-loop-op-preserved-goal,
+    injective-returns-clause-unnamed-2-goal,
+    injective-returns-goal,
+    parse-returns-goal,
+    round_trip-returns-clause-unnamed-2-goal,
+    round_trip-returns-clause-unnamed-3-goal,
+    round_trip-returns-goal,
+    same-returns-goal,
+    wire_round_trip-returns-clause-unnamed-2-goal,
+    wire_round_trip-returns-clause-unnamed-3-goal,
+    wire_round_trip-returns-clause-unnamed-4-goal,
+    wire_round_trip-returns-goal
 from Rattle.core.specs.Lemmas.Text.Pattern use same_bytes
-from Rattle.trees.crate.needs use before-returns-goal, parse-returns-goal
+from Rattle.trees.specs use Entry, item, output, profile, clean, width, unpack, ids, head_entry, valid
+from Prim.Native.Nat use ℕ, suc, zero, ◌≤◌, ◌<◌, ◌+◌
+from native.List use length, lengths, take, drop, take_left, drop_left,
+    take-append-drop, take_of_length-le, drop_of_length-le
+from std.List use List, [], ◌++◌, ◌∷◌, append_assoc
+from std.Path use ap, sym, refl, ◌∙◌, ◌≡◌
+from std.Bool use Bool, true, false
 
 -- Keep the bound and size for the tail. Given its final bytes, discharge
 -- the preceding iteration's write-back implication using the copied head.
@@ -22,3 +43,85 @@ pub parse-returns {𝓁} : parse-returns-goal {𝓁}
 parse-returns known =
     grind (lengths, take-append-drop known.n.result known.in-Some-split_first.field-0.1.now,
            take-append-drop 20 known.split_at-name.result.1.now)
+
+pub cut-returns-then-n-len {𝓁} : cut-returns-then-n-len-goal {𝓁}
+cut-returns-then-n-len known = grind (take_of_length-le, drop_of_length-le)
+
+pub before-returns-then-eq-clause-unnamed-2 {𝓁} : before-returns-then-eq-clause-unnamed-2-goal {𝓁}
+before-returns-then-eq-clause-unnamed-2 known =
+    grind (same_bytes known.fields_of-a.field-1.now known.fields_of-b.field-1.now)
+
+-- A clean name ends at its own NUL, independent of all following bytes.
+name_width : (n rest : List ℕ) (k : ℕ) → clean n → length n < k
+    → width k (n ++ (0 ∷ rest)) ≡ length n
+name_width _ _ zero _ short = absurd (omega only short)
+name_width [] _ (suc _) _ _ = refl
+name_width (b ∷ bs) rest (suc k) ok short =
+    grind only (ok.0, name_width bs rest k ok.2 (omega only short))
+
+read_fields : (d : Bool) (n o rest : List ℕ) → valid (item d n o)
+    → let bs = n ++ (0 ∷ (o ++ rest)) in
+      (head_entry d bs ≡ item d n o) × (drop 20 (ids bs) ≡ rest)
+read_fields d n o rest ok =
+    let w = name_width n (o ++ rest) 256 ok.3 ok.1 in
+    let tail : ids (n ++ (0 ∷ (o ++ rest))) ≡ o ++ rest =
+        ap (λ i. drop 1 (drop i (n ++ (0 ∷ (o ++ rest))))) w
+        ∙ ap (drop 1) (drop_left n (0 ∷ (o ++ rest))) in
+    (grind only (w, tail, ok.2, take_left n (0 ∷ (o ++ rest)), take_left o rest),
+     grind only (tail, ok.2, drop_left o rest))
+
+pub recover : (xs : List Entry) (k : ℕ) → profile xs → length xs ≤ k
+    → unpack k (output xs) ≡ xs
+recover [] zero _ _ = refl
+recover [] (suc _) _ _ = refl
+recover (_ ∷ _) zero _ space = absurd (omega only space)
+recover (item true n o ∷ xs) (suc k) ok space =
+    grind only (append_assoc n (0 ∷ o) (output xs), read_fields true n o (output xs) ok.0,
+                recover xs k ok.1 (omega only space))
+recover (item false n o ∷ xs) (suc k) ok space =
+    grind only (append_assoc n (0 ∷ o) (output xs), read_fields false n o (output xs) ok.0,
+                recover xs k ok.1 (omega only space))
+
+pub same-returns {𝓁} : same-returns-goal {𝓁}
+same-returns known = grind (same_bytes known.args.x.now known.args.y.now)
+
+pub decode-returns-clause-unnamed-6 {𝓁} : decode-returns-clause-unnamed-6-goal {𝓁}
+decode-returns-clause-unnamed-6 known =
+    grind (lengths, take_left known.args.body.now known.split_at_mut-out.result.1.new)
+
+pub round_trip-returns {𝓁} : round_trip-returns-goal {𝓁}
+round_trip-returns known = grind (lengths, recover known.args.xs.now (length known.args.ops.old))
+
+pub round_trip-returns-clause-unnamed-2 {𝓁} : round_trip-returns-clause-unnamed-2-goal {𝓁}
+round_trip-returns-clause-unnamed-2 known = grind (lengths, recover known.args.xs.now (length known.args.ops.old))
+
+pub round_trip-returns-clause-unnamed-3 {𝓁} : round_trip-returns-clause-unnamed-3-goal {𝓁}
+round_trip-returns-clause-unnamed-3 known = grind (lengths, recover known.args.xs.now (length known.args.ops.old))
+
+-- Use the same mathematical fuel for both sides. Their counts need not agree in advance.
+pub unique : (xs ys : List Entry) → profile xs → profile ys → output xs ≡ output ys → xs ≡ ys
+unique xs ys a b equal =
+    let k = length xs + length ys in
+    sym (recover xs k a omega) ∙ ap (unpack k) equal ∙ recover ys k b omega
+
+pub injective-returns {𝓁} : injective-returns-goal {𝓁}
+injective-returns known = grind (unique known.args.xs.now known.args.ys.now)
+
+pub injective-returns-clause-unnamed-2 {𝓁} : injective-returns-clause-unnamed-2-goal {𝓁}
+injective-returns-clause-unnamed-2 known = grind (unique known.args.xs.now known.args.ys.now)
+
+pub wire_round_trip-returns {𝓁} : wire_round_trip-returns-goal {𝓁}
+wire_round_trip-returns known =
+    grind (lengths, recover known.args.xs.new (length known.args.ops.old))
+
+pub wire_round_trip-returns-clause-unnamed-2 {𝓁} : wire_round_trip-returns-clause-unnamed-2-goal {𝓁}
+wire_round_trip-returns-clause-unnamed-2 known =
+    grind (lengths, recover known.args.xs.new (length known.args.ops.old))
+
+pub wire_round_trip-returns-clause-unnamed-3 {𝓁} : wire_round_trip-returns-clause-unnamed-3-goal {𝓁}
+wire_round_trip-returns-clause-unnamed-3 known =
+    grind (lengths, recover known.args.xs.new (length known.args.ops.old))
+
+pub wire_round_trip-returns-clause-unnamed-4 {𝓁} : wire_round_trip-returns-clause-unnamed-4-goal {𝓁}
+wire_round_trip-returns-clause-unnamed-4 known =
+    grind (lengths, recover known.args.xs.new (length known.args.ops.old))

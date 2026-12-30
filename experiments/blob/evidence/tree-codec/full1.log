@@ -1,0 +1,24 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 12 targets configured).
+[10 / 25] Checking the contracts of //trees:trees; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 25] Checking the contracts of //trees:trees; 1s processwrapper-sandbox
+[13 / 25] Checking the theorem of //trees:reader; 0s processwrapper-sandbox ... (2 actions running)
+[14 / 25] Checking the theorem of //trees:reader; 1s processwrapper-sandbox ... (2 actions running)
+[15 / 25] Checking the theorem of //trees:candidate; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[17 / 25] Checking the theorem of //trees:trees; 1s processwrapper-sandbox
+[18 / 25] [Prepa] Checking the typing of //trees:trees
+[19 / 25] [Prepa] Checking the verdict of //trees:reader
+[19 / 25] Checking the verdict of //trees:reader; 1s processwrapper-sandbox ... (2 actions running)
+[20 / 25] Checking the verdict of //trees:reader; 7s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: Found 2 targets...
+INFO: Elapsed time: 22.968s, Critical Path: 17.22s
+INFO: 22 processes: 3 action cache hit, 6 internal, 16 processwrapper-sandbox.
+INFO: Build completed successfully, 22 total actions
+3cff0ee58ca53676d16c5cb066a00ef1407c0e47e2e224007a802b363f01e30a  bazel-bin/trees/reader
+b803dd347bf743d8f324c64b524e3798b58172fd2f5b7e29ef2b346c7667c998  bazel-bin/trees/candidate
+f9f6d083094f48e47a4bc573bf421e5b247bb39cc9a01cf5115a43e697c9ccf8  bazel-bin/trees/trees.theorem

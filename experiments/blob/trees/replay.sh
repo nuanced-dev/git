@@ -4,9 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 box=${BOX:-vgblob}
 case ${1:-trees} in
-	trees|negative) packages=(blob trees) ;;
+	trees|negative|codec|codec-negative|substitutions) packages=(blob trees) ;;
 	all) packages=(blob decode trees commits) ;;
-	*) echo "usage: bash trees/replay.sh [trees|negative|all]" >&2; exit 2 ;;
+	*) echo "usage: bash trees/replay.sh [trees|negative|codec|codec-negative|substitutions|all]" >&2; exit 2 ;;
 esac
 
 # The same compiler and Git sources as the four original checks.
@@ -24,24 +24,63 @@ for pkg in "${packages[@]}"; do
 		testfile=compare.py
 		if [[ $pkg != blob ]]; then cd "$pkg"; testfile=test.py; fi
 		set -- -cf - BUILD.bazel main.rs proofs specs src "$testfile"
+		if [[ $pkg == trees ]]; then set -- "$@" read.rs codec.py substitutions.py; fi
 		if [[ $(uname) == Darwin ]]; then set -- --no-xattrs "$@"; fi
 		COPYFILE_DISABLE=1 tar "$@"
 	) | docker exec -i "$box" bash -ec "mkdir -p /rt/rattle/$pkg; tar xf - -C /rt/rattle/$pkg"
 done
-if [[ ${1:-} == negative ]]; then
-	# Remove only the cross-mode name test in the disposable Linux copy.
+if [[ ${1:-} == negative || ${1:-} == codec-negative ]]; then
+	# Mutate only the disposable Linux copy and restore it even on failure.
 	docker exec -w /rt/rattle "$box" bash -ec '
 		scratch=$(mktemp -d)
 		cp trees/src/lib.rt "$scratch/original"
 		trap "cp $scratch/original trees/src/lib.rt" EXIT
-		sed -i "s/ || \*n == \*m//" trees/src/lib.rt
-		if bash /tmp/build.sh //trees:candidate > "$scratch/rejection" 2>&1; then
+		if [[ $1 == codec-negative ]]; then
+			echo "Mutation: reject even a canonical body"
+			sed -i "s/(same(out, body), count)/(false, count)/" trees/src/lib.rt
+			target=reader
+		else
+			# Keep the equality branch but overlook collisions across modes.
+			sed -i "s/ || \*n == \*m/ || *d == *e \&\& *n == *m/" trees/src/lib.rt
+			target=candidate
+		fi
+		if cmp -s "$scratch/original" trees/src/lib.rt; then exit 1; fi
+		if bash /tmp/build.sh "//trees:$target" > "$scratch/rejection" 2>&1; then
 			echo "Unexpected proof success"; exit 1
 		fi
 		cat "$scratch/rejection"
-		grep -Fq "same_bytes" "$scratch/rejection"
-		grep -Fq "found no proof" "$scratch/rejection"
-	'
+		if [[ $target == reader ]]; then
+			grep -Fq "Checking the theorem of //trees:trees failed" "$scratch/rejection"
+			grep -Fq "specs.unpack" "$scratch/rejection"
+			grep -Fq "goal returns" "$scratch/rejection"
+		else
+			grep -Fq "same_bytes" "$scratch/rejection"
+			grep -Fq "found no proof" "$scratch/rejection"
+		fi
+	' bash "$1"
+	exit 0
+fi
+if [[ ${1:-} == codec || ${1:-} == substitutions ]]; then
+	echo "Checking //trees:reader and //trees:candidate"
+	docker exec -w /rt/rattle "$box" bash -ec '
+		bash /tmp/build.sh //trees:reader //trees:candidate
+		sha256sum trees/{BUILD.bazel,main.rs,read.rs,src/lib.rt,specs/*.antt,proofs/*.antt,codec.py} \
+			bazel-bin/trees/{trees.theorem,reader,reader.verdict,candidate,candidate.verdict}
+		run=$(mktemp -d)
+		cp "trees/$1.py" "$run/"
+		for p in reader candidate; do
+			cp bazel-bin/trees/$p "$run/"
+			cmp "$run/$p" "bazel-bin/trees/$p.verdict"
+			echo "PASS $p test copy matches verdict byte for byte"
+		done
+		cd "$run"
+		if [[ $1 == codec ]]; then
+			echo "Comparing both directions with compiled Git"
+		else
+			sha256sum substitutions.py
+		fi
+		python3 "$1.py"
+	' bash "$1"
 	exit 0
 fi
 for pkg in "${packages[@]}"; do

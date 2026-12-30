@@ -1,0 +1,16 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (0 packages loaded, 3 targets configured).
+[12 / 25] Checking the contracts of //trees:trees; 1s processwrapper-sandbox
+[17 / 25] Checking the theorem of //trees:trees; 0s processwrapper-sandbox
+INFO: Found 2 targets...
+INFO: Elapsed time: 9.000s, Critical Path: 8.65s
+INFO: 6 processes: 16 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+b803dd347bf743d8f324c64b524e3798b58172fd2f5b7e29ef2b346c7667c998  bazel-bin/trees/candidate
+3cff0ee58ca53676d16c5cb066a00ef1407c0e47e2e224007a802b363f01e30a  bazel-bin/trees/reader
+f9f6d083094f48e47a4bc573bf421e5b247bb39cc9a01cf5115a43e697c9ccf8  bazel-bin/trees/trees.theorem

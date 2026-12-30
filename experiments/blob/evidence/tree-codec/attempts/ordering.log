@@ -1,0 +1,22 @@
+error: module `Rattle.trees.crate.needs` has no `before-returns-then-eq-clause-unnamed-2-goal` that can be named from here (names in it that begin alike: `before-returns-then-len-gt255-clause-unnamed-2-goal`, `before-returns-then-len-gt255-goal`, `before-returns-clause-unnamed-2-goal`, `before-returns-goal`, `before-at-key-x-requires`, `before-at-key-y-requires`, `before-at-returns`, `before-at-returns-clause-unnamed-2`)
+ --> /tmp/m6/proofs/Lib.antt:7:5
+  |
+7 |     before-returns-then-eq-clause-unnamed-2-goal,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> /tmp/m6/proofs/Lib.antt:40:5
+   |
+40 |     grind (same_bytes known.fields_of-a.field-1.now known.fields_of-b.field-1.now)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `length known.borrow-key-2.new`, `length known.borrow-key.new`, `2 ^ this_target.target.are_powers.0`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `⊥`, at `known.eq.result` = `true`, `known.args.a.now` =
+        `item known.fields_of-a.field-0 known.fields_of-a.field-1.now known.fields_of-a.field-2.now`
+      `known.args.b.now` = `item known.fields_of-b.field-0 known.fields_of-b.field-1.now known.fields_of-b.field-2.now`, `length known.borrow-key-2.new` = `256`, `length known.borrow-key.new` = `256`
+      `known.order.result` = `Less`, `compare (suc (rank known.order.result)) 0` = `gt`, `ltb (rank known.order.result) 0` = `false`, `compare 1 (rank known.order.result)` = `gt`, `ltb 0 (rank known.order.result)` = `false`, `cond (ltb 0 (rank known.order.result)) Greater Equal` = `Equal`, `ordering_cmp known.order.result (cmp-Ordering-make-Less {𝓁})`
+      = `Equal`, and 23 more terms
+      the first search took no instance of `known.ranges-returned-right.right-items`, `known.ranges-returned-left.left-items`, `known.key-y.range-items` (if the goal needs one, list it with its arguments)
+      long terms are shown computed here, as a hole's goal is
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Prim.Native.Nat use compare, gt, ◌^◌; from Rattle.core.contracts use cmp-Ordering-make-Less; from Rattle.core.specs.Traits.Cmp use Equal, Greater, Less, ordering_cmp, rank; from RattleGenerated.Prelude use ltb; from std.Bool use cond)
+
+found 2 errors

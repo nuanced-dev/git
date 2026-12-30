@@ -2,10 +2,14 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
 import time
 
 root = Path(__file__).resolve().parents[3]
-out = root / "experiments/blob/evidence/ordering"
+if sys.argv[1:] not in ([], ["codec"]):
+    raise SystemExit("usage: python3 trees/record.py [codec]")
+codec = len(sys.argv) > 1
+out = root / "experiments/blob/evidence" / ("tree-codec" if codec else "ordering")
 out.mkdir(parents=True, exist_ok=True)
 events = []
 started = time.monotonic()
@@ -24,7 +28,7 @@ def run(label, command):
             for line in p.stdout:
                 log.write(line.rstrip() + "\n")
                 if (line.startswith(("Strict keys", "Checking //", "Comparing ", "PASS ",
-                                     "Compared ", "git version", "INFO: Build completed",
+                                     "Mutation:", "Compared ", "git version", "INFO: Build completed",
                                      "INFO: Elapsed", "error:", "ERROR: Build did"))
                         or line.startswith("[") and "Checking the theorem of //trees:trees;" in line
                         or line.startswith("[") and "Checking the verdict of //trees" in line
@@ -34,10 +38,15 @@ def run(label, command):
             raise SystemExit(f"{label} failed, see {log.name}")
 
 
-run("witness", ["python3", "experiments/blob/trees/witness.py"])
 script = ["bash", "experiments/blob/trees/replay.sh"]
-run("negative", script + ["negative"])
-event("Expected proof failure confirmed. Restoring the raw-name comparison.")
-run("checked", script)
+if codec:
+    run("negative", script + ["codec-negative"])
+    event("Expected proof failure confirmed. Restoring the byte comparison.")
+    run("checked", script + ["codec"])
+else:
+    run("witness", ["python3", "experiments/blob/trees/witness.py"])
+    run("negative", script + ["negative"])
+    event("Expected proof failure confirmed. Restoring the raw-name comparison.")
+    run("checked", script)
 event("Done")
 (out / "demo.json").write_text(json.dumps(events, indent=2) + "\n")

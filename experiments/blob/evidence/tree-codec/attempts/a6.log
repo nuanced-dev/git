@@ -1,0 +1,7 @@
+error: antt text of several lines must start below its `{`
+   --> /tmp/m6/src/lib.rt:274:13
+    |
+274 |     ensures { length body.now < 10000 → length body.now ≤ length scratch.old →
+    |             ^
+
+found 1 error

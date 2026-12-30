@@ -113,6 +113,7 @@ pub fn checked_key<'a>(dir: bool, name: &[u8], sort: &'a mut [u8]) -> &'a [u8] {
 #[total]
 fn before(a: &Entry<'_>, b: &Entry<'_>) -> bool
     ensures { result ≡ true → specs.before a.now b.now }
+    ensures { specs.valid a.now → specs.valid b.now → specs.before a.now b.now → result ≡ true }
 {
     match a {
         Entry::Item(d, n, _) => match b {
@@ -131,6 +132,7 @@ fn before(a: &Entry<'_>, b: &Entry<'_>) -> bool
 #[total]
 fn precedes(a: &Entry<'_>, rest: &[Entry<'_>]) -> bool
     ensures { result ≡ true → specs.precedes a.now rest.now }
+    ensures { specs.valid a.now → specs.profile rest.now → specs.precedes a.now rest.now → result ≡ true }
 {
     let Some((b, tail)) = rest.split_first() else { return true; };
     before(a, b) && precedes(a, tail)
@@ -139,6 +141,7 @@ fn precedes(a: &Entry<'_>, rest: &[Entry<'_>]) -> bool
 #[total]
 fn ordered(ops: &[Entry<'_>]) -> bool
     ensures { result ≡ true → specs.ordered ops.now }
+    ensures { specs.profile ops.now → specs.ordered ops.now → result ≡ true }
 {
     let Some((a, rest)) = ops.split_first() else { return true; };
     precedes(a, rest) && ordered(rest)
@@ -147,6 +150,7 @@ fn ordered(ops: &[Entry<'_>]) -> bool
 #[total]
 fn clean(name: &[u8]) -> bool
     ensures { result ≡ true → specs.clean name.now }
+    ensures { specs.clean name.now → result ≡ true }
 {
     let Some((b, rest)) = name.split_first() else { return true; };
     *b != 0 && *b != 47 && clean(rest)
@@ -173,6 +177,7 @@ fn parse<'a>(data: &'a [u8], ops: &mut [Entry<'a>]) -> bool
 #[total]
 fn fits(ops: &[Entry<'_>], n: usize) -> bool
     ensures { result ≡ true → length (specs.output ops.now) ≡ n }
+    ensures { specs.profile ops.now → length (specs.output ops.now) ≡ n → result ≡ true }
 {
     let Some((a, rest)) = ops.split_first() else { return n == 0; };
     match a {
@@ -196,4 +201,135 @@ pub fn serialize<'a>(data: &'a [u8], ops: &mut [Entry<'a>], out: &mut [u8]) -> b
     if !fits(ops, out.len()) || !ordered(ops) { return false; }
     encode(ops, out);
     true
+}
+
+#[total]
+fn scan(k: usize, bytes: &[u8]) -> usize
+    ensures { result ≡ specs.width k bytes.now }
+    ensures { result ≤ length bytes.now }
+{
+    if k == 0 { return 0; }
+    let Some((b, rest)) = bytes.split_first() else { return 0; };
+    if *b == 0 { return 0; }
+    1 + scan(k-1, rest)
+}
+
+#[total]
+fn cut(bytes: &[u8], n: usize) -> (&[u8], &[u8])
+    ensures { result.0.now ≡ take n bytes.now }
+    ensures { result.1.now ≡ drop n bytes.now }
+{
+    if n > bytes.len() { return (bytes, &[]); }
+    bytes.split_at(n)
+}
+
+#[total]
+fn project<'a>(body: &'a [u8], ops: &mut [Entry<'a>]) -> usize
+    ensures { result ≤ length ops.old }
+    ensures { take result ops.new ≡ specs.unpack (length ops.old) body.now }
+{
+    if ops.is_empty() { return 0; }
+    let Some((first, _)) = body.split_first() else { return 0; };
+    let dir = *first == 52;
+    let (_, bytes) = cut(body, mode(dir).len());
+    let (name, bytes) = bytes.split_at(scan(256, bytes));
+    let (_, bytes) = cut(bytes, 1);
+    let (oid, tail) = cut(bytes, 20);
+    let (slot, rest) = ops.split_at_mut(1);
+    slot[0] = Entry::Item(dir, name, oid);
+    1 + project(tail, rest)
+}
+
+#[total]
+fn valid_entries(ops: &[Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.profile ops.now }
+{
+    let Some((a, rest)) = ops.split_first() else { return true; };
+    match a {
+        Entry::Item(_, name, oid) => {
+            if name.is_empty() || name.len() > 255 || oid.len() != 20 { return false; }
+            clean(name) && valid_entries(rest)
+        }
+    }
+}
+
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+// The projection can truncate or skip malformed fields. Accept only if
+// encoding the validated prefix reconstructs the entire input.
+#[total]
+pub fn decode<'a>(body: &'a [u8], ops: &mut [Entry<'a>], scratch: &mut [u8]) -> (bool, usize)
+    ensures { result.1 ≤ length ops.old }
+    ensures { result.0 ≡ true → length body.now < 10000 }
+    ensures { result.0 ≡ true → specs.profile (take result.1 ops.new) }
+    ensures { result.0 ≡ true → specs.ordered (take result.1 ops.new) }
+    ensures { result.0 ≡ true → specs.output (take result.1 ops.new) ≡ body.now }
+    ensures { result.0 ≡ true → take (length body.now) scratch.new ≡ body.now }
+    ensures { result.0 ≡ true → take result.1 ops.new ≡ specs.unpack (length ops.old) body.now }
+    ensures {
+              length body.now < 10000 → length body.now ≤ length scratch.old →
+              specs.profile (specs.unpack (length ops.old) body.now) →
+              specs.ordered (specs.unpack (length ops.old) body.now) →
+              specs.output (specs.unpack (length ops.old) body.now) ≡ body.now →
+              result.0 ≡ true
+    }
+{
+    if body.len() >= 10000 || body.len() > scratch.len() { return (false, 0); }
+    let count = project(body, ops);
+    let entries = &ops[..count];
+    if !valid_entries(entries) || !fits(entries, body.len()) || !ordered(entries) {
+        return (false, 0);
+    }
+    let (out, _) = scratch.split_at_mut(body.len());
+    encode(entries, out);
+    (same(out, body), count)
+}
+
+#[total]
+pub fn round_trip<'a>(xs: &[Entry<'_>], body: &'a mut [u8], ops: &mut [Entry<'a>], scratch: &mut [u8]) -> (bool, usize)
+    requires { specs.profile xs.now }
+    requires { specs.ordered xs.now }
+    requires { length (specs.output xs.now) ≡ length body.old }
+    requires { length body.old < 10000 }
+    requires { length body.old ≤ length scratch.old }
+    requires { length xs.now ≤ length ops.old }
+    ensures { result.0 ≡ true }
+    ensures { take result.1 ops.new ≡ xs.now }
+    ensures { result.1 ≡ length xs.now }
+{
+    encode(xs, body);
+    decode(body, ops, scratch)
+}
+
+#[total]
+pub fn injective(xs: &[Entry<'_>], ys: &[Entry<'_>])
+    requires { specs.profile xs.now }
+    requires { specs.profile ys.now }
+    requires { specs.output xs.now ≡ specs.output ys.now }
+    ensures { xs.now ≡ ys.now }
+    ensures { specs.wire xs.now ≡ specs.wire ys.now }
+{
+}
+
+// Compose the actual wire serializer and decoder. The first flag is
+// serialize's result. No decoding premise or entry count is read from body.
+#[total]
+pub fn wire_round_trip<'a, 'b>(wire: &'a [u8], xs: &mut [Entry<'a>], body: &'b mut [u8],
+                               ops: &mut [Entry<'b>], scratch: &mut [u8]) -> (bool, bool, usize)
+    requires { length body.old ≤ length scratch.old }
+    requires { length xs.old ≤ length ops.old }
+    ensures { result.0 ≡ true → result.1 ≡ true }
+    ensures { result.0 ≡ true → take result.2 ops.new ≡ xs.new }
+    ensures { result.0 ≡ true → specs.wire (take result.2 ops.new) ≡ wire.now }
+    ensures { result.0 ≡ true → result.2 ≡ length xs.new }
+    ensures { result.0 ≡ true → body.new ≡ specs.output xs.new }
+{
+    if !serialize(wire, xs, body) { return (false, false, 0); }
+    let (ok, n) = decode(body, ops, scratch);
+    (true, ok, n)
 }

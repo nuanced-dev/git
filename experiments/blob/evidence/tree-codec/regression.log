@@ -1,0 +1,32 @@
+Comparing trees with compiled Git
+PASS 8 edge cases including file a / file a.c / directory a rejection
+Compared 44/132 pairs
+Compared 88/132 pairs
+Compared 132/132 pairs
+PASS 132 ordered pairs vs upstream base_name_compare with unique names, exact bodies and Git tree IDs, 8 edge cases
+PASS 1728 triples including repeats, 160 accepted in Git order
+PASS 9999/10000 in both modes, 302-entry order and distant duplicate, late inversion, identical pairs, 24 malformed inputs
+Comparing decode with compiled Git
+PASS 81 canonical round trips and Git IDs, 405 malformed frames rejected
+Comparing commits with compiled Git
+PASS 27 commit bodies and Git IDs, parent order, 9999 bytes, 9 rejections
+PASS compiled Git independently rejects NUL message with nulInCommit
+Comparing blob with compiled Git
+0 b'blob 0\x00' e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+3 b'blob 3\x00' f2ba8f84ab5c1bce84a7b441cb1959cfc7093b7f
+18 b'blob 18\x00' ddd3f836d3e3fbb7ae289aa9ae83536f76956399
+9 b'blob 9\x00' 00ee5ed2fa100e98f225c6bf81dea030e15474db
+10 b'blob 10\x00' c0542ee043cbbadf100dd99679d771c32de1b19e
+99 b'blob 99\x00' 0be8af4f50b9995f098f08e9a2dd986fd2ee8ab1
+100 b'blob 100\x00' 8ccaf9c247b838b678daeb438ccf4fa9c29cad0f
+999 b'blob 999\x00' 25098d875725a25be03c987db864625caaa7c579
+1000 b'blob 1000\x00' b519de5e3b6453185e59769f34f5e6f3de9edaf7
+9999 b'blob 9999\x00' 798422066c9f691a446548643337c133199c4dd2
+9 b'blob 9\x00' 9d8af721eba6119f987b652cd72bad10aae72cbe
+10 b'blob 10\x00' 010a3f620a68aa6ff10d974190a3456aef7ddc59
+99 b'blob 99\x00' 8229c5c14820f1432f3eace3e6b223240ebd6671
+100 b'blob 100\x00' 254420a7d2a4996d67c1a8d8ff1bd2f66e516d5f
+999 b'blob 999\x00' c765e161f0399b4c7abd1ffadb33d7e46fcb71c2
+1000 b'blob 1000\x00' e38ef7aeeba221280258a70ed6d76546e13eb4f1
+9999 b'blob 9999\x00' fe658a017b349eda357aea8914f503e0eebb1358
+PASS 10120 exact frames and adapter IDs/status vs Git, 120 CLI checks, empty cwd, rejected 10000.

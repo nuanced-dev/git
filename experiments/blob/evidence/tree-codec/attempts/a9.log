@@ -1,0 +1,46 @@
+error: `wire_round_trip` has goals that its tactic doesn't prove
+   --> /tmp/m6/src/lib.rt:322:1
+    |
+322 | pub fn wire_round_trip<'a, 'b>(wire: &'a [u8], xs: &mut [Entry<'a>], body: &'b mut [u8],
+    | ^
+      this-call : ThisCall
+      args : { wire : slice-RefSlice-Value ℕ; xs : slice-MutSlice-Value Entry-Value; body : slice-MutSlice-Value ℕ; ops : slice-MutSlice-Value Entry-Value; scratch : slice-MutSlice-Value ℕ; }
+      requires : ⟦length body.old ≤ length scratch.old; length xs.old ≤ length ops.old⟧ where xs = args.xs, body = args.body, ops = args.ops, scratch = args.scratch
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { wire-length : (2 * (length args.wire.now)) < (address_space target); wire-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.wire.now; xs-last_length : length args.xs.new ≡ length args.xs.old; xs-length : (length args.xs.old) < (address_space target); body-last_length : length args.body.new ≡ length args.body.old; body-length : (2 * (length args.body.old)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.old; ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; }
+      borrow-serialize : { new : List ℕ; length : length borrow-serialize.new ≡ length args.body.old; }
+      borrow-serialize-2 : { new : List Entry-Value; length : length borrow-serialize-2.new ≡ length args.xs.old; }
+      serialize : { result : Bool; ensures : ⟦value : result ≡ true → specs.wire ops.new ≡ data.now; result ≡ true → specs.profile ops.new; result ≡ true → specs.ordered ops.new; result ≡ true → length out.new < 10000; result ≡ true → out.new ≡ specs.output ops.new⟧ where data = args.wire, ops = { old = args.xs.old; new = borrow-serialize-2.new; }, out = { old = args.body.old; new = borrow-serialize.new; }, result = serialize.result; }
+      ranges-returned-xs : { xs-length : (length borrow-serialize-2.new) < (address_space target); }
+      ranges-returned-body : { body-length; body-items; }
+      if-not-serialize : { is : serialize.result ≡ false; }
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-ops : args.ops.new ≡ args.ops.old
+      end-body : args.body.new ≡ borrow-serialize.new
+      end-xs : args.xs.new ≡ borrow-serialize-2.new
+      -- no longer known: if-not-serialize, end-scratch, end-ops, end-body, end-xs
+      if-not-serialize : { is : serialize.result ≡ true; }
+      borrow-decode : { new : List ℕ; length : length borrow-decode.new ≡ length args.scratch.old; }
+      borrow-decode-2 : { new : List Entry-Value; length : length borrow-decode-2.new ≡ length args.ops.old; }
+      decode-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : result.1 ≤ length ops.old; result.0 ≡ true → length body.now < 10000; result.0 ≡ true → specs.profile (take result.1 ops.new); result.0 ≡ true → specs.ordered (take result.1 ops.new); result.0 ≡ true → specs.output (take result.1 ops.new) ≡ body.now; result.0 ≡ true → take (length body.now) scratch.new ≡ body.now; result.0 ≡ true → take result.1 ops.new ≡ specs.unpack (length ops.old) body.now; length body.now < 10000 → length body.now ≤ length scratch.old → specs.profile (specs.unpack (length ops.old) body.now) → specs.ordered (specs.unpack (length ops.old) body.now) → specs.output (specs.unpack (length ops.old) body.now) ≡ body.now → result.0 ≡ true⟧ where body = { now = borrow-serialize.new; }, ops = { old = args.ops.old; new = borrow-decode-2.new; }, scratch = { old = args.scratch.old; new = borrow-decode.new; }, result = decode-ok.result; range-field-1 : decode-ok.result.1 < (address_space target); }
+      ranges-returned-ops : { ops-length : (length borrow-decode-2.new) < (address_space target); }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      end-scratch : args.scratch.new ≡ borrow-decode.new
+      end-ops : args.ops.new ≡ borrow-decode-2.new
+      end-body : args.body.new ≡ borrow-serialize.new
+      end-xs : args.xs.new ≡ borrow-serialize-2.new
+    goal returns, line 334 : ⟦result.0 ≡ true → result.1 ≡ true⟧ where result = { 0 = true; 1 = decode-ok.result.0; 2 = decode-ok.result.1; }
+    goal returns-clause-unnamed-2, line 334 : ⟦result.0 ≡ true → take result.2 ops.new ≡ xs.new⟧ where xs = args.xs, ops = args.ops, result = { 0 = true; 1 = decode-ok.result.0; 2 = decode-ok.result.1; }
+    goal returns-clause-unnamed-3, line 334 : ⟦result.0 ≡ true → specs.wire (take result.2 ops.new) ≡ wire.now⟧ where wire = args.wire, ops = args.ops, result = { 0 = true; 1 = decode-ok.result.0; 2 = decode-ok.result.1; }
+    goal returns-clause-unnamed-4, line 334 : ⟦result.0 ≡ true → result.2 ≡ length xs.new⟧ where xs = args.xs, result = { 0 = true; 1 = decode-ok.result.0; 2 = decode-ok.result.1; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.trees.crate.needs use wire_round_trip-returns-goal
+      pub wire_round_trip-returns {𝓁} : wire_round_trip-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      wire_round_trip-returns known = grind_qf
+
+found 1 error

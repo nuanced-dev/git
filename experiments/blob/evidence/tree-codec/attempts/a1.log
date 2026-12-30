@@ -1,0 +1,7 @@
+error: expected `in`, found `=` (note: a `let` has one binding, `let x : A = a in t`: for two, write `let x = a in let y = b in t`)
+  --> /tmp/m6/specs/Lib.antt:77:14
+   |
+77 |         rest = fields d (b ∷ bs) in
+   |              ^
+
+found 1 error

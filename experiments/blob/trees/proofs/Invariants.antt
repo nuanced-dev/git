@@ -39,3 +39,12 @@ parse-size _ ops = length ops.old
 
 abbrev pub fits-size : RefValue (List Entry) → ℕ → ℕ
 fits-size ops _ = length ops.now
+
+abbrev pub scan-size : ℕ → RefValue (List ℕ) → ℕ
+scan-size _ bytes = length bytes.now
+
+abbrev pub project-size : RefValue (List ℕ) → MutValue (List Entry) → ℕ
+project-size _ ops = length ops.old
+
+abbrev pub valid_entries-size : RefValue (List Entry) → ℕ
+valid_entries-size ops = length ops.now
