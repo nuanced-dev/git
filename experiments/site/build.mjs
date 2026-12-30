@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const first = '57a59897fcd2e18ec0d66c26899a931b4ef13caf';
 const current = process.env.VERCEL_GIT_COMMIT_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const latest = '601f133461e691c39bc36e9bd554b78c8a1c9bef';
-const source = 'https://github.com/jmvldz/git';
+const source = 'https://github.com/nuanced-dev/git';
 const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.

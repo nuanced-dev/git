@@ -17,7 +17,7 @@ The build checks labels, full revisions, paths and duplicate targets.
 Check the linked files and claims against the public evidence separately.
 Preview at phone and desktop widths and tab through the links.
 
-Vercel project `gitverified` uses the public jmvldz/git fork, production
+Vercel project `gitverified` uses the public nuanced-dev/git fork, production
 branch `verified-git`, root `experiments/site` and no outside files.
 Push through the fork workflow. Check the automatic deployment against
 the pushed SHA before considering any manual retry. Only `public/` ships.
