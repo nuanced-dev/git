@@ -14,7 +14,7 @@ main { max-width: 64ch; }
 h1, h2, header { font: inherit; text-transform: uppercase; margin: 0; }
 h1, h2 { font-weight: bold; }
 header, h2 { font-size: 13px; }
-header { margin-bottom: clamp(40px, 8vw, 86px); }
+header { margin-bottom: 24px; }
 p, ol { margin: 0 0 24px; }
 .intro { font-size: 16px; }
 ol { list-style: none; padding: 0; margin-top: 9px; }
