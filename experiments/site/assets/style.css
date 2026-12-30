@@ -1,0 +1,46 @@
+@font-face {
+  font-family: Plex;
+  src: url(type.woff2) format("woff2");
+  font-display: swap;
+}
+body {
+  color: #19191c;
+  background: #f8f8fa;
+  margin: clamp(20px, 5vw, 44px);
+  font: 14px/1.55 Plex, monospace;
+  --ink: #b72f0b;
+}
+main { max-width: 64ch; }
+h1, h2, header { font: inherit; text-transform: uppercase; margin: 0; }
+h1, h2 { font-weight: bold; }
+header, h2 { font-size: 13px; }
+header { margin-bottom: clamp(40px, 8vw, 86px); }
+p, ol { margin: 0 0 24px; }
+.intro { font-size: 16px; }
+ol { list-style: none; padding: 0; margin-top: 9px; }
+li { position: relative; padding-left: 24px; }
+li::before, li::after { content: ""; position: absolute; }
+li:not(:last-child)::before {
+  left: 5px; top: 15px; height: 100%; width: 1px; background: #99999e;
+}
+li::after {
+  left: 1px; top: 11px; width: 5px; height: 5px;
+  border: 2px solid var(--ink); border-radius: 50%; background: #f8f8fa;
+}
+li:first-child::after { background: var(--ink); }
+a { color: inherit; text-underline-offset: 3px; }
+li a { display: block; padding: 5px 0; text-decoration-color: #bbb; }
+a:hover, a:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid; outline-offset: 3px; }
+code { font: inherit; color: var(--ink); }
+footer a { display: inline-block; padding: 6px 0; }
+@font-face {
+  font-family: Plex;
+  src: url(bold.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@media (max-width: 550px) {
+  body { font-size: 13px; }
+  .intro { font-size: 15px; }
+}

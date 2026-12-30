@@ -1,0 +1,62 @@
+import { execFileSync } from 'node:child_process';
+import { cpSync, writeFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const first = '57a59897fcd2e18ec0d66c26899a931b4ef13caf';
+const current = process.env.VERCEL_GIT_COMMIT_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const latest = '601f133461e691c39bc36e9bd554b78c8a1c9bef';
+const source = 'https://github.com/jmvldz/git';
+const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
+
+// Newest first. Use current for same-commit evidence.
+const log = [
+  ['Recover every folder entry exactly.', latest, 'tree-codec/README.md'],
+  ['Check order and catch duplicate names.', 'd54cefdd0f52217589196500222dace581503546', 'ordering/README.md'],
+  ['Write commits with 0–2 parents.', first, 'commits.log'],
+  ['Write Git folder listings.', first, 'tree-body.log'],
+  ['Read files back byte for byte.', first, 'decode.log'],
+  ['Write files with the right byte count.', first, 'checked.log'],
+];
+const entries = log.map(([text, rev, path]) => {
+  assert.match(text, /^[^<>&]+$/);
+  assert.match(rev, /^[a-f0-9]{40}$/);
+  assert.match(path, /^(?:[\w-]+\/)*[\w-]+\.(?:log|md)$/);
+  return `<li><a href="${file(rev, 'evidence/' + path)}">${text}</a></li>`;
+});
+assert(log.length > 0);
+assert.equal(new Set(log.map(([, rev, path]) => rev + path)).size, log.length);
+const intro = 'We’re proving that our code preserves every byte when it writes and reads Git data, so you get back exactly what you saved.';
+cpSync('assets', 'public', { recursive: true });
+writeFileSync('public/index.html', `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git Verified — Independent progress log</title>
+<meta name="description" content="${intro}">
+<link rel="canonical" href="https://gitverified.com/">
+<meta property="og:title" content="Git Verified">
+<meta property="og:type" content="website">
+<meta property="og:description" content="${intro}">
+<meta property="og:url" content="https://gitverified.com/">
+<meta property="og:image" content="https://gitverified.com/share.png">
+<meta property="og:image:alt" content="Git Verified — Independent progress log">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header><h1>Git Verified</h1>Independent progress log</header>
+<p class="intro">${intro}</p>
+<h2>Proved so far</h2>
+<ol>
+${entries.join('\n')}
+</ol>
+<p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
+<p>The proofs cover limited formats up to 9,999 bytes and assume our rules and tools are correct. We also <a href="${file(latest,'evidence/tree-codec/checked.log')}">test against Git</a>.</p>
+<p>Reading commits and handling larger objects remain open. Git itself is unverified here.</p>
+<footer><a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'SPEC.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a></footer>
+</main>
+</body>
+</html>\n`);

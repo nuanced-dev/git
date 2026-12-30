@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "public",
+  "ignoreCommand": "test \"$VERCEL_GIT_COMMIT_REF\" != verified-git"
+}
