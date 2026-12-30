@@ -34,12 +34,12 @@ writeFileSync('public/index.html', `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Git Verified — Independent progress log</title>
 <meta name="description" content="${intro}">
-<link rel="canonical" href="https://gitverified.com/">
+<link rel="canonical" href="https://gitverified.dev/">
 <meta property="og:title" content="Git Verified">
 <meta property="og:type" content="website">
 <meta property="og:description" content="${intro}">
-<meta property="og:url" content="https://gitverified.com/">
-<meta property="og:image" content="https://gitverified.com/share.png">
+<meta property="og:url" content="https://gitverified.dev/">
+<meta property="og:image" content="https://gitverified.dev/share.png">
 <meta property="og:image:alt" content="Git Verified — Independent progress log">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/mark.svg">

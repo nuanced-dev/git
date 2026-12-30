@@ -21,6 +21,6 @@ Vercel project `gitverified` uses the public jmvldz/git fork, production
 branch `verified-git`, root `experiments/site` and no outside files.
 Push through the fork workflow. Check the automatic deployment against
 the pushed SHA before considering any manual retry. Only `public/` ships.
-Canonical and sharing URLs use https://gitverified.com/.
+Canonical and sharing URLs use https://gitverified.dev/.
 IBM Plex Mono Latin comes from @fontsource/ibm-plex-mono under the
 [Open Font License](assets/font-license.txt).
