@@ -57,7 +57,10 @@ ${entries.join('\n')}
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
 <p>The proofs cover limited formats up to 9,999 bytes and assume our rules and tools are correct. We also <a href="${file(latest,'evidence/tree-codec/checked.log')}">test against Git</a>.</p>
 <p>Reading commits and handling larger objects remain open. Git itself is unverified here.</p>
-<footer><a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'SPEC.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a></footer>
+<footer>
+<a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'SPEC.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>
+<div>Made with &lt;3 in SF by <a href="https://nuanced.dev/">nuanced.dev</a></div>
+</footer>
 </main>
 </body>
 </html>\n`);
