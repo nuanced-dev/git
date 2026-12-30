@@ -1,0 +1,1 @@
+Strict keys [b'a\x00', b'a.c\x00', b'a/'], adjacent names differ, repeated raw name b'a' at 0 and 2
