@@ -1,0 +1,25 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //pathstatus:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //pathstatus:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //pathstatus:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //pathstatus:pathstatus; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //pathstatus:pathstatus; 1s processwrapper-sandbox
+ERROR: /rt/rattle/pathstatus/BUILD.bazel:3:15: Checking the contracts of //pathstatus:pathstatus failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //pathstatus:pathstatus) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name pathstatus --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/pathstatus/pathstatus.contracts --threads ... (remaining 117 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `◌∷◌` is not in scope: add `from std.List use ◌∷◌`, or add `◌∷◌` to a list of names from `std.List` that is there (module `std.List`, which a `use` line of this file names, has it, but no line brings it in) (note: `[ a, b ]` stands for `a ∷ b ∷ []`)
+  --> pathstatus/specs/Lib.antt:18:18
+   |
+18 | row x y p = [ x,y,32 ] ++ (p ++ [ 0 ])
+   |                  ^
+
+found 1 error
+INFO: Found 1 target...
+Target //pathstatus:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 4.013s, Critical Path: 2.27s
+INFO: 9 processes: 5 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

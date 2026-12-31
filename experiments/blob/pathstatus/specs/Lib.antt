@@ -1,0 +1,18 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.showfile.specs use path
+
+abbrev pub pair : ℕ → ℕ → Type 0
+pair x y =
+    (x ≢ 32 → x ≢ 65 → x ≢ 68 → x ≡ 77) ×
+    (y ≢ 32 → y ≢ 68 → y ≡ 77) ×
+    (x ≡ 68 → y ≡ 32)
+
+abbrev pub valid : ℕ → ℕ → List ℕ → Type 0
+valid x y p = pair x y × (length p < 4095) × path 16 p
+
+abbrev pub row : ℕ → ℕ → List ℕ → List ℕ
+row x y p = [ x,y,32 ] ++ (p ++ [ 0 ])

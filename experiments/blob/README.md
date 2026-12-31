@@ -240,3 +240,5 @@ example with tighter parent and size limits.
 [Milestone 48](evidence/stagediff/README.md) compares one staged regular path with HEAD and reports added, modified, deleted or unchanged.
 
 [Milestone 49](evidence/workdiff/README.md) compares a tracked worktree file with its staged bytes and distinguishes empty files from deletions.
+
+[Milestone 50](evidence/pathstatus/README.md) reports porcelain v1 status for one tracked regular path with untracked files hidden.

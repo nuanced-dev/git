@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //pathstatus:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //pathstatus:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //pathstatus:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //pathstatus:pathstatus; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //pathstatus:pathstatus ... (2 actions, 0 running)
+[9 / 16] Checking the theorem of //pathstatus:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //pathstatus:pathstatus; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //pathstatus:pathstatus; 0s processwrapper-sandbox
+[13 / 16] Checking the verdict of //pathstatus:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish pathstatus/candidate
+INFO: Found 1 target...
+Target //pathstatus:candidate up-to-date:
+  bazel-bin/pathstatus/candidate
+INFO: Elapsed time: 15.925s, Critical Path: 14.48s
+INFO: 10 processes: 6 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions
