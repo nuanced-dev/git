@@ -928,3 +928,7 @@ example with tighter parent and size limits.
 ## M257 · Report two tracked files in path order
 
 [Evidence and replay](evidence/linkedpairstatus/README.md) compare NUL-delimited status records in both argument orders across staged edits, working changes and deletion.
+
+## M258 · Stage two tracked edits under one linked index lock
+
+[Evidence and replay](evidence/linkedpairadd/README.md) compare both staged files and every linked index record with Git, including status before and after staging.

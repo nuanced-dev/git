@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Less
+from Rattle.rebuild.specs use Entry
+from Rattle.bigreplace.specs use valid
+
+-- A batch may contain either, both or neither tracked path.
+-- Both transitions use exactly the same intermediate records.
+abbrev pub staged : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Entry → List Entry → Type 0
+staged p i q j xs mid ys =
+    (list_cmp nat_cmp p q ≡ Less) × valid p i xs mid × valid q j mid ys

@@ -1,0 +1,66 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedpairadd:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedpairadd:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedpairadd:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkedpairadd:linkedpairadd; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedpairadd:linkedpairadd; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkedpairadd:candidate
+[10 / 16] Checking the theorem of //linkedpairadd:candidate; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/linkedpairadd/BUILD.bazel:3:15: Checking the theorem of //linkedpairadd:linkedpairadd failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedpairadd:linkedpairadd) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedpairadd --output bazel-out/k8-fastbuild/bin/linkedpairadd/linkedpairadd.theorem --threads 12 --logic-hashes ... (remaining 169 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkedpairadd/src/lib.rt:2:1
+  |
+2 | pub fn check(p: &[u8], i: &[u8], q: &[u8], j: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; i : slice-RefSlice-Value ℕ; q : slice-RefSlice-Value ℕ; j : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; mid : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; i-length : (2 * (length args.i.now)) < (address_space target); i-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.i.now; q-length : (2 * (length args.q.now)) < (address_space target); q-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.q.now; j-length : (2 * (length args.j.now)) < (address_space target); j-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.j.now; xs-length : (length args.xs.now) < (address_space target); mid-length : (length args.mid.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      order : { result : cmp-Ordering-Value; ensures : { value : ⟦result ≡ specs.list_cmp specs.nat_cmp a.now b.now⟧ where a = args.p, b = args.q, result = order.result; }; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = order.result; }, other = { now = cmp-Ordering-make-Less; }, result = eq.result; }; }
+      after-if-eq : { value : Bool; branch :
+      | inl way
+        if-eq : { is : eq.result ≡ true; }
+        check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid target.now id.now xs.now ys.now⟧ where target = args.p, id = args.i, xs = args.xs, ys = args.mid, result = check.result; }; }
+        if-check : { is : check.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-eq.value ≡ true
+      | inr way
+        not-then-eq : { branch :
+        | inl way
+          if-eq : { is : eq.result ≡ false; }
+        | inr (inl way)
+          if-eq : { is : eq.result ≡ true; }
+          check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid target.now id.now xs.now ys.now⟧ where target = args.p, id = args.i, xs = args.xs, ys = args.mid, result = check.result; }; }
+          if-check : { is : check.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through check
+          if-check : { is : check.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-eq.value ≡ false
+      }
+    goal returns, line 7 : ⟦(result ≡ true) ↔ specs.staged p.now i.now q.now j.now xs.now mid.now ys.now⟧ where p = args.p, i = args.i, q = args.q, j = args.j, xs = args.xs, mid = args.mid, ys = args.ys, result = after-if-eq.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedpairadd.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedpairadd:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.876s, Critical Path: 7.09s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the second replacement
