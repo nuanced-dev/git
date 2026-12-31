@@ -1,0 +1,47 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn relative(xs: &[rebuild::Entry<'_>], zs: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.relative xs.now zs.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return zs.is_empty(); };
+    let Some((z,zt)) = zs.split_first() else { return false; };
+    match x {
+        rebuild::Entry::Item(p,b) => match z {
+            rebuild::Entry::Item(q,c) => {
+                if p.len() < 11 { return false; }
+                let (prefix,tail) = p.split_at(11);
+                same(prefix,b"blob/trees/") && same(tail,q) && same(b,c) && relative(xt,zt)
+            }
+        }
+    }
+}
+
+#[total]
+fn listed(xs: &[rebuild::Entry<'_>], ns: &[rebuild::Entry<'_>], rs: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.listed xs.now ns.now rs.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return ns.is_empty() && rs.is_empty(); };
+    let Some((n,nt)) = ns.split_first() else { return false; };
+    let Some((r,rt)) = rs.split_first() else { return false; };
+    match x {
+        rebuild::Entry::Item(p,_) => match n {
+            rebuild::Entry::Item(q,end) => match r {
+                rebuild::Entry::Item(h,b) => same(p,q) && same(end,&[0]) &&
+                    linkedshow::selected(p,h,b) && listed(xt,nt,rt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[rebuild::Entry<'_>], ns: &[rebuild::Entry<'_>], zs: &[rebuild::Entry<'_>], rs: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid xs.now ns.now zs.now rs.now }
+{
+    listed(xs,ns,rs) && relative(xs,zs)
+}

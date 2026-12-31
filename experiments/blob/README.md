@@ -772,3 +772,7 @@ example with tighter parent and size limits.
 ## M218 · Select linked checkout paths from checked stage rows
 
 [Evidence and replay](evidence/linkedfiles/README.md) show checked read-tree, ls-files and checkout-index populating the decoder and site script without Git supplying the request list.
+
+## M219 · Rebuild both tree tools from a checked linked checkout
+
+[Evidence and replay](evidence/linkedrebuild/README.md) follow the decoder package from a missing linked index through checkout, manifest verification and a fresh build of both tools.

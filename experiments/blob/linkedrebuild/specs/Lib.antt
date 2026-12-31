@@ -1,0 +1,17 @@
+from std.Bool use true
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+pub from Rattle.dirbuild.specs use relative
+from Rattle.linkedshow.specs use selected
+
+-- Every checked-out file has one exact request, delimiter and stage row.
+abbrev pub listed : List Entry → List Entry → List Entry → Type 0
+listed [] [] [] = true ≡ true
+listed (item p b ∷ xs) (item q end ∷ ns) (item h r ∷ rs) =
+    (p ≡ q) × (end ≡ [ 0 ]) × selected p h r × listed xs ns rs
+listed _ _ _ = true ≢ true
+
+abbrev pub valid : List Entry → List Entry → List Entry → List Entry → Type 0
+valid xs ns zs rs = listed xs ns rs × relative xs zs
