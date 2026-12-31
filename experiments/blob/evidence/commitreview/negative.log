@@ -1,0 +1,120 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //commitreview:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //commitreview:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commitreview:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //commitreview:commitreview; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //commitreview:commitreview; 0s processwrapper-sandbox
+ERROR: /rt/rattle/commitreview/BUILD.bazel:3:15: Checking the theorem of //commitreview:commitreview failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //commitreview:commitreview) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name commitreview --output bazel-out/k8-fastbuild/bin/commitreview/commitreview.theorem --threads 12 --logic-hashes ... (remaining 211 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> commitreview/src/lib.rt:2:1
+  |
+2 | pub fn verify<'a>(
+  | ^
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; ap : slice-RefSlice-Value ℕ; ah : slice-RefSlice-Value ℕ; af : slice-RefSlice-Value ℕ; an : slice-RefSlice-Value ℕ; ad : slice-RefSlice-Value ℕ; ar : slice-RefSlice-Value ℕ; ax : slice-RefSlice-Value Entry-Value; asrc : slice-RefSlice-Value Entry-Value; ac : slice-RefSlice-Value Child-Value; ai : slice-RefSlice-Value Entry-Value; old : slice-RefSlice-Value Entry-Value; aw : slice-RefSlice-Value Frame-Value; b : slice-RefSlice-Value ℕ; bp : slice-RefSlice-Value ℕ; bh : slice-RefSlice-Value ℕ; bf : slice-RefSlice-Value ℕ; bn : slice-RefSlice-Value ℕ; bd : slice-RefSlice-Value ℕ; br : slice-RefSlice-Value ℕ; bx : slice-RefSlice-Value Entry-Value; bsrc : slice-RefSlice-Value Entry-Value; bc : slice-RefSlice-Value Child-Value; bi : slice-RefSlice-Value Entry-Value; new : slice-RefSlice-Value Entry-Value; bw : slice-RefSlice-Value Frame-Value; report : slice-RefSlice-Value ℕ; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where old = args.old, ops = args.ops, expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; ap-length : (2 * (length args.ap.now)) < (address_space target); ap-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ap.now; ah-length : (2 * (length args.ah.now)) < (address_space target); ah-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ah.now; af-length : (2 * (length args.af.now)) < (address_space target); af-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.af.now; an-length : (2 * (length args.an.now)) < (address_space target); an-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.an.now; ad-length : (2 * (length args.ad.now)) < (address_space target); ad-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ad.now; ar-length : (2 * (length args.ar.now)) < (address_space target); ar-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ar.now; ax-length : (length args.ax.now) < (address_space target); asrc-length : (length args.asrc.now) < (address_space target); ac-length : (length args.ac.now) < (address_space target); ai-length : (length args.ai.now) < (address_space target); old-length : (length args.old.now) < (address_space target); aw-length : (length args.aw.now) < (address_space target); b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; bp-length : (2 * (length args.bp.now)) < (address_space target); bp-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bp.now; bh-length : (2 * (length args.bh.now)) < (address_space target); bh-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bh.now; bf-length : (2 * (length args.bf.now)) < (address_space target); bf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bf.now; bn-length : (2 * (length args.bn.now)) < (address_space target); bn-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bn.now; bd-length : (2 * (length args.bd.now)) < (address_space target); bd-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bd.now; br-length : (2 * (length args.br.now)) < (address_space target); br-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.br.now; bx-length : (length args.bx.now) < (address_space target); bsrc-length : (length args.bsrc.now) < (address_space target); bc-length : (length args.bc.now) < (address_space target); bi-length : (length args.bi.now) < (address_space target); new-length : (length args.new.now) < (address_space target); bw-length : (length args.bw.now) < (address_space target); report-length : (2 * (length args.report.now)) < (address_space target); report-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.report.now; ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.out.old; }
+      borrow-verify-2 : { new : List Entry-Value; length : length borrow-verify-2.new ≡ length args.ops.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.expected.old; }
+      borrow-verify-4 : { new : List ℕ; length : length borrow-verify-4.new ≡ length args.scratch.old; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid id.now path.now hash.now frame.now name.now digest.now raw.now rows.now ds.now cs.now files.now sources.now frames.now⟧ where id = args.a, path = args.ap, hash = args.ah, frame = args.af, name = args.an, digest = args.ad, raw = args.ar, rows = args.ax, ds = args.asrc, cs = args.ac, files = args.ai, sources = args.old, frames = args.aw, result = verify.result; }; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-ops : { ops-length : (length borrow-verify-2.new) < (address_space target); }
+      ranges-returned-out : { out-length; out-items; }
+      if-verify : { is : verify.result ≡ true; }
+      borrow-verify-then-verify : { new : List ℕ; length : length borrow-verify-then-verify.new ≡ length borrow-verify.new; }
+      borrow-verify-then-verify-2 : { new : List Entry-Value; length : length borrow-verify-then-verify-2.new ≡ length borrow-verify-2.new; }
+      borrow-verify-then-verify-3 : { new : List ℕ; length : length borrow-verify-then-verify-3.new ≡ length borrow-verify-3.new; }
+      borrow-verify-then-verify-4 : { new : List ℕ; length : length borrow-verify-then-verify-4.new ≡ length borrow-verify-4.new; }
+      -- no longer known: if-verify, borrow-verify-then-verify, borrow-verify-then-verify-2, borrow-verify-then-verify-3, borrow-verify-then-verify-4
+      after-if-verify : { ops : List Entry-Value; expected : List ℕ; scratch : List ℕ; out : List ℕ; value : Bool; ops-keeps_length : length after-if-verify.ops ≡ length borrow-verify-2.new; expected-keeps_length : length after-if-verify.expected ≡ length borrow-verify-3.new; scratch-keeps_length : length after-if-verify.scratch ≡ length borrow-verify-4.new; out-keeps_length : length after-if-verify.out ≡ length borrow-verify.new; branch :
+      | inl way
+        if-verify : { is : verify.result ≡ true; }
+        borrow-verify-then-verify : { new : List ℕ; length : length borrow-verify-then-verify.new ≡ length borrow-verify.new; }
+        borrow-verify-then-verify-2 : { new : List Entry-Value; length : length borrow-verify-then-verify-2.new ≡ length borrow-verify-2.new; }
+        borrow-verify-then-verify-3 : { new : List ℕ; length : length borrow-verify-then-verify-3.new ≡ length borrow-verify-3.new; }
+        borrow-verify-then-verify-4 : { new : List ℕ; length : length borrow-verify-then-verify-4.new ≡ length borrow-verify-4.new; }
+        verify-then-verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid id.now path.now hash.now frame.now name.now digest.now raw.now rows.now ds.now cs.now files.now sources.now frames.now⟧ where id = args.b, path = args.bp, hash = args.bh, frame = args.bf, name = args.bn, digest = args.bd, raw = args.br, rows = args.bx, ds = args.bsrc, cs = args.bc, files = args.bi, sources = args.new, frames = args.bw, result = verify-then-verify.result; }; }
+        ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+        ranges-returned-expected-2 : { expected-length; expected-items; }
+        ranges-returned-ops-2 : { ops-length : (length borrow-verify-then-verify-2.new) < (address_space target); }
+        ranges-returned-out-2 : { out-length; out-items; }
+        if-verify-then-verify : { is : verify-then-verify.result ≡ true; }
+        if : { is : true ≡ true; }
+        ops-is : after-if-verify.ops ≡ borrow-verify-then-verify-2.new
+        expected-is : after-if-verify.expected ≡ borrow-verify-then-verify-3.new
+        scratch-is : after-if-verify.scratch ≡ borrow-verify-then-verify-4.new
+        out-is : after-if-verify.out ≡ borrow-verify-then-verify.new
+        value-is : after-if-verify.value ≡ true
+      | inr way
+        not-then-verify : { ops : List Entry-Value; expected : List ℕ; scratch : List ℕ; out : List ℕ; ops-keeps_length : length not-then-verify.ops ≡ length borrow-verify-2.new; expected-keeps_length : length not-then-verify.expected ≡ length borrow-verify-3.new; scratch-keeps_length : length not-then-verify.scratch ≡ length borrow-verify-4.new; out-keeps_length : length not-then-verify.out ≡ length borrow-verify.new; branch :
+        | inl way
+          if-verify : { is : verify.result ≡ false; }
+          ops-is : not-then-verify.ops ≡ borrow-verify-2.new
+          expected-is : not-then-verify.expected ≡ borrow-verify-3.new
+          scratch-is : not-then-verify.scratch ≡ borrow-verify-4.new
+          out-is : not-then-verify.out ≡ borrow-verify.new
+        | inr (inl way)
+          if-verify : { is : verify.result ≡ true; }
+          borrow-verify-then-verify : { new : List ℕ; length : length borrow-verify-then-verify.new ≡ length borrow-verify.new; }
+          borrow-verify-then-verify-2 : { new : List Entry-Value; length : length borrow-verify-then-verify-2.new ≡ length borrow-verify-2.new; }
+          borrow-verify-then-verify-3 : { new : List ℕ; length : length borrow-verify-then-verify-3.new ≡ length borrow-verify-3.new; }
+          borrow-verify-then-verify-4 : { new : List ℕ; length : length borrow-verify-then-verify-4.new ≡ length borrow-verify-4.new; }
+          verify-then-verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid id.now path.now hash.now frame.now name.now digest.now raw.now rows.now ds.now cs.now files.now sources.now frames.now⟧ where id = args.b, path = args.bp, hash = args.bh, frame = args.bf, name = args.bn, digest = args.bd, raw = args.br, rows = args.bx, ds = args.bsrc, cs = args.bc, files = args.bi, sources = args.new, frames = args.bw, result = verify-then-verify.result; }; }
+          ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+          ranges-returned-expected-2 : { expected-length; expected-items; }
+          ranges-returned-ops-2 : { ops-length : (length borrow-verify-then-verify-2.new) < (address_space target); }
+          ranges-returned-out-2 : { out-length; out-items; }
+          if-verify-then-verify : { is : verify-then-verify.result ≡ false; }
+          ops-is : not-then-verify.ops ≡ borrow-verify-then-verify-2.new
+          expected-is : not-then-verify.expected ≡ borrow-verify-then-verify-3.new
+          scratch-is : not-then-verify.scratch ≡ borrow-verify-then-verify-4.new
+          out-is : not-then-verify.out ≡ borrow-verify-then-verify.new
+        | inr (inr way)
+          -- as in the way before, through ranges-returned-out-2
+          if-verify-then-verify : { is : verify-then-verify.result ≡ true; }
+          if : { is : true ≡ false; }
+          ops-is : not-then-verify.ops ≡ borrow-verify-then-verify-2.new
+          expected-is : not-then-verify.expected ≡ borrow-verify-then-verify-3.new
+          scratch-is : not-then-verify.scratch ≡ borrow-verify-then-verify-4.new
+          out-is : not-then-verify.out ≡ borrow-verify-then-verify.new
+        }
+        ranges-not-then-verify : { ops-length; expected-length; expected-items; scratch-length; scratch-items; out-length; out-items; }
+        ops-is : after-if-verify.ops ≡ not-then-verify.ops
+        expected-is : after-if-verify.expected ≡ not-then-verify.expected
+        scratch-is : after-if-verify.scratch ≡ not-then-verify.scratch
+        out-is : after-if-verify.out ≡ not-then-verify.out
+        value-is : after-if-verify.value ≡ false
+      }
+      ranges-after-if-verify : { ops-length; expected-length; expected-items; scratch-length; scratch-items; out-length; out-items; }
+      end-out : args.out.new ≡ after-if-verify.out
+      end-scratch : args.scratch.new ≡ after-if-verify.scratch
+      end-expected : args.expected.new ≡ after-if-verify.expected
+      end-ops : args.ops.new ≡ after-if-verify.ops
+    goal returns, line 23 : ⟦(result ≡ true) ↔ specs.valid a.now ap.now ah.now af.now an.now ad.now ar.now ax.now asrc.now ac.now ai.now old.now aw.now b.now bp.now bh.now bf.now bn.now bd.now br.now bx.now bsrc.now bc.now bi.now new.now bw.now report.now⟧ where a = args.a, ap = args.ap, ah = args.ah, af = args.af, an = args.an, ad = args.ad, ar = args.ar, ax = args.ax, asrc = args.asrc, ac = args.ac, ai = args.ai, old = args.old, aw = args.aw, b = args.b, bp = args.bp, bh = args.bh, bf = args.bf, bn = args.bn, bd = args.bd, br = args.br, bx = args.bx, bsrc = args.bsrc, bc = args.bc, bi = args.bi, new = args.new, bw = args.bw, report = args.report, result = after-if-verify.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.commitreview.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //commitreview:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.888s, Critical Path: 9.49s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping the report check

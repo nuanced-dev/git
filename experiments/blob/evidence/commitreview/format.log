@@ -1,0 +1,53 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //commitreview:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //commitreview:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commitreview:candidate (1 packages loaded, 9 targets configured).
+ERROR: /rt/rattle/commitreview/BUILD.bazel:3:15: Running the interface step of //commitreview:commitreview failed: (Exit 1): rattle failed: error executing RattleInterface command (from _library rule target //commitreview:commitreview) bazel-out/k8-fastbuild/bin/rattle interface --crate-name commitreview --threads 1 --output bazel-out/k8-fastbuild/bin/commitreview/commitreview.rti --interface ... (remaining 110 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: antt text of several lines must start below its `{`
+  --> commitreview/src/lib.rt:15:13
+   |
+15 |     ensures { (result ≡ true) ↔ specs.valid
+   |             ^
+
+found 1 error
+ERROR: /rt/rattle/commitreview/BUILD.bazel:3:15: Running the bodies step of //commitreview:commitreview failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //commitreview:commitreview) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name commitreview --threads 1 --output bazel-out/k8-fastbuild/bin/commitreview/commitreview.rtb --interface ... (remaining 110 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: antt text of several lines must start below its `{`
+  --> commitreview/src/lib.rt:15:13
+   |
+15 |     ensures { (result ≡ true) ↔ specs.valid
+   |             ^
+
+found 1 error
+ERROR: /rt/rattle/commitreview/BUILD.bazel:3:15: Checking the theorem of //commitreview:commitreview.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //commitreview:commitreview.tests) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name commitreview --tests --output bazel-out/k8-fastbuild/bin/commitreview/commitreview.tests.theorem --threads 12 --logic-hashes ... (remaining 211 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: antt text of several lines must start below its `{`
+  --> commitreview/src/lib.rt:15:13
+   |
+15 |     ensures { (result ≡ true) ↔ specs.valid
+   |             ^
+
+found 1 error
+ERROR: /rt/rattle/commitreview/BUILD.bazel:3:15: Checking the contracts of //commitreview:commitreview failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //commitreview:commitreview) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name commitreview --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/commitreview/commitreview.contracts ... (remaining 210 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: antt text of several lines must start below its `{`
+  --> commitreview/src/lib.rt:15:13
+   |
+15 |     ensures { (result ≡ true) ↔ specs.valid
+   |             ^
+
+found 1 error
+INFO: Found 1 target...
+Target //commitreview:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.179s, Critical Path: 0.48s
+INFO: 8 processes: 8 internal.
+ERROR: Build did NOT complete successfully

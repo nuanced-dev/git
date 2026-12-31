@@ -1,0 +1,17 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.trees.specs use Entry
+from Rattle.rebuild.specs use Entry as Pair
+from Rattle.dircheck.specs use Child
+from Rattle.manifestguard.specs use Frame
+from Rattle.commitsources.specs use valid as snapshot
+from Rattle.manifestdiff.specs use valid as changes
+
+abbrev pub valid :
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+    List Entry → List Pair → List Child → List Pair → List Pair → List Frame →
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+    List Entry → List Pair → List Child → List Pair → List Pair → List Frame → List ℕ → Type 0
+valid a ap ah af an ad ar ax asrc ac ai old aw b bp bh bf bn bd br bx bsrc bc bi new bw report =
+    snapshot a ap ah af an ad ar ax asrc ac ai old aw ×
+    snapshot b bp bh bf bn bd br bx bsrc bc bi new bw × changes old new report
