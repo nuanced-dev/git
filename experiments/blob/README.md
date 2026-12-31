@@ -920,3 +920,7 @@ example with tighter parent and size limits.
 ## M255 · Advance the linked branch to the paired child
 
 [Evidence and replay](evidence/linkedpairadvance/README.md) compare the paired commit and branch update with Git while preserving both drafts and the primary checkout.
+
+## M256 · Recover both committed files in a detached worktree
+
+[Evidence and replay](evidence/linkedpaircheckout/README.md) compare two recovered files with their staged and committed bytes and check that both original drafts survive.

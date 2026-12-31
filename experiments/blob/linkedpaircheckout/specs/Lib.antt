@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Logic use ◌≢◌
+from Rattle.linkedrecheckout.specs use valid
+
+-- Require two distinct paths, each with matching staged rows and bytes.
+abbrev pub pair : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+                  List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+pair p i a b s c d w q j e f t u v x =
+    (p ≢ q) × valid p i a b s c d w × valid q j e f t u v x

@@ -1,0 +1,15 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn check(p: &[u8], i: &[u8], a: &[u8], b: &[u8], s: &[u8], c: &[u8], d: &[u8], w: &[u8],
+             q: &[u8], j: &[u8], e: &[u8], f: &[u8], t: &[u8], u: &[u8], v: &[u8], x: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.pair p.now i.now a.now b.now s.now c.now d.now w.now q.now j.now e.now f.now t.now u.now v.now x.now }
+{
+    !same(p,q) && linkedrecheckout::check(p,i,a,b,s,c,d,w) &&
+        linkedrecheckout::check(q,j,e,f,t,u,v,x)
+}
