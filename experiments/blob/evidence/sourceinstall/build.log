@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //sourceinstall:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //sourceinstall:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //sourceinstall:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //sourceinstall:sourceinstall; 0s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //sourceinstall:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //sourceinstall:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //sourceinstall:candidate; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //sourceinstall:sourceinstall; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //sourceinstall:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish sourceinstall/candidate
+INFO: Found 1 target...
+Target //sourceinstall:candidate up-to-date:
+  bazel-bin/sourceinstall/candidate
+INFO: Elapsed time: 17.289s, Critical Path: 15.44s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

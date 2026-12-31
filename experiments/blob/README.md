@@ -374,3 +374,5 @@ example with tighter parent and size limits.
 [Milestone 115](evidence/treeindexwrite/README.md) serializes a complete version 2 index from checked two-level tree entries.
 
 [Milestone 116](evidence/treeinstall/README.md) checks a fresh index under lock and installs it without overwriting an existing file.
+
+[Milestone 117](evidence/sourceinstall/README.md) checks every loose blob before installing a fresh index.
