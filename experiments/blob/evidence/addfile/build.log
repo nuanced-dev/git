@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //addfile:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //addfile:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //addfile:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //addfile:addfile; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[9 / 16] [Prepa] Checking the theorem of //addfile:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //addfile:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //addfile:addfile; 3s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //addfile:addfile
+[13 / 16] [Prepa] Checking the verdict of //addfile:candidate
+[13 / 16] Checking the verdict of //addfile:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish addfile/candidate
+INFO: Found 1 target...
+Target //addfile:candidate up-to-date:
+  bazel-bin/addfile/candidate
+INFO: Elapsed time: 16.038s, Critical Path: 14.09s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

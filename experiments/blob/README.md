@@ -214,3 +214,5 @@ example with tighter parent and size limits.
 [Milestone 35](evidence/indexsnapshot/README.md) recovers ordered stage-zero IDs and paths as input to the index writer.
 
 [Milestone 36](evidence/indexupdate/README.md) inserts or replaces one staged ID and path while preserving unrelated entries.
+
+[Milestone 37](evidence/addfile/README.md) stages one bounded regular worktree file by literal path.

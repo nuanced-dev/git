@@ -1,0 +1,40 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn ordinary(k: usize, p: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.ordinary k p.now }
+{
+    if k == 0 { return true; }
+    let (first,rest) = showfile::split(p);
+    if same(first,b".git") { return false; }
+    let Some((_,tail)) = rest.split_first() else { return true; };
+    ordinary(k-1,tail)
+}
+
+#[total]
+pub fn literal(p: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.literal p.now }
+{
+    p.len() < 4095 && showfile::valid(16,p) && ordinary(16,p)
+}
+
+#[total]
+pub fn prepare<'a>(p: &[u8], mode: u32, body: &[u8], scratch: &mut [u8], out: &'a mut [u8]) -> (bool,&'a [u8])
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.allowed p.now mode body.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.frame 0 body.now }
+{
+    if !literal(p) || mode != 33188 || body.len() >= 10000 { return (false,&[]); }
+    (true,frames::frame(0,body,scratch,out))
+}
+
+pub fn checked<'a>(p: &[u8], mode: u32, body: &[u8], scratch: &mut [u8], out: &'a mut [u8]) -> (bool,&'a [u8]) {
+    if scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    prepare(p,mode,body,scratch,out)
+}

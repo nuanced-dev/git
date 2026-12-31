@@ -1,0 +1,60 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //addfile:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //addfile:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //addfile:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //addfile:addfile; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //addfile:addfile
+[11 / 16] Checking the theorem of //addfile:addfile; 1s processwrapper-sandbox
+ERROR: /rt/rattle/addfile/BUILD.bazel:3:15: Checking the theorem of //addfile:addfile failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //addfile:addfile) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name addfile --output bazel-out/k8-fastbuild/bin/addfile/addfile.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 126 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+  --> addfile/src/lib.rt:27:1
+   |
+27 | pub fn prepare<'a>(p: &[u8], mode: u32, body: &[u8], scratch: &mut [u8], out: &'a mut [u8]) -> (bool,&'a [u8])
+   | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; mode : ℕ; body : slice-RefSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; mode : args.mode < (2 ^ 32); body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = args.p, result = literal.result; }; }
+      after-if-not-literal-2 : { branch :
+      | inl way
+        after-if-not-literal-3 : { branch :
+        | inl way
+          if-not-literal : { is : literal.result ≡ false; }
+        | inr way
+          if-not-literal : { is : literal.result ≡ true; }
+          if-mode-ne33188 : { is : ¬ (args.mode ≡ 33188); }
+        }
+      | inr way
+        if-not-literal : { is : literal.result ≡ true; }
+        if-mode-ne33188 : { is : args.mode ≡ 33188; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ge9999 : { is : 9999 ≤ len.result; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+    goal returns-then-len-ge9999, line 33 : ⟦(result.0 ≡ true) ↔ specs.allowed p.now mode body.now⟧ where p = args.p, mode = args.mode, body = args.body, result = (false, { now = []; })
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.addfile.crate.needs use prepare-returns-then-len-ge9999-goal
+      pub prepare-returns-then-len-ge9999 {𝓁} : prepare-returns-then-len-ge9999-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns-then-len-ge9999 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //addfile:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.117s, Critical Path: 7.14s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects excluding a 9999-byte file
