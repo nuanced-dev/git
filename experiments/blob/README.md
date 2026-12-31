@@ -756,3 +756,7 @@ example with tighter parent and size limits.
 ## M214 · Compare a staged file with linked history
 
 [Evidence and replay](evidence/linkeddiff/README.md) compare the NUL-delimited cached diff for the site build script against the linked tip and its parent.
+
+## M215 · Compare the full linked index with a historical tree
+
+[Evidence and replay](evidence/linkedcached/README.md) compare additions, modifications and deletions across adjacent public experiments snapshots.
