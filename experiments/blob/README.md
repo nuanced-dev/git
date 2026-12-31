@@ -230,3 +230,5 @@ example with tighter parent and size limits.
 [Milestone 43](evidence/refupdate/README.md) conditionally creates or replaces one direct loose branch.
 
 [Milestone 44](evidence/advance/README.md) advances an attached branch and recovers staged sources through HEAD.
+
+[Milestone 45](evidence/initrepo/README.md) creates a fresh private repository with a verified symbolic HEAD and fixed configuration.

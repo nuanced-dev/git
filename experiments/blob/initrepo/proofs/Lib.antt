@@ -1,0 +1,15 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from std.List use [], ◌∷◌, ◌++◌
+from Rattle.headref.specs use prefix
+from Rattle.initrepo.crate.needs use recover-returns-goal, recover-returns-clause-unnamed-2-goal
+from native.List use take_left, drop_left, lengths
+
+pub recover-returns {𝓁} : recover-returns-goal {𝓁}
+recover-returns known =
+    grind (lengths, drop_left prefix (known.args.name.now ++ [ 10 ]), take_left known.args.name.now [ 10 ])
+
+pub recover-returns-clause-unnamed-2 {𝓁} : recover-returns-clause-unnamed-2-goal {𝓁}
+recover-returns-clause-unnamed-2 known =
+    grind (lengths, drop_left prefix (known.args.name.now ++ [ 10 ]), take_left known.args.name.now [ 10 ])

@@ -1,0 +1,39 @@
+#[total]
+pub fn config(out: &mut [u8])
+    requires { length out.old ≡ 93 }
+    ensures { out.new ≡ specs.config }
+{
+    out.copy_from_slice(b"[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n\tbare = false\n\tlogAllRefUpdates = false\n");
+}
+
+#[total]
+pub fn encode(name: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 17 + length name.now }
+    ensures { (result ≡ true) ↔ specs.branch name.now }
+    ensures { result ≡ true → out.new ≡ specs.attached name.now }
+{
+    if !directref::branch(name) { return false; }
+    let (prefix,tail) = out.split_at_mut(16);
+    let (leaf,lf) = tail.split_at_mut(name.len());
+    prefix.copy_from_slice(b"ref: refs/heads/");
+    leaf.copy_from_slice(name);
+    lf.copy_from_slice(b"\n");
+    true
+}
+
+#[total]
+pub fn recover<'a>(name: &[u8], out: &'a mut [u8]) -> (bool,&'a [u8])
+    requires { length out.old ≡ 17 + length name.now }
+    requires { specs.branch name.now }
+    ensures { result.0 ≡ true }
+    ensures { result.1.now ≡ name.now }
+{
+    encode(name,out);
+    headref::symbolic(out)
+}
+
+pub fn checked(name: &[u8], head: &mut [u8], cfg: &mut [u8]) -> bool {
+    if name.len() > 63 || head.len() != 17+name.len() || cfg.len() != 93 { return false; }
+    config(cfg);
+    encode(name,head)
+}

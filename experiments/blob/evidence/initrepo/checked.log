@@ -1,0 +1,56 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //initrepo:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //initrepo:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //initrepo:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //initrepo:initrepo; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //initrepo:initrepo; 0s processwrapper-sandbox
+INFO: Found 1 target...
+Target //initrepo:candidate up-to-date:
+  bazel-bin/initrepo/candidate
+INFO: Elapsed time: 5.830s, Critical Path: 5.36s
+INFO: 6 processes: 10 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+28c046e4dfd551074e59eebf8601e2681ab7860d97ca2dcde4ce24ac3ded090a  loosepath/BUILD.bazel
+1dedefb3581d24eae5307b1908ecdff1c00008233418adf42e17db04ef337ac3  loosepath/src/lib.rt
+0f769384d69dac72b76943bfdc6c83db949c63a75c8172602f5ac3468dcbd797  loosepath/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  loosepath/proofs/Lib.antt
+234c919e3d05ecbd7a2f0279082aa1c181b7373441aa1d04fb0c4a29b22c8504  loosepath/specs/Lib.antt
+d46d18b713e87be6ab1c8039dbc90b5955ac6200781d2d3a5f78e34e38134f24  directref/BUILD.bazel
+f89c5d79176c80cf21b3053ec55ff345b69d4acce6e3e68a81811551ff4343dc  directref/src/lib.rt
+89f9eef70ee39569ea3ade26fff0292113be8aa15bc9d855b39f5b8f99399ab6  directref/proofs/Invariants.antt
+9043fa46f0a751bf845ba24d232b76113d8f6f8687106170a2ba0939d23de703  directref/proofs/Lib.antt
+1778b0faf25e351bfd39dffc934b0ba3360678e200989c2d2bc09e7e1feda168  directref/specs/Lib.antt
+bdb5f87b873390a8b41f0c22b073a5296fc7c54d07b70a32ddb8b4f267b8b13b  headref/BUILD.bazel
+4d9425533cc7a2cf7479fae7ac96829e6dfb4aadc7e8541c1f6bdfd689217dc3  headref/src/lib.rt
+7e5c813cd65c2c4e9892920fc2b94ee5e0a00d5ada60e35fed2353d7f8ecfc91  headref/proofs/Lib.antt
+236f45ad82138c427476a9634bb21e5592892960cb0567d89d15368a5a035ee6  headref/specs/Lib.antt
+1391f3508ec0b79e542783a8f6d28d375d93287f776646ac968d6d5b82d9e287  initrepo/BUILD.bazel
+b278bd91072e1a47e47ac6b7fc6b09d042c6e5b8c2877c5db68b7b786c601ffa  initrepo/src/lib.rt
+22707b38aa5236652e9755fa08bb2ef3b15defcf3d78787378c5f41dcedb1b08  initrepo/proofs/Invariants.antt
+b64468f924a735e11d81210c8798b6adbe770537db8bc21c32a1d9e7521aaa47  initrepo/proofs/Lib.antt
+ab51b5a0594c0ea0d0835ff2d000df5eecb059739a695a155a9467326c58de35  initrepo/specs/Lib.antt
+1d7cad9d2a13c01ba930b3fdd9a8a95c7d9c1f1efb1313267f187a6faf5229d1  initrepo/main.rs
+ed7f39be4628fab30acba51f2aad03e45fac430142426934a8ce73a8929eb7df  initrepo/init.py
+e99153ee6ee4784424bd8f07bbbfabe8438cfb6ddec05b05a32a2f868e53d95b  initrepo/test.py
+79de7685b0d7301147a9d629cb24427b86ea4aa5056ba948a725c4eae77be7b2  initrepo/check.sh
+db0047ab44106ee737cd64b4e4f2aa38e125fe9e51d510956eb8e4ca0e89fc3e  bazel-bin/initrepo/candidate
+db0047ab44106ee737cd64b4e4f2aa38e125fe9e51d510956eb8e4ca0e89fc3e  bazel-bin/initrepo/candidate.verdict
+80d4eee3cc907299136b514fbde4ef0af2400a3dce1707937d82023af6be8a36  bazel-bin/initrepo/initrepo.theorem
+PASS tested executable matches its verdict
+branch a           length  1  HEAD 18 bytes
+branch main        length  4  HEAD 21 bytes
+branch topic-42    length  8  HEAD 25 bytes
+branch xxxxxxxxxx  length 63  HEAD 80 bytes
+PASS 4 pristine layouts and 20 Git command comparisons
+PASS 9 invalid or unsupported branches created nothing
+PASS existing repository, symlink and invalid destinations refused
+PASS exactly one concurrent initializer won

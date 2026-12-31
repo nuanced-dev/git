@@ -1,0 +1,18 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //initrepo:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //initrepo:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //initrepo:candidate (1 packages loaded, 9 targets configured).
+[11 / 16] Checking the theorem of //initrepo:initrepo; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //initrepo:initrepo
+[12 / 16] Checking the typing of //initrepo:initrepo; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //initrepo:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish initrepo/candidate
+INFO: Found 1 target...
+Target //initrepo:candidate up-to-date:
+  bazel-bin/initrepo/candidate
+INFO: Elapsed time: 10.264s, Critical Path: 9.89s
+INFO: 7 processes: 9 action cache hit, 2 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions

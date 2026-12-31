@@ -1,0 +1,67 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //initrepo:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //initrepo:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //initrepo:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //initrepo:initrepo; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //initrepo:initrepo; 0s processwrapper-sandbox
+ERROR: /rt/rattle/initrepo/BUILD.bazel:3:15: Checking the theorem of //initrepo:initrepo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //initrepo:initrepo) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name initrepo --output bazel-out/k8-fastbuild/bin/initrepo/initrepo.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 126 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+  --> initrepo/src/lib.rt:10:1
+   |
+10 | pub fn encode(name: &[u8], out: &mut [u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { name : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ 17 + length name.now⟧ where name = args.name, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = args.name, result = branch.result; }; }
+      if-not-branch : { is : branch.result ≡ false; }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: if-not-branch, end-out
+      if-not-branch : { is : branch.result ≡ true; }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-prefix : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = 16, result = split_at_mut-prefix.result; range-field-0-last_length : length split_at_mut-prefix.result.0.new ≡ length split_at_mut-prefix.result.0.old; range-field-0-length : (2 * (length split_at_mut-prefix.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-prefix.result.0.old; range-field-1-last_length : length split_at_mut-prefix.result.1.new ≡ length split_at_mut-prefix.result.1.old; range-field-1-length : (2 * (length split_at_mut-prefix.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-prefix.result.1.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.name, result = len.result; }; range : len.result < (address_space target); }
+      borrow-split_at_mut-2 : { new : List ℕ; length : length borrow-split_at_mut-2.new ≡ length split_at_mut-prefix.result.1.old; }
+      split_at_mut-leaf : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-prefix.result.1.old; new = borrow-split_at_mut-2.new; }, middle = len.result, result = split_at_mut-leaf.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-prefix.result.0.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-prefix.result.0.old; new = borrow-copy_from_slice.new; }, source = { now = (&encode-string-0).now; }; }; }
+      ranges-returned-prefix : { prefix-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length split_at_mut-leaf.result.0.old; }
+      copy_from_slice-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-leaf.result.0.old; new = borrow-copy_from_slice-2.new; }, source = args.name; }; }
+      ranges-returned-leaf : { leaf-length : (2 * (length borrow-copy_from_slice-2.new)) < (address_space target); leaf-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-2.new; }
+      borrow-copy_from_slice-3 : { new : List ℕ; length : length borrow-copy_from_slice-3.new ≡ length split_at_mut-leaf.result.1.old; }
+      copy_from_slice-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-leaf.result.1.old; new = borrow-copy_from_slice-3.new; }, source = { now = (&encode-string-1).now; }; }; }
+      ranges-returned-lf : { lf-length : (2 * (length borrow-copy_from_slice-3.new)) < (address_space target); lf-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-3.new; }
+      end-lf : split_at_mut-leaf.result.1.new ≡ borrow-copy_from_slice-3.new
+      end-leaf : split_at_mut-leaf.result.0.new ≡ borrow-copy_from_slice-2.new
+      ranges-returned-tail : { tail-length : (2 * (length borrow-split_at_mut-2.new)) < (address_space target); tail-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-split_at_mut-2.new; }
+      end-tail : split_at_mut-prefix.result.1.new ≡ borrow-split_at_mut-2.new
+      end-prefix : split_at_mut-prefix.result.0.new ≡ borrow-copy_from_slice.new
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+    goal returns-clause-unnamed-2, line 21 : ⟦result ≡ true → out.new ≡ specs.attached name.now⟧ where name = args.name, out = args.out, result = true
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.initrepo.crate.needs use encode-returns-clause-unnamed-2-goal
+      pub encode-returns-clause-unnamed-2 {𝓁} : encode-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //initrepo:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.330s, Critical Path: 5.90s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects changing the HEAD namespace

@@ -1,0 +1,48 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //initrepo:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //initrepo:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //initrepo:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //initrepo:initrepo; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //initrepo:initrepo; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //initrepo:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //initrepo:initrepo; 3s processwrapper-sandbox
+ERROR: /rt/rattle/initrepo/BUILD.bazel:3:15: Checking the theorem of //initrepo:initrepo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //initrepo:initrepo) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name initrepo --output bazel-out/k8-fastbuild/bin/initrepo/initrepo.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 126 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `recover` has goals that its tactic doesn't prove
+  --> initrepo/src/lib.rt:25:1
+   |
+25 | pub fn recover<'a>(name: &[u8], out: &'a mut [u8]) -> (bool,&'a [u8])
+   | ^
+      this-call : ThisCall
+      args : { name : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ 17 + length name.now; specs.branch name.now⟧ where name = args.name, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.out.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.branch name.now; result ≡ true → out.new ≡ specs.attached name.now⟧ where name = args.name, out = { old = args.out.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-out : { out-length; out-items; }
+      symbolic : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.symbolic b.now; result.0 ≡ true → result.1.now ≡ specs.name b.now; result.0 ≡ true → specs.attached result.1.now ≡ b.now⟧ where b = { now = borrow-encode.new; }, result = symbolic.result; range-field-1-length : (2 * (length symbolic.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) symbolic.result.1.now; }
+      end-out : args.out.new ≡ borrow-encode.new
+    goal returns, line 32 : ⟦result.0 ≡ true⟧ where result = symbolic.result
+    goal returns-clause-unnamed-2, line 32 : ⟦result.1.now ≡ name.now⟧ where name = args.name, result = symbolic.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.initrepo.crate.needs use recover-returns-goal
+      pub recover-returns {𝓁} : recover-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      recover-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //initrepo:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.676s, Critical Path: 6.55s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
