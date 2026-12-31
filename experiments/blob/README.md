@@ -436,3 +436,7 @@ example with tighter parent and size limits.
 ## M134 · Rebuild the loose object reader
 
 [Evidence and replay](evidence/readerbuild/README.md) cover two generations of six tools, checkout with a missing reader and fresh checks of the replay sources before recovery.
+
+## M135 · Compare executable bytes with the saved verdict
+
+[Evidence and replay](evidence/verdictbuild/README.md) cover all six packages across two generations and test byte changes, truncation and executable substitution before use.

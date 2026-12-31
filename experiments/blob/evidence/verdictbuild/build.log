@@ -1,0 +1,18 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //verdictbuild:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //verdictbuild:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //verdictbuild:candidate (1 packages loaded, 8 targets configured).
+[11 / 16] Checking the theorem of //verdictbuild:verdictbuild; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //verdictbuild:verdictbuild
+[12 / 16] Checking the typing of //verdictbuild:verdictbuild; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //verdictbuild:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish verdictbuild/candidate
+INFO: Found 1 target...
+Target //verdictbuild:candidate up-to-date:
+  bazel-bin/verdictbuild/candidate
+INFO: Elapsed time: 13.467s, Critical Path: 12.32s
+INFO: 7 processes: 9 action cache hit, 2 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions

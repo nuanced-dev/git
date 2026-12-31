@@ -1,0 +1,43 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //verdictbuild:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //verdictbuild:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //verdictbuild:candidate (16 packages loaded, 86 targets configured).
+[96 / 106] Checking the contracts of //verdictbuild:verdictbuild; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[98 / 106] Checking the contracts of //verdictbuild:verdictbuild; 1s processwrapper-sandbox
+[99 / 106] Checking the theorem of //verdictbuild:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[100 / 106] Checking the theorem of //verdictbuild:candidate; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/verdictbuild/BUILD.bazel:3:15: Checking the theorem of //verdictbuild:verdictbuild failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //verdictbuild:verdictbuild) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name verdictbuild --output bazel-out/k8-fastbuild/bin/verdictbuild/verdictbuild.theorem --threads 12 --logic-hashes ... (remaining 329 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `same` has goals that its tactic doesn't prove
+ --> verdictbuild/src/lib.rt:2:1
+  |
+2 | fn same(x: &[u8], y: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { x : slice-RefSlice-Value ℕ; y : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { x-length : (2 * (length args.x.now)) < (address_space target); x-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.x.now; y-length : (2 * (length args.y.now)) < (address_space target); y-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.y.now; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = args.x; }, other = { now = args.y; }, result = eq.result; }; }
+    goal returns, line 5 : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.x, y = args.y, result = eq.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.verdictbuild.crate.needs use same-returns-goal
+      pub same-returns {𝓁} : same-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      same-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //verdictbuild:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+[106 / 106] no actions running
+INFO: Elapsed time: 10.303s, Critical Path: 8.99s
+INFO: 12 processes: 90 action cache hit, 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
