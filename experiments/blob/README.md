@@ -820,3 +820,7 @@ example with tighter parent and size limits.
 ## M230 · Check out all 2,349 files from a fresh linked index
 
 [Evidence and replay](evidence/linkedall/README.md) compare the complete experiments snapshot with Git by relative path, file contents and permission bits, including all 154 oversized files.
+
+## M231 · Create a branch and populate its worktree in one command
+
+[Evidence and replay](evidence/linkedfull/README.md) compare a full linked checkout of the experiments snapshot with an independent Git worktree, from the branch ref through every file.
