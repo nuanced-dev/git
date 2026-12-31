@@ -1,0 +1,13 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Bool use true, false
+pub from Rattle.linkedhead.specs use valid
+from Rattle.directref.specs use oid
+
+-- A complete porcelain -z record ends in two NUL bytes.
+
+abbrev pub attached : List ℕ → List ℕ → List ℕ → List ℕ
+attached p branch ref = [ 119,111,114,107,116,114,101,101,32 ] ++ (p ++ ([ 0,72,69,65,68,32 ] ++ (oid ref ++ ([ 0,98,114,97,110,99,104,32,114,101,102,115,47,104,101,97,100,115,47 ] ++ (branch ++ ([ 0,0 ]))))))
+
+abbrev pub detached : List ℕ → List ℕ → List ℕ → List ℕ
+detached p branch ref = [ 119,111,114,107,116,114,101,101,32 ] ++ (p ++ ([ 0,72,69,65,68,32 ] ++ (oid ref ++ ([ 0,100,101,116,97,99,104,101,100,0,0 ]))))

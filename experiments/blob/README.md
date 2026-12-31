@@ -836,3 +836,7 @@ example with tighter parent and size limits.
 ## M234 · Commit a staged decoder edit from a full checkout
 
 [Evidence and replay](evidence/fullcycle/README.md) trace the checkout root through the parent of a new commit and compare its staged content with the later working edit.
+
+## M235 · List attached and detached worktrees
+
+[Evidence and replay](evidence/worktreelist/README.md) compare NUL-delimited records with Git on the same repository before and after moving a branch.

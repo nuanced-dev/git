@@ -1,0 +1,59 @@
+
+#[total]
+pub fn attached(p: &[u8], head: &[u8], branch: &[u8], reference: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ length p.now + length branch.now + 76 }
+    ensures { (result ≡ true) ↔ specs.valid true head.now branch.now reference.now }
+    ensures { result ≡ true → out.new ≡ specs.attached p.now branch.now reference.now }
+{
+    let (ok,_) = linkedhead::resolve(true,head,branch,reference);
+    if !ok { return false; }
+    let (found,id) = directref::decode(reference);
+    if !found || id.len()!=40 { return false; }
+    let (mark,rest0) = out.split_at_mut(9);
+    mark.copy_from_slice(&[ 119,111,114,107,116,114,101,101,32 ]);
+    let (path,rest1) = rest0.split_at_mut(p.len());
+    path.copy_from_slice(p);
+    let (label,rest2) = rest1.split_at_mut(6);
+    label.copy_from_slice(&[ 0,72,69,65,68,32 ]);
+    let (revision,rest3) = rest2.split_at_mut(id.len());
+    revision.copy_from_slice(id);
+    let (state,rest4) = rest3.split_at_mut(19);
+    state.copy_from_slice(&[ 0,98,114,97,110,99,104,32,114,101,102,115,47,104,101,97,100,115,47 ]);
+    let (short,rest5) = rest4.split_at_mut(branch.len());
+    short.copy_from_slice(branch);
+    rest5.copy_from_slice(&[ 0,0 ]);
+    true
+}
+
+#[total]
+pub fn detached(p: &[u8], head: &[u8], branch: &[u8], reference: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ length p.now + 66 }
+    ensures { (result ≡ true) ↔ specs.valid false head.now branch.now reference.now }
+    ensures { result ≡ true → out.new ≡ specs.detached p.now branch.now reference.now }
+{
+    let (ok,_) = linkedhead::resolve(false,head,branch,reference);
+    if !ok { return false; }
+    let (found,id) = directref::decode(reference);
+    if !found || id.len()!=40 { return false; }
+    let (mark,rest0) = out.split_at_mut(9);
+    mark.copy_from_slice(&[ 119,111,114,107,116,114,101,101,32 ]);
+    let (path,rest1) = rest0.split_at_mut(p.len());
+    path.copy_from_slice(p);
+    let (label,rest2) = rest1.split_at_mut(6);
+    label.copy_from_slice(&[ 0,72,69,65,68,32 ]);
+    let (revision,rest3) = rest2.split_at_mut(id.len());
+    revision.copy_from_slice(id);
+    rest3.copy_from_slice(&[ 0,100,101,116,97,99,104,101,100,0,0 ]);
+    true
+}
+
+pub fn checked(p: &[u8], head: &[u8], branch: &[u8], reference: &[u8], out: &mut [u8]) -> bool {
+    if p.len()>4096 || branch.len()>63 { return false; }
+    if branch.is_empty() {
+        if out.len()!=p.len()+66 { return false; }
+        detached(p,head,branch,reference,out)
+    } else {
+        if out.len()!=p.len()+branch.len()+76 { return false; }
+        attached(p,head,branch,reference,out)
+    }
+}
