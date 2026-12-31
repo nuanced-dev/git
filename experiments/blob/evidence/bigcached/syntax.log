@@ -1,0 +1,53 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+ERROR: /rt/rattle/bigcached/BUILD.bazel:3:15: Running the interface step of //bigcached:bigcached failed: (Exit 1): rattle failed: error executing RattleInterface command (from _library rule target //bigcached:bigcached) bazel-out/k8-fastbuild/bin/rattle interface --crate-name bigcached --threads 1 --output bazel-out/k8-fastbuild/bin/bigcached/bigcached.rti --interface bazel-out/k8-fastbuild/bin/library/core/core.rti ... (remaining 53 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this brace is never closed
+ --> bigcached/src/lib.rt:4:1
+  |
+4 | {
+  | ^
+
+found 1 error
+ERROR: /rt/rattle/bigcached/BUILD.bazel:3:15: Running the bodies step of //bigcached:bigcached failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //bigcached:bigcached) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name bigcached --threads 1 --output bazel-out/k8-fastbuild/bin/bigcached/bigcached.rtb --interface bazel-out/k8-fastbuild/bin/library/core/core.rti ... (remaining 53 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this brace is never closed
+ --> bigcached/src/lib.rt:4:1
+  |
+4 | {
+  | ^
+
+found 1 error
+ERROR: /rt/rattle/bigcached/BUILD.bazel:3:15: Checking the theorem of //bigcached:bigcached.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //bigcached:bigcached.tests) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bigcached --tests --output bazel-out/k8-fastbuild/bin/bigcached/bigcached.tests.theorem --threads 12 --logic-hashes ... (remaining 155 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this brace is never closed
+ --> bigcached/src/lib.rt:4:1
+  |
+4 | {
+  | ^
+
+found 1 error
+ERROR: /rt/rattle/bigcached/BUILD.bazel:3:15: Checking the contracts of //bigcached:bigcached failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //bigcached:bigcached) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name bigcached --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/bigcached/bigcached.contracts --threads 12 ... (remaining 152 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this brace is never closed
+ --> bigcached/src/lib.rt:4:1
+  |
+4 | {
+  | ^
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.329s, Critical Path: 0.54s
+INFO: 8 processes: 8 internal.
+ERROR: Build did NOT complete successfully

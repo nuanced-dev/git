@@ -1,0 +1,50 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn verify(xs: &[rebuild::Entry<'_>], b: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.staged xs.now b.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return b.is_empty(); };
+    match x {
+        rebuild::Entry::Item(p,h) => {
+            let n = 51+p.len();
+            if b.len() < n { return false; }
+            let (mode,r) = b.split_at(7);
+            let (oid,_) = r.split_at(40);
+            let (_,s) = b.split_at(47);
+            let (stage,_) = s.split_at(3);
+            let (_,t) = b.split_at(50);
+            let (path,_) = t.split_at(p.len());
+            let (_,u) = b.split_at(50+p.len());
+            let (nul,_) = u.split_at(1);
+            let (_,rest) = b.split_at(n);
+            same(mode,b"100644 ") && same(oid,h) && same(stage,&[32,48,9]) &&
+                same(path,p) && same(nul,&[0]) && verify(xt,rest)
+        }
+    }
+}
+
+#[total]
+pub fn encode(prev: &[u8], old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>],
+              b: &[u8], xs: &[treediff::Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize)
+    requires { length buf.old ≡ 4097 }
+    requires { 1048832 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid prev.now old.now new.now b.now xs.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.output xs.now) }
+{
+    if new.len() > 128 || !verify(new,b) { return (false,0); }
+    recursivediff::encode(prev,old,new,xs,buf,out)
+}
+
+pub fn checked(prev: &[u8], old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>],
+               b: &[u8], xs: &[treediff::Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize) {
+    if buf.len() != 4097 || out.len() < 1048832 { panic!("capacity"); }
+    encode(prev,old,new,b,xs,buf,out)
+}

@@ -528,3 +528,7 @@ example with tighter parent and size limits.
 ## M157 · List every staged experiments path
 
 [Evidence and replay](evidence/bigstage/README.md) compare ls-files -sz on Git and Git Verified indexes, including 2,349 staged paths in 19 batches.
+
+## M158 · Review staged experiments changes
+
+[Evidence and replay](evidence/bigcached/README.md) compare diff --cached --no-renames --name-status -z against Git on two full experiments snapshots and an empty tree.

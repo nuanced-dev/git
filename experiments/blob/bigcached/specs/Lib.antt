@@ -1,0 +1,22 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+from native.List use length, take, drop
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.diffcheck.specs use Row
+from Rattle.recursivediff.specs use valid as aligned
+pub from Rattle.recursivediff.specs use output
+
+abbrev pub staged : List Entry → List ℕ → Type 0
+staged [] b = length b ≡ 0
+staged (item p h ∷ xs) b =
+    (51 + length p ≤ length b) ×
+    (take 7 b ≡ [ 49,48,48,54,52,52,32 ]) ×
+    (take 40 (drop 7 b) ≡ h) ×
+    (take 3 (drop 47 b) ≡ [ 32,48,9 ]) ×
+    (take (length p) (drop 50 b) ≡ p) ×
+    (take 1 (drop (50 + length p) b) ≡ [ 0 ]) ×
+    staged xs (drop (51 + length p) b)
+
+abbrev pub valid : List ℕ → List Entry → List Entry → List ℕ → List Row → Type 0
+valid prev old new b xs = aligned prev old new xs × staged new b

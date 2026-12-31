@@ -1,0 +1,123 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //bigcached:bigcached; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //bigcached:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //bigcached:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //bigcached:bigcached; 3s processwrapper-sandbox
+ERROR: /rt/rattle/bigcached/BUILD.bazel:3:15: Checking the theorem of //bigcached:bigcached failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //bigcached:bigcached) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bigcached --output bazel-out/k8-fastbuild/bin/bigcached/bigcached.theorem --threads 12 --logic-hashes ... (remaining 155 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> bigcached/src/lib.rt:9:1
+  |
+9 | fn verify(xs: &[rebuild::Entry<'_>], b: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; b : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.b, result = is_empty.result; }; }
+      -- no longer known: in-None, is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-xt : { xt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-0, result = len.result; }; range : len.result < (address_space target); }
+      n : { result : ℕ; is : n.result ≡ 51 + len.result; range : n.result < (address_space target); }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-len-n : { is : len-2.result < n.result; }
+      -- no longer known: if-len-n
+      if-len-n : { is : n.result ≤ len-2.result; }
+      split_at-mode : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = 7, result = split_at-mode.result; range-field-0-length : (2 * (length split_at-mode.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-mode.result.0.now; range-field-1-length : (2 * (length split_at-mode.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-mode.result.1.now; }
+      split_at-oid : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-mode.result.1, middle = 40, result = split_at-oid.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-s : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = 47, result = split_at-s.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-stage : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-s.result.1, middle = 3, result = split_at-stage.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-t : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = 50, result = split_at-t.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      len-3 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-0, result = len-3.result; }; range : len-3.result < (address_space target); }
+      split_at-path : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-t.result.1, middle = len-3.result, result = split_at-path.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      len-4 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-0, result = len-4.result; }; range : len-4.result < (address_space target); }
+      split_at-u : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = 50 + len-4.result, result = split_at-u.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-nul : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-u.result.1, middle = 1, result = split_at-nul.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-rest : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = n.result, result = split_at-rest.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-mode.result.0, y = { now = (&verify-string-0).now; }, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-oid.result.0, y = split_at-oid.result.0, result = same-then-same.result; }; }
+      if-same-then-same : { is : same-then-same.result ≡ true; }
+      same-then-same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-stage.result.0, y = { now = 32 ∷ (48 ∷ (9 ∷ [])); }, result = same-then-same-2.result; }; }
+      if-same-then-same-2 : { is : same-then-same-2.result ≡ true; }
+      same-then-same-3 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-path.result.0, y = fields_of-x.field-0, result = same-then-same-3.result; }; }
+      if-same-then-same-3 : { is : same-then-same-3.result ≡ true; }
+      same-then-same-4 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-nul.result.0, y = { now = 0 ∷ []; }, result = same-then-same-4.result; }; }
+      if-same-then-same-4 : { is : same-then-same-4.result ≡ true; }
+      -- no longer known: if-same, same-then-same, if-same-then-same, same-then-same-2, if-same-then-same-2, same-then-same-3, if-same-then-same-3, same-then-same-4, if-same-then-same-4
+      after-if-same : { value : Bool; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-oid.result.0, y = split_at-oid.result.0, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        same-then-same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-stage.result.0, y = { now = 32 ∷ (48 ∷ (9 ∷ [])); }, result = same-then-same-2.result; }; }
+        if-same-then-same-2 : { is : same-then-same-2.result ≡ true; }
+        same-then-same-3 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-path.result.0, y = fields_of-x.field-0, result = same-then-same-3.result; }; }
+        if-same-then-same-3 : { is : same-then-same-3.result ≡ true; }
+        same-then-same-4 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-nul.result.0, y = { now = 0 ∷ []; }, result = same-then-same-4.result; }; }
+        if-same-then-same-4 : { is : same-then-same-4.result ≡ true; }
+        verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.staged xs.now b.now⟧ where xs = in-Some.field-0.1, b = split_at-rest.result.1, result = verify.result; }; }
+        if-verify : { is : verify.result ≡ true; }
+        value-is : after-if-same.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+        | inr (inl way)
+          if-same : { is : same.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-oid.result.0, y = split_at-oid.result.0, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through same-then-same
+          if-same-then-same : { is : same-then-same.result ≡ true; }
+          same-then-same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-stage.result.0, y = { now = 32 ∷ (48 ∷ (9 ∷ [])); }, result = same-then-same-2.result; }; }
+          if-same-then-same-2 : { is : same-then-same-2.result ≡ false; }
+        | inr (inr (inr (inl way)))
+          -- as in the way before, through same-then-same-2
+          if-same-then-same-2 : { is : same-then-same-2.result ≡ true; }
+          same-then-same-3 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-path.result.0, y = fields_of-x.field-0, result = same-then-same-3.result; }; }
+          if-same-then-same-3 : { is : same-then-same-3.result ≡ false; }
+        | inr (inr (inr (inr (inl way))))
+          -- as in the way before, through same-then-same-3
+          if-same-then-same-3 : { is : same-then-same-3.result ≡ true; }
+          same-then-same-4 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-nul.result.0, y = { now = 0 ∷ []; }, result = same-then-same-4.result; }; }
+          if-same-then-same-4 : { is : same-then-same-4.result ≡ false; }
+        | inr (inr (inr (inr (inr way))))
+          -- as in the way before, through same-then-same-4
+          if-same-then-same-4 : { is : same-then-same-4.result ≡ true; }
+          verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.staged xs.now b.now⟧ where xs = in-Some.field-0.1, b = split_at-rest.result.1, result = verify.result; }; }
+          if-verify : { is : verify.result ≡ false; }
+        }
+        value-is : after-if-same.value ≡ false
+      }
+    goal returns, line 29 : ⟦(result ≡ true) ↔ specs.staged xs.now b.now⟧ where xs = args.xs, b = args.b, result = after-if-same.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bigcached.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.128s, Critical Path: 9.92s
+INFO: 9 processes: 3 action cache hit, 2 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the staged object ID
