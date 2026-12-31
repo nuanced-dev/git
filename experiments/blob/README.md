@@ -236,3 +236,5 @@ example with tighter parent and size limits.
 [Milestone 46](evidence/rebuild/README.md) rebuilds a checked verifier package from source recovered through HEAD.
 
 [Milestone 47](evidence/indexlookup/README.md) reads a staged blob by exact path after worktree edits or deletion.
+
+[Milestone 48](evidence/stagediff/README.md) compares one staged regular path with HEAD and reports added, modified, deleted or unchanged.

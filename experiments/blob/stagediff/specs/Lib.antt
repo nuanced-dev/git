@@ -1,0 +1,15 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length
+
+abbrev pub slot : List ℕ → Type 0
+slot x = (length x ≢ 0 → length x ≡ 40)
+
+abbrev pub status : List ℕ → List ℕ → ℕ → Type 0
+status a b code =
+    (a ≡ b → code ≡ 0) ×
+    (a ≢ b → length a ≡ 0 → code ≡ 65) ×
+    (a ≢ b → length b ≡ 0 → code ≡ 68) ×
+    (a ≢ b → length a ≢ 0 → length b ≢ 0 → code ≡ 77)

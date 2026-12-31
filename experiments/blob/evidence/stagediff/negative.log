@@ -1,0 +1,84 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //stagediff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //stagediff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //stagediff:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //stagediff:stagediff; 0s processwrapper-sandbox
+[11 / 16] Checking the theorem of //stagediff:stagediff; 0s processwrapper-sandbox
+ERROR: /rt/rattle/stagediff/BUILD.bazel:3:15: Checking the theorem of //stagediff:stagediff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //stagediff:stagediff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name stagediff --output bazel-out/k8-fastbuild/bin/stagediff/stagediff.theorem --threads 12 --logic-hashes ... (remaining 111 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `classify` has goals that its tactic doesn't prove
+ --> stagediff/src/lib.rt:9:1
+  |
+9 | pub fn classify(a: &[u8], b: &[u8]) -> (bool,u8)
+  | ^
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.a, result = is_empty.result; }; }
+      after-if-not-is_empty-2 : { branch :
+      | inl way
+        if-not-is_empty : { is : is_empty.result ≡ false; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.a, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ne40 : { is : ¬ (len.result ≡ 40); }
+      | inr way
+        not-then-not-is_empty-2 : { branch :
+        | inl way
+          if-not-is_empty : { is : is_empty.result ≡ true; }
+        | inr way
+          if-not-is_empty : { is : is_empty.result ≡ false; }
+          len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.a, result = len.result; }; range : len.result < (address_space target); }
+          if-len-ne40 : { is : len.result ≡ 40; }
+        }
+        is_empty-else-not-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.b, result = is_empty-else-not-is_empty.result; }; }
+        if-not-is_empty-else-not-is_empty : { is : is_empty-else-not-is_empty.result ≡ false; }
+        len-then-not-is_empty : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len-then-not-is_empty.result; }; range : len-then-not-is_empty.result < (address_space target); }
+        if-len-ne40-then-not-is_empty : { is : ¬ (len-then-not-is_empty.result ≡ 40); }
+      }
+      -- no longer known: after-if-not-is_empty-2
+      not-then-not-is_empty-2 : { branch :
+      | inl way
+        if-not-is_empty : { is : is_empty.result ≡ true; }
+      | inr way
+        if-not-is_empty : { is : is_empty.result ≡ false; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.a, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ne40 : { is : len.result ≡ 40; }
+      }
+      is_empty-else-not-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.b, result = is_empty-else-not-is_empty.result; }; }
+      not-then-not-is_empty : { branch :
+      | inl way
+        if-not-is_empty-else-not-is_empty : { is : is_empty-else-not-is_empty.result ≡ true; }
+      | inr way
+        if-not-is_empty-else-not-is_empty : { is : is_empty-else-not-is_empty.result ≡ false; }
+        len-then-not-is_empty : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len-then-not-is_empty.result; }; range : len-then-not-is_empty.result < (address_space target); }
+        if-len-ne40-then-not-is_empty : { is : len-then-not-is_empty.result ≡ 40; }
+      }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.a, y = args.b, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      -- no longer known: if-same
+      if-same : { is : same.result ≡ false; }
+      is_empty-2 : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.a, result = is_empty-2.result; }; }
+      if-is_empty : { is : is_empty-2.result ≡ true; }
+    goal returns-then-is_empty-clause-unnamed-2, line 18 : ⟦result.0 ≡ true → specs.status a.now b.now result.1⟧ where a = args.a, b = args.b, result = (true, 68)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.stagediff.crate.needs use classify-returns-then-is_empty-clause-unnamed-2-goal
+      pub classify-returns-then-is_empty-clause-unnamed-2 {𝓁} : classify-returns-then-is_empty-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      classify-returns-then-is_empty-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //stagediff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.645s, Critical Path: 5.06s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects marking an addition as a deletion

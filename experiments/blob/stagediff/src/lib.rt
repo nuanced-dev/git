@@ -1,0 +1,21 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn classify(a: &[u8], b: &[u8]) -> (bool,u8)
+    ensures { (result.0 ≡ true) ↔ (specs.slot a.now × specs.slot b.now) }
+    ensures { result.0 ≡ true → specs.status a.now b.now result.1 }
+    ensures { result.0 ≡ false → result.1 ≡ 0 }
+{
+    if (!a.is_empty() && a.len()!=40) || (!b.is_empty() && b.len()!=40) {
+        return (false,0);
+    }
+    if same(a,b) { return (true,0); }
+    if a.is_empty() { return (true,65); }
+    if b.is_empty() { return (true,68); }
+    (true,77)
+}
