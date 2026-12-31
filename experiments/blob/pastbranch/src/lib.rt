@@ -1,0 +1,19 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn select(head: &[u8], source: &[u8], dest: &[u8], proposed: &[u8], line: &[u8], tip: &[u8], n: u8, xs: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.valid head.now source.now line.now dest.now proposed.now tip.now n xs.now fs.now }
+{
+    newbranch::check(head,source,line,dest,line) &&
+        linkedancestor::select(line,tip,n,xs,fs,out) && same(proposed,out)
+}
+
+pub fn checked(head: &[u8], source: &[u8], dest: &[u8], proposed: &[u8], line: &[u8], tip: &[u8], n: u8, xs: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], out: &mut [u8]) -> bool {
+    out.len() == 41 && select(head,source,dest,proposed,line,tip,n,xs,fs,out)
+}

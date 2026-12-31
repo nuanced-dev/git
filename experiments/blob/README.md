@@ -856,3 +856,7 @@ example with tighter parent and size limits.
 ## M239 · Check out all files on a new locked branch
 
 [Evidence and replay](evidence/lockedfull/README.md) compare the complete index, working files, modes, lock and subsequent unlock with Git.
+
+## M240 · Create a branch at an earlier commit
+
+[Evidence and replay](evidence/pastbranch/README.md) compare new branch refs at three depths and attach a linked worktree to the parent snapshot.

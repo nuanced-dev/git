@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.newbranch.specs use valid as destination
+from Rattle.linkedancestor.specs use valid as ancestor, selected
+from Rattle.rebuild.specs use Entry
+from Rattle.chaincheck.specs use Frame
+
+-- Validate the source and a distinct branch name, then bind the new line to the requested ancestor.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → ℕ → List Entry → List Frame → Type 0
+valid head source line dest proposed tip n xs fs =
+    destination head source line dest line × ancestor line tip n xs fs × (proposed ≡ selected xs)

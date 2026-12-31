@@ -1,0 +1,27 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //pastbranch:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //pastbranch:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //pastbranch:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //pastbranch:pastbranch; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //pastbranch:pastbranch; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //pastbranch:candidate.tests
+[10 / 16] Checking the theorem of //pastbranch:candidate; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/pastbranch/BUILD.bazel:3:15: Checking the theorem of //pastbranch:pastbranch failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //pastbranch:pastbranch) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name pastbranch --output bazel-out/k8-fastbuild/bin/pastbranch/pastbranch.theorem --threads 12 --logic-hashes ... (remaining 169 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: module `Rattle.newbranch.crate`: not found: `Rattle.newbranch.crate` is no child of the module that writes it and no module that a `use` line of it brings, and it is neither this library's name nor that of a library that it declares as a dependency
+ --> pastbranch/proofs/Lib.antt:4:6
+  |
+4 | from Rattle.newbranch.crate.needs use same-returns-goal
+  |      ^^^^^^^^^^^^^^^^^^^^^^
+
+found 1 error
+INFO: Found 1 target...
+Target //pastbranch:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.523s, Critical Path: 7.16s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

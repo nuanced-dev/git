@@ -1,0 +1,250 @@
+ok 1 - prepare a trivial repository
+ok 2 - git branch --help should not have created a bogus branch
+ok 3 - branch -h in broken repository
+ok 4 - git branch abc should create a branch
+ok 5 - git branch abc should fail when abc exists
+ok 6 - git branch --force abc should fail when abc is checked out
+ok 7 - git branch --force abc should succeed when abc exists
+ok 8 - git branch a/b/c should create a branch
+ok 9 - git branch mb main... should create a branch
+ok 10 - git branch HEAD should fail
+ok 11 - git branch --create-reflog d/e/f should create a branch and a log
+ok 12 - git branch -d d/e/f should delete a branch and a log
+ok 13 - git branch j/k should work after branch j has been deleted
+ok 14 - git branch l should work after branch l/m has been deleted
+ok 15 - git branch -m dumps usage
+ok 16 - git branch -m m broken_symref should work
+ok 17 - git branch -m m m/m should work
+ok 18 - git branch -m n/n n should work
+ok 19 - git branch -m bbb should rename checked out branch
+ok 20 - renaming checked out branch works with d/f conflict
+ok 21 - git branch -m o/o o should fail when o/p exists
+ok 22 - git branch -m o/q o/p should fail when o/p exists
+ok 23 - git branch -M o/q o/p should work when o/p exists
+ok 24 - git branch -m -f o/q o/p should work when o/p exists
+ok 25 - git branch -m q r/q should fail when r exists
+ok 26 - git branch -M foo bar should fail when bar is checked out
+ok 27 - git branch -M foo bar should fail when bar is checked out in worktree
+ok 28 - git branch -M baz bam should succeed when baz is checked out
+ok 29 - git branch -M baz bam should add entries to HEAD reflog
+ok 30 - git branch -M should leave orphaned HEAD alone
+ok 31 - resulting reflog can be shown by log -g
+ok 32 - git branch -M baz bam should succeed when baz is checked out as linked working tree
+ok 33 - git branch -M fails if updating any linked working tree fails
+ok 34 - git branch -M baz bam should succeed within a worktree in which baz is checked out
+ok 35 - git branch -M main should work when main is checked out
+ok 36 - git branch -M main main should work when main is checked out
+ok 37 - git branch -M topic topic should work when main is checked out
+ok 38 - git branch -M and -C fail on detached HEAD
+ok 39 - git branch -m should work with orphan branches
+ok 40 - git branch -d on orphan HEAD (merged)
+ok 41 - git branch -d on orphan HEAD (merged, graph)
+ok 42 - git branch -d on orphan HEAD (unmerged)
+ok 43 - git branch -d on orphan HEAD (unmerged, graph)
+ok 44 - git branch -v -d t should work
+ok 45 - git branch -v -m t s should work
+ok 46 - git branch -m -d t s should fail
+ok 47 - git branch --list -d t should fail
+ok 48 - deleting checked-out branch from repo that is a submodule
+ok 49 - bare main worktree has HEAD at branch deleted by secondary worktree
+ok 50 - secondary worktrees recognize core.bare=true in main config.worktree
+ok 51 - git branch --list -v with --abbrev
+ok 52 - git branch --column
+ok 53 - git branch --column with an extremely long branch name
+ok 54 - git branch with column.*
+ok 55 - git branch --column -v should fail
+ok 56 - git branch -v with column.ui ignored
+ok 57 - git branch -m q q2 without config should succeed
+ok 58 - git branch -m s/s s should work when s/t is deleted
+ok 59 - config information was renamed, too
+ok 60 - git branch -m correctly renames multiple config sections
+ok 61 - git branch -c dumps usage
+ok 62 - git branch --copy dumps usage
+ok 63 - git branch -c d e should work
+ok 64 - git branch --copy is a synonym for -c
+ok 65 - git branch -c ee ef should copy ee to create branch ef
+ok 66 - git branch -c f/f g/g should work
+ok 67 - git branch -c m2 m2 should work
+ok 68 - git branch -c zz zz/zz should fail
+ok 69 - git branch -c b/b b should fail
+ok 70 - git branch -C o/q o/p should work when o/p exists
+ok 71 - git branch -c -f o/q o/p should work when o/p exists
+ok 72 - git branch -c qq rr/qq should fail when rr exists
+ok 73 - git branch -C b1 b2 should fail when b2 is checked out
+ok 74 - git branch -C c1 c2 should succeed when c1 is checked out
+ok 75 - git branch -C c1 c2 should never touch HEAD
+ok 76 - git branch -C main should work when main is checked out
+ok 77 - git branch -C main main should work when main is checked out
+ok 78 - git branch -C main5 main5 should work when main is checked out
+ok 79 - git branch -C ab cd should overwrite existing config for cd
+ok 80 - git branch -c correctly copies multiple config sections
+ok 81 - deleting a symref
+ok 82 - deleting a dangling symref
+ok 83 - deleting a self-referential symref
+ok 84 - renaming a symref is not allowed
+ok 85 - test tracking setup via --track
+ok 86 - test tracking setup (non-wildcard, matching)
+ok 87 - tracking setup fails on non-matching refspec
+ok 88 - test tracking setup via config
+ok 89 - test overriding tracking setup via --no-track
+ok 90 - no tracking without .fetch entries
+ok 91 - test tracking setup via --track but deeper
+ok 92 - test deleting branch deletes branch config
+ok 93 - test deleting branch without config
+ok 94 - deleting currently checked out branch fails
+ok 95 - deleting in-use branch fails
+ok 96 - test --track without .fetch entries
+ok 97 - branch from non-branch HEAD w/autosetupmerge=always
+ok 98 - branch from non-branch HEAD w/--track causes failure
+ok 99 - branch from tag w/--track causes failure
+ok 100 - simple tracking works when remote branch name matches
+ok 101 - simple tracking skips when remote branch name does not match
+ok 102 - simple tracking skips when remote ref is not a branch
+ok 103 - --set-upstream-to fails on multiple branches
+ok 104 - --set-upstream-to fails on detached HEAD
+ok 105 - --set-upstream-to fails on a missing dst branch
+ok 106 - --set-upstream-to suggests <remote>/<branch> on slip
+ok 107 - --set-upstream-to does not suggest when no matching remote ref
+ok 108 - --set-upstream-to to a local branch is not mistaken for a slip
+ok 109 - --set-upstream-to slip suggestion keeps a slashed branch name
+ok 110 - --set-upstream-to fails on a missing src branch
+ok 111 - --set-upstream-to fails on a non-ref
+ok 112 - --set-upstream-to fails on locked config
+ok 113 - --set-upstream-to hint uses short remote-tracking branch name on locked config
+ok 114 - branch with start point fails when tracking config cannot be written
+ok 115 - use --set-upstream-to modify HEAD
+ok 116 - use --set-upstream-to modify a particular branch
+ok 117 - --unset-upstream should fail if given a non-existent branch
+ok 118 - --unset-upstream should fail if config is locked
+ok 119 - test --unset-upstream on HEAD
+ok 120 - --unset-upstream should fail on multiple branches
+ok 121 - --unset-upstream should fail on detached HEAD
+ok 122 - test --unset-upstream on a particular branch
+ok 123 - disabled option --set-upstream fails
+ok 124 - --set-upstream-to notices an error to set branch as own upstream
+ok 125 - git checkout -b g/h/i -l should create a branch and a log
+ok 126 - checkout -b makes reflog by default
+ok 127 - checkout -b does not make reflog when core.logAllRefUpdates = false
+ok 128 - checkout -b with -l makes reflog when core.logAllRefUpdates = false
+ok 129 - avoid ambiguous track and advise
+ok 130 - autosetuprebase local on a tracked local branch
+ok 131 - autosetuprebase always on a tracked local branch
+ok 132 - autosetuprebase remote on a tracked local branch
+ok 133 - autosetuprebase never on a tracked local branch
+ok 134 - autosetuprebase local on a tracked remote branch
+ok 135 - autosetuprebase never on a tracked remote branch
+ok 136 - autosetuprebase remote on a tracked remote branch
+ok 137 - autosetuprebase always on a tracked remote branch
+ok 138 - autosetuprebase unconfigured on a tracked remote branch
+ok 139 - autosetuprebase unconfigured on a tracked local branch
+ok 140 - autosetuprebase unconfigured on untracked local branch
+ok 141 - autosetuprebase unconfigured on untracked remote branch
+ok 142 - autosetuprebase never on an untracked local branch
+ok 143 - autosetuprebase local on an untracked local branch
+ok 144 - autosetuprebase remote on an untracked local branch
+ok 145 - autosetuprebase always on an untracked local branch
+ok 146 - autosetuprebase never on an untracked remote branch
+ok 147 - autosetuprebase local on an untracked remote branch
+ok 148 - autosetuprebase remote on an untracked remote branch
+ok 149 - autosetuprebase always on an untracked remote branch
+ok 150 - autosetuprebase always on detached HEAD
+ok 151 - detect misconfigured autosetuprebase (bad value)
+ok 152 - detect misconfigured autosetuprebase (no value)
+ok 153 - attempt to delete a branch without base and unmerged to HEAD
+ok 154 - attempt to delete a branch merged to its base
+ok 155 - attempt to delete a branch merged to its base
+ok 156 - branch --delete --force removes dangling branch
+ok 157 - use --edit-description
+ok 158 - detect typo in branch name when using --edit-description
+ok 159 - refuse --edit-description on unborn branch for now
+ok 160 - --merged catches invalid object names
+ok 161 - --list during rebase
+ok 162 - --list during rebase from detached HEAD
+ok 163 - tracking with unexpected .fetch refspec
+ok 164 - configured committerdate sort
+ok 165 - option override configured sort
+ok 166 - --no-sort cancels config sort keys
+ok 167 - --no-sort cancels command line sort keys
+ok 168 - --no-sort without subsequent --sort prints expected branches
+ok 169 - invalid sort parameter in configuration
+ok 170 - tracking info copied with --track=inherit
+ok 171 - tracking info copied with autoSetupMerge=inherit
+ok 172 - --track overrides branch.autoSetupMerge
+ok 173 - errors if given a bad branch name
+ok 174 - --forked: setup
+ok 175 - --forked <upstream-tracking-branch> filters by upstream
+ok 176 - --forked <glob> filters by wildmatch
+ok 177 - --forked <local-branch> matches branches with local upstream
+ok 178 - --forked can be repeated to widen the filter
+ok 179 - --forked combines literal and glob arguments
+ok 180 - --forked "*/*" covers every remote-tracking upstream
+ok 181 - --forked composes with --no-merged
+ok 182 - --forked <remote> uses the branch <remote>/HEAD points at
+ok 183 - --forked narrows a <pattern> argument
+ok 184 - --forked rejects unknown branch/pattern
+ok 185 - --forked requires a value
+ok 186 - --delete-merged: setup
+ok 187 - --delete-merged keeps cloned main without explicit push configuration
+ok 188 - --delete-merged deletes only selected merged branches
+ok 189 - --delete-merged keeps main despite a different default push remote
+ok 190 - --delete-merged maps push refspecs to upstreams
+ok 191 - --delete-merged keeps the upstream of a surviving branch
+ok 192 - --delete-merged clears the deleted upstream of a protected branch
+ok 193 - --delete-merged result is independent of stacked branch names
+ok 194 - --delete-merged requires a value
+ok 195 - --delete-merged honours branch.<name>.deleteMerged=false
+ok 196 - branch -d still deletes a deleteMerged=false branch
+ok 197 - --dry-run without --delete-merged is rejected
+# passed all 197 test(s)
+1..197
+ok 1 - setup
+ok 2 - HEAD = refs/heads/new-branch
+ok 3 - @{1} = new-one
+ok 4 - HEAD@{1} = new-one
+ok 5 - @{now} = new-two
+ok 6 - HEAD@{now} = new-two
+ok 7 - @{-1} = refs/heads/old-branch
+ok 8 - @{-1}@{0} = old-two
+ok 9 - @{-1}@{1} = old-one
+ok 10 - @{u} = refs/heads/upstream-branch
+ok 11 - HEAD@{u} = refs/heads/upstream-branch
+ok 12 - @{u}@{1} = upstream-one
+ok 13 - @{-1}@{u} = refs/heads/main
+ok 14 - @{-1}@{u}@{1} = main-one
+ok 15 - @ = new-two
+ok 16 - @@{u} = refs/heads/upstream-branch
+ok 17 - @@/at-test = refs/heads/@@/at-test
+ok 18 - @/at-test = refs/heads/@/at-test
+ok 19 - @at-test = refs/heads/@at-test
+ok 20 - @{u}@{-1} is nonsensical
+ok 21 - @{0}@{0} is nonsensical
+ok 22 - @{1}@{u} is nonsensical
+ok 23 - HEAD@{-1} is nonsensical
+ok 24 - @{-1}@{-1} is nonsensical
+ok 25 - HEAD@{3} = old-two
+ok 26 - @{3} is nonsensical
+ok 27 - switch to old-branch
+ok 28 - HEAD = refs/heads/old-branch
+ok 29 - HEAD@{1} = new-two
+ok 30 - @{1} = old-one
+ok 31 - create path with @
+ok 32 - @:normal = content
+ok 33 - @:fun@ny = content
+ok 34 - @{1} works with only one reflog entry
+ok 35 - @{0} works with empty reflog
+# passed all 35 test(s)
+1..35
+ok 1 - setup
+ok 2 - refuse to overwrite: checked out in worktree
+ok 3 - refuse to overwrite: worktree in bisect
+ok 4 - refuse to overwrite: worktree in rebase (apply)
+ok 5 - refuse to overwrite: worktree in rebase (merge)
+ok 6 - refuse to overwrite: worktree in rebase with --update-refs
+ok 7 - refuse to fetch over ref: checked out
+ok 8 - refuse to fetch over ref: worktree in bisect
+ok 9 - refuse to fetch over ref: worktree in rebase
+ok 10 - refuse to overwrite when in error states
+ok 11 - refuse to overwrite during rebase with --update-refs
+ok 12 - $EDITOR and friends are unchanged
+# passed all 12 test(s)
+1..12

@@ -1,0 +1,78 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //pastbranch:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //pastbranch:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //pastbranch:candidate (1 packages loaded, 8 targets configured).
+[11 / 16] Checking the theorem of //pastbranch:pastbranch; 0s processwrapper-sandbox
+ERROR: /rt/rattle/pastbranch/BUILD.bazel:3:15: Checking the theorem of //pastbranch:pastbranch failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //pastbranch:pastbranch) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name pastbranch --output bazel-out/k8-fastbuild/bin/pastbranch/pastbranch.theorem --threads 12 --logic-hashes ... (remaining 169 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `select` has goals that its tactic doesn't prove
+ --> pastbranch/src/lib.rt:9:1
+  |
+9 | pub fn select(head: &[u8], source: &[u8], dest: &[u8], proposed: &[u8], line: &[u8], tip: &[u8], n: u8, xs: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], out: &mut [u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; source : slice-RefSlice-Value ℕ; dest : slice-RefSlice-Value ℕ; proposed : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; tip : slice-RefSlice-Value ℕ; n : ℕ; xs : slice-RefSlice-Value Entry-Value; fs : slice-RefSlice-Value Frame-Value; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ 41⟧ where out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; source-length : (2 * (length args.source.now)) < (address_space target); source-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.source.now; dest-length : (2 * (length args.dest.now)) < (address_space target); dest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dest.now; proposed-length : (2 * (length args.proposed.now)) < (address_space target); proposed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.proposed.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; tip-length : (2 * (length args.tip.now)) < (address_space target); tip-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tip.now; n : args.n < (2 ^ 8); xs-length : (length args.xs.now) < (address_space target); fs-length : (length args.fs.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid head.now source.now reference.now dest.now proposed.now⟧ where head = args.head, source = args.source, reference = args.line, dest = args.dest, proposed = args.line, result = check.result; }; }
+      if-check : { is : check.result ≡ true; }
+      borrow-select : { new : List ℕ; length : length borrow-select.new ≡ length args.out.old; }
+      -- no longer known: if-check, borrow-select
+      after-if-check : { out : List ℕ; value : Bool; out-keeps_length : length after-if-check.out ≡ length args.out.old; branch :
+      | inl way
+        if-check : { is : check.result ≡ true; }
+        borrow-select : { new : List ℕ; length : length borrow-select.new ≡ length args.out.old; }
+        select : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid line.now tip.now n xs.now fs.now; result ≡ true → out.new ≡ specs.selected xs.now⟧ where line = args.line, tip = args.tip, n = args.n, xs = args.xs, fs = args.fs, out = { old = args.out.old; new = borrow-select.new; }, result = select.result; }
+        ranges-returned-out : { out-length; out-items; }
+        if-select : { is : select.result ≡ true; }
+        if : { is : true ≡ true; }
+        out-is : after-if-check.out ≡ borrow-select.new
+        value-is : after-if-check.value ≡ true
+      | inr way
+        not-then-check : { out : List ℕ; out-keeps_length : length not-then-check.out ≡ length args.out.old; branch :
+        | inl way
+          if-check : { is : check.result ≡ false; }
+          out-is : not-then-check.out ≡ args.out.old
+        | inr (inl way)
+          if-check : { is : check.result ≡ true; }
+          borrow-select : { new : List ℕ; length : length borrow-select.new ≡ length args.out.old; }
+          select : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid line.now tip.now n xs.now fs.now; result ≡ true → out.new ≡ specs.selected xs.now⟧ where line = args.line, tip = args.tip, n = args.n, xs = args.xs, fs = args.fs, out = { old = args.out.old; new = borrow-select.new; }, result = select.result; }
+          ranges-returned-out : { out-length; out-items; }
+          if-select : { is : select.result ≡ false; }
+          out-is : not-then-check.out ≡ borrow-select.new
+        | inr (inr way)
+          -- as in the way before, through ranges-returned-out
+          if-select : { is : select.result ≡ true; }
+          if : { is : true ≡ false; }
+          out-is : not-then-check.out ≡ borrow-select.new
+        }
+        ranges-not-then-check : { out-length; out-items; }
+        out-is : after-if-check.out ≡ not-then-check.out
+        value-is : after-if-check.value ≡ false
+      }
+      ranges-after-if-check : { out-length; out-items; }
+      end-out : args.out.new ≡ after-if-check.out
+    goal returns, line 14 : ⟦(result ≡ true) ↔ specs.valid head.now source.now line.now dest.now proposed.now tip.now n xs.now fs.now⟧ where head = args.head, source = args.source, dest = args.dest, proposed = args.proposed, line = args.line, tip = args.tip, n = args.n, xs = args.xs, fs = args.fs, result = after-if-check.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.pastbranch.crate.needs use select-returns-goal
+      pub select-returns {𝓁} : select-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      select-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //pastbranch:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.877s, Critical Path: 5.04s
+INFO: 3 processes: 9 action cache hit, 2 internal, 1 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the proposed ref bytes
