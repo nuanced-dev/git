@@ -1,0 +1,138 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //chaincheck:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //chaincheck:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //chaincheck:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //chaincheck:chaincheck; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //chaincheck:chaincheck; 0s processwrapper-sandbox
+ERROR: /rt/rattle/chaincheck/BUILD.bazel:3:15: Checking the theorem of //chaincheck:chaincheck failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //chaincheck:chaincheck) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name chaincheck --output bazel-out/k8-fastbuild/bin/chaincheck/chaincheck.theorem --threads 12 --logic-hashes ... (remaining 151 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `walk` has goals that its tactic doesn't prove
+  --> chaincheck/src/lib.rt:22:1
+   |
+22 | fn walk(xs: &[Entry<'_>], fs: &[Frame<'_>], path: &mut [u8], scratch: &mut [u8], buf: &mut [u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; fs : slice-RefSlice-Value Frame-Value; path : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; buf : slice-MutSlice-Value ℕ; }
+      requires : ⟦length path.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length buf.old⟧ where path = args.path, scratch = args.scratch, buf = args.buf
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); fs-length : (length args.fs.now) < (address_space target); path-last_length : length args.path.new ≡ length args.path.old; path-length : (2 * (length args.path.old)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.fs, result = is_empty.result; }; }
+      end-buf : args.buf.new ≡ args.buf.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-path : args.path.new ≡ args.path.old
+      -- no longer known: in-None, is_empty, end-buf, end-scratch, end-path
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-tail : { tail-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-f : { result : option-Option-Value (TupleOf (cons (RefValue Frame-Value) (cons (slice-RefSlice-Value Frame-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.fs, result = split_first-f.result; }; range-variants; }
+      in-None-split_first : { is : split_first-f.result ≡ option-Option-make-None (TupleOf (cons (RefValue Frame-Value) (cons (slice-RefSlice-Value Frame-Value) nil))); }
+      end-buf : args.buf.new ≡ args.buf.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-path : args.path.new ≡ args.path.old
+      -- no longer known: in-None-split_first, end-buf, end-scratch, end-path
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Frame-Value) (cons (slice-RefSlice-Value Frame-Value) nil)); is : split_first-f.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Frame-Value) (cons (slice-RefSlice-Value Frame-Value) nil))) in-Some-split_first.field-0; }
+      ranges-rest : { rest-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      fields_of-f : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Frame-make-Item fields_of-f.field-0 fields_of-f.field-1 fields_of-f.field-2; }
+      ranges-fields_of-f : { f-field-0-length : (2 * (length fields_of-f.field-0.now)) < (address_space target); f-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-f.field-0.now; f-field-1-length : (2 * (length fields_of-f.field-1.now)) < (address_space target); f-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-f.field-1.now; f-field-2-length : (2 * (length fields_of-f.field-2.now)) < (address_space target); f-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-f.field-2.now; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.buf.old; }
+      borrow-verify-2 : { new : List ℕ; length : length borrow-verify-2.new ≡ length args.path.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.scratch.old; }
+      verify-ok : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : result.0 ≡ true → specs.matches id.now name.now digest.now; result.0 ≡ true → specs.object raw.now result.1 result.2.now; result.0 ≡ true → result.1 ≡ specs.kind raw.now; result.0 ≡ true → result.2.now ≡ specs.payload raw.now; specs.matches id.now name.now digest.now → specs.object raw.now (specs.kind raw.now) (specs.payload raw.now) → result.0 ≡ true⟧ where id = fields_of-x.field-0, name = fields_of-f.field-0, digest = fields_of-f.field-1, raw = fields_of-f.field-2, result = verify-ok.result; range-field-1 : verify-ok.result.1 < (2 ^ 8); range-field-2-length : (2 * (length verify-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) verify-ok.result.2.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-path : { path-length; path-items; }
+      ranges-returned-buf : { buf-length; buf-items; }
+      if-ok : { is : verify-ok.result.0 ≡ true; }
+      if-kind-eq2 : { is : verify-ok.result.1 ≡ 2; }
+      if : { is : true ≡ true; }
+      borrow-walk : { new : List ℕ; length : length borrow-walk.new ≡ length borrow-verify.new; }
+      borrow-walk-then : { new : List ℕ; length : length borrow-walk-then.new ≡ length borrow-verify-2.new; }
+      borrow-walk-then-2 : { new : List ℕ; length : length borrow-walk-then-2.new ≡ length borrow-verify-3.new; }
+      -- no longer known: if-ok, if-kind-eq2, if, borrow-walk, borrow-walk-then, borrow-walk-then-2
+      after-if-ok-5 : { path : List ℕ; scratch : List ℕ; buf : List ℕ; value : Bool; path-keeps_length : length after-if-ok-5.path ≡ length borrow-verify-2.new; scratch-keeps_length : length after-if-ok-5.scratch ≡ length borrow-verify-3.new; buf-keeps_length : length after-if-ok-5.buf ≡ length borrow-verify.new; branch :
+      | inl way
+        if-ok : { is : verify-ok.result.0 ≡ true; }
+        if-kind-eq2 : { is : verify-ok.result.1 ≡ 2; }
+        if : { is : true ≡ true; }
+        borrow-walk : { new : List ℕ; length : length borrow-walk.new ≡ length borrow-verify.new; }
+        borrow-walk-then : { new : List ℕ; length : length borrow-walk-then.new ≡ length borrow-verify-2.new; }
+        borrow-walk-then-2 : { new : List ℕ; length : length borrow-walk-then-2.new ≡ length borrow-verify-3.new; }
+        walk : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.complete xs.now fs.now⟧ where xs = in-Some.field-0.1, fs = in-Some-split_first.field-0.1, result = walk.result; }; }
+        ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+        ranges-returned-path-2 : { path-length; path-items; }
+        ranges-returned-buf-2 : { buf-length; buf-items; }
+        if-walk : { is : walk.result ≡ true; }
+        path-is : after-if-ok-5.path ≡ borrow-walk-then.new
+        scratch-is : after-if-ok-5.scratch ≡ borrow-walk-then-2.new
+        buf-is : after-if-ok-5.buf ≡ borrow-walk.new
+        value-is : after-if-ok-5.value ≡ true
+      | inr way
+        not-then-ok : { path : List ℕ; scratch : List ℕ; buf : List ℕ; path-keeps_length : length not-then-ok.path ≡ length borrow-verify-2.new; scratch-keeps_length : length not-then-ok.scratch ≡ length borrow-verify-3.new; buf-keeps_length : length not-then-ok.buf ≡ length borrow-verify.new; branch :
+        | inl way
+          if-ok : { is : verify-ok.result.0 ≡ false; }
+          path-is : not-then-ok.path ≡ borrow-verify-2.new
+          scratch-is : not-then-ok.scratch ≡ borrow-verify-3.new
+          buf-is : not-then-ok.buf ≡ borrow-verify.new
+        | inr (inl way)
+          if-ok : { is : verify-ok.result.0 ≡ true; }
+          if-kind-eq2 : { is : ¬ (verify-ok.result.1 ≡ 2); }
+          path-is : not-then-ok.path ≡ borrow-verify-2.new
+          scratch-is : not-then-ok.scratch ≡ borrow-verify-3.new
+          buf-is : not-then-ok.buf ≡ borrow-verify.new
+        | inr (inr (inl way))
+          -- as in the way before, through if-ok
+          if-kind-eq2 : { is : verify-ok.result.1 ≡ 2; }
+          if : { is : true ≡ false; }
+          path-is : not-then-ok.path ≡ borrow-verify-2.new
+          scratch-is : not-then-ok.scratch ≡ borrow-verify-3.new
+          buf-is : not-then-ok.buf ≡ borrow-verify.new
+        | inr (inr (inr way))
+          -- as in the way before, through if-kind-eq2
+          if : { is : true ≡ true; }
+          borrow-walk : { new : List ℕ; length : length borrow-walk.new ≡ length borrow-verify.new; }
+          borrow-walk-then : { new : List ℕ; length : length borrow-walk-then.new ≡ length borrow-verify-2.new; }
+          borrow-walk-then-2 : { new : List ℕ; length : length borrow-walk-then-2.new ≡ length borrow-verify-3.new; }
+          walk : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.complete xs.now fs.now⟧ where xs = in-Some.field-0.1, fs = in-Some-split_first.field-0.1, result = walk.result; }; }
+          ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+          ranges-returned-path-2 : { path-length; path-items; }
+          ranges-returned-buf-2 : { buf-length; buf-items; }
+          if-walk : { is : walk.result ≡ false; }
+          path-is : not-then-ok.path ≡ borrow-walk-then.new
+          scratch-is : not-then-ok.scratch ≡ borrow-walk-then-2.new
+          buf-is : not-then-ok.buf ≡ borrow-walk.new
+        }
+        ranges-not-then-ok : { path-length; path-items; scratch-length; scratch-items; buf-length; buf-items; }
+        path-is : after-if-ok-5.path ≡ not-then-ok.path
+        scratch-is : after-if-ok-5.scratch ≡ not-then-ok.scratch
+        buf-is : after-if-ok-5.buf ≡ not-then-ok.buf
+        value-is : after-if-ok-5.value ≡ false
+      }
+      ranges-after-if-ok-5 : { path-length; path-items; scratch-length; scratch-items; buf-length; buf-items; }
+      end-buf : args.buf.new ≡ after-if-ok-5.buf
+      end-scratch : args.scratch.new ≡ after-if-ok-5.scratch
+      end-path : args.path.new ≡ after-if-ok-5.path
+    goal returns, line 37 : ⟦(result ≡ true) ↔ specs.complete xs.now fs.now⟧ where xs = args.xs, fs = args.fs, result = after-if-ok-5.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.chaincheck.crate.needs use walk-returns-goal
+      pub walk-returns {𝓁} : walk-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      walk-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //chaincheck:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.787s, Critical Path: 6.51s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the decoded body

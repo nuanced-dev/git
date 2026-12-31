@@ -1,0 +1,41 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //chaincheck:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //chaincheck:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //chaincheck:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //chaincheck:chaincheck; 0s processwrapper-sandbox
+[8 / 16] Checking the contracts of //chaincheck:chaincheck; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //chaincheck:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //chaincheck:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //chaincheck:chaincheck; 4s processwrapper-sandbox
+ERROR: /rt/rattle/chaincheck/BUILD.bazel:3:15: Checking the theorem of //chaincheck:chaincheck failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //chaincheck:chaincheck) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name chaincheck --output bazel-out/k8-fastbuild/bin/chaincheck/chaincheck.theorem --threads 12 --logic-hashes ... (remaining 151 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: as printed, the two types first differ where one has `Rattle.core.crate.declarations.slice-RefSlice-Value` (expected), at the start, and the other has `RattleOwnership.References.RefValue` (found)
+  --> chaincheck/src/lib.rt:22:1
+   |
+22 | fn walk(xs: &[Entry<'_>], fs: &[Frame<'_>], path: &mut [u8], scratch: &mut [u8], buf: &mut [u8]) -> bool
+   | ^
+      computed as far as they go, the two types first differ where one has `Rattle.rebuild.specs.Entry` (expected) and the other has `Prim.Native.Nat.ℕ` (found)
+      expected type `Rattle.core.crate.declarations.slice-RefSlice-Value Rattle.rebuild.contracts.Entry-Value → Rattle.core.crate.declarations.slice-RefSlice-Value Rattle.chaincheck.contracts.Frame-Value → Rattle.core.crate.declarations.slice-MutSlice-Value Prim.Native.Nat.ℕ → Rattle.core.crate.declarations.slice-MutSlice-Value Prim.Native.Nat.ℕ →
+        Rattle.core.crate.declarations.slice-MutSlice-Value Prim.Native.Nat.ℕ → Prim.Native.Nat.ℕ`
+      but this has type `RattleOwnership.References.RefValue (std.List.List Prim.Native.Nat.ℕ) → RattleOwnership.References.RefValue (std.List.List Rattle.rebuild.specs.Entry) → RattleOwnership.References.MutValue (std.List.List Prim.Native.Nat.ℕ) → RattleOwnership.References.MutValue (std.List.List Prim.Native.Nat.ℕ) → Prim.Native.Nat.ℕ`
+      one side (expected) is shown computed, as a hole's goal is
+
+error: as printed, the two types first differ where one has `RattleOwnership.References.RefValue` (expected), at the start, and the other has `Rattle.core.crate.declarations.slice-RefSlice-Value` (found)
+  --> chaincheck/src/lib.rt:22:1
+   |
+22 | fn walk(xs: &[Entry<'_>], fs: &[Frame<'_>], path: &mut [u8], scratch: &mut [u8], buf: &mut [u8]) -> bool
+   | ^
+      computed as far as they go, the two types differ only where one has `Prim.Native.Nat.ℕ` (expected) and the other has `Rattle.rebuild.specs.Entry` (found)
+      expected type `RattleOwnership.References.RefValue (std.List.List Prim.Native.Nat.ℕ)`, but this has type `Rattle.core.crate.declarations.slice-RefSlice-Value Rattle.rebuild.contracts.Entry-Value`
+
+found 2 errors
+INFO: Found 1 target...
+Target //chaincheck:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.899s, Critical Path: 7.38s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

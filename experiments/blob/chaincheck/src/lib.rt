@@ -1,0 +1,52 @@
+use std::marker::Model;
+use rebuild::Entry;
+
+#[derive(Drop)]
+pub enum Frame<'a> {
+    Item(&'a [u8], &'a [u8], &'a [u8]),
+}
+
+impl<'a> Model for Frame<'a> {
+    ghost Value = { specs.Frame };
+    ghost Item = { λ p d r. specs.frame p.now d.now r.now };
+}
+
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn walk(xs: &[Entry<'_>], fs: &[Frame<'_>], path: &mut [u8], scratch: &mut [u8], buf: &mut [u8]) -> bool
+    requires { length path.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length buf.old }
+    ensures { (result ≡ true) ↔ specs.complete xs.now fs.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return fs.is_empty(); };
+    let Some((f,rest)) = fs.split_first() else { return false; };
+    match x {
+        Entry::Item(id,body) => match f {
+            Frame::Item(name,digest,raw) => {
+                let (ok,kind,payload) = looseread::verify(id,name,digest,raw,path,scratch,buf);
+                ok && kind == 2 && same(body,payload) && walk(tail,rest,path,scratch,buf)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn list(tip: &[u8], n: u8, xs: &[Entry<'_>], fs: &[Frame<'_>], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.valid tip.now n xs.now fs.now }
+    ensures { result ≡ true → out.new ≡ specs.selected xs.now }
+{
+    ancestor::list(tip,n,xs,&mut [0;9999],out)
+        && walk(xs,fs,&mut [0;41],&mut [0;10009],&mut [0;10011])
+}
+
+pub fn checked(tip: &[u8], n: u8, xs: &[Entry<'_>], fs: &[Frame<'_>], out: &mut [u8]) -> bool {
+    out.len() == 41 && list(tip,n,xs,fs,out)
+}

@@ -1,0 +1,21 @@
+from Prim.Native.Nat use ℕ
+from std.Bool use true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.looseread.specs use matches, object, kind, payload
+pub from Rattle.ancestor.specs use accepted, selected
+
+pub data Frame : Type 0 where
+  frame : List ℕ → List ℕ → List ℕ → Frame
+
+abbrev pub complete : List Entry → List Frame → Type 0
+complete [] [] = true ≡ true
+complete (item id body ∷ xs) (frame path digest raw ∷ fs) =
+    matches id path digest × object raw (kind raw) (payload raw) ×
+    (kind raw ≡ 2) × (body ≡ payload raw) × complete xs fs
+complete _ _ = true ≢ true
+
+abbrev pub valid : List ℕ → ℕ → List Entry → List Frame → Type 0
+valid tip n xs fs = accepted tip n xs × complete xs fs
