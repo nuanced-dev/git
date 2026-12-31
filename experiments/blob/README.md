@@ -212,3 +212,5 @@ example with tighter parent and size limits.
 [Milestone 34](evidence/indexinstall/README.md) checks an expected snapshot before replacing an index under lock.
 
 [Milestone 35](evidence/indexsnapshot/README.md) recovers ordered stage-zero IDs and paths as input to the index writer.
+
+[Milestone 36](evidence/indexupdate/README.md) inserts or replaces one staged ID and path while preserving unrelated entries.

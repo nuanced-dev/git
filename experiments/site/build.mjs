@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Recover staged IDs and paths for rewriting the index.', latest, 'indexsnapshot/README.md'],
+  ['Stage one object ID while preserving other staged paths.', latest, 'indexupdate/README.md'],
+  ['Recover staged IDs and paths for rewriting the index.', '43b2d40dbf5e4df5a78c58ba71a7b4792d5559ce', 'indexsnapshot/README.md'],
   ['Check for stale index bytes before replacing a snapshot under lock.', 'fa25db128db6ab6f44c35bf69e26ba8593f93b8d', 'indexinstall/README.md'],
   ['Serialize a complete version 2 index with a supplied checksum.', '851be9746a38fa72f929de98545b3cfceeca2bf3', 'indexwrite/README.md'],
   ['Reject file and directory conflicts anywhere in the index.', '2b0330c2bd056a49ffcfaed58c2b4a6ce590edac', 'indexpaths/README.md'],
@@ -85,7 +86,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/indexsnapshot/checked.log')}">test against Git</a>.</p>
+<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/indexupdate/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

@@ -1,0 +1,17 @@
+ok 1 - update-index --nonsense fails
+ok 2 - update-index --nonsense dumps usage
+ok 3 - update-index -h with corrupt index
+ok 4 - --cacheinfo complains of missing arguments
+ok 5 - --cacheinfo does not accept blob null sha1
+ok 6 - --cacheinfo does not accept gitlink null sha1
+ok 7 - --cacheinfo mode,sha1,path (new syntax)
+ok 8 - .lock files cleaned up
+ok 9 - --chmod=+x and chmod=-x in the same argument list
+ok 10 - --index-version
+# passed all 10 test(s)
+1..10
+ok 1 - setup objects
+ok 2 - adjacent D/F conflict is caught by verify_cache
+ok 3 - non-adjacent D/F conflict is caught by verify_cache
+# passed all 3 test(s)
+1..3

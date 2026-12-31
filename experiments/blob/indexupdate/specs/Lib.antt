@@ -1,0 +1,17 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Ordering, Less, Equal, Greater
+pub from Rattle.indexsequence.specs use Entry, item
+from Rattle.indexpaths.specs use valid
+
+abbrev pub step : Ordering → Entry → Entry → List Entry → List Entry → List Entry
+step Less old new xs _ = new ∷ old ∷ xs
+step Equal _ new xs _ = new ∷ xs
+step Greater old _ _ changed = old ∷ changed
+
+abbrev pub put : List ℕ → List ℕ → List Entry → List Entry
+put i p [] = [ item i p ]
+put i p (item j q ∷ xs) = step (list_cmp nat_cmp p q) (item j q) (item i p) xs (put i p xs)
+
+abbrev pub allowed : List ℕ → List ℕ → List Entry → Type 0
+allowed i p xs = valid xs × valid (put i p xs)
