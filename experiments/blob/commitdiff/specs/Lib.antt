@@ -1,0 +1,15 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.rebuild.specs use Entry as Pair
+from Rattle.trees.specs use Entry
+from Rattle.dircheck.specs use Child
+from Rattle.readhead.specs use valid as commit, tree
+pub from Rattle.leveldiff.specs use valid as diff, Row, output
+
+abbrev pub valid :
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair → List Child → List Pair →
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair → List Child → List Pair →
+    List Row → Type 0
+valid a an ah af ap ad ar ax asrc ac old b bn bh bf bp bd br bx bsrc bc new rows =
+    commit a an ah af × commit b bn bh bf ×
+    diff (tree af) ap ad ar ax asrc ac old (tree bf) bp bd br bx bsrc bc new rows

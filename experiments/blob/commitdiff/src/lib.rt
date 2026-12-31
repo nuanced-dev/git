@@ -1,0 +1,42 @@
+#[total]
+pub fn encode<'a>(
+    a: &[u8], an: &[u8], ah: &[u8], af: &[u8], ap: &[u8], ad: &[u8], ar: &'a [u8], ax: &[trees::Entry<'_>],
+    asrc: &[rebuild::Entry<'_>], ac: &[dircheck::Child<'a>], old: &[rebuild::Entry<'_>],
+    b: &[u8], bn: &[u8], bh: &[u8], bf: &[u8], bp: &[u8], bd: &[u8], br: &'a [u8], bx: &[trees::Entry<'_>],
+    bsrc: &[rebuild::Entry<'_>], bc: &[dircheck::Child<'a>], new: &[rebuild::Entry<'_>],
+    xs: &[treediff::Entry<'_>], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+    scratch: &mut [u8], frame: &mut [u8], buf: &mut [u8], out: &mut [u8]
+) -> (bool,usize)
+    requires { length ops.old ≡ 128 }
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length frame.old }
+    requires { length buf.old ≡ 4097 }
+    requires { 1048832 ≤ length out.old }
+    ensures {
+        (result.0 ≡ true) ↔ specs.valid a.now an.now ah.now af.now ap.now ad.now ar.now ax.now asrc.now ac.now old.now
+            b.now bn.now bh.now bf.now bp.now bd.now br.now bx.now bsrc.now bc.now new.now xs.now
+    }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.output xs.now) }
+{
+    let (oka,left) = readhead::select(a,an,ah,af,expected,scratch,frame);
+    if !oka { return (false,0); }
+    let (okb,right) = readhead::select(b,bn,bh,bf,expected,scratch,frame);
+    if !okb { return (false,0); }
+    leveldiff::encode(left,ap,ad,ar,ax,asrc,ac,old,right,bp,bd,br,bx,bsrc,bc,new,xs,ops,expected,scratch,frame,buf,out)
+}
+
+pub fn checked<'a>(
+    a: &[u8], an: &[u8], ah: &[u8], af: &[u8], ap: &[u8], ad: &[u8], ar: &'a [u8], ax: &[trees::Entry<'_>],
+    asrc: &[rebuild::Entry<'_>], ac: &[dircheck::Child<'a>], old: &[rebuild::Entry<'_>],
+    b: &[u8], bn: &[u8], bh: &[u8], bf: &[u8], bp: &[u8], bd: &[u8], br: &'a [u8], bx: &[trees::Entry<'_>],
+    bsrc: &[rebuild::Entry<'_>], bc: &[dircheck::Child<'a>], new: &[rebuild::Entry<'_>],
+    xs: &[treediff::Entry<'_>], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+    scratch: &mut [u8], frame: &mut [u8], buf: &mut [u8], out: &mut [u8]
+) -> (bool,usize) {
+    if ops.len() != 128 || expected.len() != 41 || scratch.len() < 10009 || frame.len() < 10011 { panic!("space"); }
+    if buf.len() != 4097 || out.len() < 1048832 { panic!("capacity"); }
+    encode(a,an,ah,af,ap,ad,ar,ax,asrc,ac,old,b,bn,bh,bf,bp,bd,br,bx,bsrc,bc,new,xs,ops,expected,scratch,frame,buf,out)
+}

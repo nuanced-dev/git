@@ -1,0 +1,10 @@
+PASS 7 Git diffs including nested raw names and 256 changed paths
+PASS merge compared with both parents including equal trees
+Traceback (most recent call last):
+  File "/tmp/tmp.WfD30Be21n/commitdiff/test.py", line 100, in <module>
+    assert not run(checker,data=bad+good,status=2)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.WfD30Be21n/commitdiff/test.py", line 18, in run
+    assert p.returncode == status, (args,p.returncode,p.stderr[:160])
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ((PosixPath('/tmp/tmp.WfD30Be21n/commitdiff/candidate'),), 0, b'')

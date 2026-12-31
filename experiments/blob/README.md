@@ -316,3 +316,5 @@ example with tighter parent and size limits.
 [Milestone 86](evidence/twolevel/README.md) verifies the complete file list across a root and its immediate subdirectories.
 
 [Milestone 87](evidence/leveldiff/README.md) verifies both complete two-level tree snapshots and emits the exact name-status diff.
+
+[Milestone 88](evidence/commitdiff/README.md) verifies name-status output using the tree IDs decoded from both loose commits.

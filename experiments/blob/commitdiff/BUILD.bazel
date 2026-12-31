@@ -1,0 +1,17 @@
+load("//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "commitdiff",
+    deps = ["//leveldiff", "//readhead", "//commits", "//commitlink", "//twolevel", "//diffcheck", "//treediff", "//revisiondiff", "//stagediff", "//indexrecords", "//indexheader", "//indexentry", "//rootcheck", "//dircheck", "//treedirs", "//subtreecheck", "//looseread", "//unframe", "//frames", "//rebuild", "//showfile", "//treesnapshot", "//trees", "//oidcodec", "//loosepath", "//blob", "//library/std"],
+)
+
+rattle_binary(
+    name = "candidate",
+    root = "main.rs",
+    srcs = ["main.rs"],
+    proofs = [],
+    specs = [],
+    o3 = True,
+    fallback = False,
+    deps = [":commitdiff", "//leveldiff", "//readhead", "//commits", "//commitlink", "//twolevel", "//diffcheck", "//treediff", "//revisiondiff", "//stagediff", "//indexrecords", "//indexheader", "//indexentry", "//rootcheck", "//dircheck", "//treedirs", "//subtreecheck", "//looseread", "//unframe", "//frames", "//rebuild", "//showfile", "//treesnapshot", "//trees", "//oidcodec", "//loosepath", "//blob", "//library/std"],
+)

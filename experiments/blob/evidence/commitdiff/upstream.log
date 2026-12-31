@@ -1,0 +1,78 @@
+t4000-diff-format.sh
+ok 1 - update-index --add two files with and without +x.
+ok 2 - git diff-files -p after editing work tree.
+ok 3 - validate git diff-files -p output.
+ok 4 - git diff-files -s after editing work tree
+ok 5 - git diff-files --no-patch as synonym for -s
+ok 6 - git diff-files --no-patch --patch shows the patch
+ok 7 - git diff-files --no-patch --patch-with-raw shows the patch and raw data
+ok 8 - git diff-files --patch --no-patch does not show the patch
+ok 9 - --no-patch in 'git diff-files --no-patch --stat' is a no-op
+ok 10 - --no-patch clears all previous ones
+ok 11 - --no-patch in 'git diff --no-patch --stat' is a no-op
+ok 12 - --no-patch in 'git diff-files --no-patch --raw' is a no-op
+ok 13 - --no-patch clears all previous ones
+ok 14 - --no-patch in 'git diff --no-patch --raw' is a no-op
+ok 15 - --no-patch in 'git diff-files --no-patch --numstat' is a no-op
+ok 16 - --no-patch clears all previous ones
+ok 17 - --no-patch in 'git diff --no-patch --numstat' is a no-op
+ok 18 - --no-patch in 'git diff-files --no-patch --shortstat' is a no-op
+ok 19 - --no-patch clears all previous ones
+ok 20 - --no-patch in 'git diff --no-patch --shortstat' is a no-op
+ok 21 - --no-patch in 'git diff-files --no-patch --summary' is a no-op
+ok 22 - --no-patch clears all previous ones
+ok 23 - --no-patch in 'git diff --no-patch --summary' is a no-op
+ok 24 - --no-patch in 'git diff-files --no-patch --dirstat' is a no-op
+ok 25 - --no-patch clears all previous ones
+ok 26 - --no-patch in 'git diff --no-patch --dirstat' is a no-op
+ok 27 - --no-patch in 'git diff-files --no-patch --cumulative' is a no-op
+ok 28 - --no-patch clears all previous ones
+ok 29 - --no-patch in 'git diff --no-patch --cumulative' is a no-op
+ok 30 - --no-patch in 'git diff-files --no-patch --dirstat-by-file' is a no-op
+ok 31 - --no-patch clears all previous ones
+ok 32 - --no-patch in 'git diff --no-patch --dirstat-by-file' is a no-op
+ok 33 - --no-patch in 'git diff-files --no-patch --patch-with-raw' is a no-op
+ok 34 - --no-patch clears all previous ones
+ok 35 - --no-patch in 'git diff --no-patch --patch-with-raw' is a no-op
+ok 36 - --no-patch in 'git diff-files --no-patch --patch-with-stat' is a no-op
+ok 37 - --no-patch clears all previous ones
+ok 38 - --no-patch in 'git diff --no-patch --patch-with-stat' is a no-op
+ok 39 - --no-patch in 'git diff-files --no-patch --compact-summary' is a no-op
+ok 40 - --no-patch clears all previous ones
+ok 41 - --no-patch in 'git diff --no-patch --compact-summary' is a no-op
+# passed all 41 test(s)
+1..41
+t4035-diff-quiet.sh
+ok 1 - setup
+ok 2 - git diff-tree HEAD^ HEAD
+ok 3 - git diff-tree HEAD^ HEAD -- a
+ok 4 - git diff-tree HEAD^ HEAD -- b
+ok 5 - echo HEAD | git diff-tree --stdin
+ok 6 - git diff-tree HEAD HEAD
+ok 7 - git diff-tree -w HEAD^ HEAD
+ok 8 - git diff-files
+ok 9 - git diff-index --cached HEAD
+ok 10 - git diff-index --cached HEAD^
+ok 11 - git diff-index --cached HEAD^
+ok 12 - git diff-tree -Stext HEAD^ HEAD -- b
+ok 13 - git diff-tree -Snot-found HEAD^ HEAD -- b
+ok 14 - git diff-files
+ok 15 - git diff-index --cached HEAD
+ok 16 - git diff, one file outside repo
+ok 17 - git diff, both files outside repo
+ok 18 - git diff --ignore-space-at-eol, one file outside repo
+ok 19 - git diff --ignore-space-at-eol, both files outside repo
+ok 20 - git diff --ignore-all-space, one file outside repo
+ok 21 - git diff --ignore-all-space, both files outside repo
+ok 22 - git diff --quiet ignores stat-change only entries
+ok 23 - git diff --quiet on a path that need conversion
+# passed all 23 test(s)
+1..23
+t1100-commit-tree-options.sh
+ok 1 - test preparation: write empty tree
+ok 2 - construct commit
+ok 3 - read commit
+ok 4 - compare commit
+ok 5 - flags and then non flags
+# passed all 5 test(s)
+1..5
