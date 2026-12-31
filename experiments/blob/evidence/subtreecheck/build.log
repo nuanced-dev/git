@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //subtreecheck:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //subtreecheck:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //subtreecheck:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //subtreecheck:subtreecheck; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //subtreecheck:subtreecheck; 2s processwrapper-sandbox
+[10 / 16] Checking the theorem of //subtreecheck:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //subtreecheck:candidate; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //subtreecheck:subtreecheck; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //subtreecheck:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish subtreecheck/candidate
+INFO: Found 1 target...
+Target //subtreecheck:candidate up-to-date:
+  bazel-bin/subtreecheck/candidate
+INFO: Elapsed time: 15.266s, Critical Path: 13.18s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

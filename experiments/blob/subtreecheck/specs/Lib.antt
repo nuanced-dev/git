@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.looseread.specs use matches, object, kind, payload
+from Rattle.treesnapshot.specs use Entry, valid as snapshot
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → Type 0
+valid id name digest raw children =
+    matches id name digest × object raw (kind raw) (payload raw) ×
+    (kind raw ≡ 1) × snapshot (payload raw) children

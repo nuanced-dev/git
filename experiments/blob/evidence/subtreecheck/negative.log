@@ -1,0 +1,91 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //subtreecheck:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //subtreecheck:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //subtreecheck:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //subtreecheck:subtreecheck; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //subtreecheck:subtreecheck; 1s processwrapper-sandbox
+ERROR: /rt/rattle/subtreecheck/BUILD.bazel:3:15: Checking the theorem of //subtreecheck:subtreecheck failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //subtreecheck:subtreecheck) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name subtreecheck --output bazel-out/k8-fastbuild/bin/subtreecheck/subtreecheck.theorem --threads 12 --logic-hashes ... (remaining 143 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> subtreecheck/src/lib.rt:2:1
+  |
+2 | pub fn verify<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; children : slice-RefSlice-Value Entry-Value; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where ops = args.ops, expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; children-length : (length args.children.now) < (address_space target); ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.out.old; }
+      borrow-verify-2 : { new : List ℕ; length : length borrow-verify-2.new ≡ length args.expected.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.scratch.old; }
+      verify-ok : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : result.0 ≡ true → specs.matches id.now name.now digest.now; result.0 ≡ true → specs.object raw.now result.1 result.2.now; result.0 ≡ true → result.1 ≡ specs.kind raw.now; result.0 ≡ true → result.2.now ≡ specs.payload raw.now; specs.matches id.now name.now digest.now → specs.object raw.now (specs.kind raw.now) (specs.payload raw.now) → result.0 ≡ true⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = verify-ok.result; range-field-1 : verify-ok.result.1 < (2 ^ 8); range-field-2-length : (2 * (length verify-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) verify-ok.result.2.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-out : { out-length; out-items; }
+      if-ok : { is : verify-ok.result.0 ≡ true; }
+      borrow-verify-then-ok : { new : List ℕ; length : length borrow-verify-then-ok.new ≡ length borrow-verify-3.new; }
+      borrow-verify-then-ok-2 : { new : List Entry-Value; length : length borrow-verify-then-ok-2.new ≡ length args.ops.old; }
+      -- no longer known: if-ok, borrow-verify-then-ok, borrow-verify-then-ok-2
+      after-if-ok : { ops : List Entry-Value; scratch : List ℕ; value : Bool; ops-keeps_length : length after-if-ok.ops ≡ length args.ops.old; scratch-keeps_length : length after-if-ok.scratch ≡ length borrow-verify-3.new; branch :
+      | inl way
+        if-ok : { is : verify-ok.result.0 ≡ true; }
+        borrow-verify-then-ok : { new : List ℕ; length : length borrow-verify-then-ok.new ≡ length borrow-verify-3.new; }
+        borrow-verify-then-ok-2 : { new : List Entry-Value; length : length borrow-verify-then-ok-2.new ≡ length args.ops.old; }
+        verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid body.now children.now⟧ where body = verify-ok.result.2, children = args.children, result = verify.result; }; }
+        ranges-returned-ops : { ops-length : (length borrow-verify-then-ok-2.new) < (address_space target); }
+        ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+        if-verify : { is : verify.result ≡ true; }
+        ops-is : after-if-ok.ops ≡ borrow-verify-then-ok-2.new
+        scratch-is : after-if-ok.scratch ≡ borrow-verify-then-ok.new
+        value-is : after-if-ok.value ≡ true
+      | inr way
+        not-then-ok : { ops : List Entry-Value; scratch : List ℕ; ops-keeps_length : length not-then-ok.ops ≡ length args.ops.old; scratch-keeps_length : length not-then-ok.scratch ≡ length borrow-verify-3.new; branch :
+        | inl way
+          if-ok : { is : verify-ok.result.0 ≡ false; }
+          ops-is : not-then-ok.ops ≡ args.ops.old
+          scratch-is : not-then-ok.scratch ≡ borrow-verify-3.new
+        | inr way
+          if-ok : { is : verify-ok.result.0 ≡ true; }
+          borrow-verify-then-ok : { new : List ℕ; length : length borrow-verify-then-ok.new ≡ length borrow-verify-3.new; }
+          borrow-verify-then-ok-2 : { new : List Entry-Value; length : length borrow-verify-then-ok-2.new ≡ length args.ops.old; }
+          verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid body.now children.now⟧ where body = verify-ok.result.2, children = args.children, result = verify.result; }; }
+          ranges-returned-ops : { ops-length : (length borrow-verify-then-ok-2.new) < (address_space target); }
+          ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+          if-verify : { is : verify.result ≡ false; }
+          ops-is : not-then-ok.ops ≡ borrow-verify-then-ok-2.new
+          scratch-is : not-then-ok.scratch ≡ borrow-verify-then-ok.new
+        }
+        ranges-not-then-ok : { ops-length; scratch-length; scratch-items; }
+        ops-is : after-if-ok.ops ≡ not-then-ok.ops
+        scratch-is : after-if-ok.scratch ≡ not-then-ok.scratch
+        value-is : after-if-ok.value ≡ false
+      }
+      ranges-after-if-ok : { ops-length; scratch-length; scratch-items; }
+      end-out : args.out.new ≡ borrow-verify.new
+      end-scratch : args.scratch.new ≡ after-if-ok.scratch
+      end-expected : args.expected.new ≡ borrow-verify-2.new
+      end-ops : args.ops.new ≡ after-if-ok.ops
+    goal returns, line 12 : ⟦(result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now children.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, children = args.children, result = after-if-ok.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.subtreecheck.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //subtreecheck:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.246s, Critical Path: 5.49s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects accepting non-tree objects

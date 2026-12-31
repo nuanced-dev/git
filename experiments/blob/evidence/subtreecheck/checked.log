@@ -1,0 +1,72 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //subtreecheck:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //subtreecheck:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //subtreecheck:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //subtreecheck:subtreecheck; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //subtreecheck:subtreecheck
+[11 / 16] Checking the theorem of //subtreecheck:subtreecheck; 1s processwrapper-sandbox
+INFO: Found 1 target...
+Target //subtreecheck:candidate up-to-date:
+  bazel-bin/subtreecheck/candidate
+[16 / 16] no actions running
+INFO: Elapsed time: 6.523s, Critical Path: 4.89s
+INFO: 6 processes: 10 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+28c046e4dfd551074e59eebf8601e2681ab7860d97ca2dcde4ce24ac3ded090a  loosepath/BUILD.bazel
+1dedefb3581d24eae5307b1908ecdff1c00008233418adf42e17db04ef337ac3  loosepath/src/lib.rt
+0f769384d69dac72b76943bfdc6c83db949c63a75c8172602f5ac3468dcbd797  loosepath/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  loosepath/proofs/Lib.antt
+234c919e3d05ecbd7a2f0279082aa1c181b7373441aa1d04fb0c4a29b22c8504  loosepath/specs/Lib.antt
+dba32e3b512b3be3d60d12a0e581de28a4ce25d875d79d9e6ab091b0a35ddb06  oidcodec/BUILD.bazel
+2798a98ab6ff6b4c6a8aabe279d01524d09dd6e8dabcfaae00af729dd0bee1dd  oidcodec/src/lib.rt
+a7858dfcf0967ff975479587a29a11a136ed95c48f062da6fdcaa5270f239996  oidcodec/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  oidcodec/proofs/Lib.antt
+a7fd68711e2a7df9b8afe262aaa51e200de6b8503b5e55d917fb964ffa20ce35  oidcodec/specs/Lib.antt
+07db2057ce8e681b3c61755f4a93f1497bf1663f5f18551a19afde72ee686dca  trees/BUILD.bazel
+8b1634d03bc76151dffe86dfa59edf16362494b646b0af6473da6ce877179d44  trees/src/lib.rt
+1428c1bd6338dbb631fb0f1b7ecf344db499bbcf3722174a4052cd1a9dd29915  trees/proofs/Invariants.antt
+a86e26d55dec57a290f65fc2f4496c6aa6a2df1261702fa289071092251279b6  trees/proofs/Lib.antt
+4933ca6d9bb35962c324df3175e92a4c4c082e52f98b5054028987127d8b3240  trees/specs/Lib.antt
+ab4c82483937e59d01ec7ca2f8dfff7e3d47ce8036d6032bd4572a9ae7fbb6ef  treesnapshot/BUILD.bazel
+9af104ee8fa23eb829a8cedab741a58d2b5c22bf025d1899de8a5f812483b007  treesnapshot/src/lib.rt
+4b6bb2c880b5e703fdaef83c989e54a17c116389877833ab1ac1f19deebb1346  treesnapshot/proofs/Invariants.antt
+4161da568088981db1438cb9df016cc69323930a168510c021896becba73a657  treesnapshot/proofs/Lib.antt
+6f8fdc3f9022e22b37ab53498a2ea836f5d1958d24539dee576f6f05fd6ce3f6  treesnapshot/specs/Lib.antt
+fadb7d5cefda1575ed170268b81ad6f7e239f6ecddc22a1e32f641ef80d47579  frames/BUILD.bazel
+aa67a2173218397bddc6305fb7796769fca7a38970ed34e8cae26d644fc54167  frames/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  frames/proofs/Lib.antt
+f9ecc22349524fd4ec1f1f0045dc69b93d222fc5e43ae18799d2c61cf6fdca09  frames/specs/Lib.antt
+154c53af30c998f6f0815c7d7e0fd40793eb2c1b3005c6b03b0c87147b660afb  unframe/BUILD.bazel
+53fc7962e4ede5e4dd95d50b457fde115b58fdf401200b2823451587ecb2db06  unframe/src/lib.rt
+5847e42c61e162b88f11a3f3232254323a157db9800d75eab918d04c5c9a2707  unframe/proofs/Lib.antt
+95171ad6775ee9e5e9ba3eb14f30f84e42d90ee1c6df87e387fa957b1bc1cc26  unframe/specs/Lib.antt
+f3e033996d4cef2872a38c30330b5104868ac8244cc0dbc0a223cb02e8500232  looseread/BUILD.bazel
+b28453994772ee3f666e440c7f9aee4366d6c83f1ddfe1529779c3632e34e6bb  looseread/src/lib.rt
+13eff532ac51f65d229e14dfee21a4ce23c935c9aa29d743ab459327400b34d5  looseread/proofs/Lib.antt
+fe8f77783d24850a03a410b52c20bf7da1f540187dac23e6c5c72af514aee1da  looseread/specs/Lib.antt
+2bc7426795af8e3aba60e8e1e99ed276f2df43f8eb1e7fbf7be4dce4002a4bbc  subtreecheck/BUILD.bazel
+01992886e23249018837ee932c6f1e10c6617e7f115698a23a7064584ca40d62  subtreecheck/src/lib.rt
+22707b38aa5236652e9755fa08bb2ef3b15defcf3d78787378c5f41dcedb1b08  subtreecheck/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  subtreecheck/proofs/Lib.antt
+5284ff3dddb07c2bb0fe3ee88a886fe034abb2b804ac72ccb701fdd24188efe5  subtreecheck/specs/Lib.antt
+903811df9709775f2148f36c46e7cae1f68e8b4f8d6d81b3c750f05fa6ed12cd  looseread/read.py
+bec719716ba2b9003bab9e44174249e90a85a60961d7132742fe9ced416dc756  subtreecheck/test.py
+8e42c93e9774cda148d2cb0bdc2e88e26c1017ffa38ca51bbb657fe9dd80d24b  subtreecheck/check.sh
+59e4a579f4652d02d1e1981307ecd60be816d0d8eef45ab5702197ce7519430a  subtreecheck/main.rs
+43dcea1b15dc42e912b8adbdfb75c37b72d52a0a1c8a10710f62294f72ed607f  bazel-bin/subtreecheck/candidate
+43dcea1b15dc42e912b8adbdfb75c37b72d52a0a1c8a10710f62294f72ed607f  bazel-bin/subtreecheck/candidate.verdict
+b8a2342cb55cc94ea46d4ae6dd3b3eca8bc9d277a4c7fcb9a6f7f1ec8503eb6f  bazel-bin/subtreecheck/subtreecheck.theorem
+PASS tested executable matches its verdict
+PASS 5 loose trees match Git listings including two sibling trees
+PASS sibling substitution, wrong path, stale digest and uppercase ID refused
+PASS real blob with identical tree payload refused
+PASS 6 malformed frames or bodies and 4 altered listings refused
