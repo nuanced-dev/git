@@ -1,0 +1,44 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn matches(id: &[u8], name: &[u8], digest: &[u8], expected: &mut [u8]) -> bool
+    requires { length expected.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.matches id.now name.now digest.now }
+{
+    loosepath::encode(id,expected) && same(expected,name) && same(digest,id)
+}
+
+#[total]
+fn digit(x: usize) -> u8
+    ensures { result ≡ specs.digit x }
+{
+    48 + (x % 10) as u8
+}
+
+#[total]
+pub fn verify<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  expected: &mut [u8]) -> (bool,&'a [u8])
+    requires { length expected.old ≡ 41 }
+    ensures { (result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now }
+    ensures { result.0 ≡ true → result.1.now ≡ drop 11 raw.now }
+    ensures { result.0 ≡ false → result.1.now ≡ [] }
+{
+    if raw.len()<10011 || raw.len()>100010 || !matches(id,name,digest,expected) {
+        return (false,&[]);
+    }
+    let (head,body) = raw.split_at(11);
+    let n = body.len();
+    if !same(head,&[98,108,111,98,32,digit(n/10000),digit(n/1000),digit(n/100),digit(n/10),digit(n),0]) {
+        return (false,&[]);
+    }
+    (true,body)
+}
+
+pub fn checked<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8]) -> (bool,&'a [u8]) {
+    verify(id,name,digest,raw,&mut [0;41])
+}

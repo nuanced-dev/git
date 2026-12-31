@@ -1,0 +1,12 @@
+tree=411c67b884274da4d2c5e27aa34fe3b852918eab
+path=blob/trees/src/lib.rt
+candidate rev-parse --verify "$tree:$path"
+90bafc68a1fd60a125ec20ea961c8c5635708156
+candidate cat-file blob "$tree:$path" >recovered.rt
+#[total]
+fn mode(dir: bool) -> &'static [u8]
+    ensures { result.now ≡ specs.mode dir }
+    ensures { length result.now ≤ 7 }
+{
+    if dir { b"40000 " } else { b"100644 " }
+PASS 11268 bytes match Git

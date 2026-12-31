@@ -1,0 +1,8 @@
+PASS 16 malformed or unsupported frames with recomputed IDs refused
+Traceback (most recent call last):
+  File "<work>/largeblob/test.py", line 96, in <module>
+    reject(good[:i]+bytes([good[i]^1])+good[i+1:])
+  File "<work>/largeblob/test.py", line 49, in reject
+    assert result.returncode==2 and not result.stdout
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError

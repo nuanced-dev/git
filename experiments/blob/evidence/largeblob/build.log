@@ -1,0 +1,18 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 3 targets (1 packages loaded, 0 targets configured)
+Analyzing: 3 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 3 targets (1 packages loaded, 9 targets configured).
+[6 / 16] Checking the contracts of //largeblob:largeblob; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[23 / 31] Checking the contracts of //largeblob:largeblob; 2s processwrapper-sandbox
+[26 / 31] Checking the theorem of //largeblob:largeblob; 0s processwrapper-sandbox
+[27 / 31] [Prepa] Checking the typing of //largeblob:largeblob
+[28 / 31] [Prepa] Checking the verdict of //largeblob:candidate
+[28 / 31] Checking the verdict of //largeblob:candidate; 1s processwrapper-sandbox
+[29 / 31] [Prepa] RattlePublish largeblob/candidate
+INFO: Found 3 targets...
+INFO: Elapsed time: 15.235s, Critical Path: 13.75s
+INFO: 10 processes: 18 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions

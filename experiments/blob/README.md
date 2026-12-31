@@ -464,3 +464,7 @@ example with tighter parent and size limits.
 ## M141 · Resolve paths in the real experiments tree
 
 [Evidence and replay](evidence/treepath/README.md) show literal tree-relative ID lookup and loose blob recovery from Git Verified's own committed files, including the complete checkoutall package.
+
+## M142 · Read larger source files by path
+
+[Evidence and replay](evidence/largeblob/README.md) cover five-digit loose blob reads through 99,999 bytes, including the tree decoder source and all 23 oversized non-evidence files under the tested blob directory.
