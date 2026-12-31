@@ -752,3 +752,7 @@ example with tighter parent and size limits.
 ## M213 · Restore a staged file from linked history
 
 [Evidence and replay](evidence/linkedpast/README.md) compare the complete linked index records after restoring the site build script from the parent and then the tip.
+
+## M214 · Compare a staged file with linked history
+
+[Evidence and replay](evidence/linkeddiff/README.md) compare the NUL-delimited cached diff for the site build script against the linked tip and its parent.

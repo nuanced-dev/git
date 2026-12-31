@@ -1,0 +1,16 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length
+from Rattle.linkedstatus.specs use bound
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid line p request old id stage =
+    bound line p request id stage × (length old ≡ 40) × (length id ≡ 40)
+
+abbrev pub status : List ℕ → List ℕ → ℕ → Type 0
+status old id code = (old ≡ id → code ≡ 0) × (old ≢ id → code ≡ 77)
+
+abbrev pub row : List ℕ → List ℕ
+row p = [ 77,0 ] ++ (p ++ [ 0 ])

@@ -1,0 +1,29 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn render(line: &[u8], p: &[u8], request: &[u8], old: &[u8], id: &[u8], stage: &[u8], out: &mut [u8]) -> (bool,u8)
+    requires { length out.old ≡ length p.now + 3 }
+    ensures { (result.0 ≡ true) ↔ specs.valid line.now p.now request.now old.now id.now stage.now }
+    ensures { result.0 ≡ false → result.1 ≡ 0 }
+    ensures { result.0 ≡ true → specs.status old.now id.now result.1 }
+    ensures { result.1 ≢ 0 → out.new ≡ specs.row p.now }
+{
+    if !linkedstatus::bound(line,p,request,id,stage) || old.len()!=40 || id.len()!=40 { return (false,0); }
+    if same(old,id) { return (true,0); }
+    let (prefix,data) = out.split_at_mut(2);
+    let (name,end) = data.split_at_mut(p.len());
+    prefix.copy_from_slice(&[77,0]);
+    name.copy_from_slice(p);
+    end.copy_from_slice(&[0]);
+    (true,77)
+}
+
+pub fn checked(line: &[u8], p: &[u8], request: &[u8], old: &[u8], id: &[u8], stage: &[u8], out: &mut [u8]) -> (bool,u8) {
+    if out.len()!=p.len()+3 { panic!("capacity"); }
+    render(line,p,request,old,id,stage,out)
+}

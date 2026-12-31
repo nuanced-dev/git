@@ -1,0 +1,94 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkeddiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkeddiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkeddiff:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkeddiff:linkeddiff; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkeddiff:linkeddiff; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //linkeddiff:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkeddiff:linkeddiff; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkeddiff/BUILD.bazel:3:15: Checking the theorem of //linkeddiff:linkeddiff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkeddiff:linkeddiff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkeddiff --output bazel-out/k8-fastbuild/bin/linkeddiff/linkeddiff.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `render` has goals that its tactic doesn't prove
+ --> linkeddiff/src/lib.rt:9:1
+  |
+9 | pub fn render(line: &[u8], p: &[u8], request: &[u8], old: &[u8], id: &[u8], stage: &[u8], out: &mut [u8]) -> (bool,u8)
+  | ^
+      this-call : ThisCall
+      args : { line : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; request : slice-RefSlice-Value ℕ; old : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; stage : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length p.now + 3⟧ where p = args.p, old = args.old, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; old-length : (2 * (length args.old.now)) < (address_space target); old-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.old.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; stage-length : (2 * (length args.stage.now)) < (address_space target); stage-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.stage.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      after-if-2 : { branch :
+      | inl way
+        after-if-3 : { branch :
+        | inl way
+          if : { is : false ≡ true; }
+        | inr way
+          if : { is : false ≡ false; }
+          len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len.result; }; range : len.result < (address_space target); }
+          if-len-ne40 : { is : ¬ (len.result ≡ 40); }
+        }
+      | inr way
+        if : { is : false ≡ false; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ne40 : { is : len.result ≡ 40; }
+        len-else-len-ne40 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len-else-len-ne40.result; }; range : len-else-len-ne40.result < (address_space target); }
+        if-len-ne40-else-len-ne40 : { is : ¬ (len-else-len-ne40.result ≡ 40); }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: after-if-2, end-out
+      if : { is : false ≡ false; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ne40 : { is : len.result ≡ 40; }
+      len-else-len-ne40 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len-else-len-ne40.result; }; range : len-else-len-ne40.result < (address_space target); }
+      if-len-ne40-else-len-ne40 : { is : len-else-len-ne40.result ≡ 40; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.old, y = args.id, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      end-out : args.out.new ≡ args.out.old
+    goal returns-then-same, line 17 : ⟦(result.0 ≡ true) ↔ specs.valid line.now p.now request.now old.now id.now stage.now⟧ where line = args.line, p = args.p, request = args.request, old = args.old, id = args.id, stage = args.stage, result = (true, 0)
+      -- no longer known: if-same, end-out
+      if-same : { is : same.result ≡ false; }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-prefix : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = 2, result = split_at_mut-prefix.result; range-field-0-last_length : length split_at_mut-prefix.result.0.new ≡ length split_at_mut-prefix.result.0.old; range-field-0-length : (2 * (length split_at_mut-prefix.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-prefix.result.0.old; range-field-1-last_length : length split_at_mut-prefix.result.1.new ≡ length split_at_mut-prefix.result.1.old; range-field-1-length : (2 * (length split_at_mut-prefix.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-prefix.result.1.old; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len-2.result; }; range : len-2.result < (address_space target); }
+      borrow-split_at_mut-2 : { new : List ℕ; length : length borrow-split_at_mut-2.new ≡ length split_at_mut-prefix.result.1.old; }
+      split_at_mut-name : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-prefix.result.1.old; new = borrow-split_at_mut-2.new; }, middle = len-2.result, result = split_at_mut-name.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-prefix.result.0.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-prefix.result.0.old; new = borrow-copy_from_slice.new; }, source = { now = 77 ∷ (0 ∷ []); }; }; }
+      ranges-returned-prefix : { prefix-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length split_at_mut-name.result.0.old; }
+      copy_from_slice-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-name.result.0.old; new = borrow-copy_from_slice-2.new; }, source = args.p; }; }
+      ranges-returned-name : { name-length : (2 * (length borrow-copy_from_slice-2.new)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-2.new; }
+      borrow-copy_from_slice-3 : { new : List ℕ; length : length borrow-copy_from_slice-3.new ≡ length split_at_mut-name.result.1.old; }
+      copy_from_slice-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-name.result.1.old; new = borrow-copy_from_slice-3.new; }, source = { now = 0 ∷ []; }; }; }
+      ranges-returned-end : { end-length : (2 * (length borrow-copy_from_slice-3.new)) < (address_space target); end-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-3.new; }
+      end-end : split_at_mut-name.result.1.new ≡ borrow-copy_from_slice-3.new
+      end-name : split_at_mut-name.result.0.new ≡ borrow-copy_from_slice-2.new
+      ranges-returned-data : { data-length : (2 * (length borrow-split_at_mut-2.new)) < (address_space target); data-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-split_at_mut-2.new; }
+      end-data : split_at_mut-prefix.result.1.new ≡ borrow-split_at_mut-2.new
+      end-prefix : split_at_mut-prefix.result.0.new ≡ borrow-copy_from_slice.new
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+    goal returns, line 23 : ⟦(result.0 ≡ true) ↔ specs.valid line.now p.now request.now old.now id.now stage.now⟧ where line = args.line, p = args.p, request = args.request, old = args.old, id = args.id, stage = args.stage, result = (true, 77)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkeddiff.crate.needs use render-returns-then-same-goal
+      pub render-returns-then-same {𝓁} : render-returns-then-same-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      render-returns-then-same known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkeddiff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.693s, Critical Path: 6.45s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the shared path

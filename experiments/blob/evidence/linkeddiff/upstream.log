@@ -1,0 +1,126 @@
+ok 1 - setup
+ok 2 - refuse to overwrite: checked out in worktree
+ok 3 - refuse to overwrite: worktree in bisect
+ok 4 - refuse to overwrite: worktree in rebase (apply)
+ok 5 - refuse to overwrite: worktree in rebase (merge)
+ok 6 - refuse to overwrite: worktree in rebase with --update-refs
+ok 7 - refuse to fetch over ref: checked out
+ok 8 - refuse to fetch over ref: worktree in bisect
+ok 9 - refuse to fetch over ref: worktree in rebase
+ok 10 - refuse to overwrite when in error states
+ok 11 - refuse to overwrite during rebase with --update-refs
+ok 12 - $EDITOR and friends are unchanged
+# passed all 12 test(s)
+1..12
+ok 1 - update-index --add two files with and without +x.
+ok 2 - git diff-files -p after editing work tree.
+ok 3 - validate git diff-files -p output.
+ok 4 - git diff-files -s after editing work tree
+ok 5 - git diff-files --no-patch as synonym for -s
+ok 6 - git diff-files --no-patch --patch shows the patch
+ok 7 - git diff-files --no-patch --patch-with-raw shows the patch and raw data
+ok 8 - git diff-files --patch --no-patch does not show the patch
+ok 9 - --no-patch in 'git diff-files --no-patch --stat' is a no-op
+ok 10 - --no-patch clears all previous ones
+ok 11 - --no-patch in 'git diff --no-patch --stat' is a no-op
+ok 12 - --no-patch in 'git diff-files --no-patch --raw' is a no-op
+ok 13 - --no-patch clears all previous ones
+ok 14 - --no-patch in 'git diff --no-patch --raw' is a no-op
+ok 15 - --no-patch in 'git diff-files --no-patch --numstat' is a no-op
+ok 16 - --no-patch clears all previous ones
+ok 17 - --no-patch in 'git diff --no-patch --numstat' is a no-op
+ok 18 - --no-patch in 'git diff-files --no-patch --shortstat' is a no-op
+ok 19 - --no-patch clears all previous ones
+ok 20 - --no-patch in 'git diff --no-patch --shortstat' is a no-op
+ok 21 - --no-patch in 'git diff-files --no-patch --summary' is a no-op
+ok 22 - --no-patch clears all previous ones
+ok 23 - --no-patch in 'git diff --no-patch --summary' is a no-op
+ok 24 - --no-patch in 'git diff-files --no-patch --dirstat' is a no-op
+ok 25 - --no-patch clears all previous ones
+ok 26 - --no-patch in 'git diff --no-patch --dirstat' is a no-op
+ok 27 - --no-patch in 'git diff-files --no-patch --cumulative' is a no-op
+ok 28 - --no-patch clears all previous ones
+ok 29 - --no-patch in 'git diff --no-patch --cumulative' is a no-op
+ok 30 - --no-patch in 'git diff-files --no-patch --dirstat-by-file' is a no-op
+ok 31 - --no-patch clears all previous ones
+ok 32 - --no-patch in 'git diff --no-patch --dirstat-by-file' is a no-op
+ok 33 - --no-patch in 'git diff-files --no-patch --patch-with-raw' is a no-op
+ok 34 - --no-patch clears all previous ones
+ok 35 - --no-patch in 'git diff --no-patch --patch-with-raw' is a no-op
+ok 36 - --no-patch in 'git diff-files --no-patch --patch-with-stat' is a no-op
+ok 37 - --no-patch clears all previous ones
+ok 38 - --no-patch in 'git diff --no-patch --patch-with-stat' is a no-op
+ok 39 - --no-patch in 'git diff-files --no-patch --compact-summary' is a no-op
+ok 40 - --no-patch clears all previous ones
+ok 41 - --no-patch in 'git diff --no-patch --compact-summary' is a no-op
+# passed all 41 test(s)
+1..41
+ok 1 - adding test file NN and Z/NN
+ok 2 - adding test file ND and Z/ND
+ok 3 - adding test file NM and Z/NM
+ok 4 - adding test file DN and Z/DN
+ok 5 - adding test file DD and Z/DD
+ok 6 - adding test file DM and Z/DM
+ok 7 - adding test file MN and Z/MN
+ok 8 - adding test file MD and Z/MD
+ok 9 - adding test file MM and Z/MM
+ok 10 - adding test file SS
+ok 11 - adding test file TT
+ok 12 - prepare initial tree
+ok 13 - change in branch A (removal)
+ok 14 - change in branch A (modification)
+ok 15 - change in branch A (modification)
+ok 16 - change in branch A (modification)
+ok 17 - change in branch A (modification)
+ok 18 - change in branch A (modification)
+ok 19 - change in branch A (modification)
+ok 20 - change in branch A (addition)
+ok 21 - change in branch A (addition)
+ok 22 - change in branch A (addition)
+ok 23 - change in branch A (addition)
+ok 24 - change in branch A (addition)
+ok 25 - change in branch A (edit)
+ok 26 - change in branch A (change file to directory)
+ok 27 - recording branch A tree
+ok 28 - reading original tree and checking out
+ok 29 - change in branch B (removal)
+ok 30 - change in branch B (modification)
+ok 31 - change in branch B (modification)
+ok 32 - change in branch B (modification)
+ok 33 - change in branch B (modification)
+ok 34 - change in branch B (modification)
+ok 35 - change in branch B (modification)
+ok 36 - change in branch B (addition)
+ok 37 - change in branch B (addition)
+ok 38 - change in branch B (addition)
+ok 39 - change in branch B (addition)
+ok 40 - change in branch B (addition and modification)
+ok 41 - change in branch B (modification)
+ok 42 - change in branch B (addition of a file to conflict with directory)
+ok 43 - recording branch B tree
+ok 44 - keep contents of 3 trees for easy access
+ok 45 - diff-tree of known trees.
+ok 46 - diff-tree of known trees.
+ok 47 - diff-tree of known trees.
+ok 48 - diff-tree of known trees.
+ok 49 - diff-tree of known trees.
+ok 50 - diff-tree of known trees.
+ok 51 - diff-tree --stdin of known trees.
+ok 52 - diff-tree --stdin of known trees.
+ok 53 - diff-cache O with A in cache
+ok 54 - diff-cache O with B in cache
+ok 55 - diff-cache A with B in cache
+ok 56 - diff-files with O in cache and A checked out
+ok 57 - diff-files with O in cache and B checked out
+ok 58 - diff-files with A in cache and B checked out
+ok 59 - diff-tree O A == diff-tree -R A O
+ok 60 - diff-tree -r O A == diff-tree -r -R A O
+ok 61 - diff-tree B A == diff-tree -R A B
+ok 62 - diff-tree -r B A == diff-tree -r -R A B
+ok 63 - diff can read from stdin
+# passed all 63 test(s)
+1..63
+ok 1 - setup
+ok 2 - diff does not produce ambiguous index line
+# passed all 2 test(s)
+1..2
