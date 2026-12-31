@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.looseread.specs use matches, object, kind, payload
+from Rattle.trees.specs use Entry
+from Rattle.rebuild.specs use Entry as Pair
+from Rattle.dircheck.specs use Child, valid as batch
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair → List Child → Type 0
+valid id name digest raw rows dirs cs =
+    matches id name digest × object raw (kind raw) (payload raw) ×
+    (kind raw ≡ 1) × batch (payload raw) rows dirs cs

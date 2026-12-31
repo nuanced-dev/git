@@ -310,3 +310,5 @@ example with tighter parent and size limits.
 [Milestone 83](evidence/treedirs/README.md) verifies the complete ordered list of immediate directory names and IDs, including shared subtrees.
 
 [Milestone 84](evidence/dircheck/README.md) verifies every immediate subtree frame and listing in one ordered batch.
+
+[Milestone 85](evidence/rootcheck/README.md) passes the decoded root payload directly to the checker for all immediate subtrees.
