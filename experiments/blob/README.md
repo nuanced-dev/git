@@ -848,3 +848,7 @@ example with tighter parent and size limits.
 ## M237 · Unlock one linked worktree at a time
 
 [Evidence and replay](evidence/worktreeunlock/README.md) compare two successive unlocks with Git and test refusal of changed or replaced markers.
+
+## M238 · Create a locked worktree on a new branch
+
+[Evidence and replay](evidence/lockedadd/README.md) compare registration without checkout, explicit and default lock reasons and independent unlocks with Git.

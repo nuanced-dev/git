@@ -1,0 +1,9 @@
+#[total]
+pub fn check(head: &[u8], source: &[u8], reference: &[u8], dest: &[u8], proposed: &[u8],
+             file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8], sibling: &[u8],
+             dst: &[u8], reason: &[u8], expected: &[u8], current: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid head.now source.now reference.now dest.now proposed.now file.now back.now admin.now marker.now common.now sibling.now dst.now reason.now expected.now current.now }
+{
+    linkednew::check(head,source,reference,dest,proposed,file,back,admin,marker,common,sibling) &&
+        worktreeunlock::check(file,back,admin,marker,common,dst,true,reason,expected,current)
+}

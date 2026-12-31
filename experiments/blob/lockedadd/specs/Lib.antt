@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Bool use true
+from Rattle.linkednew.specs use valid as registration
+from Rattle.worktreeunlock.specs use bound
+
+-- Registration and lock must describe the same sibling and administrative directory.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid head source reference dest proposed file back admin marker common sibling dst reason expected current =
+    registration head source reference dest proposed file back admin marker common sibling ×
+    bound file back admin marker common dst true reason expected current
