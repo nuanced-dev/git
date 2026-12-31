@@ -420,3 +420,7 @@ example with tighter parent and size limits.
 ## M130 · Rebuild the installer and checkout tool twice
 
 [Evidence and replay](evidence/pairbuild/README.md) show how the first rebuilt pair recovers both packages for another build. Both build directories must match the committed files.
+
+## M131 · Rebuild the index encoder alongside the installer and checkout tool
+
+[Evidence and replay](evidence/encoderbuild/README.md) cover two generations of three packages, the missing encoder control and comparison with independent Git exports.

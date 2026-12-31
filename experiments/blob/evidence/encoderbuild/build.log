@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //encoderbuild:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //encoderbuild:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //encoderbuild:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //encoderbuild:encoderbuild; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //encoderbuild:encoderbuild; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //encoderbuild:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //encoderbuild:candidate; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //encoderbuild:encoderbuild; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //encoderbuild:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish encoderbuild/candidate
+INFO: Found 1 target...
+Target //encoderbuild:candidate up-to-date:
+  bazel-bin/encoderbuild/candidate
+INFO: Elapsed time: 18.259s, Critical Path: 15.87s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions
