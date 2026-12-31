@@ -1,0 +1,56 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //unframe:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //unframe:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //unframe:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //unframe:unframe; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //unframe:unframe; 0s processwrapper-sandbox
+ERROR: /rt/rattle/unframe/BUILD.bazel:3:15: Checking the theorem of //unframe:unframe failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //unframe:unframe) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name unframe --output bazel-out/k8-fastbuild/bin/unframe/unframe.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 116 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decode` has goals that its tactic doesn't prove
+  --> unframe/src/lib.rt:37:1
+   |
+37 | pub fn decode<'a>(x: &'a [u8], scratch: &mut [u8], out: &mut [u8]) -> (bool, u8, &'a [u8])
+   | ^
+      this-call : ThisCall
+      args : { x : slice-RefSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { x-length : (2 * (length args.x.now)) < (address_space target); x-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.x.now; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      kind-k : { result : ℕ; ensures : ⟦value : result ≡ specs.kind x.now; result < 3⟧ where x = args.x, result = kind-k.result; range : kind-k.result < (2 ^ 8); }
+      payload-b : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦result.now ≡ specs.payload x.now⟧ where x = args.x, result = payload-b.result; }; range-length : (2 * (length payload-b.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) payload-b.result.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = payload-b.result, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge10000 : { is : 10000 ≤ len.result; }
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: if-len-ge10000, end-out, end-scratch
+      if-len-ge10000 : { is : len.result < 10000; }
+      borrow-frame : { new : List ℕ; length : length borrow-frame.new ≡ length args.out.old; }
+      borrow-frame-2 : { new : List ℕ; length : length borrow-frame-2.new ≡ length args.scratch.old; }
+      frame-canonical : { result : slice-RefSlice-Value ℕ; ensures : ⟦value : k < 3 → length b.now < 10000 → result.now ≡ specs.frame k b.now; (0 < length result.now) ↔ ((k < 3) × (length b.now < 10000))⟧ where k = kind-k.result, b = payload-b.result, result = frame-canonical.result; range-length; range-items; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-frame.new
+      end-scratch : args.scratch.new ≡ borrow-frame-2.new
+    goal returns-clause-unnamed-5, line 54 : ⟦result.0 ≡ true → specs.frame result.1 result.2.now ≡ x.now⟧ where x = args.x, result = { 0 = true; 1 = kind-k.result; 2 = payload-b.result; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.unframe.crate.needs use decode-returns-clause-unnamed-5-goal
+      pub decode-returns-clause-unnamed-5 {𝓁} : decode-returns-clause-unnamed-5-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decode-returns-clause-unnamed-5 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //unframe:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.541s, Critical Path: 6.34s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping the canonical byte comparison

@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Frame blobs, trees and commits with byte counts.', latest, 'frames/README.md'],
+  ['Read the type and recover every payload byte.', latest, 'unframe/README.md'],
+  ['Frame blobs, trees and commits with byte counts.', 'edebaf9e84e030f0c5115bed7a9daeeea63f5d49', 'frames/README.md'],
   ['Read commits with parent order and message intact.', '0064b8741460dcb4610e177581d6c79413dac5e1', 'commit-codec/README.md'],
   ['Recover every folder entry exactly.', trees, 'tree-codec/README.md'],
   ['Check order and catch duplicate names.', 'd54cefdd0f52217589196500222dace581503546', 'ordering/README.md'],
@@ -58,7 +59,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>The proofs cover limited formats up to 9,999 bytes and assume our rules and tools are correct. We also <a href="${file(latest,'evidence/frames/checked.log')}">test against Git</a>.</p>
+<p>The proofs cover limited formats up to 9,999 bytes and assume our rules and tools are correct. We also <a href="${file(latest,'evidence/unframe/checked.log')}">test against Git</a>.</p>
 <p>We check the bytes Git stores before compression. Compression and disk writes remain unverified. Git itself is unverified here.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

@@ -146,3 +146,5 @@ example with tighter parent and size limits.
 ## Shared object frames
 
 [Milestone 8](evidence/frames/README.md) verifies the type, byte count and payload before compression for blobs, trees and commits.
+
+[Milestone 9](evidence/unframe/README.md) proves that reading these frames recovers the original object type and payload.

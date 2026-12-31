@@ -1,0 +1,49 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //unframe:unframe; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //unframe:unframe; 0s processwrapper-sandbox
+INFO: Found 2 targets...
+INFO: Elapsed time: 7.046s, Critical Path: 5.82s
+INFO: 6 processes: 10 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fadb7d5cefda1575ed170268b81ad6f7e239f6ecddc22a1e32f641ef80d47579  frames/BUILD.bazel
+aa67a2173218397bddc6305fb7796769fca7a38970ed34e8cae26d644fc54167  frames/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  frames/proofs/Lib.antt
+f9ecc22349524fd4ec1f1f0045dc69b93d222fc5e43ae18799d2c61cf6fdca09  frames/specs/Lib.antt
+154c53af30c998f6f0815c7d7e0fd40793eb2c1b3005c6b03b0c87147b660afb  unframe/BUILD.bazel
+53fc7962e4ede5e4dd95d50b457fde115b58fdf401200b2823451587ecb2db06  unframe/src/lib.rt
+5847e42c61e162b88f11a3f3232254323a157db9800d75eab918d04c5c9a2707  unframe/proofs/Lib.antt
+95171ad6775ee9e5e9ba3eb14f30f84e42d90ee1c6df87e387fa957b1bc1cc26  unframe/specs/Lib.antt
+9c293560c2a51ed2649f33a60932047e1d49aa462cb5ae1154ade1202010f676  frames/main.rs
+5bd51faed6e4391c80b558e1f3b237e7794c37e06d8d67d7c4f55f46d6dd33b2  frames/test.py
+dc47bceec02a6124a06d4c44e894fe7357070e4fdcd8c39a691d45bb1adb2446  frames/check.sh
+739bd1819250e3d4544bbcdf95cfbbc789cd7e3d284550dcde124f75360f3d9b  unframe/main.rs
+b1dda9f727251abf2b82052a5ad2ac0e1ef1d20e9c72643fdf9fb7f6945840fc  unframe/test.py
+a6c4c3a0b340df7d8a6b18c03869ed8ca2e17db1be96c67cfaa2dace15651bb0  unframe/check.sh
+62f8fc8c2bf30968a22840d8086db2aae122277a81f6212f69136b7fbcb6ccb6  bazel-bin/frames/candidate
+62f8fc8c2bf30968a22840d8086db2aae122277a81f6212f69136b7fbcb6ccb6  bazel-bin/frames/candidate.verdict
+488b4c8d7c2f3440f66ac1fc04fa329be38199fd49b2b240eec4e6c647e3ee8d  bazel-bin/unframe/candidate
+488b4c8d7c2f3440f66ac1fc04fa329be38199fd49b2b240eec4e6c647e3ee8d  bazel-bin/unframe/candidate.verdict
+6e0835f47e74aef6f5a43007672e7793ec5f555cd47f687de929af4a3ed94fab  bazel-bin/unframe/unframe.theorem
+PASS frames executable matches the checked verdict
+PASS unframe executable matches the checked verdict
+warning: templates not found in <default template directory>
+PASS Git cat-file agrees on types and bodies for four real objects
+PASS 48 inflated Git frames including decimal transitions and 9999 bytes
+PASS 36 invalid or unsupported frames rejected with empty output
+  b'blob 3\x00a\x00b' -> b'\x00a\x00b'
+  b'tree 3\x00a\x00b' -> b'\x01a\x00b'
+  b'commit 3\x00a\x00b' -> b'\x02a\x00b'
+PASS all 256 one-bit changes across three fixtures
+  72 payload changes recovered, 184 header changes rejected
