@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Recover both committed files in a detached worktree.', latest, 'linkedpaircheckout/README.md'],
+  ['Report two tracked files in path order.', latest, 'linkedpairstatus/README.md'],
+  ['Recover both committed files in a detached worktree.', '809586e22b8b1e3d5ca7133566ef4054c397a651', 'linkedpaircheckout/README.md'],
   ['Advance the linked branch to the paired child.', '030e4da653f5e8db32395f6f45ac270f7c4c0a9e', 'linkedpairadvance/README.md'],
   ['Create a child from the paired tree and linked parent.', 'f7ea1ca29b9b69fe8253f050cdd6c99dbb0dc00e', 'linkedpaircommit/README.md'],
   ['Write a tree and check both staged files.', 'de04f19cfabb5130380c4c005c7578d2307bbb47', 'linkedpairtree/README.md'],

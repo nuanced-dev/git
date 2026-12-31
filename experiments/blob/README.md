@@ -924,3 +924,7 @@ example with tighter parent and size limits.
 ## M256 · Recover both committed files in a detached worktree
 
 [Evidence and replay](evidence/linkedpaircheckout/README.md) compare two recovered files with their staged and committed bytes and check that both original drafts survive.
+
+## M257 · Report two tracked files in path order
+
+[Evidence and replay](evidence/linkedpairstatus/README.md) compare NUL-delimited status records in both argument orders across staged edits, working changes and deletion.

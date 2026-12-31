@@ -1,0 +1,67 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedpairstatus:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedpairstatus:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedpairstatus:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkedpairstatus:linkedpairstatus; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedpairstatus:linkedpairstatus; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkedpairstatus:candidate.tests
+[10 / 16] Checking the theorem of //linkedpairstatus:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedpairstatus:linkedpairstatus; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedpairstatus/BUILD.bazel:3:15: Checking the theorem of //linkedpairstatus:linkedpairstatus failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedpairstatus:linkedpairstatus) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedpairstatus --output bazel-out/k8-fastbuild/bin/linkedpairstatus/linkedpairstatus.theorem --threads 12 --logic-hashes ... (remaining 133 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `ordered` has goals that its tactic doesn't prove
+ --> linkedpairstatus/src/lib.rt:2:1
+  |
+2 | pub fn ordered(line: &[u8], p: &[u8], r: &[u8], i: &[u8], a: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { line : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; r : slice-RefSlice-Value ℕ; i : slice-RefSlice-Value ℕ; a : slice-RefSlice-Value ℕ; q : slice-RefSlice-Value ℕ; s : slice-RefSlice-Value ℕ; j : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; r-length : (2 * (length args.r.now)) < (address_space target); r-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.r.now; i-length : (2 * (length args.i.now)) < (address_space target); i-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.i.now; a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; q-length : (2 * (length args.q.now)) < (address_space target); q-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.q.now; s-length : (2 * (length args.s.now)) < (address_space target); s-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.s.now; j-length : (2 * (length args.j.now)) < (address_space target); j-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.j.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      order : { result : cmp-Ordering-Value; ensures : { value : ⟦result ≡ specs.list_cmp specs.nat_cmp a.now b.now⟧ where a = args.p, b = args.q, result = order.result; }; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = order.result; }, other = { now = cmp-Ordering-make-Less; }, result = eq.result; }; }
+      after-if-eq : { value : Bool; branch :
+      | inl way
+        if-eq : { is : eq.result ≡ true; }
+        bound : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.bound line.now path.now request.now id.now row.now⟧ where line = args.line, path = args.p, request = args.r, id = args.i, row = args.a, result = bound.result; }; }
+        if-bound : { is : bound.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-eq.value ≡ true
+      | inr way
+        not-then-eq : { branch :
+        | inl way
+          if-eq : { is : eq.result ≡ false; }
+        | inr (inl way)
+          if-eq : { is : eq.result ≡ true; }
+          bound : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.bound line.now path.now request.now id.now row.now⟧ where line = args.line, path = args.p, request = args.r, id = args.i, row = args.a, result = bound.result; }; }
+          if-bound : { is : bound.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through bound
+          if-bound : { is : bound.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-eq.value ≡ false
+      }
+    goal returns, line 7 : ⟦(result ≡ true) ↔ specs.ordered line.now p.now r.now i.now a.now q.now s.now j.now b.now⟧ where line = args.line, p = args.p, r = args.r, i = args.i, a = args.a, q = args.q, s = args.s, j = args.j, b = args.b, result = after-if-eq.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedpairstatus.crate.needs use ordered-returns-goal
+      pub ordered-returns {𝓁} : ordered-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      ordered-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedpairstatus:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.312s, Critical Path: 8.03s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the second binding

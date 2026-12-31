@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Less
+from Rattle.linkedstatus.specs use bound
+pub from Rattle.bigstatus.specs use valid, columns, row
+
+-- Both stage records and requests share a root and follow bytewise path order.
+abbrev pub ordered : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+ordered line p r i a q s j b =
+    (list_cmp nat_cmp p q ≡ Less) × bound line p r i a × bound line q s j b
