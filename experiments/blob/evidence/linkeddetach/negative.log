@@ -1,0 +1,73 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkeddetach:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkeddetach:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkeddetach:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkeddetach:linkeddetach; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkeddetach:linkeddetach; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkeddetach:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkeddetach:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkeddetach:linkeddetach; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkeddetach/BUILD.bazel:3:15: Checking the theorem of //linkeddetach:linkeddetach failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkeddetach:linkeddetach) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkeddetach --output bazel-out/k8-fastbuild/bin/linkeddetach/linkeddetach.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `resolve` has goals that its tactic doesn't prove
+ --> linkeddetach/src/lib.rt:2:1
+  |
+2 | pub fn resolve(head: &[u8], source: &[u8], reference: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; source : slice-RefSlice-Value ℕ; reference : slice-RefSlice-Value ℕ; sibling : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; line : slice-MutSlice-Value ℕ; }
+      requires : ⟦length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old; length line.old ≡ 41⟧ where expected = args.expected, scratch = args.scratch, out = args.out, line = args.line
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; source-length : (2 * (length args.source.now)) < (address_space target); source-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.source.now; reference-length : (2 * (length args.reference.now)) < (address_space target); reference-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.reference.now; sibling-length : (2 * (length args.sibling.now)) < (address_space target); sibling-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.sibling.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; line-last_length : length args.line.new ≡ length args.line.old; line-length : (2 * (length args.line.old)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.old; }
+      resolve-attached : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid attached head.now branch.now reference.now; result.0 ≡ true → result.1.now ≡ specs.line (specs.oid reference.now); result.0 ≡ false → result.1.now ≡ []⟧ where attached = true, head = args.head, branch = args.source, reference = args.reference, result = resolve-attached.result; range-field-1-length : (2 * (length resolve-attached.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) resolve-attached.result.1.now; }
+      if-not-attached : { is : resolve-attached.result.0 ≡ false; }
+      end-line : args.line.new ≡ args.line.old
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      -- no longer known: if-not-attached, end-line, end-out, end-scratch, end-expected
+      if-not-attached : { is : resolve-attached.result.0 ≡ true; }
+      resolve-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid attached head.now branch.now reference.now; result.0 ≡ true → result.1.now ≡ specs.line (specs.oid reference.now); result.0 ≡ false → result.1.now ≡ []⟧ where attached = false, head = args.sibling, branch = { now = []; }, reference = args.reference, result = resolve-ok.result; range-field-1-length; range-field-1-items; }
+      if : { is : false ≡ true; }
+      end-line : args.line.new ≡ args.line.old
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      -- no longer known: if, end-line, end-out, end-scratch, end-expected
+      if : { is : false ≡ false; }
+      borrow-resolve : { new : List ℕ; length : length borrow-resolve.new ≡ length args.line.old; }
+      borrow-resolve-2 : { new : List ℕ; length : length borrow-resolve-2.new ≡ length args.expected.old; }
+      borrow-resolve-3 : { new : List ℕ; length : length borrow-resolve-3.new ≡ length args.scratch.old; }
+      borrow-resolve-4 : { new : List ℕ; length : length borrow-resolve-4.new ≡ length args.out.old; }
+      resolve : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.accepted head.now name.now digest.now raw.now; result ≡ true → line.new ≡ specs.line (specs.root raw.now)⟧ where head = args.reference, name = args.name, digest = args.digest, raw = args.raw, line = { old = args.line.old; new = borrow-resolve.new; }, result = resolve.result; }
+      ranges-returned-out : { out-length; out-items; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-line : { line-length; line-items; }
+      end-line : args.line.new ≡ borrow-resolve.new
+      end-out : args.out.new ≡ borrow-resolve-4.new
+      end-scratch : args.scratch.new ≡ borrow-resolve-3.new
+      end-expected : args.expected.new ≡ borrow-resolve-2.new
+    goal returns, line 16 : ⟦(result ≡ true) ↔ specs.valid head.now source.now reference.now sibling.now name.now digest.now raw.now⟧ where head = args.head, source = args.source, reference = args.reference, sibling = args.sibling, name = args.name, digest = args.digest, raw = args.raw, result = resolve.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkeddetach.crate.needs use resolve-returns-goal
+      pub resolve-returns {𝓁} : resolve-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resolve-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkeddetach:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 12.598s, Critical Path: 9.75s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the detached HEAD

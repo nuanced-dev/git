@@ -824,3 +824,7 @@ example with tighter parent and size limits.
 ## M231 · Create a branch and populate its worktree in one command
 
 [Evidence and replay](evidence/linkedfull/README.md) compare a full linked checkout of the experiments snapshot with an independent Git worktree, from the branch ref through every file.
+
+## M232 · Populate a detached worktree at the primary revision
+
+[Evidence and replay](evidence/linkeddetach/README.md) compare the detached HEAD, index and entire experiments checkout with an independent Git worktree.
