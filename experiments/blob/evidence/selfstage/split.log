@@ -1,0 +1,90 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //selfstage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //selfstage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //selfstage:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //selfstage:selfstage; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //selfstage:selfstage; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //selfstage:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //selfstage:selfstage; 3s processwrapper-sandbox
+ERROR: /rt/rattle/selfstage/BUILD.bazel:3:15: Checking the theorem of //selfstage:selfstage failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //selfstage:selfstage) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name selfstage --output bazel-out/k8-fastbuild/bin/selfstage/selfstage.theorem --threads 12 --logic-hashes ... (remaining 123 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `listed` has goals that its tactic doesn't prove
+  --> selfstage/src/lib.rt:10:1
+   |
+10 | fn listed(xs: &[Entry<'_>], raw: &[u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; raw : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.raw, result = is_empty.result; }; }
+      -- no longer known: in-None, is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-tail : { tail-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-0, result = len.result; }; range : len.result < (address_space target); }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.raw, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-len-len : { is : len-2.result ≤ len.result; }
+      -- no longer known: if-len-len
+      if-len-len : { is : len.result < len-2.result; }
+      len-3 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-0, result = len-3.result; }; range : len-3.result < (address_space target); }
+      split_at-name : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.raw, middle = len-3.result, result = split_at-name.result; range-field-0-length : (2 * (length split_at-name.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-name.result.0.now; range-field-1-length : (2 * (length split_at-name.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-name.result.1.now; }
+      split_first-nul : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = split_at-name.result.1, result = split_first-nul.result; }; range-variants; }
+      in-None-split_first : { is : split_first-nul.result ≡ option-Option-make-None (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first-nul.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some-split_first.field-0; }
+      ranges-nul : { nul : in-Some-split_first.field-0.0.now < (2 ^ 8); }
+      ranges-more : { more-length : (2 * (length in-Some-split_first.field-0.1.now)) < (address_space target); more-items : EachItem ℕ (λ item. item < (2 ^ 8)) in-Some-split_first.field-0.1.now; }
+      if-nul-eq0 : { is : in-Some-split_first.field-0.0.now ≡ 0; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-0, y = split_at-name.result.0, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      -- no longer known: if-nul-eq0, same, if-same
+      after-if-nul-eq0 : { value : Bool; branch :
+      | inl way
+        if-nul-eq0 : { is : in-Some-split_first.field-0.0.now ≡ 0; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-0, y = split_at-name.result.0, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        listed : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (specs.names xs.now ≡ raw.now)⟧ where xs = in-Some.field-0.1, raw = in-Some-split_first.field-0.1, result = listed.result; }; }
+        if-listed : { is : listed.result ≡ true; }
+        value-is : after-if-nul-eq0.value ≡ true
+      | inr way
+        not-then-nul-eq0 : { branch :
+        | inl way
+          if-nul-eq0 : { is : ¬ (in-Some-split_first.field-0.0.now ≡ 0); }
+        | inr (inl way)
+          if-nul-eq0 : { is : in-Some-split_first.field-0.0.now ≡ 0; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-0, y = split_at-name.result.0, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through same
+          if-same : { is : same.result ≡ true; }
+          listed : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (specs.names xs.now ≡ raw.now)⟧ where xs = in-Some.field-0.1, raw = in-Some-split_first.field-0.1, result = listed.result; }; }
+          if-listed : { is : listed.result ≡ false; }
+        }
+        value-is : after-if-nul-eq0.value ≡ false
+      }
+    goal returns, line 21 : ⟦(result ≡ true) ↔ (specs.names xs.now ≡ raw.now)⟧ where xs = args.xs, raw = args.raw, result = after-if-nul-eq0.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.selfstage.crate.needs use listed-returns-goal
+      pub listed-returns {𝓁} : listed-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      listed-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //selfstage:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.232s, Critical Path: 6.06s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

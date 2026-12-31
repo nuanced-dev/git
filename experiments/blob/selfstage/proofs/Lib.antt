@@ -1,0 +1,22 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.selfstage.crate.needs use same-returns-goal
+from Rattle.core.specs.Lemmas.Text.Pattern use same_bytes
+from Rattle.selfstage.crate.needs use listed-returns-goal
+from Rattle.rebuild.specs use Entry, item
+from Rattle.selfstage.specs use names
+from native.List use take-append-drop, take_left, drop_left, length, take, drop
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from Prim.Native.Nat use ℕ
+
+pub listed-returns {𝓁} : listed-returns-goal {𝓁}
+listed-returns known =
+    let p = known.fields_of-x.field-0.now in
+    let xs = known.in-Some.field-0.1.now in
+    let eq : names known.args.xs.now ≡ p ++ (0 ∷ names xs) = grind in
+    grind (eq, take-append-drop (length p) known.args.raw.now, take_left p (0 ∷ names xs), drop_left p (0 ∷ names xs))
+
+pub same-returns {𝓁} : same-returns-goal {𝓁}
+same-returns known = grind (same_bytes known.args.x.now known.args.y.now)

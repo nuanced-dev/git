@@ -262,3 +262,5 @@ example with tighter parent and size limits.
 [Milestone 59](evidence/checkedbatch/README.md) checks the original request and proposed staging result before index installation.
 
 [Milestone 60](evidence/blobguard/README.md) reopens proposed loose blobs and checks their bytes against the captured files before staging.
+
+[Milestone 61](evidence/selfstage/README.md) checks a complete recursive file listing and rebuilds from committed sources after mixed staging.

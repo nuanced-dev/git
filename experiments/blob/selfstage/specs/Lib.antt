@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+pub from Rattle.rebuild.specs use Entry, item, match_all
+
+abbrev pub names : List Entry → List ℕ
+names [] = []
+names (item p _ ∷ xs) = p ++ (0 ∷ names xs)
+
+abbrev pub valid : List Entry → List Entry → List ℕ → Type 0
+valid xs ys listing = match_all xs ys × (names xs ≡ listing)

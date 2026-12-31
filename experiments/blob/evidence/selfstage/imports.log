@@ -1,0 +1,24 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //selfstage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //selfstage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //selfstage:candidate (1 packages loaded, 9 targets configured).
+[11 / 16] Checking the theorem of //selfstage:selfstage; 1s processwrapper-sandbox
+ERROR: /rt/rattle/selfstage/BUILD.bazel:3:15: Checking the theorem of //selfstage:selfstage failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //selfstage:selfstage) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name selfstage --output bazel-out/k8-fastbuild/bin/selfstage/selfstage.theorem --threads 12 --logic-hashes ... (remaining 123 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: a `from` line stands at the top of its file, above every declaration, fixity line and block, so that a name means the same all the way down; move this line there
+ --> selfstage/proofs/Lib.antt:8:1
+  |
+8 | from Rattle.selfstage.crate.needs use listed-returns-goal
+  | ^^^^
+
+found 1 error
+INFO: Found 1 target...
+Target //selfstage:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 4.256s, Critical Path: 2.98s
+INFO: 3 processes: 9 action cache hit, 2 internal, 1 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

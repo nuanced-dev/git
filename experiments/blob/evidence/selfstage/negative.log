@@ -1,0 +1,56 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //selfstage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //selfstage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //selfstage:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //selfstage:selfstage; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //selfstage:selfstage; 0s processwrapper-sandbox
+ERROR: /rt/rattle/selfstage/BUILD.bazel:3:15: Checking the theorem of //selfstage:selfstage failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //selfstage:selfstage) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name selfstage --output bazel-out/k8-fastbuild/bin/selfstage/selfstage.theorem --threads 12 --logic-hashes ... (remaining 123 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+  --> selfstage/src/lib.rt:25:1
+   |
+25 | pub fn check(xs: &[Entry<'_>], ys: &[Entry<'_>], raw: &[u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; raw : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.match_all xs.now ys.now⟧ where xs = args.xs, ys = args.ys, result = check.result; }; }
+      after-if-check : { value : Bool; branch :
+      | inl way
+        if-check : { is : check.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-check.value ≡ true
+      | inr way
+        not-then-check : { branch :
+        | inl way
+          if-check : { is : check.result ≡ false; }
+        | inr way
+          if-check : { is : check.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-check.value ≡ false
+      }
+    goal returns, line 28 : ⟦(result ≡ true) ↔ specs.valid xs.now ys.now raw.now⟧ where xs = args.xs, ys = args.ys, raw = args.raw, result = after-if-check.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.selfstage.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //selfstage:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 5.910s, Critical Path: 5.34s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the recursive file listing

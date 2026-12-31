@@ -1,0 +1,18 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //selfstage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //selfstage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //selfstage:candidate (1 packages loaded, 9 targets configured).
+[11 / 16] Checking the theorem of //selfstage:selfstage; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //selfstage:selfstage
+[13 / 16] [Prepa] Checking the verdict of //selfstage:candidate
+[13 / 16] Checking the verdict of //selfstage:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish selfstage/candidate
+INFO: Found 1 target...
+Target //selfstage:candidate up-to-date:
+  bazel-bin/selfstage/candidate
+INFO: Elapsed time: 11.102s, Critical Path: 9.83s
+INFO: 7 processes: 9 action cache hit, 2 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions

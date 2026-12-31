@@ -1,0 +1,48 @@
+481a323c67fbcc3f9a331fa83c4ce24b6b3248de9b4e6cbb4bacf4269052c7ef  bazel-bin/selfstage/candidate
+.text 0da2715f84e7f47b88785f0a091aa87d82a82e9f7a65c1176ba4c0898659009c
+56023e0e410a18d6023ce75a5b0d47a5d181374dd84446ee07f12df7ffdb54c7  bazel-bin/recovered_y8473is8/candidate
+.text 0da2715f84e7f47b88785f0a091aa87d82a82e9f7a65c1176ba4c0898659009c
+PASS identical .text sections
+473
+474
+475
+476
+477
+478
+479
+480
+8193
+8194
+8196
+8197
+8198
+8199
+8200
+8201
+8202
+8203
+8204
+8205
+8206
+8207
+8208
+8209
+8211
+8212
+8213
+8214
+8215
+8216
+8217
+8218
+8219
+    Build ID: e8af2be9b83d8115
+002000 021   s   e   l   f   s   t   a   g   e   /   m   a   i   n   .
+002010   r   s  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0
+002020  \0  \0  \0  \0  \0  \0  \0  \0
+002028
+    Build ID: dfe784fd31f649fd
+002000 032   r   e   c   o   v   e   r   e   d   _   y   8   4   7   3
+002010   i   s   8   /   m   a   i   n   .   r   s  \0  \0  \0  \0  \0
+002020  \0  \0  \0  \0  \0  \0  \0  \0
+002028

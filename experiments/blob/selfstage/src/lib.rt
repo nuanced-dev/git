@@ -1,0 +1,29 @@
+use rebuild::Entry;
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn listed(xs: &[Entry<'_>], raw: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (specs.names xs.now ≡ raw.now) }
+{
+    let Some((x,tail)) = xs.split_first() else { return raw.is_empty(); };
+    match x {
+        Entry::Item(p,_) => {
+            if p.len() >= raw.len() { return false; }
+            let (name,rest) = raw.split_at(p.len());
+            let Some((nul,more)) = rest.split_first() else { return false; };
+            *nul == 0 && same(p,name) && listed(tail,more)
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[Entry<'_>], ys: &[Entry<'_>], raw: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid xs.now ys.now raw.now }
+{
+    rebuild::check(xs,ys) && listed(xs,raw)
+}

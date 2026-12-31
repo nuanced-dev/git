@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Compare staged blobs with captured file bytes.', latest, 'blobguard/README.md'],
+  ['Rebuild a package after staging edits and deletions.', latest, 'selfstage/README.md'],
+  ['Compare staged blobs with captured file bytes.', 'f7fc589134a026ffddf73a62a703d52d1a20e933', 'blobguard/README.md'],
   ['Verify each batch before writing the index.', '46a5b9126d64e33cd28d37704c0e782bef209cd5', 'checkedbatch/README.md'],
   ['Check that staging changes only the requested paths.', 'd30ba0aaa22d753765b8827d309784de40d675c1', 'batchcheck/README.md'],
   ['Stage up to 16 paths in one index update.', '2f961f10357b4647bc8a9c7087608173f70225cf', 'stagebatch/README.md'],
@@ -110,7 +111,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/blobguard/checked.log')}">test against Git</a>.</p>
+<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/selfstage/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

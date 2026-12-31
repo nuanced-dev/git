@@ -1,0 +1,32 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //selfstage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //selfstage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //selfstage:candidate (1 packages loaded, 9 targets configured).
+[11 / 16] Checking the theorem of //selfstage:selfstage; 1s processwrapper-sandbox
+ERROR: /rt/rattle/selfstage/BUILD.bazel:3:15: Checking the theorem of //selfstage:selfstage failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //selfstage:selfstage) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name selfstage --output bazel-out/k8-fastbuild/bin/selfstage/selfstage.theorem --threads 12 --logic-hashes ... (remaining 123 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> selfstage/proofs/Lib.antt:23:5
+   |
+23 |     grind (take_left (head known.args.xs.now) (suffix known.args.xs.now),
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `take (length (head known.args.xs.now)) (head known.args.xs.now ++ suffix known.args.xs.now)`, `length (head known.args.xs.now)`, whether `names known.args.xs.now`
+      is `known.args.raw.now`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `names known.args.xs.now ≡ known.args.raw.now`, at `known.args.xs.now` = `known.in-Some.field-0.0.now ∷ known.in-Some.field-0.1.now`, `suffix known.args.xs.now` = `0 ∷ names known.in-Some.field-0.1.now`,
+        `known.after-if-nul-eq0.value` = `true`, `known.target.pointer_size` = `bits32`, `word_bytes known.target` = `4`, `256 ^ word_bytes known.target` = `4294967296`, `known.split_first-nul.result` = `some known.in-Some-split_first.field-0`, `known.split_at-name.result.1.now` = `0 ∷ names known.in-Some.field-0.1.now`, `length_in {𝓁} ℕ known.split_at-name.result.1.now` = `1`,
+        `known.len-2.result` = `1`, `known.in-Some.field-0.0.now` = `item known.fields_of-x.field-0.now known.fields_of-x.field-1.now`
+      `length known.args.raw.now` = `1`, and 14 more terms
+      the first search took no instance of `known.ranges-more.more-items`, `known.split_at-name.range-field-0-items`, `known.split_at-name.range-field-1-items` (if the goal needs one, list it with its arguments)
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Prim.Native.Nat use ◌^◌; from RattleGenerated.Prelude use true; from RattleLanguage.Target use bits32, word_bytes; from RattleTyping.Ranges use length_in; from std.Option use some)
+
+found 1 error
+INFO: Found 1 target...
+Target //selfstage:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 4.842s, Critical Path: 3.54s
+INFO: 3 processes: 9 action cache hit, 2 internal, 1 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
