@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //parentedit:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //parentedit:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //parentedit:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //parentedit:parentedit; 0s processwrapper-sandbox ... (2 actions running)
+[9 / 16] [Prepa] Checking the theorem of //parentedit:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //parentedit:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //parentedit:parentedit; 4s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //parentedit:parentedit
+[12 / 16] Checking the typing of //parentedit:parentedit; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //parentedit:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish parentedit/candidate
+INFO: Found 1 target...
+Target //parentedit:candidate up-to-date:
+  bazel-bin/parentedit/candidate
+INFO: Elapsed time: 19.921s, Critical Path: 17.63s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

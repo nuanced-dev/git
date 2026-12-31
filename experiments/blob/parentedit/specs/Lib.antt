@@ -1,0 +1,31 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.List use List, []
+from std.Path use ◌≡◌
+from native.List use length
+from Rattle.rebuild.specs use Entry as Pair
+from Rattle.trees.specs use Entry
+from Rattle.dircheck.specs use Child
+from Rattle.manifestguard.specs use Frame
+from Rattle.commitedit.specs use valid as edited
+from Rattle.looseread.specs use matches, object, kind, payload
+from Rattle.commits.specs use Commit, fields, unpack, profile, output
+
+abbrev pub sole : List ℕ → Commit → Type 0
+sole parent (fields _ p q _ _ _) = (p ≡ parent) × (q ≡ [])
+
+abbrev pub direct : List ℕ → List ℕ → Type 0
+direct parent body = (length body < 10000) × profile (unpack body) ×
+    (output (unpack body) ≡ body) × sole parent (unpack body)
+
+abbrev pub linked : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+linked parent id name digest raw = matches id name digest ×
+    object raw (kind raw) (payload raw) × (kind raw ≡ 2) × direct parent (payload raw)
+
+abbrev pub valid :
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+    List Entry → List Pair → List Child → List Pair → List Pair → List Frame →
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+    List Entry → List Pair → List Child → List Pair → List Pair → List Frame → List ℕ → Type 0
+valid a ap ah af an ad ar ax asrc ac ai old aw b bp bh bf bn bd br bx bsrc bc bi new bw report =
+    edited a ap ah af an ad ar ax asrc ac ai old aw b bp bh bf bn bd br bx bsrc bc bi new bw report ×
+    linked a b bp bh bf

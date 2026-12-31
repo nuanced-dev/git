@@ -1,0 +1,78 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //parentedit:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //parentedit:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //parentedit:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //parentedit:parentedit; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //parentedit:parentedit; 1s processwrapper-sandbox
+ERROR: /rt/rattle/parentedit/BUILD.bazel:3:15: Checking the theorem of //parentedit:parentedit failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //parentedit:parentedit) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name parentedit --output bazel-out/k8-fastbuild/bin/parentedit/parentedit.theorem --threads 12 --logic-hashes ... (remaining 223 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `direct` has goals that its tactic doesn't prove
+ --> parentedit/src/lib.rt:9:1
+  |
+9 | fn direct(parent: &[u8], body: &[u8], scratch: &mut [u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { parent : slice-RefSlice-Value ℕ; body : slice-RefSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; }
+      requires : ⟦9999 ≤ length scratch.old⟧ where scratch = args.scratch
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { parent-length : (2 * (length args.parent.now)) < (address_space target); parent-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.parent.now; body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge10000 : { is : 10000 ≤ len.result; }
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: if-len-ge10000, end-scratch
+      if-len-ge10000 : { is : len.result < 10000; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len-2.result; }; range : len-2.result < (address_space target); }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.scratch.old; }
+      split_at_mut-exact : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.scratch.old; new = borrow-split_at_mut.new; }, middle = len-2.result, result = split_at_mut-exact.result; range-field-0-last_length : length split_at_mut-exact.result.0.new ≡ length split_at_mut-exact.result.0.old; range-field-0-length : (2 * (length split_at_mut-exact.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-exact.result.0.old; range-field-1-last_length : length split_at_mut-exact.result.1.new ≡ length split_at_mut-exact.result.1.old; range-field-1-length : (2 * (length split_at_mut-exact.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-exact.result.1.old; }
+      end-value-field-1 : split_at_mut-exact.result.1.new ≡ split_at_mut-exact.result.1.old
+      borrow-decode : { new : List ℕ; length : length borrow-decode.new ≡ length split_at_mut-exact.result.0.old; }
+      decode-valid : { result : TupleOf (cons Bool (cons Commit-Value nil)); ensures : ⟦value : result.1 ≡ specs.unpack bs.now; result.0 ≡ true → specs.profile result.1; result.0 ≡ true → specs.output result.1 ≡ bs.now; result.0 ≡ true → scratch.new ≡ bs.now; length bs.now ≡ length scratch.old → specs.profile (specs.unpack bs.now) → specs.output (specs.unpack bs.now) ≡ bs.now → result.0 ≡ true⟧ where bs = args.body, scratch = { old = split_at_mut-exact.result.0.old; new = borrow-decode.new; }, result = decode-valid.result; }
+      ranges-returned-exact : { exact-length : (2 * (length borrow-decode.new)) < (address_space target); exact-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-decode.new; }
+      end-exact : split_at_mut-exact.result.0.new ≡ borrow-decode.new
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      if-not-valid : { is : decode-valid.result.0 ≡ false; }
+      end-scratch : args.scratch.new ≡ borrow-split_at_mut.new
+      -- no longer known: if-not-valid, end-scratch
+      if-not-valid : { is : decode-valid.result.0 ≡ true; }
+      fields_of-decoded : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; field-3 : slice-RefSlice-Value ℕ; field-4 : slice-RefSlice-Value ℕ; field-5 : slice-RefSlice-Value ℕ; is : decode-valid.result.1 ≡ Commit-make-Fields fields_of-decoded.field-0 fields_of-decoded.field-1 fields_of-decoded.field-2 fields_of-decoded.field-3 fields_of-decoded.field-4 fields_of-decoded.field-5; }
+      ranges-fields_of-decoded : { decoded-field-0-length : (2 * (length fields_of-decoded.field-0.now)) < (address_space target); decoded-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-0.now; decoded-field-1-length : (2 * (length fields_of-decoded.field-1.now)) < (address_space target); decoded-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-1.now; decoded-field-2-length : (2 * (length fields_of-decoded.field-2.now)) < (address_space target); decoded-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-2.now; decoded-field-3-length : (2 * (length fields_of-decoded.field-3.now)) < (address_space target); decoded-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-3.now; decoded-field-4-length : (2 * (length fields_of-decoded.field-4.now)) < (address_space target); decoded-field-4-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-4.now; decoded-field-5-length : (2 * (length fields_of-decoded.field-5.now)) < (address_space target); decoded-field-5-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-5.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-decoded.field-1, y = args.parent, result = same.result; }; }
+      after-if-same-3 : { value : Bool; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-same-3.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+        | inr way
+          if-same : { is : same.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-same-3.value ≡ false
+      }
+      end-scratch : args.scratch.new ≡ borrow-split_at_mut.new
+    goal returns, line 19 : ⟦(result ≡ true) ↔ specs.direct parent.now body.now⟧ where parent = args.parent, body = args.body, result = after-if-same-3.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.parentedit.crate.needs use direct-returns-goal
+      pub direct-returns {𝓁} : direct-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      direct-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //parentedit:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 12.683s, Critical Path: 12.26s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring a second parent

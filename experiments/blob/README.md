@@ -344,3 +344,5 @@ example with tighter parent and size limits.
 [Milestone 100](evidence/commitreview/README.md) checks a modification report against complete source snapshots from two explicit commits.
 
 [Milestone 101](evidence/commitedit/README.md) checks two exact version changes across committed source snapshots.
+
+[Milestone 102](evidence/parentedit/README.md) verifies that the edited commit names the supplied baseline as its sole parent.
