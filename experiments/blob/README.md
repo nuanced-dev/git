@@ -892,3 +892,7 @@ example with tighter parent and size limits.
 ## M248 · Populate a linked index from another branch
 
 [Evidence and replay](evidence/linkedrefread/README.md) compare the new index with Git and show the staged changes against both branches.
+
+## M249 · Stage an absent file from another branch
+
+[Evidence and replay](evidence/linkedrefinsert/README.md) compare inserting a Rust source file with Git while preserving an independent working draft.

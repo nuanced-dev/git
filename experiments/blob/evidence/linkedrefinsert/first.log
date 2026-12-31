@@ -1,0 +1,67 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedrefinsert:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedrefinsert:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedrefinsert:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkedrefinsert:linkedrefinsert; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedrefinsert:linkedrefinsert; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkedrefinsert:candidate
+[10 / 16] Checking the theorem of //linkedrefinsert:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedrefinsert:linkedrefinsert; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedrefinsert/BUILD.bazel:3:15: Checking the theorem of //linkedrefinsert:linkedrefinsert failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedrefinsert:linkedrefinsert) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedrefinsert --output bazel-out/k8-fastbuild/bin/linkedrefinsert/linkedrefinsert.theorem --threads 12 --logic-hashes ... (remaining 157 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+  --> linkedrefinsert/src/lib.rt:31:1
+   |
+31 | pub fn check(arg: &[u8], branch: &[u8], line: &[u8], path: &[u8], request: &[u8], id: &[u8],
+   | ^
+      this-call : ThisCall
+      args : { arg : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; path : slice-RefSlice-Value ℕ; request : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { arg-length : (2 * (length args.arg.now)) < (address_space target); arg-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.arg.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; path-length : (2 * (length args.path.now)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.now; request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      if : { is : false ≡ true; }
+      -- no longer known: if
+      if : { is : false ≡ false; }
+      borrow-decode : { new : List ℕ; }
+      decode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid xs.now; result ≡ true → out.new ≡ specs.raw xs.now; result ≡ true → specs.text out.new ≡ xs.now⟧ where xs = args.id, out = { old = replicate 20 0; new = borrow-decode.new; }, result = decode.result; }
+      ranges-returned-raw : { raw-length : length borrow-decode.new ≡ 20; raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-decode.new; }
+      if-not-decode : { is : decode.result ≡ false; }
+      -- no longer known: if-not-decode
+      if-not-decode : { is : decode.result ≡ true; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.inserted target.now id.now xs.now ys.now⟧ where target = args.path, id = { now = borrow-decode.new; }, xs = args.xs, ys = args.ys, result = verify.result; }; }
+    goal returns, line 38 : ⟦(result ≡ true) ↔ specs.restored arg.now branch.now line.now path.now request.now id.now xs.now ys.now⟧ where arg = args.arg, branch = args.branch, line = args.line, path = args.path, request = args.request, id = args.id, xs = args.xs, ys = args.ys, result = verify.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedrefinsert.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+error: `verify` is recursive and has to end, so it needs a size
+ --> linkedrefinsert/src/lib.rt:9:1
+  |
+9 | fn verify(target: &[u8], id: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+  | ^
+    it may call itself
+    a size is a ℕ, from its generics and arguments, that falls at each such call
+    define it in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      use Rattle.linkedrefinsert.crate.given as given
+      abbrev pub verify-size {𝓁} : given.verify-size-type {𝓁}
+      verify-size target id xs ys = ..
+
+found 2 errors
+INFO: Found 1 target...
+Target //linkedrefinsert:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.687s, Critical Path: 7.65s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the shared branch argument

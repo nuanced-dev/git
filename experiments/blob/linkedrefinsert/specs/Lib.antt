@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.rebuild.specs use Entry
+from Rattle.linkedrefshow.specs use valid as literal
+from Rattle.oidcodec.specs use valid as hex, raw
+pub from Rattle.biginsert.specs use inserted
+
+-- Removing the selected path from the new batch recovers the prior batch.
+abbrev pub restored : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Entry → Type 0
+restored arg branch line path request id xs ys =
+    literal arg branch path line request × hex id × inserted path (raw id) xs ys

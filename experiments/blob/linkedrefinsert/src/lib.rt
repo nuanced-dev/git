@@ -1,0 +1,39 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn verify(target: &[u8], id: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.inserted target.now id.now xs.now ys.now }
+{
+    let Some((y,yt)) = ys.split_first() else { return xs.is_empty(); };
+    match y {
+        rebuild::Entry::Item(q,b) => {
+            let Some((x,xt)) = xs.split_first() else {
+                return same(q,target) && same(b,id) && verify(target,id,xs,yt);
+            };
+            match x {
+                rebuild::Entry::Item(p,a) => {
+                    if same(q,target) {
+                        return same(b,id) && verify(target,id,xs,yt);
+                    }
+                    same(p,q) && same(a,b) && verify(target,id,xt,yt)
+                }
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(arg: &[u8], branch: &[u8], line: &[u8], path: &[u8], request: &[u8], id: &[u8],
+             xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.restored arg.now branch.now line.now path.now request.now id.now xs.now ys.now }
+{
+    if !linkedrefshow::check(arg,branch,path,line,request) { return false; }
+    let mut raw = [0u8;20];
+    if !oidcodec::decode(id,&mut raw) { return false; }
+    verify(path,&raw,xs,ys)
+}

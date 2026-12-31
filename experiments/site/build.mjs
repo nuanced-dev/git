@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Populate a linked index from another branch.', latest, 'linkedrefread/README.md'],
+  ['Stage an absent file from another branch.', latest, 'linkedrefinsert/README.md'],
+  ['Populate a linked index from another branch.', 'bd6b1429d83b6bab3bdef68e2e93e0680760f146', 'linkedrefread/README.md'],
   ['Compare a linked index with either shared branch.', 'b89b35e63149d39730b7792a2bfffd6eaf8180a8', 'linkedrefcached/README.md'],
   ['Restore a staged file from another branch.', '3527bdc6f4ea61feb4cf5e50e09edcfd135cc88f', 'linkedrefrestore/README.md'],
   ['Read a file from either branch in a linked worktree.', '4f4b42eac803e07d0548df5d25f5ad29a4937f1a', 'linkedrefshow/README.md'],
