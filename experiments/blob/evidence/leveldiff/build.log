@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //leveldiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //leveldiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //leveldiff:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //leveldiff:leveldiff; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //leveldiff:leveldiff; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //leveldiff:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //leveldiff:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //leveldiff:candidate; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[13 / 16] [Prepa] Checking the verdict of //leveldiff:candidate
+[13 / 16] Checking the verdict of //leveldiff:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish leveldiff/candidate
+INFO: Found 1 target...
+Target //leveldiff:candidate up-to-date:
+  bazel-bin/leveldiff/candidate
+INFO: Elapsed time: 16.109s, Critical Path: 13.44s
+INFO: 13 processes: 3 action cache hit, 2 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 13 total actions

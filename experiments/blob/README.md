@@ -314,3 +314,5 @@ example with tighter parent and size limits.
 [Milestone 85](evidence/rootcheck/README.md) passes the decoded root payload directly to the checker for all immediate subtrees.
 
 [Milestone 86](evidence/twolevel/README.md) verifies the complete file list across a root and its immediate subdirectories.
+
+[Milestone 87](evidence/leveldiff/README.md) verifies both complete two-level tree snapshots and emits the exact name-status diff.

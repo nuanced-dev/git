@@ -1,0 +1,72 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //leveldiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //leveldiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //leveldiff:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //leveldiff:leveldiff; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //leveldiff:leveldiff
+[11 / 16] Checking the theorem of //leveldiff:leveldiff; 1s processwrapper-sandbox
+ERROR: /rt/rattle/leveldiff/BUILD.bazel:3:15: Checking the theorem of //leveldiff:leveldiff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //leveldiff:leveldiff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name leveldiff --output bazel-out/k8-fastbuild/bin/leveldiff/leveldiff.theorem --threads 12 --logic-hashes ... (remaining 199 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+ --> leveldiff/src/lib.rt:2:1
+  |
+2 | pub fn encode<'a>(
+  | ^
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; ap : slice-RefSlice-Value ℕ; ad : slice-RefSlice-Value ℕ; ar : slice-RefSlice-Value ℕ; ax : slice-RefSlice-Value Entry-Value; asrc : slice-RefSlice-Value Entry-Value; ac : slice-RefSlice-Value Child-Value; old : slice-RefSlice-Value Entry-Value; b : slice-RefSlice-Value ℕ; bp : slice-RefSlice-Value ℕ; bd : slice-RefSlice-Value ℕ; br : slice-RefSlice-Value ℕ; bx : slice-RefSlice-Value Entry-Value; bsrc : slice-RefSlice-Value Entry-Value; bc : slice-RefSlice-Value Child-Value; new : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; frame : slice-MutSlice-Value ℕ; buf : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length frame.old; length buf.old ≡ 4097; 1048832 ≤ length out.old⟧ where old = args.old, ops = args.ops, expected = args.expected, scratch = args.scratch, frame = args.frame, buf = args.buf, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; ap-length : (2 * (length args.ap.now)) < (address_space target); ap-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ap.now; ad-length : (2 * (length args.ad.now)) < (address_space target); ad-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ad.now; ar-length : (2 * (length args.ar.now)) < (address_space target); ar-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ar.now; ax-length : (length args.ax.now) < (address_space target); asrc-length : (length args.asrc.now) < (address_space target); ac-length : (length args.ac.now) < (address_space target); old-length : (length args.old.now) < (address_space target); b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; bp-length : (2 * (length args.bp.now)) < (address_space target); bp-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bp.now; bd-length : (2 * (length args.bd.now)) < (address_space target); bd-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bd.now; br-length : (2 * (length args.br.now)) < (address_space target); br-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.br.now; bx-length : (length args.bx.now) < (address_space target); bsrc-length : (length args.bsrc.now) < (address_space target); bc-length : (length args.bc.now) < (address_space target); new-length : (length args.new.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; frame-last_length : length args.frame.new ≡ length args.frame.old; frame-length : (2 * (length args.frame.old)) < (address_space target); frame-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.frame.old; buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.frame.old; }
+      borrow-verify-2 : { new : List Entry-Value; length : length borrow-verify-2.new ≡ length args.ops.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.expected.old; }
+      borrow-verify-4 : { new : List ℕ; length : length borrow-verify-4.new ≡ length args.scratch.old; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now⟧ where id = args.a, name = args.ap, digest = args.ad, raw = args.ar, rows = args.ax, ds = args.asrc, cs = args.ac, files = args.old, result = verify.result; }; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-ops : { ops-length : (length borrow-verify-2.new) < (address_space target); }
+      ranges-returned-frame : { frame-length; frame-items; }
+      if-not-verify : { is : verify.result ≡ false; }
+      end-out : args.out.new ≡ args.out.old
+      end-buf : args.buf.new ≡ args.buf.old
+      end-frame : args.frame.new ≡ borrow-verify.new
+      end-scratch : args.scratch.new ≡ borrow-verify-4.new
+      end-expected : args.expected.new ≡ borrow-verify-3.new
+      end-ops : args.ops.new ≡ borrow-verify-2.new
+      -- no longer known: if-not-verify, end-out, end-buf, end-frame, end-scratch, end-expected, end-ops
+      if-not-verify : { is : verify.result ≡ true; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.out.old; }
+      borrow-encode-2 : { new : List ℕ; length : length borrow-encode-2.new ≡ length args.buf.old; }
+      encode : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid old.now new.now xs.now; result.1 ≤ length out.old; result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now; result.0 ≡ true → result.1 ≡ length (specs.output xs.now)⟧ where old = args.old, new = args.new, xs = args.xs, out = { old = args.out.old; new = borrow-encode.new; }, result = encode.result; range-field-1 : encode.result.1 < (address_space target); }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-encode.new
+      end-buf : args.buf.new ≡ borrow-encode-2.new
+      end-frame : args.frame.new ≡ borrow-verify.new
+      end-scratch : args.scratch.new ≡ borrow-verify-4.new
+      end-expected : args.expected.new ≡ borrow-verify-3.new
+      end-ops : args.ops.new ≡ borrow-verify-2.new
+    goal returns, line 25 : ⟦(result.0 ≡ true) ↔ specs.valid a.now ap.now ad.now ar.now ax.now asrc.now ac.now old.now b.now bp.now bd.now br.now bx.now bsrc.now bc.now new.now xs.now⟧ where a = args.a, ap = args.ap, ad = args.ad, ar = args.ar, ax = args.ax, asrc = args.asrc, ac = args.ac, old = args.old, b = args.b, bp = args.bp, bd = args.bd, br = args.br, bx = args.bx, bsrc = args.bsrc, bc = args.bc, new = args.new, xs = args.xs, result = encode.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.leveldiff.crate.needs use encode-returns-goal
+      pub encode-returns {𝓁} : encode-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //leveldiff:candidate failed to build
+[16 / 16] no actions running
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.756s, Critical Path: 5.96s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping the second tree

@@ -1,0 +1,53 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //leveldiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //leveldiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //leveldiff:candidate (1 packages loaded, 9 targets configured).
+ERROR: /rt/rattle/leveldiff/BUILD.bazel:3:15: Running the interface step of //leveldiff:leveldiff failed: (Exit 1): rattle failed: error executing RattleInterface command (from _library rule target //leveldiff:leveldiff) bazel-out/k8-fastbuild/bin/rattle interface --crate-name leveldiff --threads 1 --output bazel-out/k8-fastbuild/bin/leveldiff/leveldiff.rti --interface bazel-out/k8-fastbuild/bin/library/core/core.rti ... (remaining 97 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: antt text of several lines must start below its `{`
+  --> leveldiff/src/lib.rt:16:13
+   |
+16 |     ensures { (result.0 ≡ true) ↔ specs.valid a.now ap.now ad.now ar.now ax.now asrc.now ac.now old.now
+   |             ^
+
+found 1 error
+ERROR: /rt/rattle/leveldiff/BUILD.bazel:3:15: Running the bodies step of //leveldiff:leveldiff failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //leveldiff:leveldiff) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name leveldiff --threads 1 --output bazel-out/k8-fastbuild/bin/leveldiff/leveldiff.rtb --interface bazel-out/k8-fastbuild/bin/library/core/core.rti ... (remaining 97 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: antt text of several lines must start below its `{`
+  --> leveldiff/src/lib.rt:16:13
+   |
+16 |     ensures { (result.0 ≡ true) ↔ specs.valid a.now ap.now ad.now ar.now ax.now asrc.now ac.now old.now
+   |             ^
+
+found 1 error
+ERROR: /rt/rattle/leveldiff/BUILD.bazel:3:15: Checking the theorem of //leveldiff:leveldiff.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //leveldiff:leveldiff.tests) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name leveldiff --tests --output bazel-out/k8-fastbuild/bin/leveldiff/leveldiff.tests.theorem --threads 12 --logic-hashes ... (remaining 199 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: antt text of several lines must start below its `{`
+  --> leveldiff/src/lib.rt:16:13
+   |
+16 |     ensures { (result.0 ≡ true) ↔ specs.valid a.now ap.now ad.now ar.now ax.now asrc.now ac.now old.now
+   |             ^
+
+found 1 error
+ERROR: /rt/rattle/leveldiff/BUILD.bazel:3:15: Checking the contracts of //leveldiff:leveldiff failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //leveldiff:leveldiff) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name leveldiff --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/leveldiff/leveldiff.contracts --threads 12 ... (remaining 196 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: antt text of several lines must start below its `{`
+  --> leveldiff/src/lib.rt:16:13
+   |
+16 |     ensures { (result.0 ≡ true) ↔ specs.valid a.now ap.now ad.now ar.now ax.now asrc.now ac.now old.now
+   |             ^
+
+found 1 error
+INFO: Found 1 target...
+Target //leveldiff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.017s, Critical Path: 0.45s
+INFO: 8 processes: 8 internal.
+ERROR: Build did NOT complete successfully
