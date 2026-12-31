@@ -1,0 +1,61 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //bigadvance:bigadvance; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //bigadvance:bigadvance; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //bigadvance:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //bigadvance:bigadvance; 4s processwrapper-sandbox
+ERROR: /rt/rattle/bigadvance/BUILD.bazel:3:15: Checking the theorem of //bigadvance:bigadvance failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //bigadvance:bigadvance) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bigadvance --output bazel-out/k8-fastbuild/bin/bigadvance/bigadvance.theorem --threads 12 --logic-hashes ... (remaining 149 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decide` has goals that its tactic doesn't prove
+ --> bigadvance/src/lib.rt:9:1
+  |
+9 | pub fn decide(head: &[u8], branch: &[u8], parent: &[u8], current: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; parent : slice-RefSlice-Value ℕ; current : slice-RefSlice-Value ℕ; proposed : slice-RefSlice-Value ℕ; tree : slice-RefSlice-Value ℕ; kind : ℕ; intended : slice-RefSlice-Value ℕ; body : slice-RefSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; line : slice-MutSlice-Value ℕ; }
+      requires : ⟦9999 ≤ length scratch.old; length line.old ≡ 41⟧ where scratch = args.scratch, line = args.line
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; parent-length : (2 * (length args.parent.now)) < (address_space target); parent-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.parent.now; current-length : (2 * (length args.current.now)) < (address_space target); current-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.current.now; proposed-length : (2 * (length args.proposed.now)) < (address_space target); proposed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.proposed.now; tree-length : (2 * (length args.tree.now)) < (address_space target); tree-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tree.now; kind : args.kind < (2 ^ 8); intended-length : (2 * (length args.intended.now)) < (address_space target); intended-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.intended.now; body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; line-last_length : length args.line.new ≡ length args.line.old; line-length : (2 * (length args.line.old)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.old; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.matches head.now line.now branch.now tip.now⟧ where head = args.head, line = args.current, branch = args.branch, tip = args.parent, result = check.result; }; }
+      if-not-check : { is : check.result ≡ false; }
+      end-line : args.line.new ≡ args.line.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: if-not-check, end-line, end-scratch
+      if-not-check : { is : check.result ≡ true; }
+      if : { is : false ≡ true; }
+      end-line : args.line.new ≡ args.line.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: if, end-line, end-scratch
+      if : { is : false ≡ false; }
+      borrow-decide : { new : List ℕ; length : length borrow-decide.new ≡ length args.line.old; }
+      borrow-decide-2 : { new : List ℕ; length : length borrow-decide-2.new ≡ length args.scratch.old; }
+      decide : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.ready head.now branch.now parent.now present current.now proposed.now tree.now kind body.now; result ≡ true → line.new ≡ proposed.now⟧ where head = args.head, branch = args.branch, parent = args.parent, present = true, current = args.current, proposed = args.proposed, tree = args.tree, kind = args.kind, body = args.body, line = { old = args.line.old; new = borrow-decide.new; }, result = decide.result; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-line : { line-length; line-items; }
+      end-line : args.line.new ≡ borrow-decide.new
+      end-scratch : args.scratch.new ≡ borrow-decide-2.new
+    goal returns, line 19 : ⟦(result ≡ true) ↔ specs.ready head.now branch.now parent.now current.now proposed.now tree.now kind intended.now body.now⟧ where head = args.head, branch = args.branch, parent = args.parent, current = args.current, proposed = args.proposed, tree = args.tree, kind = args.kind, intended = args.intended, body = args.body, result = decide.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bigadvance.crate.needs use decide-returns-goal
+      pub decide-returns {𝓁} : decide-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decide-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.209s, Critical Path: 8.83s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping stored body equality

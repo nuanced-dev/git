@@ -560,3 +560,7 @@ example with tighter parent and size limits.
 ## M165 · Create a child commit from the full index
 
 [Evidence and replay](evidence/bigcommit/README.md) compare a staged 2,350-path snapshot with Git write-tree and commit-tree. The attached branch stays at the parent.
+
+## M166 · Advance the branch to the staged child
+
+[Evidence and replay](evidence/bigadvance/README.md) compare a conditional update of an attached loose branch with Git after adding a source file to the full experiments index.

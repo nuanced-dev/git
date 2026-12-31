@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Bool use true
+from std.Path use ◌≡◌
+from Rattle.stagedbranch.specs use ready as staged
+from Rattle.branchtip.specs use matches
+
+-- Bind the stored child to the complete intended body, including message and identity.
+abbrev pub ready : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → ℕ → List ℕ → List ℕ → Type 0
+ready head branch parent current proposed tree kind intended body =
+    matches head current branch parent × (intended ≡ body) ×
+    staged head branch parent true current proposed tree kind body

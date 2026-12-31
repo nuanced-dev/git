@@ -1,0 +1,27 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn decide(head: &[u8], branch: &[u8], parent: &[u8], current: &[u8],
+              proposed: &[u8], tree: &[u8], kind: u8, intended: &[u8], body: &[u8],
+              scratch: &mut [u8], line: &mut [u8]) -> bool
+    requires { 9999 ≤ length scratch.old }
+    requires { length line.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.ready head.now branch.now parent.now current.now proposed.now tree.now kind intended.now body.now }
+    ensures { result ≡ true → line.new ≡ proposed.now }
+{
+    if !branchtip::check(head,current,branch,parent) { return false; }
+    if !same(intended,body) { return false; }
+    stagedbranch::decide(head,branch,parent,true,current,proposed,tree,kind,body,scratch,line)
+}
+
+pub fn checked(head: &[u8], branch: &[u8], parent: &[u8], current: &[u8],
+               proposed: &[u8], tree: &[u8], kind: u8, intended: &[u8], body: &[u8],
+               scratch: &mut [u8], line: &mut [u8]) -> bool {
+    if scratch.len() < 9999 || line.len() != 41 { panic!("capacity"); }
+    decide(head,branch,parent,current,proposed,tree,kind,intended,body,scratch,line)
+}
