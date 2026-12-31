@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['List files recursively under a tree.', latest, 'treefiles/README.md'],
+  ['Merge paths from a tree and the index.', latest, 'trackedpaths/README.md'],
+  ['List files recursively under a tree.', 'b6758a031ed1cd498ac6becc84306e9322a2865e', 'treefiles/README.md'],
   ['Show staged and unstaged changes for one tracked path.', 'e5574a93f846ef07a86ef988b8c1c873aaeeeff4', 'pathstatus/README.md'],
   ['Compare a worktree file with its staged bytes.', '7c957437c40b767b4d5eb0ec7b0dd6c923ea2e48', 'workdiff/README.md'],
   ['Compare a staged file with HEAD.', '6c077e8a708d91b098585addf6bd16733509eaab', 'stagediff/README.md'],
@@ -101,7 +102,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/treefiles/checked.log')}">test against Git</a>.</p>
+<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/trackedpaths/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

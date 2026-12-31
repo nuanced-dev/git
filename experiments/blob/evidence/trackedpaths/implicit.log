@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<isolated>/trackedpaths/test.py", line 61, in <module>
+    compare([],[])
+  File "<isolated>/trackedpaths/test.py", line 50, in compare
+    actual = run(sys.executable,resolver,".git",tree)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated>/trackedpaths/test.py", line 21, in run
+    assert p.returncode == status, (args, p.returncode, p.stderr[:160])
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('/usr/bin/python3', PosixPath('<isolated>/trackedpaths/paths.py'), '.git', b'4b825dc642cb6eb9a060e54bf8d69288fbee4904'), 2, b'')

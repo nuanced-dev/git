@@ -1,0 +1,94 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //trackedpaths:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //trackedpaths:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //trackedpaths:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //trackedpaths:trackedpaths; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //trackedpaths:trackedpaths; 0s processwrapper-sandbox
+ERROR: /rt/rattle/trackedpaths/BUILD.bazel:3:15: Checking the theorem of //trackedpaths:trackedpaths failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //trackedpaths:trackedpaths) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name trackedpaths --output bazel-out/k8-fastbuild/bin/trackedpaths/trackedpaths.theorem --threads 12 --logic-hashes ... (remaining 143 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `merge` has goals that its tactic doesn't prove
+  --> trackedpaths/src/lib.rt:31:1
+   |
+31 | fn merge<'a>(k: usize, xs: &[Entry<'a>], ys: &[Entry<'a>], out: &mut [Entry<'a>]) -> usize
+   | ^
+      this-call : ThisCall
+      args : { k : ℕ; xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; out : slice-MutSlice-Value Entry-Value; }
+      requires : ⟦length xs.now + length ys.now ≤ k; k ≤ length out.old⟧ where k = args.k, xs = args.xs, ys = args.ys, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { k : args.k < (address_space target); xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (length args.out.old) < (address_space target); }
+      if-k-eq0 : { is : args.k ≡ 0; }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: if-k-eq0, end-out
+      if-k-eq0 : { is : ¬ (args.k ≡ 0); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      borrow-copy : { new : List Entry-Value; length : length borrow-copy.new ≡ length args.out.old; }
+      copy : { result : ⊤; ensures : { value : ⟦take (length xs.now) out.new ≡ xs.now⟧ where xs = args.ys, out = { old = args.out.old; new = borrow-copy.new; }; }; }
+      ranges-returned-out : { out-length : (length borrow-copy.new) < (address_space target); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.ys, result = len.result; }; range : len.result < (address_space target); }
+      end-out : args.out.new ≡ borrow-copy.new
+      -- no longer known: in-None, borrow-copy, copy, ranges-returned-out, len, end-out
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-xt : { xt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-y : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.ys, result = split_first-y.result; }; range-variants; }
+      in-None-split_first : { is : split_first-y.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      borrow-copy-else-split_first : { new : List Entry-Value; length : length borrow-copy-else-split_first.new ≡ length args.out.old; }
+      copy-else-split_first : { result : ⊤; ensures : { value : ⟦take (length xs.now) out.new ≡ xs.now⟧ where xs = args.xs, out = { old = args.out.old; new = borrow-copy-else-split_first.new; }; }; }
+      ranges-returned-out : { out-length : (length borrow-copy-else-split_first.new) < (address_space target); }
+      len-else-split_first : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.xs, result = len-else-split_first.result; }; range : len-else-split_first.result < (address_space target); }
+      end-out : args.out.new ≡ borrow-copy-else-split_first.new
+      -- no longer known: in-None-split_first, borrow-copy-else-split_first, copy-else-split_first, ranges-returned-out, len-else-split_first, end-out
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-y.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-yt : { yt-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      borrow-split_at_mut : { new : List Entry-Value; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-slot : { result : TupleOf (cons (slice-MutSlice-Value Entry-Value) (cons (slice-MutSlice-Value Entry-Value) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = 1, result = split_at_mut-slot.result; range-field-0-last_length : length split_at_mut-slot.result.0.new ≡ length split_at_mut-slot.result.0.old; range-field-0-length : (length split_at_mut-slot.result.0.old) < (address_space target); range-field-1-last_length : length split_at_mut-slot.result.1.new ≡ length split_at_mut-slot.result.1.old; range-field-1-length : (length split_at_mut-slot.result.1.old) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      fields_of-y : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-y.field-0 fields_of-y.field-1; }
+      ranges-fields_of-y : { y-field-0-length : (2 * (length fields_of-y.field-0.now)) < (address_space target); y-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-0.now; y-field-1-length : (2 * (length fields_of-y.field-1.now)) < (address_space target); y-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-1.now; }
+      order-ord : { result : cmp-Ordering-Value; ensures : { value : ⟦result ≡ specs.list_cmp specs.nat_cmp a.now b.now⟧ where a = fields_of-x.field-1, b = fields_of-y.field-1, result = order-ord.result; }; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = order-ord.result; }, other = { now = cmp-Ordering-make-Greater; }, result = eq.result; }; }
+      if-eq : { is : eq.result ≡ true; }
+      element-slot : { value : Entry-Value; is : get_elem? split_at_mut-slot.result.0.old 0 ≡ Some element-slot.value; }
+      borrow-merge : { new : List Entry-Value; length : length borrow-merge.new ≡ length split_at_mut-slot.result.1.old; }
+      merge : { result : ℕ; ensures : ⟦value : result ≤ length out.old; take result out.new ≡ specs.merge k xs.now ys.now⟧ where k = args.k - 1, xs = args.xs, ys = in-Some-split_first.field-0.1, out = { old = split_at_mut-slot.result.1.old; new = borrow-merge.new; }, result = merge.result; range : merge.result < (address_space target); }
+      ranges-returned-rest : { rest-length : (length borrow-merge.new) < (address_space target); }
+      end-rest : split_at_mut-slot.result.1.new ≡ borrow-merge.new
+      end-slot : split_at_mut-slot.result.0.new ≡ set split_at_mut-slot.result.0.old 0 (Entry-make-Item fields_of-y.field-0 fields_of-y.field-1)
+      ranges-returned-out : { out-length : (length borrow-split_at_mut.new) < (address_space target); }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+      -- no longer known: if-eq, element-slot, borrow-merge, merge, ranges-returned-rest, end-rest, end-slot, ranges-returned-out, end-out
+      if-eq : { is : eq.result ≡ false; }
+      element-slot : { value : Entry-Value; is : get_elem? split_at_mut-slot.result.0.old 0 ≡ Some element-slot.value; }
+      eq-2 : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = order-ord.result; }, other = { now = cmp-Ordering-make-Equal; }, result = eq-2.result; }; }
+      if-eq-2 : { is : eq-2.result ≡ true; }
+      borrow-merge-then-eq : { new : List Entry-Value; length : length borrow-merge-then-eq.new ≡ length split_at_mut-slot.result.1.old; }
+      merge-then-eq : { result : ℕ; ensures : ⟦value : result ≤ length out.old; take result out.new ≡ specs.merge k xs.now ys.now⟧ where k = args.k - 1, xs = in-Some.field-0.1, ys = args.ys, out = { old = split_at_mut-slot.result.1.old; new = borrow-merge-then-eq.new; }, result = merge-then-eq.result; range : merge-then-eq.result < (address_space target); }
+      ranges-returned-rest : { rest-length : (length borrow-merge-then-eq.new) < (address_space target); }
+      end-rest : split_at_mut-slot.result.1.new ≡ borrow-merge-then-eq.new
+      end-slot : split_at_mut-slot.result.0.new ≡ set split_at_mut-slot.result.0.old 0 (Entry-make-Item fields_of-x.field-0 fields_of-x.field-1)
+      ranges-returned-out : { out-length : (length borrow-split_at_mut.new) < (address_space target); }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+    goal returns-then-eq-2-clause-unnamed-2, line 51 : ⟦take result out.new ≡ specs.merge k xs.now ys.now⟧ where k = args.k, xs = args.xs, ys = args.ys, out = args.out, result = 1 + merge-then-eq.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.trackedpaths.crate.needs use merge-returns-then-eq-2-clause-unnamed-2-goal
+      pub merge-returns-then-eq-2-clause-unnamed-2 {𝓁} : merge-returns-then-eq-2-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      merge-returns-then-eq-2-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //trackedpaths:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.620s, Critical Path: 6.06s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects consuming only one equal head

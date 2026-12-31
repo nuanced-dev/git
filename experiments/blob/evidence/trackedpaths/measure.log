@@ -1,0 +1,26 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //trackedpaths:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //trackedpaths:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //trackedpaths:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //trackedpaths:trackedpaths; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //trackedpaths:candidate ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //trackedpaths:candidate; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/trackedpaths/BUILD.bazel:3:15: Checking the theorem of //trackedpaths:trackedpaths failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //trackedpaths:trackedpaths) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name trackedpaths --output bazel-out/k8-fastbuild/bin/trackedpaths/trackedpaths.theorem --threads 12 --logic-hashes ... (remaining 143 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `copy-size` is declared but not defined: a definition follows its signature (a name that is to have a type and no definition is an axiom, `axiom copy-size : …`)
+  --> trackedpaths/proofs/Invariants.antt:10:12
+   |
+10 | abbrev pub copy-size : RefValue (List Entry) → MutValue (List Entry) → ℕ
+   |            ^^^^^^^^^
+
+found 1 error
+INFO: Found 1 target...
+Target //trackedpaths:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.449s, Critical Path: 6.47s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

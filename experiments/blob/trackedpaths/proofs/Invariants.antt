@@ -1,0 +1,15 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Rattle.indexsequence.specs use Entry, output
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length
+from std.Path use ◌≡◌
+from RattleOwnership.References use MutValue, RefValue
+from std.List use List
+
+abbrev pub copy-size : RefValue (List Entry) → MutValue (List Entry) → ℕ
+copy-size xs _ = length xs.now
+abbrev pub sorted-size : RefValue (List ℕ) → RefValue (List Entry) → ℕ
+sorted-size _ xs = length xs.now
+abbrev pub merge-size : ℕ → RefValue (List Entry) → RefValue (List Entry) → MutValue (List Entry) → ℕ
+merge-size k _ _ _ = k

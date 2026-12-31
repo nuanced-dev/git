@@ -244,3 +244,5 @@ example with tighter parent and size limits.
 [Milestone 50](evidence/pathstatus/README.md) reports porcelain v1 status for one tracked regular path with untracked files hidden.
 
 [Milestone 51](evidence/treefiles/README.md) lists file paths recursively under one bounded loose tree.
+
+[Milestone 52](evidence/trackedpaths/README.md) merges file names from a loose tree and the index, including staged additions and deletions.

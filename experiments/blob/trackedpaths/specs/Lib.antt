@@ -1,0 +1,29 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌<◌, ◌≤◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Bool use true
+from native.List use length
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Ordering, Less, Equal, Greater
+pub from Rattle.indexsequence.specs use Entry, item
+from Rattle.showfile.specs use path
+
+abbrev pub sorted : List ℕ → List Entry → Type 0
+sorted _ [] = true ≡ true
+sorted prev (item _ p ∷ xs) = (length p < 4095) × path 16 p ×
+    (list_cmp nat_cmp prev p ≡ Less) × sorted p xs
+
+abbrev pub valid : List Entry → Type 0
+valid xs = (length xs ≤ 128) × sorted [] xs
+
+abbrev pub choose : Ordering → Entry → Entry → List Entry → List Entry → List Entry → List Entry
+choose Less x _ a _ _ = x ∷ a
+choose Equal x _ _ b _ = x ∷ b
+choose Greater _ y _ _ c = y ∷ c
+
+abbrev pub merge : ℕ → List Entry → List Entry → List Entry
+merge zero _ _ = []
+merge (suc _) [] ys = ys
+merge (suc _) (x ∷ xs) [] = x ∷ xs
+merge (suc k) (item i p ∷ xs) (item j q ∷ ys) =
+    choose (list_cmp nat_cmp p q) (item i p) (item j q)
+        (merge k xs (item j q ∷ ys)) (merge k xs ys) (merge k (item i p ∷ xs) ys)
