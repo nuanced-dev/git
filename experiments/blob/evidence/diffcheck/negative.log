@@ -1,0 +1,109 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //diffcheck:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //diffcheck:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //diffcheck:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //diffcheck:diffcheck; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //diffcheck:diffcheck
+[11 / 16] Checking the theorem of //diffcheck:diffcheck; 1s processwrapper-sandbox
+ERROR: /rt/rattle/diffcheck/BUILD.bazel:3:15: Checking the theorem of //diffcheck:diffcheck failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //diffcheck:diffcheck) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name diffcheck --output bazel-out/k8-fastbuild/bin/diffcheck/diffcheck.theorem --threads 12 --logic-hashes ... (remaining 147 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `side` has goals that its tactic doesn't prove
+ --> diffcheck/src/lib.rt:9:1
+  |
+9 | fn side(left: bool, xs: &[treediff::Entry<'_>], source: &[rebuild::Entry<'_>]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { left : Bool; xs : slice-RefSlice-Value Entry-Value; source : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); source-length : (length args.source.now) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.source, result = is_empty.result; }; }
+      -- no longer known: in-None, is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-tail : { tail-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; field-2 : ℕ; field-3 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1 fields_of-x.field-2 fields_of-x.field-3; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; x-field-2 : fields_of-x.field-2 < (2 ^ 8); x-field-3-length : (2 * (length fields_of-x.field-3.now)) < (address_space target); x-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-3.now; }
+      is_empty-2 : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = fields_of-x.field-0, result = is_empty-2.result; }; }
+      if-is_empty : { is : is_empty-2.result ≡ true; }
+      is_empty-then-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = fields_of-x.field-1, result = is_empty-then-is_empty.result; }; }
+      if-is_empty-then-is_empty : { is : is_empty-then-is_empty.result ≡ true; }
+      -- no longer known: if-is_empty, is_empty-then-is_empty, if-is_empty-then-is_empty
+      not-then-is_empty : { branch :
+      | inl way
+        if-is_empty : { is : is_empty-2.result ≡ false; }
+      | inr way
+        if-is_empty : { is : is_empty-2.result ≡ true; }
+        is_empty-then-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = fields_of-x.field-1, result = is_empty-then-is_empty.result; }; }
+        if-is_empty-then-is_empty : { is : is_empty-then-is_empty.result ≡ false; }
+      }
+      if-left : { id : RefValue (slice-RefSlice-Value ℕ); branch :
+      | inl way
+        if-left : { is : args.left ≡ true; }
+        id-is : if-left.id ≡ { now = fields_of-x.field-0; }
+      | inr way
+        if-left : { is : args.left ≡ false; }
+        id-is : if-left.id ≡ { now = fields_of-x.field-1; }
+      }
+      ranges-if-left : { id-length : (2 * (length if-left.id.now.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) if-left.id.now.now; }
+      is_empty-3 : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = if-left.id.now, result = is_empty-3.result; }; }
+      if-is_empty-2 : { is : is_empty-3.result ≡ true; }
+      side : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (specs.present xs.now × (specs.project left xs.now ≡ source.now))⟧ where left = args.left, xs = in-Some.field-0.1, source = args.source, result = side.result; }; }
+      -- no longer known: if-is_empty-2, side
+      if-is_empty-2 : { is : is_empty-3.result ≡ false; }
+      split_first-file : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.source, result = split_first-file.result; }; range-variants; }
+      in-None-split_first : { is : split_first-file.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-file.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-rest : { rest-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-file : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-file.field-0 fields_of-file.field-1; }
+      ranges-fields_of-file : { file-field-0-length : (2 * (length fields_of-file.field-0.now)) < (address_space target); file-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-file.field-0.now; file-field-1-length : (2 * (length fields_of-file.field-1.now)) < (address_space target); file-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-file.field-1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-3, y = fields_of-file.field-0, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      if : { is : true ≡ true; }
+      -- no longer known: if-same, if
+      after-if-same-3 : { value : Bool; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        if : { is : true ≡ true; }
+        side-then : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (specs.present xs.now × (specs.project left xs.now ≡ source.now))⟧ where left = args.left, xs = in-Some.field-0.1, source = in-Some-split_first.field-0.1, result = side-then.result; }; }
+        if-side : { is : side-then.result ≡ true; }
+        value-is : after-if-same-3.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+        | inr (inl way)
+          if-same : { is : same.result ≡ true; }
+          if : { is : true ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through if-same
+          if : { is : true ≡ true; }
+          side-then : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (specs.present xs.now × (specs.project left xs.now ≡ source.now))⟧ where left = args.left, xs = in-Some.field-0.1, source = in-Some-split_first.field-0.1, result = side-then.result; }; }
+          if-side : { is : side-then.result ≡ false; }
+        }
+        value-is : after-if-same-3.value ≡ false
+      }
+    goal returns, line 23 : ⟦(result ≡ true) ↔ (specs.present xs.now × (specs.project left xs.now ≡ source.now))⟧ where left = args.left, xs = args.xs, source = args.source, result = after-if-same-3.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.diffcheck.crate.needs use side-returns-goal
+      pub side-returns {𝓁} : side-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      side-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //diffcheck:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.401s, Critical Path: 5.78s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring a source ID

@@ -1,0 +1,45 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn side(left: bool, xs: &[treediff::Entry<'_>], source: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ (specs.present xs.now × (specs.project left xs.now ≡ source.now)) }
+{
+    let Some((x,tail)) = xs.split_first() else { return source.is_empty(); };
+    match x {
+        treediff::Entry::Item(a,b,_,p) => {
+            if a.is_empty() && b.is_empty() { return false; }
+            let id = if left { a } else { b };
+            if id.is_empty() { return side(left,tail,source); }
+            let Some((file,rest)) = source.split_first() else { return false; };
+            match file {
+                rebuild::Entry::Item(q,v) => same(p,q) && same(id,v) && side(left,tail,rest)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn encode(old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>],
+              xs: &[treediff::Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize)
+    requires { length buf.old ≡ 4097 }
+    requires { 1048832 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid old.now new.now xs.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.output xs.now) }
+{
+    if old.len() > 128 || new.len() > 128 || xs.len() > 256 { return (false,0); }
+    if !side(true,xs,old) || !side(false,xs,new) { return (false,0); }
+    treediff::encode(xs,buf,out)
+}
+
+pub fn checked(old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>],
+               xs: &[treediff::Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize) {
+    if buf.len() != 4097 || out.len() < 1048832 { panic!("capacity"); }
+    encode(old,new,xs,buf,out)
+}

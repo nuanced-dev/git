@@ -1,0 +1,25 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Bool use Bool, true, false, cond
+from native.Bool use eqb
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length
+from Rattle.rebuild.specs use Entry, item
+pub from Rattle.treediff.specs use Entry as Row, item as row, valid as ordered, output
+
+abbrev pub project : Bool → List Row → List Entry
+project _ [] = []
+project left (row a b _ p ∷ xs) =
+    cond (eqb (length (cond left a b)) 0) (project left xs)
+        (item p (cond left a b) ∷ project left xs)
+
+abbrev pub present : List Row → Type 0
+present [] = true ≡ true
+present (row a b _ _ ∷ xs) =
+    (length a ≡ 0 → length b ≢ 0) × present xs
+
+abbrev pub valid : List Entry → List Entry → List Row → Type 0
+valid old new xs =
+    (length old ≤ 128) × (length new ≤ 128) × ordered xs × present xs ×
+    (project true xs ≡ old) × (project false xs ≡ new)
