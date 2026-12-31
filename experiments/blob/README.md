@@ -296,3 +296,5 @@ example with tighter parent and size limits.
 [Milestone 76](evidence/treediff/README.md) verifies the complete ordered name-status report for supplied pairs of committed file IDs.
 
 [Milestone 77](evidence/diffcheck/README.md) checks every proposed diff row against both supplied snapshots, including unchanged files.
+
+[Milestone 78](evidence/flatsnapshot/README.md) checks a flat snapshot against the raw tree body, catching omissions shared by both sides of a comparison.

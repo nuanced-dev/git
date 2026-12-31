@@ -1,0 +1,42 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn compare(xs: &[trees::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    requires { specs.profile xs.now }
+    ensures { (result ≡ true) ↔ specs.exact xs.now ys.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return ys.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        trees::Entry::Item(dir,p,id) => match y {
+            rebuild::Entry::Item(q,hex) => {
+                if *dir || !same(p,q) { return false; }
+                let mut text = [0u8;40];
+                oidcodec::encode(id,&mut text);
+                same(&text,hex) && compare(xt,yt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn verify<'a>(body: &'a [u8], files: &[rebuild::Entry<'_>],
+                  ops: &mut [trees::Entry<'a>], scratch: &mut [u8]) -> bool
+    requires { length ops.old ≡ 128 }
+    requires { 9999 ≤ length scratch.old }
+    ensures { (result ≡ true) ↔ specs.valid body.now files.now }
+{
+    let (ok,n) = trees::decode(body,ops,scratch);
+    ok && compare(&ops[..n],files)
+}
+
+pub fn checked<'a>(body: &'a [u8], files: &[rebuild::Entry<'_>],
+                   ops: &mut [trees::Entry<'a>], scratch: &mut [u8]) -> bool {
+    if ops.len() != 128 || scratch.len() < 9999 { panic!("capacity"); }
+    verify(body,files,ops,scratch)
+}
