@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.rebuild.specs use Entry
+from Rattle.headbuild.specs use valid as complete
+from Rattle.reviewbuild.specs use valid as reviewed
+from Rattle.manifestdiff.specs use valid as changes
+
+abbrev pub valid : ℕ → List Entry → List Entry → List ℕ →
+    List Entry → List Entry → List ℕ → List ℕ → Type 0
+valid tag old left before new right after report =
+    complete old left before × reviewed tag new right after report ×
+    changes old new report

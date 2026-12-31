@@ -328,3 +328,5 @@ example with tighter parent and size limits.
 [Milestone 92](evidence/reviewbuild/README.md) reviews a two-file change and rebuilds both committed versions of the checker.
 
 [Milestone 93](evidence/manifestdiff/README.md) checks the complete modification report against two ordered source manifests with identical paths.
+
+[Milestone 94](evidence/reviewpair/README.md) checks both recovered source exports against one reviewed modification report.

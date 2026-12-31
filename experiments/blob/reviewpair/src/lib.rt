@@ -1,0 +1,13 @@
+use rebuild::Entry;
+
+#[total]
+pub fn check(tag: u8, old: &[Entry<'_>], left: &[Entry<'_>], before: &[u8],
+             new: &[Entry<'_>], right: &[Entry<'_>], after: &[u8], report: &[u8]) -> bool
+    ensures {
+        (result ≡ true) ↔ specs.valid tag old.now left.now before.now new.now right.now after.now report.now
+    }
+{
+    headbuild::check(old,left,before) &&
+        reviewbuild::check(tag,new,right,after,report) &&
+        manifestdiff::check(old,new,report)
+}

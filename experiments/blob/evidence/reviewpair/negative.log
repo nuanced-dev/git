@@ -1,0 +1,63 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //reviewpair:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //reviewpair:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //reviewpair:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //reviewpair:reviewpair; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //reviewpair:reviewpair; 0s processwrapper-sandbox
+ERROR: /rt/rattle/reviewpair/BUILD.bazel:3:15: Checking the theorem of //reviewpair:reviewpair failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //reviewpair:reviewpair) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name reviewpair --output bazel-out/k8-fastbuild/bin/reviewpair/reviewpair.theorem --threads 12 --logic-hashes ... (remaining 159 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> reviewpair/src/lib.rt:4:1
+  |
+4 | pub fn check(tag: u8, old: &[Entry<'_>], left: &[Entry<'_>], before: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { tag : ℕ; old : slice-RefSlice-Value Entry-Value; left : slice-RefSlice-Value Entry-Value; before : slice-RefSlice-Value ℕ; new : slice-RefSlice-Value Entry-Value; right : slice-RefSlice-Value Entry-Value; after : slice-RefSlice-Value ℕ; report : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { tag : args.tag < (2 ^ 8); old-length : (length args.old.now) < (address_space target); left-length : (length args.left.now) < (address_space target); before-length : (2 * (length args.before.now)) < (address_space target); before-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.before.now; new-length : (length args.new.now) < (address_space target); right-length : (length args.right.now) < (address_space target); after-length : (2 * (length args.after.now)) < (address_space target); after-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.after.now; report-length : (2 * (length args.report.now)) < (address_space target); report-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.report.now; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid xs.now ys.now raw.now⟧ where xs = args.old, ys = args.left, raw = args.before, result = check.result; }; }
+      after-if-check : { value : Bool; branch :
+      | inl way
+        if-check : { is : check.result ≡ true; }
+        check-then-check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid tag xs.now ys.now raw.now report.now⟧ where tag = args.tag, xs = args.new, ys = args.right, raw = args.after, report = args.report, result = check-then-check.result; }; }
+        if-check-then-check : { is : check-then-check.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-check.value ≡ true
+      | inr way
+        not-then-check : { branch :
+        | inl way
+          if-check : { is : check.result ≡ false; }
+        | inr (inl way)
+          if-check : { is : check.result ≡ true; }
+          check-then-check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid tag xs.now ys.now raw.now report.now⟧ where tag = args.tag, xs = args.new, ys = args.right, raw = args.after, report = args.report, result = check-then-check.result; }; }
+          if-check-then-check : { is : check-then-check.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through check-then-check
+          if-check-then-check : { is : check-then-check.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-check.value ≡ false
+      }
+    goal returns, line 12 : ⟦(result ≡ true) ↔ specs.valid tag old.now left.now before.now new.now right.now after.now report.now⟧ where tag = args.tag, old = args.old, left = args.left, before = args.before, new = args.new, right = args.right, after = args.after, report = args.report, result = after-if-check.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.reviewpair.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //reviewpair:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 5.616s, Critical Path: 5.22s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping the manifest comparison
