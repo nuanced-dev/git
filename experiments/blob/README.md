@@ -908,3 +908,7 @@ example with tighter parent and size limits.
 ## M252 · Unstage a replacement and addition under one index lock
 
 [Evidence and replay](evidence/linkedrefundo/README.md) show a two-file staged round trip that recovers the original listing and keeps both drafts.
+
+## M253 · Write a tree and check both staged files
+
+[Evidence and replay](evidence/linkedpairtree/README.md) compare the written tree with Git in a separate object store and read back both staged sources.

@@ -1,0 +1,8 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Logic use ◌≢◌
+from Rattle.linkedstatus.specs use bound
+
+-- Both readbacks use one root and distinct staged paths.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid line p r h x q s k y = (p ≢ q) × bound line p r h x × bound line q s k y

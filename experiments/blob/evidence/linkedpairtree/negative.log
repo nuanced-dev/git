@@ -1,0 +1,66 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedpairtree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedpairtree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedpairtree:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkedpairtree:linkedpairtree; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedpairtree:linkedpairtree; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkedpairtree:candidate.tests
+[10 / 16] Checking the theorem of //linkedpairtree:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedpairtree:linkedpairtree; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedpairtree/BUILD.bazel:3:15: Checking the theorem of //linkedpairtree:linkedpairtree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedpairtree:linkedpairtree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedpairtree --output bazel-out/k8-fastbuild/bin/linkedpairtree/linkedpairtree.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkedpairtree/src/lib.rt:9:1
+  |
+9 | pub fn check(line: &[u8], p: &[u8], r: &[u8], h: &[u8], x: &[u8], q: &[u8], s: &[u8], k: &[u8], y: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { line : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; r : slice-RefSlice-Value ℕ; h : slice-RefSlice-Value ℕ; x : slice-RefSlice-Value ℕ; q : slice-RefSlice-Value ℕ; s : slice-RefSlice-Value ℕ; k : slice-RefSlice-Value ℕ; y : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; r-length : (2 * (length args.r.now)) < (address_space target); r-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.r.now; h-length : (2 * (length args.h.now)) < (address_space target); h-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.h.now; x-length : (2 * (length args.x.now)) < (address_space target); x-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.x.now; q-length : (2 * (length args.q.now)) < (address_space target); q-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.q.now; s-length : (2 * (length args.s.now)) < (address_space target); s-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.s.now; k-length : (2 * (length args.k.now)) < (address_space target); k-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.k.now; y-length : (2 * (length args.y.now)) < (address_space target); y-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.y.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.p, y = args.q, result = same.result; }; }
+      after-if-not-same : { value : Bool; branch :
+      | inl way
+        if-not-same : { is : same.result ≡ false; }
+        bound : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.bound line.now path.now request.now id.now row.now⟧ where line = args.line, path = args.p, request = args.r, id = args.h, row = args.x, result = bound.result; }; }
+        if-bound : { is : bound.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-not-same.value ≡ true
+      | inr way
+        not-then-not-same : { branch :
+        | inl way
+          if-not-same : { is : same.result ≡ true; }
+        | inr (inl way)
+          if-not-same : { is : same.result ≡ false; }
+          bound : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.bound line.now path.now request.now id.now row.now⟧ where line = args.line, path = args.p, request = args.r, id = args.h, row = args.x, result = bound.result; }; }
+          if-bound : { is : bound.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through bound
+          if-bound : { is : bound.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-not-same.value ≡ false
+      }
+    goal returns, line 12 : ⟦(result ≡ true) ↔ specs.valid line.now p.now r.now h.now x.now q.now s.now k.now y.now⟧ where line = args.line, p = args.p, r = args.r, h = args.h, x = args.x, q = args.q, s = args.s, k = args.k, y = args.y, result = after-if-not-same.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedpairtree.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedpairtree:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.497s, Critical Path: 8.20s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the second tree readback

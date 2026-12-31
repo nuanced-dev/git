@@ -1,0 +1,13 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn check(line: &[u8], p: &[u8], r: &[u8], h: &[u8], x: &[u8], q: &[u8], s: &[u8], k: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid line.now p.now r.now h.now x.now q.now s.now k.now y.now }
+{
+    !same(p,q) && linkedstatus::bound(line,p,r,h,x) && linkedstatus::bound(line,q,s,k,y)
+}

@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Unstage a replacement and addition under one index lock.', latest, 'linkedrefundo/README.md'],
+  ['Write a tree and check both staged files.', latest, 'linkedpairtree/README.md'],
+  ['Unstage a replacement and addition under one index lock.', '17cba86b59289e1500103a22f6e4fce99b1f31f8', 'linkedrefundo/README.md'],
   ['Stage a replacement and addition under one index lock.', 'a24b4cd5be9e0c11db5960c7f67605a7881bef3b', 'linkedrefpair/README.md'],
   ['Unstage a file absent from the source branch.', 'db7dcb55cd63140773b872a16ea4c7860a674ec2', 'linkedrefremove/README.md'],
   ['Stage an absent file from another branch.', '2d0d059a3bca80d1fdb490243152dd0f9d8c6066', 'linkedrefinsert/README.md'],
