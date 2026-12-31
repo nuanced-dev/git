@@ -224,3 +224,5 @@ example with tighter parent and size limits.
 [Milestone 40](evidence/nestedtree/README.md) writes nested trees from a bounded index snapshot.
 
 [Milestone 41](evidence/makecommit/README.md) creates a bounded commit from one message and up to two explicit parents.
+
+[Milestone 42](evidence/selfsnapshot/README.md) stages, commits and recovers the source of its own snapshot verifier.

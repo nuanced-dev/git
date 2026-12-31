@@ -1,0 +1,26 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn verify(kind: u8, tree: &[u8], parent: &[u8], b: &[u8], scratch: &mut [u8]) -> bool
+    requires { 9999 ≤ length scratch.old }
+    ensures { (result ≡ true) ↔ specs.matches kind tree.now parent.now b.now }
+{
+    if kind != 2 || b.len() >= 10000 { return false; }
+    let (exact,_) = scratch.split_at_mut(b.len());
+    let (valid,decoded) = commits::decode(b,exact);
+    if !valid { return false; }
+    match decoded {
+        commits::Commit::Fields(t,p,q,_,_,_) =>
+            same(t,tree) && same(p,parent) && q.is_empty(),
+    }
+}
+
+pub fn checked(kind: u8, tree: &[u8], parent: &[u8], b: &[u8], scratch: &mut [u8]) -> bool {
+    if scratch.len() < 9999 { panic!("capacity"); }
+    verify(kind,tree,parent,b,scratch)
+}
