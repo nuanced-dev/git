@@ -1,0 +1,17 @@
+load("//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "looseread",
+    deps = ["//loosepath", "//unframe", "//frames", "//blob", "//library/std"],
+)
+
+rattle_binary(
+    name = "candidate",
+    root = "main.rs",
+    srcs = ["main.rs"],
+    proofs = [],
+    specs = [],
+    o3 = True,
+    fallback = False,
+    deps = [":looseread", "//loosepath", "//unframe", "//frames", "//blob", "//library/std"],
+)

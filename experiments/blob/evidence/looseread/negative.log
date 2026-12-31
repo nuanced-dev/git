@@ -1,0 +1,62 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //looseread:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //looseread:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //looseread:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //looseread:looseread; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //looseread:looseread; 0s processwrapper-sandbox
+ERROR: /rt/rattle/looseread/BUILD.bazel:3:15: Checking the theorem of //looseread:looseread failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //looseread:looseread) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name looseread --output bazel-out/k8-fastbuild/bin/looseread/looseread.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `matches` has goals that its tactic doesn't prove
+ --> looseread/src/lib.rt:9:1
+  |
+9 | fn matches(id: &[u8], name: &[u8], digest: &[u8], expected: &mut [u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; expected : slice-MutSlice-Value ℕ; }
+      requires : ⟦length expected.old ≡ 41⟧ where expected = args.expected
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.expected.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.path x.now; result ≡ true → specs.canonical out.new⟧ where x = args.id, out = { old = args.expected.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      after-if-encode : { value : Bool; branch :
+      | inl way
+        if-encode : { is : encode.result ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = { now = borrow-encode.new; }, y = args.name, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        value-is : after-if-encode.value ≡ true
+      | inr way
+        not-then-encode : { branch :
+        | inl way
+          if-encode : { is : encode.result ≡ false; }
+        | inr way
+          if-encode : { is : encode.result ≡ true; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = { now = borrow-encode.new; }, y = args.name, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+        }
+        value-is : after-if-encode.value ≡ false
+      }
+      end-expected : args.expected.new ≡ borrow-encode.new
+    goal returns, line 13 : ⟦(result ≡ true) ↔ specs.matches id.now name.now digest.now⟧ where id = args.id, name = args.name, digest = args.digest, result = after-if-encode.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.looseread.crate.needs use matches-returns-goal
+      pub matches-returns {𝓁} : matches-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      matches-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //looseread:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.684s, Critical Path: 5.91s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects omitting digest equality

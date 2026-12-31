@@ -1,0 +1,59 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn matches(id: &[u8], name: &[u8], digest: &[u8], expected: &mut [u8]) -> bool
+    requires { length expected.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.matches id.now name.now digest.now }
+{
+    loosepath::encode(id,expected) && same(expected,name) && same(digest,id)
+}
+
+#[total]
+pub fn verify<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> (bool,u8,&'a [u8])
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { result.0 ≡ true → specs.matches id.now name.now digest.now }
+    ensures { result.0 ≡ true → specs.object raw.now result.1 result.2.now }
+    ensures { result.0 ≡ true → result.1 ≡ specs.kind raw.now }
+    ensures { result.0 ≡ true → result.2.now ≡ specs.payload raw.now }
+    ensures {
+        specs.matches id.now name.now digest.now →
+        specs.object raw.now (specs.kind raw.now) (specs.payload raw.now) → result.0 ≡ true
+    }
+{
+    if !matches(id,name,digest,expected) { return (false,0,&[]); }
+    unframe::decode(raw,scratch,out)
+}
+
+pub fn checked<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                   expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> (bool,u8,&'a [u8]) {
+    if expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    verify(id,name,digest,raw,expected,scratch,out)
+}
+
+#[total]
+pub fn recover<'a>(id: &[u8], k: u8, b: &[u8], name: &mut [u8], buf: &'a mut [u8],
+                   expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> (bool,u8,&'a [u8])
+    requires { specs.valid id.now }
+    requires { k < 3 }
+    requires { length b.now < 10000 }
+    requires { length name.old ≡ 41 }
+    requires { length expected.old ≡ 41 }
+    requires { 10011 ≤ length buf.old }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { result.0 ≡ true }
+    ensures { result.1 ≡ k }
+    ensures { result.2.now ≡ b.now }
+{
+    if !loosepath::encode(id,name) { return (false,0,&[]); }
+    let raw = frames::frame(k,b,scratch,buf);
+    verify(id,name,id,raw,expected,scratch,out)
+}

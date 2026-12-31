@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.List use List
+from std.Path use ◌≡◌
+from native.List use length
+pub from Rattle.loosepath.specs use valid, path
+pub from Rattle.unframe.specs use kind, payload
+pub from Rattle.frames.specs use frame
+
+-- The digest is supplied by the adapter. The kernel never assumes it matches.
+abbrev pub matches : List ℕ → List ℕ → List ℕ → Type 0
+matches id name digest = valid id × (path id ≡ name) × (digest ≡ id)
+
+abbrev pub object : List ℕ → ℕ → List ℕ → Type 0
+object raw k b = (k < 3) × (length b < 10000) × (frame k b ≡ raw)
