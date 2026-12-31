@@ -1,0 +1,43 @@
+ok 1 - make commits
+ok 2 - make branches
+ok 3 - make remote branches
+ok 4 - git branch shows local branches
+ok 5 - git branch --list shows local branches
+ok 6 - git branch --list pattern shows matching local branches
+ok 7 - git branch -r shows remote branches
+ok 8 - git branch --no-remotes is rejected
+ok 9 - git branch -a shows local and remote branches
+ok 10 - git branch --no-all is rejected
+ok 11 - git branch -v shows branch summaries
+ok 12 - git branch --list -v pattern shows branch summaries
+ok 13 - git branch --ignore-case --list -v pattern shows branch summaries
+ok 14 - git branch -v pattern does not show branch summaries
+ok 15 - git branch `--show-current` shows current branch
+ok 16 - git branch `--show-current` is silent when detached HEAD
+ok 17 - git branch `--show-current` works properly when tag exists
+ok 18 - git branch `--show-current` works properly with worktrees
+ok 19 - git branch shows detached HEAD properly
+ok 20 - git branch shows detached HEAD properly after checkout --detach
+ok 21 - git branch shows detached HEAD properly after moving
+ok 22 - git branch shows detached HEAD properly from tag
+ok 23 - git branch shows detached HEAD properly after moving from tag
+ok 24 - git branch `--sort=[-]objectsize` option
+ok 25 - git branch `--sort=[-]type` option
+ok 26 - git branch `--sort=[-]version:refname` option
+ok 27 - git branch --points-at option
+ok 28 - ambiguous branch/tag not marked
+ok 29 - local-branch symrefs shortened properly
+ok 30 - sort branches, ignore case
+ok 31 - git branch --format option
+ok 32 - git branch --format with ahead-behind
+ok 33 - git branch `--sort=[-]ahead-behind` option
+ok 34 - git branch with --format=%(rest) must fail
+ok 35 - git branch --format --omit-empty
+ok 36 - worktree colors correct
+ok 37 - set up color tests
+ok 38 - %(color) omitted without tty
+ok 39 # skip %(color) present with tty (missing TTY)
+ok 40 - --color overrides auto-color
+ok 41 - verbose output lists worktree path
+# passed all 41 test(s)
+1..41

@@ -680,3 +680,7 @@ example with tighter parent and size limits.
 ## M195 · Include the attached branch in directory status
 
 [Evidence and replay](evidence/branchstatus/README.md) compare the branch header and directory changes before and after staging and on two branches at the same commit.
+
+## M196 · Print the current branch
+
+[Evidence and replay](evidence/currentbranch/README.md) cover symbolic HEAD before and after the first commit and silent success on two detached snapshots.

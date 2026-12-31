@@ -1,0 +1,16 @@
+#[total]
+pub fn current(head: &[u8]) -> (bool,bool,&[u8])
+    ensures { specs.symbolic head.now → result.0 ≡ true }
+    ensures { specs.symbolic head.now → result.1 ≡ true }
+    ensures { specs.canonical head.now → result.0 ≡ true }
+    ensures { specs.canonical head.now → result.1 ≡ false }
+    ensures { result.0 ≡ true → result.1 ≡ true → specs.symbolic head.now × (result.2.now ≡ specs.row head.now) }
+    ensures { result.0 ≡ true → result.1 ≡ false → specs.canonical head.now × (result.2.now ≡ []) }
+    ensures { result.0 ≡ false → result.2.now ≡ [] }
+{
+    let (ok,attached,_) = headref::decode(head);
+    if !ok { return (false,false,&[]); }
+    if !attached { return (true,false,&[]); }
+    let (_,line) = head.split_at(16);
+    (true,true,line)
+}

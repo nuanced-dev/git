@@ -1,0 +1,50 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //currentbranch:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //currentbranch:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //currentbranch:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //currentbranch:currentbranch; 0s processwrapper-sandbox
+[9 / 16] [Sched] Checking the theorem of //currentbranch:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //currentbranch:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //currentbranch:currentbranch; 3s processwrapper-sandbox
+ERROR: /rt/rattle/currentbranch/BUILD.bazel:3:15: Checking the theorem of //currentbranch:currentbranch failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //currentbranch:currentbranch) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name currentbranch --output bazel-out/k8-fastbuild/bin/currentbranch/currentbranch.theorem --threads 12 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `current` has goals that its tactic doesn't prove
+ --> currentbranch/src/lib.rt:2:1
+  |
+2 | pub fn current(head: &[u8]) -> (bool,bool,&[u8])
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; }
+      decode-ok : { result : TupleOf (cons Bool (cons Bool (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : specs.canonical b.now → result.0 ≡ true; specs.canonical b.now → result.1 ≡ false; specs.symbolic b.now → result.1 ≡ true; specs.symbolic b.now → result.0 ≡ true; result.0 ≡ true → result.1 ≡ false → specs.canonical b.now × (result.2.now ≡ specs.oid b.now) × (specs.line result.2.now ≡ b.now); result.0 ≡ true → result.1 ≡ true → specs.symbolic b.now × (result.2.now ≡ specs.name b.now) × (specs.attached result.2.now ≡ b.now)⟧ where b = args.head, result = decode-ok.result; range-field-2-length : (2 * (length decode-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.2.now; }
+      if-not-ok : { is : decode-ok.result.0 ≡ false; }
+      -- no longer known: if-not-ok
+      if-not-ok : { is : decode-ok.result.0 ≡ true; }
+      if-not-attached : { is : decode-ok.result.1 ≡ false; }
+      -- no longer known: if-not-attached
+      if-not-attached : { is : decode-ok.result.1 ≡ true; }
+      split_at-line : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.head, middle = 15, result = split_at-line.result; range-field-0-length : (2 * (length split_at-line.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-line.result.0.now; range-field-1-length : (2 * (length split_at-line.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-line.result.1.now; }
+    goal returns-clause-unnamed-5, line 15 : ⟦result.0 ≡ true → result.1 ≡ true → specs.symbolic head.now × (result.2.now ≡ specs.row head.now)⟧ where head = args.head, result = { 0 = true; 1 = true; 2 = split_at-line.result.1; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.currentbranch.crate.needs use current-returns-clause-unnamed-5-goal
+      pub current-returns-clause-unnamed-5 {𝓁} : current-returns-clause-unnamed-5-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      current-returns-clause-unnamed-5 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //currentbranch:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.046s, Critical Path: 5.86s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects a leading slash in the branch name

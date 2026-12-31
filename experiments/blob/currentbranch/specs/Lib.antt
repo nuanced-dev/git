@@ -1,0 +1,8 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+pub from Rattle.headref.specs use symbolic, canonical, name
+
+-- Git prints the short branch name and the terminating LF, even before
+-- the first commit. Detached HEAD succeeds with an empty byte string.
+abbrev pub row : List ℕ → List ℕ
+row head = name head ++ [ 10 ]
