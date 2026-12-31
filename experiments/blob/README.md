@@ -366,3 +366,5 @@ example with tighter parent and size limits.
 [Milestone 111](evidence/identitybuild/README.md) checks the recorded author and committer on the reviewed child before rebuilding both revisions.
 
 [Milestone 112](evidence/indexabletree/README.md) rejects empty child trees that disappear from a fresh file-only index.
+
+[Milestone 113](evidence/treebuild/README.md) checks for empty directories in both revisions before rebuilding the exported files.
