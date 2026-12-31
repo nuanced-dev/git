@@ -318,3 +318,5 @@ example with tighter parent and size limits.
 [Milestone 87](evidence/leveldiff/README.md) verifies both complete two-level tree snapshots and emits the exact name-status diff.
 
 [Milestone 88](evidence/commitdiff/README.md) verifies name-status output using the tree IDs decoded from both loose commits.
+
+[Milestone 89](evidence/historydiff/README.md) verifies first-parent selection and the exact name-status diff against HEAD.

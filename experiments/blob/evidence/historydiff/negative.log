@@ -1,0 +1,93 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //historydiff:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //historydiff:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //historydiff:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //historydiff:historydiff; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //historydiff:historydiff; 0s processwrapper-sandbox
+ERROR: /rt/rattle/historydiff/BUILD.bazel:3:15: Checking the theorem of //historydiff:historydiff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //historydiff:historydiff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name historydiff --output bazel-out/k8-fastbuild/bin/historydiff/historydiff.theorem --threads 12 --logic-hashes ... (remaining 227 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+  --> historydiff/src/lib.rt:10:1
+   |
+10 | pub fn encode<'a>(
+   | ^
+      this-call : ThisCall
+      args : { n : ℕ; chain : slice-RefSlice-Value Entry-Value; a : slice-RefSlice-Value ℕ; an : slice-RefSlice-Value ℕ; ah : slice-RefSlice-Value ℕ; af : slice-RefSlice-Value ℕ; ap : slice-RefSlice-Value ℕ; ad : slice-RefSlice-Value ℕ; ar : slice-RefSlice-Value ℕ; ax : slice-RefSlice-Value Entry-Value; asrc : slice-RefSlice-Value Entry-Value; ac : slice-RefSlice-Value Child-Value; old : slice-RefSlice-Value Entry-Value; b : slice-RefSlice-Value ℕ; bn : slice-RefSlice-Value ℕ; bh : slice-RefSlice-Value ℕ; bf : slice-RefSlice-Value ℕ; bp : slice-RefSlice-Value ℕ; bd : slice-RefSlice-Value ℕ; br : slice-RefSlice-Value ℕ; bx : slice-RefSlice-Value Entry-Value; bsrc : slice-RefSlice-Value Entry-Value; bc : slice-RefSlice-Value Child-Value; new : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; frame : slice-MutSlice-Value ℕ; buf : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length frame.old; length buf.old ≡ 4097; 1048832 ≤ length out.old⟧ where old = args.old, ops = args.ops, expected = args.expected, scratch = args.scratch, frame = args.frame, buf = args.buf, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { n : args.n < (2 ^ 8); chain-length : (length args.chain.now) < (address_space target); a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; an-length : (2 * (length args.an.now)) < (address_space target); an-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.an.now; ah-length : (2 * (length args.ah.now)) < (address_space target); ah-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ah.now; af-length : (2 * (length args.af.now)) < (address_space target); af-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.af.now; ap-length : (2 * (length args.ap.now)) < (address_space target); ap-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ap.now; ad-length : (2 * (length args.ad.now)) < (address_space target); ad-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ad.now; ar-length : (2 * (length args.ar.now)) < (address_space target); ar-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ar.now; ax-length : (length args.ax.now) < (address_space target); asrc-length : (length args.asrc.now) < (address_space target); ac-length : (length args.ac.now) < (address_space target); old-length : (length args.old.now) < (address_space target); b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; bn-length : (2 * (length args.bn.now)) < (address_space target); bn-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bn.now; bh-length : (2 * (length args.bh.now)) < (address_space target); bh-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bh.now; bf-length : (2 * (length args.bf.now)) < (address_space target); bf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bf.now; bp-length : (2 * (length args.bp.now)) < (address_space target); bp-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bp.now; bd-length : (2 * (length args.bd.now)) < (address_space target); bd-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bd.now; br-length : (2 * (length args.br.now)) < (address_space target); br-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.br.now; bx-length : (length args.bx.now) < (address_space target); bsrc-length : (length args.bsrc.now) < (address_space target); bc-length : (length args.bc.now) < (address_space target); new-length : (length args.new.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; frame-last_length : length args.frame.new ≡ length args.frame.old; frame-length : (2 * (length args.frame.old)) < (address_space target); frame-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.frame.old; buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-list : { new : List ℕ; }
+      borrow-list-2 : { new : List ℕ; }
+      list : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.accepted tip.now n xs.now; result ≡ true → out.new ≡ specs.selected xs.now⟧ where tip = args.b, n = args.n, xs = args.chain, out = { old = replicate 41 0; new = borrow-list-2.new; }, result = list.result; }
+      ranges-returned-chosen : { chosen-length : length borrow-list-2.new ≡ 41; chosen-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-list-2.new; }
+      ranges-returned-value : { value-length : length borrow-list.new ≡ 9999; value-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-list.new; }
+      if-not-list : { is : list.result ≡ false; }
+      end-out : args.out.new ≡ args.out.old
+      end-buf : args.buf.new ≡ args.buf.old
+      end-frame : args.frame.new ≡ args.frame.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      -- no longer known: if-not-list, end-out, end-buf, end-frame, end-scratch, end-expected, end-ops
+      if-not-list : { is : list.result ≡ true; }
+      borrow-encode : { new : List ℕ; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.line x.now⟧ where x = args.a, out = { old = replicate 41 0; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-line : { line-length : length borrow-encode.new ≡ 41; line-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-encode.new; }
+      after-if-not-encode-2 : { branch :
+      | inl way
+        if-not-encode : { is : encode.result ≡ false; }
+      | inr way
+        if-not-encode : { is : encode.result ≡ true; }
+        if : { is : false ≡ true; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      end-buf : args.buf.new ≡ args.buf.old
+      end-frame : args.frame.new ≡ args.frame.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      -- no longer known: after-if-not-encode-2, end-out, end-buf, end-frame, end-scratch, end-expected, end-ops
+      if-not-encode : { is : encode.result ≡ true; }
+      if : { is : false ≡ false; }
+      borrow-encode-2 : { new : List ℕ; length : length borrow-encode-2.new ≡ length args.out.old; }
+      borrow-encode-3 : { new : List Entry-Value; length : length borrow-encode-3.new ≡ length args.ops.old; }
+      borrow-encode-4 : { new : List ℕ; length : length borrow-encode-4.new ≡ length args.expected.old; }
+      borrow-encode-5 : { new : List ℕ; length : length borrow-encode-5.new ≡ length args.scratch.old; }
+      borrow-encode-6 : { new : List ℕ; length : length borrow-encode-6.new ≡ length args.frame.old; }
+      borrow-encode-7 : { new : List ℕ; length : length borrow-encode-7.new ≡ length args.buf.old; }
+      encode-2 : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid a.now an.now ah.now af.now ap.now ad.now ar.now ax.now asrc.now ac.now old.now b.now bn.now bh.now bf.now bp.now bd.now br.now bx.now bsrc.now bc.now new.now xs.now; result.1 ≤ length out.old; result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now; result.0 ≡ true → result.1 ≡ length (specs.output xs.now)⟧ where a = args.a, an = args.an, ah = args.ah, af = args.af, ap = args.ap, ad = args.ad, ar = args.ar, ax = args.ax, asrc = args.asrc, ac = args.ac, old = args.old, b = args.b, bn = args.bn, bh = args.bh, bf = args.bf, bp = args.bp, bd = args.bd, br = args.br, bx = args.bx, bsrc = args.bsrc, bc = args.bc, new = args.new, xs = args.xs, out = { old = args.out.old; new = borrow-encode-2.new; }, result = encode-2.result; range-field-1 : encode-2.result.1 < (address_space target); }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-frame : { frame-length; frame-items; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-ops : { ops-length : (length borrow-encode-3.new) < (address_space target); }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-encode-2.new
+      end-buf : args.buf.new ≡ borrow-encode-7.new
+      end-frame : args.frame.new ≡ borrow-encode-6.new
+      end-scratch : args.scratch.new ≡ borrow-encode-5.new
+      end-expected : args.expected.new ≡ borrow-encode-4.new
+      end-ops : args.ops.new ≡ borrow-encode-3.new
+    goal returns, line 36 : ⟦(result.0 ≡ true) ↔ specs.valid n chain.now a.now an.now ah.now af.now ap.now ad.now ar.now ax.now asrc.now ac.now old.now b.now bn.now bh.now bf.now bp.now bd.now br.now bx.now bsrc.now bc.now new.now xs.now⟧ where n = args.n, chain = args.chain, a = args.a, an = args.an, ah = args.ah, af = args.af, ap = args.ap, ad = args.ad, ar = args.ar, ax = args.ax, asrc = args.asrc, ac = args.ac, old = args.old, b = args.b, bn = args.bn, bh = args.bh, bf = args.bf, bp = args.bp, bd = args.bd, br = args.br, bx = args.bx, bsrc = args.bsrc, bc = args.bc, new = args.new, xs = args.xs, result = encode-2.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.historydiff.crate.needs use encode-returns-goal
+      pub encode-returns {𝓁} : encode-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //historydiff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.101s, Critical Path: 8.73s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the selected ancestor

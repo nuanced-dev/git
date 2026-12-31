@@ -1,0 +1,18 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //historydiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //historydiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //historydiff:candidate (1 packages loaded, 9 targets configured).
+[11 / 16] Checking the theorem of //historydiff:historydiff; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //historydiff:historydiff
+[13 / 16] [Prepa] Checking the verdict of //historydiff:candidate
+[13 / 16] Checking the verdict of //historydiff:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish historydiff/candidate
+INFO: Found 1 target...
+Target //historydiff:candidate up-to-date:
+  bazel-bin/historydiff/candidate
+INFO: Elapsed time: 12.130s, Critical Path: 10.83s
+INFO: 7 processes: 9 action cache hit, 2 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions
