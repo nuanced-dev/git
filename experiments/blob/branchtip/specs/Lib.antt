@@ -1,0 +1,8 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.headref.specs use symbolic, name, canonical, oid
+
+abbrev pub matches : List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+matches head line branch tip =
+    symbolic head × (name head ≡ branch) × canonical line × (oid line ≡ tip)

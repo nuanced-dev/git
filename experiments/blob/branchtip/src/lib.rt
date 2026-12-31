@@ -1,0 +1,15 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn check(head: &[u8], line: &[u8], branch: &[u8], tip: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.matches head.now line.now branch.now tip.now }
+{
+    let (attached,name) = headref::symbolic(head);
+    let (valid,id) = directref::decode(line);
+    attached && valid && same(name,branch) && same(id,tip)
+}

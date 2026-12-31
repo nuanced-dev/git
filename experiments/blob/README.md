@@ -350,3 +350,5 @@ example with tighter parent and size limits.
 [Milestone 103](evidence/parentbuild/README.md) checks both exports against a reviewed parent and child before rebuilding the two versions.
 
 [Milestone 104](evidence/baselinebuild/README.md) compares the complete committed parent with a supplied source baseline before rebuilding.
+
+[Milestone 105](evidence/branchtip/README.md) checks the expected branch and tip together even when two branches share a commit.

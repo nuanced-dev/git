@@ -1,0 +1,69 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //branchtip:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //branchtip:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //branchtip:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //branchtip:branchtip; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //branchtip:branchtip; 0s processwrapper-sandbox
+ERROR: /rt/rattle/branchtip/BUILD.bazel:3:15: Checking the theorem of //branchtip:branchtip failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //branchtip:branchtip) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name branchtip --output bazel-out/k8-fastbuild/bin/branchtip/branchtip.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> branchtip/src/lib.rt:9:1
+  |
+9 | pub fn check(head: &[u8], line: &[u8], branch: &[u8], tip: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; tip : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; tip-length : (2 * (length args.tip.now)) < (address_space target); tip-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tip.now; }
+      symbolic-attached : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.symbolic b.now; result.0 ≡ true → result.1.now ≡ specs.name b.now; result.0 ≡ true → specs.attached result.1.now ≡ b.now⟧ where b = args.head, result = symbolic-attached.result; range-field-1-length : (2 * (length symbolic-attached.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) symbolic-attached.result.1.now; }
+      decode-valid : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.line, result = decode-valid.result; range-field-1-length; range-field-1-items; }
+      after-if-attached : { value : Bool; branch :
+      | inl way
+        if-attached : { is : symbolic-attached.result.0 ≡ true; }
+        if-valid : { is : decode-valid.result.0 ≡ true; }
+        if : { is : true ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = decode-valid.result.1, y = args.tip, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        value-is : after-if-attached.value ≡ true
+      | inr way
+        not-then-attached : { branch :
+        | inl way
+          if-attached : { is : symbolic-attached.result.0 ≡ false; }
+        | inr (inl way)
+          if-attached : { is : symbolic-attached.result.0 ≡ true; }
+          if-valid : { is : decode-valid.result.0 ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through if-attached
+          if-valid : { is : decode-valid.result.0 ≡ true; }
+          if : { is : true ≡ false; }
+        | inr (inr (inr way))
+          -- as in the way before, through if-valid
+          if : { is : true ≡ true; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = decode-valid.result.1, y = args.tip, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+        }
+        value-is : after-if-attached.value ≡ false
+      }
+    goal returns, line 14 : ⟦(result ≡ true) ↔ specs.matches head.now line.now branch.now tip.now⟧ where head = args.head, line = args.line, branch = args.branch, tip = args.tip, result = after-if-attached.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.branchtip.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //branchtip:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.652s, Critical Path: 6.34s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the branch name
