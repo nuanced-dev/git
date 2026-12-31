@@ -432,3 +432,7 @@ example with tighter parent and size limits.
 ## M133 · Rebuild the index snapshot helper
 
 [Evidence and replay](evidence/snapshotbuild/README.md) cover two generations of five tools, checkout with missing helpers and verification of both replay directories against the pinned package.
+
+## M134 · Rebuild the loose object reader
+
+[Evidence and replay](evidence/readerbuild/README.md) cover two generations of six tools, checkout with a missing reader and fresh checks of the replay sources before recovery.
