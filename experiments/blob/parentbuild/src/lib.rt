@@ -1,0 +1,36 @@
+#[total]
+pub fn verify<'a>(
+    a: &[u8], ap: &[u8], ah: &[u8], af: &[u8], an: &[u8], ad: &[u8], ar: &'a [u8],
+    ax: &[trees::Entry<'_>], asrc: &[rebuild::Entry<'_>], ac: &[dircheck::Child<'a>],
+    ai: &[rebuild::Entry<'_>], old: &[rebuild::Entry<'_>], aw: &[manifestguard::Frame<'_>],
+    b: &[u8], bp: &[u8], bh: &[u8], bf: &[u8], bn: &[u8], bd: &[u8], br: &'a [u8],
+    bx: &[trees::Entry<'_>], bsrc: &[rebuild::Entry<'_>], bc: &[dircheck::Child<'a>],
+    bi: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>], bw: &[manifestguard::Frame<'_>],
+    left: &[rebuild::Entry<'_>], right: &[rebuild::Entry<'_>], report: &[u8], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+    scratch: &mut [u8], out: &mut [u8]) -> bool
+    requires { length ops.old ≡ 128 }
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures {
+        (result ≡ true) ↔ specs.valid
+            a.now ap.now ah.now af.now an.now ad.now ar.now ax.now asrc.now ac.now ai.now old.now aw.now
+            b.now bp.now bh.now bf.now bn.now bd.now br.now bx.now bsrc.now bc.now bi.now new.now bw.now left.now right.now report.now
+    }
+{
+    parentedit::verify(a,ap,ah,af,an,ad,ar,ax,asrc,ac,ai,old,aw,b,bp,bh,bf,bn,bd,br,bx,bsrc,bc,bi,new,bw,report,ops,expected,scratch,out) &&
+        stagebuild::check(old,left) && stagebuild::check(new,right)
+}
+
+pub fn checked<'a>(
+    a: &[u8], ap: &[u8], ah: &[u8], af: &[u8], an: &[u8], ad: &[u8], ar: &'a [u8],
+    ax: &[trees::Entry<'_>], asrc: &[rebuild::Entry<'_>], ac: &[dircheck::Child<'a>],
+    ai: &[rebuild::Entry<'_>], old: &[rebuild::Entry<'_>], aw: &[manifestguard::Frame<'_>],
+    b: &[u8], bp: &[u8], bh: &[u8], bf: &[u8], bn: &[u8], bd: &[u8], br: &'a [u8],
+    bx: &[trees::Entry<'_>], bsrc: &[rebuild::Entry<'_>], bc: &[dircheck::Child<'a>],
+    bi: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>], bw: &[manifestguard::Frame<'_>],
+    left: &[rebuild::Entry<'_>], right: &[rebuild::Entry<'_>], report: &[u8], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+    scratch: &mut [u8], out: &mut [u8]) -> bool {
+    if ops.len() != 128 || expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    verify(a,ap,ah,af,an,ad,ar,ax,asrc,ac,ai,old,aw,b,bp,bh,bf,bn,bd,br,bx,bsrc,bc,bi,new,bw,left,right,report,ops,expected,scratch,out)
+}

@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //parentbuild:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //parentbuild:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //parentbuild:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //parentbuild:parentbuild; 0s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //parentbuild:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //parentbuild:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //parentbuild:candidate; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[13 / 16] [Prepa] Checking the verdict of //parentbuild:candidate
+[13 / 16] Checking the verdict of //parentbuild:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish parentbuild/candidate
+INFO: Found 1 target...
+Target //parentbuild:candidate up-to-date:
+  bazel-bin/parentbuild/candidate
+INFO: Elapsed time: 17.061s, Critical Path: 14.90s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions
