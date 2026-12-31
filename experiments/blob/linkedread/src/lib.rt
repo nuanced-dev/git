@@ -1,0 +1,15 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn verify(line: &[u8], root: &[u8], xs: &[rebuild::Entry<'_>], bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid line.now root.now xs.now bs.now }
+{
+    let (ok,id) = directref::decode(line);
+    if !ok || !same(id,root) { return false; }
+    rootrestore::verify(xs,bs)
+}

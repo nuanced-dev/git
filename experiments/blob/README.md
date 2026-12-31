@@ -760,3 +760,7 @@ example with tighter parent and size limits.
 ## M215 · Compare the full linked index with a historical tree
 
 [Evidence and replay](evidence/linkedcached/README.md) compare additions, modifications and deletions across adjacent public experiments snapshots.
+
+## M216 · Populate a missing linked index
+
+[Evidence and replay](evidence/linkedread/README.md) compare complete stage listings and reconstructed tree IDs with Git for the tip and its parent.

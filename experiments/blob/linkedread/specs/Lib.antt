@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.directref.specs use canonical, oid
+from Rattle.rebuild.specs use Entry
+from Rattle.rootrestore.specs use exact
+
+abbrev pub valid : List ℕ → List ℕ → List Entry → List ℕ → Type 0
+valid line root xs bs = canonical line × (oid line ≡ root) × exact xs bs
