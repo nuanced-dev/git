@@ -880,3 +880,7 @@ example with tighter parent and size limits.
 ## M245 · Read committed files across shared branches
 
 [Evidence and replay](evidence/linkedrefshow/README.md) compare changed source, an added file and a binary blob against Git while preserving a local draft.
+
+## M246 · Restore a staged file from another branch
+
+[Evidence and replay](evidence/linkedrefrestore/README.md) compare two staged restores with Git while preserving the working draft and primary index.

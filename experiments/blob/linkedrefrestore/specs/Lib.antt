@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.rebuild.specs use Entry
+from Rattle.linkedrefshow.specs use valid as literal
+from Rattle.linkedrestore.specs use restored as replacement
+
+-- The branch lookup, resolved request and staged replacement share one path.
+abbrev pub restored : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Entry → Type 0
+restored arg branch line path request id xs ys =
+    literal arg branch path line request × replacement line path request id xs ys

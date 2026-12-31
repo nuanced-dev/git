@@ -1,0 +1,8 @@
+#[total]
+pub fn check(arg: &[u8], branch: &[u8], line: &[u8], path: &[u8], request: &[u8], id: &[u8],
+             xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.restored arg.now branch.now line.now path.now request.now id.now xs.now ys.now }
+{
+    if !linkedrefshow::check(arg,branch,path,line,request) { return false; }
+    linkedrestore::check(line,path,request,id,xs,ys)
+}
