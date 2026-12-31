@@ -1,0 +1,48 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //nestedtree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //nestedtree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //nestedtree:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //nestedtree:nestedtree; 0s processwrapper-sandbox ... (2 actions, 1 running)
+ERROR: /rt/rattle/nestedtree/BUILD.bazel:8:14: Running the bodies step of //nestedtree:candidate failed: (Exit 1): rattle failed: error executing RattleBodies command (from _binary rule target //nestedtree:candidate) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name candidate --threads 1 --output bazel-out/k8-fastbuild/bin/nestedtree/candidate.rtb --interface bazel-out/k8-fastbuild/bin/library/core/core.rti ... (remaining 21 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `u8`, found `usize`
+  --> nestedtree/main.rs:11:41
+   |
+11 |         if data.len() < 22 || data[0] > 1+n { std::process::exit(2); }
+   |                                         ^^^
+
+found 1 error
+[9 / 16] [Prepa] Checking the theorem of //nestedtree:candidate ... (2 actions, 0 running)
+ERROR: /rt/rattle/nestedtree/BUILD.bazel:8:14: Checking the theorem of //nestedtree:candidate.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //nestedtree:candidate.tests) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name candidate --tests --output bazel-out/k8-fastbuild/bin/nestedtree/candidate.tests.theorem --threads 12 --logic-hashes ... (remaining 117 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `u8`, found `usize`
+  --> nestedtree/main.rs:11:41
+   |
+11 |         if data.len() < 22 || data[0] > 1+n { std::process::exit(2); }
+   |                                         ^^^
+
+found 1 error
+ERROR: /rt/rattle/nestedtree/BUILD.bazel:8:14: Checking the theorem of //nestedtree:candidate failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //nestedtree:candidate) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name candidate --output bazel-out/k8-fastbuild/bin/nestedtree/candidate.theorem --threads 12 --logic-hashes ... (remaining 117 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `u8`, found `usize`
+  --> nestedtree/main.rs:11:41
+   |
+11 |         if data.len() < 22 || data[0] > 1+n { std::process::exit(2); }
+   |                                         ^^^
+
+found 1 error
+[11 / 16] Checking the theorem of //nestedtree:nestedtree; 0s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //nestedtree:nestedtree
+[12 / 16] Checking the typing of //nestedtree:nestedtree; 1s processwrapper-sandbox
+INFO: Found 1 target...
+Target //nestedtree:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.944s, Critical Path: 7.07s
+INFO: 13 processes: 7 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

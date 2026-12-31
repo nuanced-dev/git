@@ -1,0 +1,113 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //nestedtree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //nestedtree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //nestedtree:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //nestedtree:nestedtree; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //nestedtree:nestedtree; 0s processwrapper-sandbox
+ERROR: /rt/rattle/nestedtree/BUILD.bazel:3:15: Checking the theorem of //nestedtree:nestedtree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //nestedtree:nestedtree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name nestedtree --output bazel-out/k8-fastbuild/bin/nestedtree/nestedtree.theorem --threads 12 --logic-hashes ... (remaining 119 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `size` has goals that its tactic doesn't prove
+  --> nestedtree/src/lib.rt:12:1
+   |
+12 | fn size(prev: &[u8], xs: &[trees::Entry<'_>]) -> (bool,usize)
+   | ^
+      this-call : ThisCall
+      args : { prev : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; }
+      requires : ⟦length xs.now ≤ 128⟧ where xs = args.xs
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prev-length : (2 * (length args.prev.now)) < (address_space target); prev-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prev.now; xs-length : (length args.xs.now) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-tail : { tail-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : Bool; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1 fields_of-x.field-2; }
+      ranges-fields_of-x : { x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; x-field-2-length : (2 * (length fields_of-x.field-2.now)) < (address_space target); x-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-2.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-2, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-ne20-4 : { branch :
+      | inl way
+        after-if-len-ne20-5 : { branch :
+        | inl way
+          after-if-len-ne20-6 : { branch :
+          | inl way
+            if-len-ne20 : { is : ¬ (len.result ≡ 20); }
+          | inr way
+            if-len-ne20 : { is : len.result ≡ 20; }
+            is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = fields_of-x.field-1, result = is_empty.result; }; }
+            if-is_empty : { is : is_empty.result ≡ true; }
+          }
+        | inr way
+          if-len-ne20 : { is : len.result ≡ 20; }
+          is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = fields_of-x.field-1, result = is_empty.result; }; }
+          if-is_empty : { is : is_empty.result ≡ false; }
+          len-else-is_empty : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len-else-is_empty.result; }; range : len-else-is_empty.result < (address_space target); }
+          if-len-gt255 : { is : 255 < len-else-is_empty.result; }
+        }
+      | inr way
+        if-len-ne20 : { is : len.result ≡ 20; }
+        is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = fields_of-x.field-1, result = is_empty.result; }; }
+        if-is_empty : { is : is_empty.result ≡ false; }
+        len-else-is_empty : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len-else-is_empty.result; }; range : len-else-is_empty.result < (address_space target); }
+        if-len-gt255 : { is : len-else-is_empty.result ≤ 255; }
+        clean : { result : Bool; ensures : ⟦value : result ≡ true → specs.clean name.now; specs.clean name.now → result ≡ true⟧ where name = fields_of-x.field-1, result = clean.result; }
+        if-not-clean : { is : clean.result ≡ false; }
+      }
+      -- no longer known: after-if-len-ne20-4
+      if-len-ne20 : { is : len.result ≡ 20; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = fields_of-x.field-1, result = is_empty.result; }; }
+      if-is_empty : { is : is_empty.result ≡ false; }
+      len-else-is_empty : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len-else-is_empty.result; }; range : len-else-is_empty.result < (address_space target); }
+      if-len-gt255 : { is : len-else-is_empty.result ≤ 255; }
+      clean : { result : Bool; ensures : ⟦value : result ≡ true → specs.clean name.now; specs.clean name.now → result ≡ true⟧ where name = fields_of-x.field-1, result = clean.result; }
+      if-not-clean : { is : clean.result ≡ true; }
+      borrow-key : { new : List ℕ; }
+      key-key : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦result.now ≡ specs.key dir name.now⟧ where dir = false, name = fields_of-x.field-1, result = key-key.result; }; range-length : (2 * (length key-key.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) key-key.result.now; }
+      order : { result : cmp-Ordering-Value; ensures : { value : ⟦result ≡ specs.list_cmp specs.nat_cmp a.now b.now⟧ where a = args.prev, b = key-key.result, result = order.result; }; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = order.result; }, other = { now = cmp-Ordering-make-Less; }, result = eq.result; }; }
+      if-not-eq : { is : eq.result ≡ false; }
+      ranges-returned-storage : { storage-length : length borrow-key.new ≡ 256; storage-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-key.new; }
+    goal returns-then-not-eq, line 24 : ⟦(result.0 ≡ true) ↔ specs.level prev.now xs.now⟧ where prev = args.prev, xs = args.xs, result = (false, 0)
+      -- no longer known: if-not-eq, ranges-returned-storage
+      if-not-eq : { is : eq.result ≡ true; }
+      size-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.level prev.now xs.now; result.1 ≤ 283 * length xs.now; result.0 ≡ true → result.1 ≡ length (specs.output xs.now)⟧ where prev = key-key.result, xs = in-Some.field-0.1, result = size-ok.result; range-field-1 : size-ok.result.1 < (address_space target); }
+      ranges-returned-storage : { storage-length; storage-items; }
+      if-d : { is : fields_of-x.field-0 ≡ true; }
+      len-then-d : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len-then-d.result; }; range : len-then-d.result < (address_space target); }
+      -- no longer known: if-d, len-then-d
+      if-d : { is : fields_of-x.field-0 ≡ false; }
+      len-else-d : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len-else-d.result; }; range : len-else-d.result < (address_space target); }
+      -- no longer known: if-d, len-else-d
+      if-d : { value : TupleOf (cons Bool (cons ℕ nil)); branch :
+      | inl way
+        if-d : { is : fields_of-x.field-0 ≡ true; }
+        len-then-d : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len-then-d.result; }; range : len-then-d.result < (address_space target); }
+        value-is : if-d.value ≡ (size-ok.result.0, (27 + len-then-d.result) + size-ok.result.1)
+      | inr way
+        if-d : { is : fields_of-x.field-0 ≡ false; }
+        len-else-d : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len-else-d.result; }; range : len-else-d.result < (address_space target); }
+        value-is : if-d.value ≡ (size-ok.result.0, (28 + len-else-d.result) + size-ok.result.1)
+      }
+      ranges-if-d : { value-field-1 : if-d.value.1 < (address_space target); }
+    goal returns, line 28 : ⟦(result.0 ≡ true) ↔ specs.level prev.now xs.now⟧ where prev = args.prev, xs = args.xs, result = if-d.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.nestedtree.crate.needs use size-returns-then-not-eq-goal
+      pub size-returns-then-not-eq {𝓁} : size-returns-then-not-eq-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      size-returns-then-not-eq known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //nestedtree:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.102s, Critical Path: 5.61s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects treating directories as files for ordering

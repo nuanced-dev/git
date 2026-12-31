@@ -220,3 +220,5 @@ example with tighter parent and size limits.
 [Milestone 38](evidence/flattree/README.md) writes a flat tree from staged regular files.
 
 [Milestone 39](evidence/treegroup/README.md) finds the exact run of staged paths belonging to a directory.
+
+[Milestone 40](evidence/nestedtree/README.md) writes nested trees from a bounded index snapshot.

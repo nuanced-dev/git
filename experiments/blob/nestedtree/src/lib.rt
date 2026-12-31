@@ -1,0 +1,50 @@
+
+#[total]
+fn clean(name: &[u8]) -> bool
+    ensures { result ≡ true → specs.clean name.now }
+    ensures { specs.clean name.now → result ≡ true }
+{
+    let Some((b, rest)) = name.split_first() else { return true; };
+    *b != 0 && *b != 47 && clean(rest)
+}
+
+#[total]
+fn size(prev: &[u8], xs: &[trees::Entry<'_>]) -> (bool,usize)
+    requires { length xs.now ≤ 128 }
+    ensures { (result.0 ≡ true) ↔ specs.level prev.now xs.now }
+    ensures { result.1 ≤ 283 * length xs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.output xs.now) }
+{
+    let Some((x,tail)) = xs.split_first() else { return (true,0); };
+    match x {
+        trees::Entry::Item(d,n,id) => {
+            if id.len() != 20 || n.is_empty() || n.len() > 255 || !clean(n) { return (false,0); }
+            let mut storage = [0u8;256];
+            let key = trees::key(*d,n,&mut storage);
+            if trees::order(prev,key) != std::cmp::Ordering::Less { return (false,0); }
+            let (ok,k) = size(key,tail);
+            if *d { (ok,27+n.len()+k) } else { (ok,28+n.len()+k) }
+        }
+    }
+}
+
+#[total]
+pub fn encode(xs: &[trees::Entry<'_>], out: &mut [u8]) -> (bool,usize)
+    requires { 9999 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.allowed xs.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.output xs.now) }
+{
+    if xs.len() > 128 { return (false,0); }
+    let (ok,n) = size(&[],xs);
+    if !ok || n >= 10000 { return (false,0); }
+    let (used,_) = out.split_at_mut(n);
+    trees::encode(xs,used);
+    (true,n)
+}
+
+pub fn checked(xs: &[trees::Entry<'_>], out: &mut [u8]) -> (bool,usize) {
+    if out.len() < 9999 { panic!("capacity"); }
+    encode(xs,out)
+}
