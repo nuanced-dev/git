@@ -1,0 +1,50 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexlookup:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexlookup:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexlookup:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //indexlookup:indexlookup; 1s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //indexlookup:indexlookup
+[11 / 16] Checking the theorem of //indexlookup:indexlookup; 1s processwrapper-sandbox
+ERROR: /rt/rattle/indexlookup/BUILD.bazel:3:15: Checking the theorem of //indexlookup:indexlookup failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexlookup:indexlookup) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexlookup --output bazel-out/k8-fastbuild/bin/indexlookup/indexlookup.theorem --threads 12 --logic-hashes ... (remaining 147 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `find` has goals that its tactic doesn't prove
+ --> indexlookup/src/lib.rt:2:1
+  |
+2 | pub fn find<'a>(xs: &[indexsequence::Entry<'a>], key: &[u8]) -> (bool,&'a [u8])
+  | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; key : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); key-length : (2 * (length args.key.now)) < (address_space target); key-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.key.now; }
+      split_first-first : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-first.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-first.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-rest : { rest-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-first : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-first.field-0 fields_of-first.field-1; }
+      ranges-fields_of-first : { first-field-0-length : (2 * (length fields_of-first.field-0.now)) < (address_space target); first-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-first.field-0.now; first-field-1-length : (2 * (length fields_of-first.field-1.now)) < (address_space target); first-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-first.field-1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.key, y = fields_of-first.field-1, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+    goal returns-then-same-clause-unnamed-2, line 9 : ⟦result.0 ≡ true → specs.exact key.now xs.now result.1.now⟧ where xs = args.xs, key = args.key, result = (true, fields_of-first.field-1)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexlookup.crate.needs use find-returns-then-same-clause-unnamed-2-goal
+      pub find-returns-then-same-clause-unnamed-2 {𝓁} : find-returns-then-same-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      find-returns-then-same-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexlookup:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.873s, Critical Path: 5.25s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects returning a path as an object ID

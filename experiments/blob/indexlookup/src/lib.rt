@@ -1,0 +1,20 @@
+#[total]
+pub fn find<'a>(xs: &[indexsequence::Entry<'a>], key: &[u8]) -> (bool,&'a [u8])
+    ensures { result.0 ≡ false ↔ specs.absent key.now xs.now }
+    ensures { result.0 ≡ true → specs.exact key.now xs.now result.1.now }
+{
+    let Some((first, rest)) = xs.split_first() else { return (false,&[]); };
+    match first {
+        indexsequence::Entry::Item(oid, name) => {
+            if same(key,*name) { return (true,*oid); }
+            find(rest,key)
+        }
+    }
+}
+
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}

@@ -1,0 +1,17 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.Bool use Bool, true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length
+pub from Rattle.indexsequence.specs use Entry, item
+
+abbrev pub absent : List ℕ → List Entry → Type 0
+absent _ [] = true ≡ true
+absent key (item _ n ∷ xs) = (key ≢ n) × absent key xs
+
+abbrev pub exact : List ℕ → List Entry → List ℕ → Type 0
+exact _ [] _ = true ≢ true
+exact key (item o n ∷ xs) oid =
+    (key ≡ n → (oid ≡ o)) ×
+    (key ≢ n → exact key xs oid)

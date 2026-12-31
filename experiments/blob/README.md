@@ -234,3 +234,5 @@ example with tighter parent and size limits.
 [Milestone 45](evidence/initrepo/README.md) creates a fresh private repository with a verified symbolic HEAD and fixed configuration.
 
 [Milestone 46](evidence/rebuild/README.md) rebuilds a checked verifier package from source recovered through HEAD.
+
+[Milestone 47](evidence/indexlookup/README.md) reads a staged blob by exact path after worktree edits or deletion.
