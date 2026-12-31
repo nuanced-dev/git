@@ -1,0 +1,38 @@
+#[total]
+pub fn recover<'a>(id: &[u8], p: &[u8], suffix: &[u8], bs: &'a [u8]) -> (bool,&'a [u8],&'a [u8],&'a [u8])
+    requires { specs.supported id.now p.now }
+    requires { bs.now ≡ specs.stream id.now p.now suffix.now }
+    ensures { (result.0 ≡ true) × (result.1.now ≡ id.now) × (result.2.now ≡ p.now) × (result.3.now ≡ suffix.now) }
+{
+    indexentry::parse(bs)
+}
+
+#[total]
+fn join(a: &[u8], b: &[u8], out: &mut [u8])
+    requires { length out.old ≡ length a.now + length b.now }
+    ensures { out.new ≡ a.now ++ b.now }
+{
+    let (first,last) = out.split_at_mut(a.len());
+    first.copy_from_slice(a);
+    last.copy_from_slice(b);
+}
+
+#[total]
+pub fn round<'a>(id: &[u8], p: &[u8], suffix: &[u8], scratch: &mut [u8], out: &'a mut [u8]) -> (bool,&'a [u8],&'a [u8],&'a [u8])
+    requires { length scratch.old ≡ 4160 }
+    requires { 4160 + length suffix.now ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.supported id.now p.now }
+    ensures { result.0 ≡ true → (result.1.now ≡ id.now) × (result.2.now ≡ p.now) × (result.3.now ≡ suffix.now) }
+{
+    let (ok,n) = indexencode::encode(id,p,scratch);
+    if !ok { return (false,&[],&[],&[]); }
+    let (entry,_) = scratch.split_at(n);
+    let (stream,_) = out.split_at_mut(n+suffix.len());
+    join(entry,suffix,stream);
+    recover(id,p,suffix,stream)
+}
+
+pub fn checked<'a>(id: &[u8], p: &[u8], suffix: &[u8], scratch: &mut [u8], out: &'a mut [u8]) -> (bool,&'a [u8],&'a [u8],&'a [u8]) {
+    if scratch.len() != 4160 || out.len() < 4160+suffix.len() { panic!("capacity"); }
+    round(id,p,suffix,scratch,out)
+}

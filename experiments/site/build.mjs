@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Encode a regular file entry for a version 2 index.', latest, 'indexencode/README.md'],
+  ['Read back a written index entry and preserve every byte after it.', latest, 'indexround/README.md'],
+  ['Encode a regular file entry for a version 2 index.', '2cdc36af69899c90e173df3717d874cd5f537d8a', 'indexencode/README.md'],
   ['Print the mode, object ID and stage beside each path.', 'fdedcddae11660f775d3e2ead1db6b25a626530f', 'liststage/README.md'],
   ['List staged paths in order with NUL separators.', '18f639d741d8c404f7183fb398a7bb180fb5d0bb', 'listfiles/README.md'],
   ['Check index extension lengths and compare the stored checksum.', '1a223035515e5431ce17175ee6729521922d6b31', 'indexfile/README.md'],
@@ -79,7 +80,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/indexencode/checked.log')}">test against Git</a>.</p>
+<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/indexround/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

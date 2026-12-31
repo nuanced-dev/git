@@ -1,0 +1,41 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.indexround.crate.needs use recover-returns-goal
+from Rattle.indexencode.specs use supported, entry, padding
+from Rattle.indexentry.specs use valid, name, oid, tail, width, pad, zeros
+from Rattle.indexround.specs use stream
+from Prim.Native.Nat use ℕ, suc, zero, ◌+◌, ◌/◌, ◌%◌, ◌≤◌
+from native.List use length, lengths, take, drop, take_left, drop_left, drop-drop
+from std.List use List, [], ◌++◌, ◌∷◌, append_assoc
+from std.Path use refl, ◌≡◌
+
+zero_prefix : (k : ℕ) (xs : List ℕ) → zeros xs → zeros (take k xs)
+zero_prefix zero _ _ = refl
+zero_prefix (suc _) [] _ = refl
+zero_prefix (suc k) (x ∷ xs) ok = (ok.0, zero_prefix k xs ok.1)
+
+pub inverse : (i p s : List ℕ) → supported i p →
+    let bs = stream i p s in
+    valid bs × (oid bs ≡ i) × (name bs ≡ p) × (tail bs ≡ s)
+inverse i p s ok =
+    let n = length p in
+    let z = padding n in
+    let bs = stream i p s in
+    let body = p ++ (z ++ s) in
+    let flags = (n / 256) ∷ ((n % 256) ∷ body) in
+    let fixed : drop 40 bs ≡ i ++ flags = grind only (append_assoc) in
+    let f : drop 60 bs ≡ flags = grind only (fixed, ok.0, drop_left i flags) in
+    let d : drop 62 bs ≡ body = grind only (f, drop-drop) in
+    let w : width bs ≡ n = grind only f in
+    let q : length z ≡ pad n = grind lengths in
+    let a : name bs ≡ p = grind only (w, d, take_left p (z ++ s)) in
+    let b : drop (width bs) (drop 62 bs) ≡ z ++ s = grind only (w, d, drop_left p (z ++ s)) in
+    let c : zeros z = zero_prefix (pad n) [ 0,0,0,0,0,0,0,0 ] (grind) in
+    ((grind lengths, refl, grind only (w, ok.1), grind (lengths, d, w, q),
+      grind only (a, ok.2), grind only (a, ok.3), grind only (w, b, q, c, take_left z s)),
+     grind only (fixed, ok.0, take_left i flags), a,
+     grind only (w, b, q, drop_left z s))
+
+pub recover-returns {𝓁} : recover-returns-goal {𝓁}
+recover-returns known = grind (inverse known.args.id.now known.args.p.now known.args.suffix.now)

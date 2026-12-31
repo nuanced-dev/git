@@ -1,0 +1,29 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexround:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexround:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexround:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] [Prepa] Checking the contracts of //indexround:indexround ... (2 actions, 0 running)
+[8 / 16] Checking the contracts of //indexround:indexround; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexround:indexround; 0s processwrapper-sandbox
+ERROR: /rt/rattle/indexround/BUILD.bazel:3:15: Checking the theorem of //indexround:indexround failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexround:indexround) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexround --output bazel-out/k8-fastbuild/bin/indexround/indexround.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind only (…)`: it then reads no others
+  --> indexround/proofs/Lib.antt:41:25
+   |
+41 | recover-returns known = grind (inverse known.args.id.now known.args.p.now known.args.suffix.now)
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` stopped at its own limit of 4000000 steps (`steps n` at the end of a call of `grind` sets it, up to 12800000), so the goal may hold
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+
+found 1 error
+INFO: Found 1 target...
+Target //indexround:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.926s, Critical Path: 6.95s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects swapping the recovered path and suffix

@@ -200,3 +200,5 @@ example with tighter parent and size limits.
 [Milestone 28](evidence/liststage/README.md) includes the mode, full object ID and stage in each NUL-terminated index listing row.
 
 [Milestone 29](evidence/indexencode/README.md) writes one stage-zero entry with the exact length flags and padding used by Git.
+
+[Milestone 30](evidence/indexround/README.md) proves exact recovery of a synthetic index entry while preserving any bytes that follow.

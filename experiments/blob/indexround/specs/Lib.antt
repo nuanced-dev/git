@@ -1,0 +1,6 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, ◌++◌
+pub from Rattle.indexencode.specs use supported, entry
+
+abbrev pub stream : List ℕ → List ℕ → List ℕ → List ℕ
+stream id p suffix = entry id p ++ suffix

@@ -1,0 +1,24 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexround:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexround:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexround:candidate (1 packages loaded, 8 targets configured).
+[11 / 16] Checking the theorem of //indexround:indexround; 1s processwrapper-sandbox
+ERROR: /rt/rattle/indexround/BUILD.bazel:3:15: Checking the theorem of //indexround:indexround failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexround:indexround) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexround --output bazel-out/k8-fastbuild/bin/indexround/indexround.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `data` is a reserved word and cannot name a binder; choose another name, or write it escaped wherever it is a name: `«data»`
+  --> indexround/proofs/Lib.antt:25:9
+   |
+25 |     let data = p ++ (z ++ s) in
+   |         ^^^^
+
+found 1 error
+INFO: Found 1 target...
+Target //indexround:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 4.606s, Critical Path: 3.35s
+INFO: 3 processes: 9 action cache hit, 2 internal, 1 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

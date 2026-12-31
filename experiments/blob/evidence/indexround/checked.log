@@ -1,0 +1,52 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexround:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //indexround:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexround:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //indexround:indexround; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexround:indexround; 0s processwrapper-sandbox
+INFO: Found 1 target...
+Target //indexround:candidate up-to-date:
+  bazel-bin/indexround/candidate
+INFO: Elapsed time: 7.518s, Critical Path: 7.05s
+INFO: 6 processes: 7 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fac878de29e109e269746f52526593b69b64c538a6cf5e59f686515c20163b8a  showfile/BUILD.bazel
+ae228898fc199d34b6030b2c26368eaeebd75f6a59bbb3debe36d3ae42686b2d  showfile/src/lib.rt
+04ee81eaebfe95d8f2cc6c374dd8044d94b2bde940d7ed86a524e7a6c7d8c97c  showfile/proofs/Invariants.antt
+35be487d36c9a3d8ba78eb11046c56b67009484e656c7af1a7c3448eddb0060b  showfile/proofs/Lib.antt
+622f61692f5117b4fc8f5011334cb76ce2a46cc8c53a318be567c8c246484550  showfile/specs/Lib.antt
+ecf2a021a0796cbae32bcb02d57237471626047b17412da57ff3b7c04e8ce28b  indexentry/BUILD.bazel
+e687b07a2e69df9400b4a19fff5caa8ad4672df383f197125616635cf80fa1ad  indexentry/src/lib.rt
+1dd971d657c2f2db3bdb3ba00b1ffc834287389cd86e35de4aae38c7f710ba3b  indexentry/proofs/Invariants.antt
+07df7eceaee64261d1e42e99da11327a5e0fdaeddaa7ff2330000bcf219d050f  indexentry/proofs/Lib.antt
+fd80646ed6a00abdc0ab957db2c5d64344e8592caa65f4a370852af1ba2498fe  indexentry/specs/Lib.antt
+5a5def212da406c936f1c5d6ca9d3c058ddd6e52936388c5cbf26745aa5bc435  indexencode/BUILD.bazel
+886fb256dc2fb01c556c2aaa25d23c8fcc25b8f828481dbe556987219d5d4921  indexencode/src/lib.rt
+17385e4889c1dea6e2d68d428dfa7f560ac50e70ff5dde429e7b66e86abb84ed  indexencode/proofs/Invariants.antt
+660205ed78e195a578be3b151bea63d6d90f64c0508083afdd15cce51bd2aa74  indexencode/proofs/Lib.antt
+95057b4475ca0c1a5e7b2aa86138b777ccac8b877e996d2f247cabf23ebe6b70  indexencode/specs/Lib.antt
+cfba4e56c5d804148ca751ac79ab2699943aba4008775b5197d9216b361a90fe  indexround/BUILD.bazel
+6d01ab419508213cb069deeebc9f870840a22c70826f36804541aabf366550a9  indexround/src/lib.rt
+02a354ea7a132a4c01f2633ac6636234428abfa046c2c0a6ee3a90305e60fb06  indexround/proofs/Lib.antt
+4728e801b6137c3669723b2da6b54b8ad7462a6c5d71d13852c2ad58b2c0176f  indexround/specs/Lib.antt
+ac4f7266685296bb1f06c6569b451b7b29c2abd79c388757046791eb74ade5fe  indexround/main.rs
+b7f05ae012f2d81cd1c8fab4b261be368bb73db4259beee92dbed61ac0952af8  indexround/test.py
+23bf0b3d0751745b72d571e449a934d49f2a0103b595bd3a3a5fa87974aaf86d  indexround/check.sh
+20fe4682c0dfd0b0ccee9bc1c85a5eadf02e5cb4b4dafbda7d418f665e904274  bazel-bin/indexround/candidate
+20fe4682c0dfd0b0ccee9bc1c85a5eadf02e5cb4b4dafbda7d418f665e904274  bazel-bin/indexround/candidate.verdict
+54e365b57f889cc93493c0046e4da6c685ac5cae3b819af0806398d680818712  bazel-bin/indexround/indexround.theorem
+PASS tested executable matches its verdict
+staged       12 entries     20 bytes after last entry
+cache tree   12 entries    106 bytes after last entry
+PASS 24 Git suffixes, including extension and checksum
+PASS 12 synthetic tails, including empty and arbitrary binary
+PASS 6 excluded paths rejected

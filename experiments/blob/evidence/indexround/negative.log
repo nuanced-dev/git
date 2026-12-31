@@ -1,0 +1,55 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexround:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //indexround:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexround:candidate (0 packages loaded, 0 targets configured).
+[6 / 16] Checking the contracts of //indexround:indexround; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[10 / 16] [Prepa] Checking the theorem of //indexround:indexround
+[11 / 16] Checking the theorem of //indexround:indexround; 1s processwrapper-sandbox
+ERROR: /rt/rattle/indexround/BUILD.bazel:3:15: Checking the theorem of //indexround:indexround failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexround:indexround) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexround --output bazel-out/k8-fastbuild/bin/indexround/indexround.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `join` has goals that its tactic doesn't prove
+  --> indexround/src/lib.rt:11:1
+   |
+11 | fn join(a: &[u8], b: &[u8], out: &mut [u8])
+   | ^
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length a.now + length b.now⟧ where a = args.a, b = args.b, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-first : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = len.result, result = split_at_mut-first.result; range-field-0-last_length : length split_at_mut-first.result.0.new ≡ length split_at_mut-first.result.0.old; range-field-0-length : (2 * (length split_at_mut-first.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-first.result.0.old; range-field-1-last_length : length split_at_mut-first.result.1.new ≡ length split_at_mut-first.result.1.old; range-field-1-length : (2 * (length split_at_mut-first.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-first.result.1.old; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-first.result.0.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-first.result.0.old; new = borrow-copy_from_slice.new; }, source = args.b; }; }
+      ranges-returned-first : { first-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); first-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length split_at_mut-first.result.1.old; }
+      copy_from_slice-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-first.result.1.old; new = borrow-copy_from_slice-2.new; }, source = args.a; }; }
+      ranges-returned-last : { last-length : (2 * (length borrow-copy_from_slice-2.new)) < (address_space target); last-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-2.new; }
+      end-last : split_at_mut-first.result.1.new ≡ borrow-copy_from_slice-2.new
+      end-first : split_at_mut-first.result.0.new ≡ borrow-copy_from_slice.new
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+    goal returns, line 17 : ⟦out.new ≡ a.now ++ b.now⟧ where a = args.a, b = args.b, out = args.out
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexround.crate.needs use join-returns-goal
+      pub join-returns {𝓁} : join-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      join-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexround:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.170s, Critical Path: 7.17s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects putting the suffix before the entry

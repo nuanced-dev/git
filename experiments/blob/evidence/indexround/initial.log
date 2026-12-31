@@ -1,0 +1,43 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexround:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexround:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexround:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //indexround:indexround; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //indexround:indexround; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //indexround:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //indexround:indexround; 4s processwrapper-sandbox
+ERROR: /rt/rattle/indexround/BUILD.bazel:3:15: Checking the theorem of //indexround:indexround failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexround:indexround) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexround --output bazel-out/k8-fastbuild/bin/indexround/indexround.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `recover` has goals that its tactic doesn't prove
+ --> indexround/src/lib.rt:2:1
+  |
+2 | pub fn recover<'a>(id: &[u8], p: &[u8], suffix: &[u8], bs: &'a [u8]) -> (bool,&'a [u8],&'a [u8],&'a [u8])
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; suffix : slice-RefSlice-Value ℕ; bs : slice-RefSlice-Value ℕ; }
+      requires : ⟦specs.supported id.now p.now; bs.now ≡ specs.stream id.now p.now suffix.now⟧ where id = args.id, p = args.p, suffix = args.suffix, bs = args.bs
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; suffix-length : (2 * (length args.suffix.now)) < (address_space target); suffix-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.suffix.now; bs-length : (2 * (length args.bs.now)) < (address_space target); bs-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bs.now; }
+      parse : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now; specs.valid bs.now → result.0 ≡ true; result.0 ≡ true → result.1.now ≡ specs.oid bs.now; result.0 ≡ true → length result.1.now ≡ 20; result.0 ≡ true → result.2.now ≡ specs.name bs.now; result.0 ≡ true → result.3.now ≡ specs.tail bs.now; result.0 ≡ true → length result.3.now < length bs.now⟧ where bs = args.bs, result = parse.result; range-field-1-length : (2 * (length parse.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse.result.1.now; range-field-2-length : (2 * (length parse.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse.result.2.now; range-field-3-length : (2 * (length parse.result.3.now)) < (address_space target); range-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse.result.3.now; }
+    goal returns, line 7 : ⟦(result.0 ≡ true) × (result.1.now ≡ id.now) × (result.2.now ≡ p.now) × (result.3.now ≡ suffix.now)⟧ where id = args.id, p = args.p, suffix = args.suffix, result = parse.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexround.crate.needs use recover-returns-goal
+      pub recover-returns {𝓁} : recover-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      recover-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexround:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.578s, Critical Path: 7.33s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
