@@ -1,0 +1,45 @@
+use rebuild::Entry;
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn walk(next: &[u8], xs: &[Entry<'_>], scratch: &mut [u8], out: &mut [u8]) -> bool
+    requires { length scratch.old ≡ 9999 }
+    requires { length out.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.prefix next.now xs.now }
+    ensures { result ≡ true → out.new ≡ specs.selected xs.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return false; };
+    match x {
+        Entry::Item(id,b) => {
+            if !same(next,id) || b.len() >= 10000 { return false; }
+            if !directref::encode(id,out) { return false; }
+            let (buf,_) = scratch.split_at_mut(b.len());
+            let (ok,c) = commits::decode(b,buf);
+            if !ok { return false; }
+            if tail.is_empty() { return true; }
+            match c {
+                commits::Commit::Fields(_,p,_,_,_,_) => walk(p,tail,scratch,out),
+            }
+        }
+    }
+}
+
+#[total]
+pub fn list(tip: &[u8], n: u8, xs: &[Entry<'_>], scratch: &mut [u8], out: &mut [u8]) -> bool
+    requires { length scratch.old ≡ 9999 }
+    requires { length out.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.accepted tip.now n xs.now }
+    ensures { result ≡ true → out.new ≡ specs.selected xs.now }
+{
+    n < 32 && xs.len() == n as usize + 1 && walk(tip,xs,scratch,out)
+}
+
+pub fn checked(tip: &[u8], n: u8, xs: &[Entry<'_>], scratch: &mut [u8], out: &mut [u8]) -> bool {
+    if xs.len() > 32 || scratch.len() != 9999 || out.len() != 41 { return false; }
+    list(tip,n,xs,scratch,out)
+}

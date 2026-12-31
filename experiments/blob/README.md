@@ -268,3 +268,5 @@ example with tighter parent and size limits.
 [Milestone 62](evidence/unstage/README.md) restores one staged path from HEAD while keeping worktree edits intact.
 
 [Milestone 63](evidence/firstparent/README.md) checks a complete first-parent chain and prints up to 32 commit IDs from HEAD to the root.
+
+[Milestone 64](evidence/ancestor/README.md) verifies the first-parent prefix for `HEAD~N` through distance 31 and returns the selected ID with LF.

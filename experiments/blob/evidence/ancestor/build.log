@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //ancestor:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //ancestor:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //ancestor:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //ancestor:ancestor; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //ancestor:candidate ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //ancestor:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //ancestor:ancestor; 3s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //ancestor:ancestor
+[12 / 16] Checking the typing of //ancestor:ancestor; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //ancestor:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish ancestor/candidate
+INFO: Found 1 target...
+Target //ancestor:candidate up-to-date:
+  bazel-bin/ancestor/candidate
+INFO: Elapsed time: 16.842s, Critical Path: 14.85s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

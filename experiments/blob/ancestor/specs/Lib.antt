@@ -1,0 +1,24 @@
+from Prim.Native.Nat use ℕ, ◌<◌, ◌+◌
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from native.List use length
+from Rattle.commits.specs use Commit, fields, unpack, profile, output
+from Rattle.directref.specs use valid, line
+pub from Rattle.rebuild.specs use Entry, item
+
+abbrev pub first : Commit → List ℕ
+first (fields _ p _ _ _ _) = p
+
+abbrev pub prefix : List ℕ → List Entry → Type 0
+prefix next [] = 0 < 0
+prefix next (item i b ∷ xs) =
+    (next ≡ i) × valid i × (length b < 10000) × profile (unpack b) ×
+    (output (unpack b) ≡ b) × (0 < length xs → prefix (first (unpack b)) xs)
+
+abbrev pub accepted : List ℕ → ℕ → List Entry → Type 0
+accepted tip n xs = (n < 32) × (length xs ≡ n + 1) × prefix tip xs
+
+abbrev pub selected : List Entry → List ℕ
+selected [] = []
+selected (item i _ ∷ []) = line i
+selected (item _ _ ∷ x ∷ xs) = selected (x ∷ xs)

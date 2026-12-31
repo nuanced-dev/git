@@ -1,0 +1,103 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //ancestor:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //ancestor:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //ancestor:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //ancestor:ancestor; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //ancestor:ancestor
+[11 / 16] Checking the theorem of //ancestor:ancestor; 1s processwrapper-sandbox
+ERROR: /rt/rattle/ancestor/BUILD.bazel:3:15: Checking the theorem of //ancestor:ancestor failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //ancestor:ancestor) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ancestor --output bazel-out/k8-fastbuild/bin/ancestor/ancestor.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 134 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `walk` has goals that its tactic doesn't prove
+  --> ancestor/src/lib.rt:10:1
+   |
+10 | fn walk(next: &[u8], xs: &[Entry<'_>], scratch: &mut [u8], out: &mut [u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { next : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length scratch.old ≡ 9999; length out.old ≡ 41⟧ where scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { next-length : (2 * (length args.next.now)) < (address_space target); next-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.next.now; xs-length : (length args.xs.now) < (address_space target); scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: in-None, end-out, end-scratch
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-tail : { tail-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.next, y = fields_of-x.field-0, result = same.result; }; }
+      after-if-not-same-4 : { branch :
+      | inl way
+        if-not-same : { is : same.result ≡ false; }
+      | inr way
+        if-not-same : { is : same.result ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ge10000 : { is : 10000 ≤ len.result; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: after-if-not-same-4, end-out, end-scratch
+      if-not-same : { is : same.result ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge10000 : { is : len.result < 10000; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.out.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.line x.now⟧ where x = fields_of-x.field-0, out = { old = args.out.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-out : { out-length; out-items; }
+      if-not-encode : { is : encode.result ≡ false; }
+      end-out : args.out.new ≡ borrow-encode.new
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: if-not-encode, end-out, end-scratch
+      if-not-encode : { is : encode.result ≡ true; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len-2.result; }; range : len-2.result < (address_space target); }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.scratch.old; }
+      split_at_mut-buf : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.scratch.old; new = borrow-split_at_mut.new; }, middle = len-2.result, result = split_at_mut-buf.result; range-field-0-last_length : length split_at_mut-buf.result.0.new ≡ length split_at_mut-buf.result.0.old; range-field-0-length : (2 * (length split_at_mut-buf.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-buf.result.0.old; range-field-1-last_length : length split_at_mut-buf.result.1.new ≡ length split_at_mut-buf.result.1.old; range-field-1-length : (2 * (length split_at_mut-buf.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-buf.result.1.old; }
+      end-value-field-1 : split_at_mut-buf.result.1.new ≡ split_at_mut-buf.result.1.old
+      borrow-decode : { new : List ℕ; length : length borrow-decode.new ≡ length split_at_mut-buf.result.0.old; }
+      decode-ok : { result : TupleOf (cons Bool (cons Commit-Value nil)); ensures : ⟦value : result.1 ≡ specs.unpack bs.now; result.0 ≡ true → specs.profile result.1; result.0 ≡ true → specs.output result.1 ≡ bs.now; result.0 ≡ true → scratch.new ≡ bs.now; length bs.now ≡ length scratch.old → specs.profile (specs.unpack bs.now) → specs.output (specs.unpack bs.now) ≡ bs.now → result.0 ≡ true⟧ where bs = fields_of-x.field-1, scratch = { old = split_at_mut-buf.result.0.old; new = borrow-decode.new; }, result = decode-ok.result; }
+      ranges-returned-buf : { buf-length : (2 * (length borrow-decode.new)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-decode.new; }
+      end-buf : split_at_mut-buf.result.0.new ≡ borrow-decode.new
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      if-not-ok : { is : decode-ok.result.0 ≡ false; }
+      end-out : args.out.new ≡ borrow-encode.new
+      end-scratch : args.scratch.new ≡ borrow-split_at_mut.new
+      -- no longer known: if-not-ok, end-out, end-scratch
+      if-not-ok : { is : decode-ok.result.0 ≡ true; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = in-Some.field-0.1, result = is_empty.result; }; }
+      if-is_empty : { is : is_empty.result ≡ true; }
+      end-out : args.out.new ≡ borrow-encode.new
+      end-scratch : args.scratch.new ≡ borrow-split_at_mut.new
+      -- no longer known: if-is_empty, end-out, end-scratch
+      if-is_empty : { is : is_empty.result ≡ false; }
+      fields_of-c : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; field-3 : slice-RefSlice-Value ℕ; field-4 : slice-RefSlice-Value ℕ; field-5 : slice-RefSlice-Value ℕ; is : decode-ok.result.1 ≡ Commit-make-Fields fields_of-c.field-0 fields_of-c.field-1 fields_of-c.field-2 fields_of-c.field-3 fields_of-c.field-4 fields_of-c.field-5; }
+      ranges-fields_of-c : { c-field-0-length : (2 * (length fields_of-c.field-0.now)) < (address_space target); c-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-0.now; c-field-1-length : (2 * (length fields_of-c.field-1.now)) < (address_space target); c-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-1.now; c-field-2-length : (2 * (length fields_of-c.field-2.now)) < (address_space target); c-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-2.now; c-field-3-length : (2 * (length fields_of-c.field-3.now)) < (address_space target); c-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-3.now; c-field-4-length : (2 * (length fields_of-c.field-4.now)) < (address_space target); c-field-4-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-4.now; c-field-5-length : (2 * (length fields_of-c.field-5.now)) < (address_space target); c-field-5-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-5.now; }
+      borrow-walk : { new : List ℕ; length : length borrow-walk.new ≡ length borrow-encode.new; }
+      borrow-walk-2 : { new : List ℕ; length : length borrow-walk-2.new ≡ length borrow-split_at_mut.new; }
+      walk : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.prefix next.now xs.now; result ≡ true → out.new ≡ specs.selected xs.now⟧ where next = fields_of-c.field-2, xs = in-Some.field-0.1, out = { old = borrow-encode.new; new = borrow-walk.new; }, result = walk.result; }
+      ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+      ranges-returned-out-2 : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-walk.new
+      end-scratch : args.scratch.new ≡ borrow-walk-2.new
+    goal returns, line 29 : ⟦(result ≡ true) ↔ specs.prefix next.now xs.now⟧ where next = args.next, xs = args.xs, result = walk.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ancestor.crate.needs use walk-returns-goal
+      pub walk-returns {𝓁} : walk-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      walk-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //ancestor:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.212s, Critical Path: 8.64s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects walking the second parent
