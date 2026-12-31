@@ -160,3 +160,7 @@ example with tighter parent and size limits.
 [Milestone 13](evidence/treewrite/README.md) checks canonical tree bodies and prepares them for loose storage.
 
 [Milestone 14](evidence/commitwrite/README.md) stores bounded commits and tests a complete merge history against Git.
+
+## Object lookup
+
+[Milestone 15](evidence/commitlink/README.md) follows one loose commit to its tree or either parent in stored order.

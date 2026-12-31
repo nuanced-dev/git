@@ -1,0 +1,88 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //commitlink:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //commitlink:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commitlink:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //commitlink:commitlink; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //commitlink:commitlink; 0s processwrapper-sandbox
+ERROR: /rt/rattle/commitlink/BUILD.bazel:3:15: Checking the theorem of //commitlink:commitlink failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //commitlink:commitlink) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name commitlink --output bazel-out/k8-fastbuild/bin/commitlink/commitlink.theorem --threads 12 --logic-hashes ... (remaining 117 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `link` has goals that its tactic doesn't prove
+ --> commitlink/src/lib.rt:2:1
+  |
+2 | pub fn link<'a>(source: u8, k: u8, b: &'a [u8], scratch: &mut [u8]) -> (bool,u8,&'a [u8])
+  | ^
+      this-call : ThisCall
+      args : { source : ℕ; k : ℕ; b : slice-RefSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; }
+      requires : ⟦9999 ≤ length scratch.old⟧ where scratch = args.scratch
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { source : args.source < (2 ^ 8); k : args.k < (2 ^ 8); b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; }
+      after-if-source-ne2-2 : { branch :
+      | inl way
+        after-if-source-ne2-3 : { branch :
+        | inl way
+          if-source-ne2 : { is : ¬ (args.source ≡ 2); }
+        | inr way
+          if-source-ne2 : { is : args.source ≡ 2; }
+          if-k-ge3 : { is : 3 ≤ args.k; }
+        }
+      | inr way
+        if-source-ne2 : { is : args.source ≡ 2; }
+        if-k-ge3 : { is : args.k < 3; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ge10000 : { is : 10000 ≤ len.result; }
+      }
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: after-if-source-ne2-2, end-scratch
+      if-source-ne2 : { is : args.source ≡ 2; }
+      if-k-ge3 : { is : args.k < 3; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge10000 : { is : len.result < 10000; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len-2.result; }; range : len-2.result < (address_space target); }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.scratch.old; }
+      split_at_mut-exact : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.scratch.old; new = borrow-split_at_mut.new; }, middle = len-2.result, result = split_at_mut-exact.result; range-field-0-last_length : length split_at_mut-exact.result.0.new ≡ length split_at_mut-exact.result.0.old; range-field-0-length : (2 * (length split_at_mut-exact.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-exact.result.0.old; range-field-1-last_length : length split_at_mut-exact.result.1.new ≡ length split_at_mut-exact.result.1.old; range-field-1-length : (2 * (length split_at_mut-exact.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-exact.result.1.old; }
+      end-value-field-1 : split_at_mut-exact.result.1.new ≡ split_at_mut-exact.result.1.old
+      borrow-decode : { new : List ℕ; length : length borrow-decode.new ≡ length split_at_mut-exact.result.0.old; }
+      decode-valid : { result : TupleOf (cons Bool (cons Commit-Value nil)); ensures : ⟦value : result.1 ≡ specs.unpack bs.now; result.0 ≡ true → specs.profile result.1; result.0 ≡ true → specs.output result.1 ≡ bs.now; result.0 ≡ true → scratch.new ≡ bs.now; length bs.now ≡ length scratch.old → specs.profile (specs.unpack bs.now) → specs.output (specs.unpack bs.now) ≡ bs.now → result.0 ≡ true⟧ where bs = args.b, scratch = { old = split_at_mut-exact.result.0.old; new = borrow-decode.new; }, result = decode-valid.result; }
+      ranges-returned-exact : { exact-length : (2 * (length borrow-decode.new)) < (address_space target); exact-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-decode.new; }
+      end-exact : split_at_mut-exact.result.0.new ≡ borrow-decode.new
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      if-not-valid : { is : decode-valid.result.0 ≡ false; }
+      end-scratch : args.scratch.new ≡ borrow-split_at_mut.new
+      -- no longer known: if-not-valid, end-scratch
+      if-not-valid : { is : decode-valid.result.0 ≡ true; }
+      fields_of-decoded : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; field-3 : slice-RefSlice-Value ℕ; field-4 : slice-RefSlice-Value ℕ; field-5 : slice-RefSlice-Value ℕ; is : decode-valid.result.1 ≡ Commit-make-Fields fields_of-decoded.field-0 fields_of-decoded.field-1 fields_of-decoded.field-2 fields_of-decoded.field-3 fields_of-decoded.field-4 fields_of-decoded.field-5; }
+      ranges-fields_of-decoded : { decoded-field-0-length : (2 * (length fields_of-decoded.field-0.now)) < (address_space target); decoded-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-0.now; decoded-field-1-length : (2 * (length fields_of-decoded.field-1.now)) < (address_space target); decoded-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-1.now; decoded-field-2-length : (2 * (length fields_of-decoded.field-2.now)) < (address_space target); decoded-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-2.now; decoded-field-3-length : (2 * (length fields_of-decoded.field-3.now)) < (address_space target); decoded-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-3.now; decoded-field-4-length : (2 * (length fields_of-decoded.field-4.now)) < (address_space target); decoded-field-4-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-4.now; decoded-field-5-length : (2 * (length fields_of-decoded.field-5.now)) < (address_space target); decoded-field-5-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-decoded.field-5.now; }
+      if-k-eq0 : { is : args.k ≡ 0; }
+      end-scratch : args.scratch.new ≡ borrow-split_at_mut.new
+      -- no longer known: if-k-eq0, end-scratch
+      if-k-eq0 : { is : ¬ (args.k ≡ 0); }
+      if-k-eq1 : { is : args.k ≡ 1; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = fields_of-decoded.field-1, result = is_empty.result; }; }
+      end-scratch : args.scratch.new ≡ borrow-split_at_mut.new
+      -- no longer known: if-k-eq1, is_empty, end-scratch
+      if-k-eq1 : { is : ¬ (args.k ≡ 1); }
+      is_empty-2 : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = fields_of-decoded.field-2, result = is_empty-2.result; }; }
+      end-scratch : args.scratch.new ≡ borrow-split_at_mut.new
+    goal returns-clause-unnamed-3, line 19 : ⟦result.0 ≡ true → result.2.now ≡ specs.target k b.now⟧ where k = args.k, b = args.b, result = { 0 = not is_empty-2.result; 1 = 2; 2 = fields_of-decoded.field-1; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.commitlink.crate.needs use link-returns-clause-unnamed-3-goal
+      pub link-returns-clause-unnamed-3 {𝓁} : link-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      link-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //commitlink:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.184s, Critical Path: 8.31s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects substituting the first parent for the second

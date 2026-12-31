@@ -1,0 +1,25 @@
+#[total]
+pub fn link<'a>(source: u8, k: u8, b: &'a [u8], scratch: &mut [u8]) -> (bool,u8,&'a [u8])
+    requires { 9999 ≤ length scratch.old }
+    ensures { (result.0 ≡ true) ↔ specs.available source k b.now }
+    ensures { result.0 ≡ true → result.1 ≡ specs.expected k }
+    ensures { result.0 ≡ true → result.2.now ≡ specs.target k b.now }
+    ensures { result.0 ≡ true → specs.oid result.2.now }
+{
+    if source != 2 || k >= 3 || b.len() >= 10000 { return (false,0,&[]); }
+    let (exact, _) = scratch.split_at_mut(b.len());
+    let (valid, decoded) = commits::decode(b,exact);
+    if !valid { return (false,0,&[]); }
+    match decoded {
+        commits::Commit::Fields(t,p,q,_,_,_) => {
+            if k == 0 { return (true,1,t); }
+            if k == 1 { return (!p.is_empty(),2,p); }
+            (!q.is_empty(),2,q)
+        }
+    }
+}
+
+pub fn checked<'a>(source: u8, k: u8, b: &'a [u8], scratch: &mut [u8]) -> (bool,u8,&'a [u8]) {
+    if scratch.len() < 9999 { panic!("capacity"); }
+    link(source,k,b,scratch)
+}

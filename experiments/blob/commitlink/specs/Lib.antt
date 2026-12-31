@@ -1,0 +1,22 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length
+from std.List use List
+from std.Path use ◌≡◌
+from native.Bool use eqb
+from std.Bool use cond
+from Rattle.commits.specs use Commit, fields, unpack, profile, output
+pub from Rattle.commits.specs use oid
+
+abbrev pub select : ℕ → Commit → List ℕ
+select k (fields t p q _ _ _) = cond (eqb k 0) t (cond (eqb k 1) p q)
+
+abbrev pub target : ℕ → List ℕ → List ℕ
+target k b = select k (unpack b)
+
+abbrev pub expected : ℕ → ℕ
+expected k = cond (eqb k 0) 1 2
+
+abbrev pub available : ℕ → ℕ → List ℕ → Type 0
+available source k b =
+    (source ≡ 2) × (k < 3) × (length b < 10000) × profile (unpack b) ×
+    (output (unpack b) ≡ b) × (0 < length (target k b))
