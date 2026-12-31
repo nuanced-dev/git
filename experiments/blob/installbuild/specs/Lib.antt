@@ -1,0 +1,25 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Bool use Bool, true, false
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length, take, drop
+from Rattle.trees.specs use Entry
+from Rattle.rebuild.specs use Entry as Pair, item as pair
+from Rattle.dircheck.specs use Child, child
+from Rattle.indexabletree.specs use valid as snapshot
+from Rattle.indexsequence.specs use Entry as Stage, item as stage
+from Rattle.ancestorinstall.specs use valid as fresh
+from Rattle.chaincheck.specs use Frame as Witness
+from Rattle.branchtip.specs use matches
+from Rattle.stagebuild.specs use valid as exported
+from Rattle.manifestguard.specs use Frame
+from Rattle.rebuild.specs use match_all
+pub from Rattle.indexwrite.specs use file
+
+from Rattle.tipbuild.specs use valid as recovered
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → ℕ → List Pair → List Witness → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair → List Child → List Pair → List Stage → List ℕ → List ℕ → List Pair → List Frame → List Pair → List Pair → List Pair → Type 0
+valid second laterHead laterLine pin tip depth chain fs head line branch id path hash frame name digest raw rows dirs cs files xs checksum installed sources frames output baseline inputs =
+    (second ≡ installed) ×
+    recovered laterHead laterLine pin tip depth chain fs head line branch id path hash frame name digest raw rows dirs cs files xs checksum installed sources frames output baseline inputs

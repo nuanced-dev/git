@@ -408,3 +408,7 @@ example with tighter parent and size limits.
 ## M127 · Rebuild the branch checker from Git
 
 [Evidence and replay](evidence/tipbuild/README.md) cover the recovered branch checker package, its rebuilt executable, the original tests and a second observation of the branch.
+
+## M128 · Rebuild the installer and its own index
+
+[Evidence and replay](evidence/installbuild/README.md) cover the recovered installer, a second fresh installation for its own package and a valid substitute index.
