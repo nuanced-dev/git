@@ -1,0 +1,49 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treeedge:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //treeedge:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treeedge:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //treeedge:treeedge; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //treeedge:treeedge; 0s processwrapper-sandbox
+ERROR: /rt/rattle/treeedge/BUILD.bazel:3:15: Checking the theorem of //treeedge:treeedge failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //treeedge:treeedge) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name treeedge --output bazel-out/k8-fastbuild/bin/treeedge/treeedge.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 146 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `find` has goals that its tactic doesn't prove
+ --> treeedge/src/lib.rt:9:1
+  |
+9 | fn find(xs: &[trees::Entry<'_>], key: &[u8], id: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; key : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); key-length : (2 * (length args.key.now)) < (address_space target); key-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.key.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-rest : { rest-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : Bool; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1 fields_of-x.field-2; }
+      ranges-fields_of-x : { x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; x-field-2-length : (2 * (length fields_of-x.field-2.now)) < (address_space target); x-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-2.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.key, y = fields_of-x.field-1, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+    goal returns-then-same, line 15 : ⟦(result ≡ true) ↔ specs.directory xs.now key.now id.now⟧ where xs = args.xs, key = args.key, id = args.id, result = fields_of-x.field-0
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.treeedge.crate.needs use find-returns-then-same-goal
+      pub find-returns-then-same {𝓁} : find-returns-then-same-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      find-returns-then-same known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //treeedge:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.180s, Critical Path: 6.41s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the parent entry ID

@@ -1,0 +1,140 @@
+t3103-ls-tree-misc.sh
+ok 1 - setup
+ok 2 - ls-tree fails with non-zero exit code on broken tree
+ok 3 - usage: incompatible options: --long --name-only
+ok 4 - usage: incompatible options: --long and --format
+ok 5 - usage: incompatible options: --name-only --name-status
+ok 6 - usage: incompatible options: --name-only and --format
+ok 7 - usage: incompatible options: --name-status --object-only
+ok 8 - usage: incompatible options: --name-status and --format
+ok 9 - usage: incompatible options: --object-only --long
+ok 10 - usage: incompatible options: --object-only and --format
+# passed all 10 test(s)
+1..10
+t3104-ls-tree-format.sh
+ok 1 - ls-tree --format usage
+ok 2 - setup
+ok 3 - ls-tree --format='%(path) %(path) %(path)' HEAD top-file
+ok 4 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options ' '
+ok 5 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 6 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname) %(objectsize:padded)%x09%(path)>' is like options '--long '
+ok 7 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname) %(objectsize:padded)%x09%(path)>' on optimized v.s. non-optimized path
+ok 8 - ls-tree '--format=<%(path)>' is like options '--name-only '
+ok 9 - ls-tree '--format=<%(path)>' on optimized v.s. non-optimized path
+ok 10 - ls-tree '--format=<%(objectname)>' is like options '--object-only '
+ok 11 - ls-tree '--format=<%(objectname)>' on optimized v.s. non-optimized path
+ok 12 - ls-tree '--format=<%(objectname)>' is like options '--object-only --abbrev --abbrev'
+ok 13 - ls-tree '--format=<%(objectname)>' on optimized v.s. non-optimized path
+ok 14 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '-t -t'
+ok 15 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 16 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '--full-name --full-name'
+ok 17 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 18 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '--full-tree --full-tree'
+ok 19 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 20 - ls-tree --format with -z does not quote paths
+# passed all 20 test(s)
+1..20
+t3105-ls-tree-output.sh
+ok 1 - ls-tree --format usage
+ok 2 - setup
+ok 3 - setup: HEAD_* variables
+ok 4 - 'ls-tree ' output
+ok 5 - 'ls-tree ' output (via subdir)
+ok 6 - 'ls-tree  -t' output
+ok 7 - 'ls-tree  -t' output (via subdir)
+ok 8 - 'ls-tree  -d' output
+ok 9 - 'ls-tree  -d' output (via subdir)
+ok 10 - 'ls-tree  -r' output
+ok 11 - 'ls-tree  -r' output (via subdir)
+ok 12 - 'ls-tree --long' output
+ok 13 - 'ls-tree --long' output (via subdir)
+ok 14 - 'ls-tree --long -t' output
+ok 15 - 'ls-tree --long -t' output (via subdir)
+ok 16 - 'ls-tree --long -d' output
+ok 17 - 'ls-tree --long -d' output (via subdir)
+ok 18 - 'ls-tree --long -r' output
+ok 19 - 'ls-tree --long -r' output (via subdir)
+ok 20 - 'ls-tree --name-only' output
+ok 21 - 'ls-tree --name-only' output (via subdir)
+ok 22 - 'ls-tree --name-only -t' output
+ok 23 - 'ls-tree --name-only -t' output (via subdir)
+ok 24 - 'ls-tree --name-only -d' output
+ok 25 - 'ls-tree --name-only -d' output (via subdir)
+ok 26 - 'ls-tree --name-only -r' output
+ok 27 - 'ls-tree --name-only -r' output (via subdir)
+ok 28 - 'ls-tree --object-only' output
+ok 29 - 'ls-tree --object-only' output (via subdir)
+ok 30 - 'ls-tree --object-only -t' output
+ok 31 - 'ls-tree --object-only -t' output (via subdir)
+ok 32 - 'ls-tree --object-only -d' output
+ok 33 - 'ls-tree --object-only -d' output (via subdir)
+ok 34 - 'ls-tree --object-only -r' output
+ok 35 - 'ls-tree --object-only -r' output (via subdir)
+ok 36 - setup: HEAD_short_* variables
+ok 37 - 'ls-tree --object-only --abbrev' output
+ok 38 - 'ls-tree --object-only --abbrev' output (via subdir)
+ok 39 - 'ls-tree --object-only --abbrev -t' output
+ok 40 - 'ls-tree --object-only --abbrev -t' output (via subdir)
+ok 41 - 'ls-tree --object-only --abbrev -d' output
+ok 42 - 'ls-tree --object-only --abbrev -d' output (via subdir)
+ok 43 - 'ls-tree --object-only --abbrev -r' output
+ok 44 - 'ls-tree --object-only --abbrev -r' output (via subdir)
+ok 45 - 'ls-tree --full-name' output
+ok 46 - 'ls-tree --full-name' output (via subdir)
+ok 47 - 'ls-tree --full-name -d' output
+ok 48 - 'ls-tree --full-name -d' output (via subdir)
+ok 49 - 'ls-tree --full-name -r' output
+ok 50 - 'ls-tree --full-name -r' output (via subdir)
+ok 51 - 'ls-tree --full-name -t' output
+ok 52 - 'ls-tree --full-name -t' output (via subdir)
+ok 53 - 'ls-tree --full-tree' output
+ok 54 - 'ls-tree --full-tree' output (via subdir, fails)
+ok 55 - 'ls-tree --full-tree -t' output
+ok 56 - 'ls-tree --full-tree -t' output (via subdir, fails)
+ok 57 - 'ls-tree --full-tree -d' output
+ok 58 - 'ls-tree --full-tree -d' output (via subdir, fails)
+ok 59 - 'ls-tree --full-tree -r' output
+ok 60 - 'ls-tree --full-tree -r' output (via subdir, fails)
+# passed all 60 test(s)
+1..60
+t6101-rev-parse-parents.sh
+ok 1 - setup
+ok 2 - start is valid
+ok 3 - start^0
+ok 4 - start^1 not valid
+ok 5 - second^1 = second^
+ok 6 - final^1^1^1
+ok 7 - final^1^1^1 = final^^^
+ok 8 - final^1^2
+ok 9 - final^1^2 != final^1^1
+ok 10 - final^1^3 not valid
+ok 11 - --verify start2^1
+ok 12 - --verify start2^0
+ok 13 - final^1^@ = final^1^1 final^1^2
+ok 14 - symbolic final^1^@ = final^1^1 final^1^2
+ok 15 - final^1^! = final^1 ^final^1^1 ^final^1^2
+ok 16 - symbolic final^1^! = final^1 ^final^1^1 ^final^1^2
+ok 17 - large graft octopus
+ok 18 - repack for next test
+ok 19 - short SHA-1 works
+ok 20 - setup for rev^- tests
+ok 21 - rev-list --count merge^- = merge^..merge
+ok 22 - rev-parse merge^- = merge^..merge
+ok 23 - rev-parse merge^-1 = merge^..merge
+ok 24 - rev-parse merge^-2 = merge^2..merge
+ok 25 - symbolic merge^-1 = merge^1..merge
+ok 26 - rev-parse merge^-0 (invalid parent)
+ok 27 - rev-parse merge^-3 (invalid parent)
+ok 28 - rev-parse merge^-^ (garbage after ^-)
+ok 29 - rev-parse merge^-1x (garbage after ^-1)
+ok 30 - rev-list merge^- = merge^..merge
+ok 31 - rev-list merge^-1 = merge^1..merge
+ok 32 - rev-list merge^-2 = merge^2..merge
+ok 33 - rev-list merge^-0 (invalid parent)
+ok 34 - rev-list merge^-3 (invalid parent)
+ok 35 - rev-list merge^-^ (garbage after ^-)
+ok 36 - rev-list merge^-1x (garbage after ^-1)
+ok 37 - rev-parse $garbage^@ does not segfault
+ok 38 - rev-parse $garbage...$garbage does not segfault
+# passed all 38 test(s)
+1..38

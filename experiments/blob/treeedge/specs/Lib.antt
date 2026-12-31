@@ -1,0 +1,18 @@
+from Prim.Native.Nat use ℕ
+from std.Bool use true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.trees.specs use Entry, item
+from Rattle.treesnapshot.specs use valid as snapshot
+from Rattle.subtreecheck.specs use valid as subtree
+
+abbrev pub directory : List Entry → List ℕ → List ℕ → Type 0
+directory [] _ _ = true ≢ true
+directory (item d p o ∷ xs) key id =
+    (key ≡ p → (d ≡ true) × (id ≡ o)) ×
+    (key ≢ p → directory xs key id)
+
+abbrev pub valid : List ℕ → List Entry → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → Type 0
+valid parent rows key id name digest raw children =
+    snapshot parent rows × directory rows key id × subtree id name digest raw children
