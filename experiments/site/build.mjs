@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Compare exact commit message bytes.', latest, 'commitmessage/README.md'],
+  ['Check the child message before rebuilding.', latest, 'messagebuild/README.md'],
+  ['Compare exact commit message bytes.', '218c3433d6b3fd23d1b0fe3e9d879a093a50bc21', 'commitmessage/README.md'],
   ['Check the parent commit before rebuilding.', 'fc9e1579845f4a2105c85c8fd9563b83bdb52921', 'pinnedbuild/README.md'],
   ['Rebuild the reviewed branch tip.', 'a184e369729980c699fbf8e6c7da1745bea13aa9', 'branchbuild/README.md'],
   ['Check the branch name and its tip together.', '4e388bbc0f643684b8c1973d612070ae97103aeb', 'branchtip/README.md'],
@@ -158,7 +159,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/commitmessage/checked.log')}">test against Git</a>.</p>
+<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/messagebuild/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

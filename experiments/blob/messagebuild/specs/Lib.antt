@@ -1,0 +1,19 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.List use List, []
+from std.Path use ◌≡◌
+from native.List use length
+from Rattle.rebuild.specs use Entry as Pair
+from Rattle.trees.specs use Entry
+from Rattle.dircheck.specs use Child
+from Rattle.manifestguard.specs use Frame
+from Rattle.pinnedbuild.specs use valid as reviewed
+from Rattle.commitmessage.specs use linked
+
+abbrev pub valid :
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+    List Entry → List Pair → List Child → List Pair → List Pair → List Frame →
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+    List Entry → List Pair → List Child → List Pair → List Pair → List Frame → List Pair → List Pair → List Pair → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid a ap ah af an ad ar ax asrc ac ai old aw b bp bh bf bn bd br bx bsrc bc bi new bw left right baseline report head line branch pin msg =
+    reviewed a ap ah af an ad ar ax asrc ac ai old aw b bp bh bf bn bd br bx bsrc bc bi new bw left right baseline report head line branch pin ×
+    linked msg b bp bh bf
