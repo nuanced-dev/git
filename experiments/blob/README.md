@@ -308,3 +308,5 @@ example with tighter parent and size limits.
 [Milestone 82](evidence/treeedge/README.md) follows one directory name from a parent tree to its verified child listing.
 
 [Milestone 83](evidence/treedirs/README.md) verifies the complete ordered list of immediate directory names and IDs, including shared subtrees.
+
+[Milestone 84](evidence/dircheck/README.md) verifies every immediate subtree frame and listing in one ordered batch.

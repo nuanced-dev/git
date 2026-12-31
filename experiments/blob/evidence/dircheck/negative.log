@@ -1,0 +1,134 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //dircheck:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //dircheck:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //dircheck:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //dircheck:dircheck; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //dircheck:dircheck; 0s processwrapper-sandbox
+ERROR: /rt/rattle/dircheck/BUILD.bazel:3:15: Checking the theorem of //dircheck:dircheck failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //dircheck:dircheck) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name dircheck --output bazel-out/k8-fastbuild/bin/dircheck/dircheck.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 158 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `walk` has goals that its tactic doesn't prove
+  --> dircheck/src/lib.rt:21:1
+   |
+21 | fn walk<'a>(ds: &[rebuild::Entry<'_>], cs: &[Child<'a>], ops: &mut [trees::Entry<'a>],
+   | ^
+      this-call : ThisCall
+      args : { ds : slice-RefSlice-Value Entry-Value; cs : slice-RefSlice-Value Child-Value; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where ops = args.ops, expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { ds-length : (length args.ds.now) < (address_space target); cs-length : (length args.cs.now) < (address_space target); ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      split_first-d : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.ds, result = split_first-d.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-d.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-d.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.cs, result = is_empty.result; }; }
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      -- no longer known: in-None, is_empty, end-out, end-scratch, end-expected, end-ops
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-d.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-dt : { dt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-c : { result : option-Option-Value (TupleOf (cons (RefValue Child-Value) (cons (slice-RefSlice-Value Child-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.cs, result = split_first-c.result; }; range-variants; }
+      in-None-split_first : { is : split_first-c.result ≡ option-Option-make-None (TupleOf (cons (RefValue Child-Value) (cons (slice-RefSlice-Value Child-Value) nil))); }
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      -- no longer known: in-None-split_first, end-out, end-scratch, end-expected, end-ops
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Child-Value) (cons (slice-RefSlice-Value Child-Value) nil)); is : split_first-c.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Child-Value) (cons (slice-RefSlice-Value Child-Value) nil))) in-Some-split_first.field-0; }
+      ranges-ct : { ct-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-d : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-d.field-0 fields_of-d.field-1; }
+      ranges-fields_of-d : { d-field-0-length : (2 * (length fields_of-d.field-0.now)) < (address_space target); d-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-d.field-0.now; d-field-1-length : (2 * (length fields_of-d.field-1.now)) < (address_space target); d-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-d.field-1.now; }
+      fields_of-c : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; field-3 : slice-RefSlice-Value ℕ; field-4 : slice-RefSlice-Value Entry-Value; is : in-Some-split_first.field-0.0.now ≡ Child-make-Item fields_of-c.field-0 fields_of-c.field-1 fields_of-c.field-2 fields_of-c.field-3 fields_of-c.field-4; }
+      ranges-fields_of-c : { c-field-0-length : (2 * (length fields_of-c.field-0.now)) < (address_space target); c-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-0.now; c-field-1-length : (2 * (length fields_of-c.field-1.now)) < (address_space target); c-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-1.now; c-field-2-length : (2 * (length fields_of-c.field-2.now)) < (address_space target); c-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-2.now; c-field-3-length : (2 * (length fields_of-c.field-3.now)) < (address_space target); c-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-3.now; c-field-4-length : (length fields_of-c.field-4.now) < (address_space target); }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.out.old; }
+      borrow-verify-2 : { new : List Entry-Value; length : length borrow-verify-2.new ≡ length args.ops.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.expected.old; }
+      borrow-verify-4 : { new : List ℕ; length : length borrow-verify-4.new ≡ length args.scratch.old; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now children.now⟧ where id = fields_of-d.field-1, name = fields_of-c.field-1, digest = fields_of-c.field-2, raw = fields_of-c.field-3, children = fields_of-c.field-4, result = verify.result; }; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-ops : { ops-length : (length borrow-verify-2.new) < (address_space target); }
+      ranges-returned-out : { out-length; out-items; }
+      if-verify : { is : verify.result ≡ true; }
+      borrow-walk : { new : List ℕ; length : length borrow-walk.new ≡ length borrow-verify.new; }
+      borrow-walk-then-verify : { new : List Entry-Value; length : length borrow-walk-then-verify.new ≡ length borrow-verify-2.new; }
+      borrow-walk-then-verify-2 : { new : List ℕ; length : length borrow-walk-then-verify-2.new ≡ length borrow-verify-3.new; }
+      borrow-walk-then-verify-3 : { new : List ℕ; length : length borrow-walk-then-verify-3.new ≡ length borrow-verify-4.new; }
+      -- no longer known: if-verify, borrow-walk, borrow-walk-then-verify, borrow-walk-then-verify-2, borrow-walk-then-verify-3
+      after-if-verify-5 : { ops : List Entry-Value; expected : List ℕ; scratch : List ℕ; out : List ℕ; value : Bool; ops-keeps_length : length after-if-verify-5.ops ≡ length borrow-verify-2.new; expected-keeps_length : length after-if-verify-5.expected ≡ length borrow-verify-3.new; scratch-keeps_length : length after-if-verify-5.scratch ≡ length borrow-verify-4.new; out-keeps_length : length after-if-verify-5.out ≡ length borrow-verify.new; branch :
+      | inl way
+        if-verify : { is : verify.result ≡ true; }
+        borrow-walk : { new : List ℕ; length : length borrow-walk.new ≡ length borrow-verify.new; }
+        borrow-walk-then-verify : { new : List Entry-Value; length : length borrow-walk-then-verify.new ≡ length borrow-verify-2.new; }
+        borrow-walk-then-verify-2 : { new : List ℕ; length : length borrow-walk-then-verify-2.new ≡ length borrow-verify-3.new; }
+        borrow-walk-then-verify-3 : { new : List ℕ; length : length borrow-walk-then-verify-3.new ≡ length borrow-verify-4.new; }
+        walk : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.complete ds.now cs.now⟧ where ds = in-Some.field-0.1, cs = in-Some-split_first.field-0.1, result = walk.result; }; }
+        ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+        ranges-returned-expected-2 : { expected-length; expected-items; }
+        ranges-returned-ops-2 : { ops-length : (length borrow-walk-then-verify.new) < (address_space target); }
+        ranges-returned-out-2 : { out-length; out-items; }
+        if-walk : { is : walk.result ≡ true; }
+        ops-is : after-if-verify-5.ops ≡ borrow-walk-then-verify.new
+        expected-is : after-if-verify-5.expected ≡ borrow-walk-then-verify-2.new
+        scratch-is : after-if-verify-5.scratch ≡ borrow-walk-then-verify-3.new
+        out-is : after-if-verify-5.out ≡ borrow-walk.new
+        value-is : after-if-verify-5.value ≡ true
+      | inr way
+        not-then-verify : { ops : List Entry-Value; expected : List ℕ; scratch : List ℕ; out : List ℕ; ops-keeps_length : length not-then-verify.ops ≡ length borrow-verify-2.new; expected-keeps_length : length not-then-verify.expected ≡ length borrow-verify-3.new; scratch-keeps_length : length not-then-verify.scratch ≡ length borrow-verify-4.new; out-keeps_length : length not-then-verify.out ≡ length borrow-verify.new; branch :
+        | inl way
+          if-verify : { is : verify.result ≡ false; }
+          ops-is : not-then-verify.ops ≡ borrow-verify-2.new
+          expected-is : not-then-verify.expected ≡ borrow-verify-3.new
+          scratch-is : not-then-verify.scratch ≡ borrow-verify-4.new
+          out-is : not-then-verify.out ≡ borrow-verify.new
+        | inr way
+          if-verify : { is : verify.result ≡ true; }
+          borrow-walk : { new : List ℕ; length : length borrow-walk.new ≡ length borrow-verify.new; }
+          borrow-walk-then-verify : { new : List Entry-Value; length : length borrow-walk-then-verify.new ≡ length borrow-verify-2.new; }
+          borrow-walk-then-verify-2 : { new : List ℕ; length : length borrow-walk-then-verify-2.new ≡ length borrow-verify-3.new; }
+          borrow-walk-then-verify-3 : { new : List ℕ; length : length borrow-walk-then-verify-3.new ≡ length borrow-verify-4.new; }
+          walk : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.complete ds.now cs.now⟧ where ds = in-Some.field-0.1, cs = in-Some-split_first.field-0.1, result = walk.result; }; }
+          ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+          ranges-returned-expected-2 : { expected-length; expected-items; }
+          ranges-returned-ops-2 : { ops-length : (length borrow-walk-then-verify.new) < (address_space target); }
+          ranges-returned-out-2 : { out-length; out-items; }
+          if-walk : { is : walk.result ≡ false; }
+          ops-is : not-then-verify.ops ≡ borrow-walk-then-verify.new
+          expected-is : not-then-verify.expected ≡ borrow-walk-then-verify-2.new
+          scratch-is : not-then-verify.scratch ≡ borrow-walk-then-verify-3.new
+          out-is : not-then-verify.out ≡ borrow-walk.new
+        }
+        ranges-not-then-verify : { ops-length; expected-length; expected-items; scratch-length; scratch-items; out-length; out-items; }
+        ops-is : after-if-verify-5.ops ≡ not-then-verify.ops
+        expected-is : after-if-verify-5.expected ≡ not-then-verify.expected
+        scratch-is : after-if-verify-5.scratch ≡ not-then-verify.scratch
+        out-is : after-if-verify-5.out ≡ not-then-verify.out
+        value-is : after-if-verify-5.value ≡ false
+      }
+      ranges-after-if-verify-5 : { ops-length; expected-length; expected-items; scratch-length; scratch-items; out-length; out-items; }
+      end-out : args.out.new ≡ after-if-verify-5.out
+      end-scratch : args.scratch.new ≡ after-if-verify-5.scratch
+      end-expected : args.expected.new ≡ after-if-verify-5.expected
+      end-ops : args.ops.new ≡ after-if-verify-5.ops
+    goal returns, line 37 : ⟦(result ≡ true) ↔ specs.complete ds.now cs.now⟧ where ds = args.ds, cs = args.cs, result = after-if-verify-5.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.dircheck.crate.needs use walk-returns-goal
+      pub walk-returns {𝓁} : walk-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      walk-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //dircheck:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.079s, Critical Path: 6.33s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the directory name

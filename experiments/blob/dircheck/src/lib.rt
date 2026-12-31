@@ -1,0 +1,58 @@
+use std::marker::Model;
+
+#[derive(Drop)]
+pub enum Child<'a> {
+    Item(&'a [u8], &'a [u8], &'a [u8], &'a [u8], &'a [trees::Entry<'a>]),
+}
+
+impl<'a> Model for Child<'a> {
+    ghost Value = { specs.Child };
+    ghost Item = { λ q p d r xs. specs.child q.now p.now d.now r.now xs.now };
+}
+
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn walk<'a>(ds: &[rebuild::Entry<'_>], cs: &[Child<'a>], ops: &mut [trees::Entry<'a>],
+            expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> bool
+    requires { length ops.old ≡ 128 }
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { (result ≡ true) ↔ specs.complete ds.now cs.now }
+{
+    let Some((d,dt)) = ds.split_first() else { return cs.is_empty(); };
+    let Some((c,ct)) = cs.split_first() else { return false; };
+    match d {
+        rebuild::Entry::Item(p,id) => match c {
+            Child::Item(q,path,digest,raw,rows) =>
+                same(p,q) && subtreecheck::verify(id,path,digest,raw,rows,ops,expected,scratch,out)
+                    && walk(dt,ct,ops,expected,scratch,out)
+        }
+    }
+}
+
+#[total]
+pub fn verify<'a>(body: &'a [u8], rows: &[trees::Entry<'_>], ds: &[rebuild::Entry<'_>],
+                  cs: &[Child<'a>], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+                  scratch: &mut [u8], out: &mut [u8]) -> bool
+    requires { length ops.old ≡ 128 }
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { (result ≡ true) ↔ specs.valid body.now rows.now ds.now cs.now }
+{
+    treedirs::verify(body,rows,ds,ops,scratch) && walk(ds,cs,ops,expected,scratch,out)
+}
+
+pub fn checked<'a>(body: &'a [u8], rows: &[trees::Entry<'_>], ds: &[rebuild::Entry<'_>],
+                   cs: &[Child<'a>], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+                   scratch: &mut [u8], out: &mut [u8]) -> bool {
+    if ops.len() != 128 || expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    verify(body,rows,ds,cs,ops,expected,scratch,out)
+}

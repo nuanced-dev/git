@@ -1,0 +1,21 @@
+from Prim.Native.Nat use ℕ
+from std.Bool use true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.trees.specs use Entry
+from Rattle.rebuild.specs use Entry as Pair, item as pair
+from Rattle.treedirs.specs use valid as projection
+from Rattle.subtreecheck.specs use valid as subtree
+
+pub data Child : Type 0 where
+  child : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → Child
+
+abbrev pub complete : List Pair → List Child → Type 0
+complete [] [] = true ≡ true
+complete (pair p id ∷ ds) (child q path digest raw rows ∷ cs) =
+    (p ≡ q) × subtree id path digest raw rows × complete ds cs
+complete _ _ = true ≢ true
+
+abbrev pub valid : List ℕ → List Entry → List Pair → List Child → Type 0
+valid body rows dirs cs = projection body rows dirs × complete dirs cs
