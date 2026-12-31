@@ -768,3 +768,7 @@ example with tighter parent and size limits.
 ## M217 · Populate working files from a checked linked index
 
 [Evidence and replay](evidence/linkedpopulate/README.md) compare the decoder package and site build script at their working paths with Git’s checkout.
+
+## M218 · Select linked checkout paths from checked stage rows
+
+[Evidence and replay](evidence/linkedfiles/README.md) show checked read-tree, ls-files and checkout-index populating the decoder and site script without Git supplying the request list.

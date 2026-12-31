@@ -1,0 +1,7 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.linkedshow.specs use selected
+pub from Rattle.dirfiles.specs use selects, row
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → Type 0
+valid p id stage = selected p id stage

@@ -1,0 +1,17 @@
+#[total]
+pub fn emit(prefix: &[u8], p: &[u8], directory: bool, id: &[u8], stage: &[u8], out: &mut [u8]) -> (bool,bool)
+    requires { length out.old ≡ length p.now + 1 }
+    ensures { (result.0 ≡ true) ↔ specs.valid p.now id.now stage.now }
+    ensures { result.0 ≡ false → result.1 ≡ false }
+    ensures { result.0 ≡ true → ((result.1 ≡ true) ↔ specs.selects prefix.now p.now directory) }
+    ensures { result.1 ≡ true → out.new ≡ specs.row p.now }
+    ensures { result.1 ≡ false → out.new ≡ out.old }
+{
+    if !linkedshow::selected(p,id,stage) { return (false,false); }
+    (true,dirfiles::emit(prefix,p,directory,out))
+}
+
+pub fn checked(prefix: &[u8], p: &[u8], directory: bool, id: &[u8], stage: &[u8], out: &mut [u8]) -> (bool,bool) {
+    if out.len()!=p.len()+1 { panic!("capacity"); }
+    emit(prefix,p,directory,id,stage,out)
+}
