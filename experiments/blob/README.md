@@ -968,3 +968,7 @@ example with tighter parent and size limits.
 ## M267 · Report newly staged files alongside edits and deletions
 
 [Evidence and replay](evidence/linkedaddedstatus/README.md) compare new staged files with Git after edits and working deletions in the same directory.
+
+## M268 · Stage a new file in a linked worktree and verify its stored bytes
+
+[Evidence and replay](evidence/linkedinsert/README.md) compare all stage records and follow a binary addition through a later edit and deletion.

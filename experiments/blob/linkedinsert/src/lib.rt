@@ -1,0 +1,18 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+#[total]
+pub fn check(p: &[u8], mode: u32, body: &[u8], stored: &[u8], id: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], out: &mut [u8]) -> bool
+    requires { 100010 ≤ length out.old }
+    ensures { (result ≡ true) ↔ specs.staged p.now mode body.now stored.now id.now xs.now ys.now }
+{
+    same(body,stored) && biginsert::prepare(p,mode,body,id,xs,ys,out).0
+}
+
+pub fn checked(p: &[u8], mode: u32, body: &[u8], stored: &[u8], id: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], out: &mut [u8]) -> bool {
+    if out.len() < 100010 { return false; }
+    check(p,mode,body,stored,id,xs,ys,out)
+}

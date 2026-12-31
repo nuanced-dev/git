@@ -1,0 +1,9 @@
+{
+  "title": "GIT VERIFIED \u00a0 / \u00a0 M268 LINKED ADD \u00a0 \u00b7 \u00a0 01 / 04",
+  "browser": "Chrome/159.0.8154.113",
+  "verdict": "PASS 22 executables match their verdicts",
+  "scenario": "PASS three Git status comparisons, sibling index and primary HEAD preserved",
+  "binary": "a9a9428cd5c21851301e4226925ca0a0ceff8e4a3a444febf2be3dc820f48673  bazel-bin/linkedinsert/candidate",
+  "sourceTree": "7b5099606a385c6ce958d68c31be1ca708a1a183",
+  "build": "bash linkedinsert/check.sh < \"$pack\""
+}

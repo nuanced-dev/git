@@ -1,0 +1,114 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 22 targets (1 packages loaded, 0 targets configured)
+Analyzing: 22 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 22 targets (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkedinsert:linkedinsert; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedinsert:linkedinsert; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //linkedinsert:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedinsert:candidate; 4s processwrapper-sandbox ... (2 actions, 1 running)
+ERROR: /rt/rattle/linkedinsert/BUILD.bazel:8:14: Checking the theorem of //linkedinsert:candidate failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //linkedinsert:candidate) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name candidate --output bazel-out/k8-fastbuild/bin/linkedinsert/candidate.theorem --threads 12 --logic-hashes ... (remaining 169 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `main` has goals that proofs/ doesn't answer
+  --> linkedinsert/main.rs:19:1
+   |
+19 | fn main() {
+   | ^
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      enter_main : { result : ⊤; }
+      new-data : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-data.result; }; range-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) new-data.result; }
+      stdin : { result : io-input-Stdin-Value; }
+      take : { result : io-adapters-Take-Value io-input-Stdin-Value; ensures : { value : ⟦result ≡ record { inner = self; limit = limit }⟧ where self = stdin.result, limit = 1200001, result = take.result; }; }
+      borrow-read_to_end : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      borrow-read_to_end-2 : { new : io-adapters-Take-Value io-input-Stdin-Value; }
+      read_to_end : { result : result-Result-Value ℕ io-error-Error-Value; ensures : { value : ⟦read_to_end_gives self.old bytes.old bytes.new result self.new⟧ where self = { old = take.result; new = borrow-read_to_end-2.new; }, bytes = { old = new-data.result; new = borrow-read_to_end.new; }, result = read_to_end.result; }; range-variants : { Ok : (this-field-0 : ℕ) → (read_to_end.result ≡ result-Result-make-Ok ℕ io-error-Error-Value this-field-0) → this-field-0 < (address_space target); }; }
+      ranges-returned-data : { data-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) borrow-read_to_end.new; }
+      unwrap : { result : ℕ; ensures : { value : ⟦holds self result⟧ where self = read_to_end.result, result = unwrap.result; }; range : unwrap.result < (address_space target); }
+      drop-value : ⟦dropped self⟧ where self = borrow-read_to_end-2.new
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = borrow-read_to_end.new; }, result = len.result; }; range : len.result < (address_space target); }
+      if-len-lt22 : { is : 22 ≤ len.result; }
+      len-else-len-lt22 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = borrow-read_to_end.new; }, result = len-else-len-lt22.result; }; range : len-else-len-lt22.result < (address_space target); }
+      if-len-gt1200000 : { is : len-else-len-lt22.result ≤ 1200000; }
+      deref : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = borrow-read_to_end.new; }, result = deref.result; }; range-length : (2 * (length deref.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) deref.result.now; }
+      check_bound : { result : ⊤; ensures : { value : ⟦index < len⟧ where index = 20, len = length deref.result.now; }; }
+      element-value : { value : ℕ; is : get_elem? deref.result.now 20 ≡ Some element-value.value; }
+      ranges-value : { value : element-value.value < (2 ^ 8); }
+      deref-2 : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = borrow-read_to_end.new; }, result = deref-2.result; }; range-length; range-items; }
+      check_bound-2 : { result : ⊤; ensures : { value : ⟦index < len⟧ where index = 21, len = length deref-2.result.now; }; }
+      element-value-2 : { value : ℕ; is : get_elem? deref-2.result.now 21 ≡ Some element-value-2.value; }
+      ranges-value-2 : { value : element-value-2.value < (2 ^ 8); }
+      from_be_bytes : { result : ℕ; ensures : { value : ⟦(result ≡ specs.bits.of_big_endian bytes) × (specs.bits.big_endian $bytes result ≡ bytes)⟧ where bytes = element-value.value ∷ (element-value-2.value ∷ []), result = from_be_bytes.result; }; range : from_be_bytes.result < (2 ^ 16); }
+      add-end : { passed : (22 + from_be_bytes.result) < (address_space target); }
+      end : { result : ℕ; is : end.result ≡ 22 + from_be_bytes.result; range : end.result < (address_space target); }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = borrow-read_to_end.new; }, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-end-len : { is : end.result ≤ len-2.result; }
+      deref-3 : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = borrow-read_to_end.new; }, result = deref-3.result; }; range-length; range-items; }
+      checked_subslice-packet : { result : slice-RefSlice-Value ℕ; ensures : ⟦fits : I-SliceIndex.fits range slice; picks : I-SliceIndex.picks range slice result⟧ where range = { start = end.result; }, slice = deref-3.result, result = checked_subslice-packet.result; range-length; range-items; }
+      borrow-snapshot : { new : slice-RefSlice-Value ℕ; }
+      snapshot-old : { result : vec-Vec-Value Entry-Value alloc-Global-Value; range-facts; }
+      ranges-returned-packet : { packet-length : (2 * (length borrow-snapshot.new.now)) < (address_space target); packet-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-snapshot.new.now; }
+      borrow-snapshot-2 : { new : slice-RefSlice-Value ℕ; }
+      snapshot-new : { result : vec-Vec-Value Entry-Value alloc-Global-Value; range-facts; }
+      ranges-returned-packet-2 : { packet-length; packet-items; }
+      len-3 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = borrow-snapshot-2.new, result = len-3.result; }; range : len-3.result < (address_space target); }
+      if-len-lt4 : { is : 4 ≤ len-3.result; }
+      check_bound-3 : { result : ⊤; ensures : { value : ⟦index < len⟧ where index = 0, len = length borrow-snapshot-2.new.now; }; }
+      element-packet : { value : ℕ; is : get_elem? borrow-snapshot-2.new.now 0 ≡ Some element-packet.value; }
+      ranges-packet : { value : element-packet.value < (2 ^ 8); }
+      check_bound-4 : { result : ⊤; ensures : { value : ⟦index < len⟧ where index = 1, len = length borrow-snapshot-2.new.now; }; }
+      element-packet-2 : { value : ℕ; is : get_elem? borrow-snapshot-2.new.now 1 ≡ Some element-packet-2.value; }
+      ranges-packet-2 : { value : element-packet-2.value < (2 ^ 8); }
+      check_bound-5 : { result : ⊤; ensures : { value : ⟦index < len⟧ where index = 2, len = length borrow-snapshot-2.new.now; }; }
+      element-packet-3 : { value : ℕ; is : get_elem? borrow-snapshot-2.new.now 2 ≡ Some element-packet-3.value; }
+      ranges-packet-3 : { value : element-packet-3.value < (2 ^ 8); }
+      check_bound-6 : { result : ⊤; ensures : { value : ⟦index < len⟧ where index = 3, len = length borrow-snapshot-2.new.now; }; }
+      element-packet-4 : { value : ℕ; is : get_elem? borrow-snapshot-2.new.now 3 ≡ Some element-packet-4.value; }
+      ranges-packet-4 : { value : element-packet-4.value < (2 ^ 8); }
+      from_be_bytes-mode : { result : ℕ; ensures : { value : ⟦(result ≡ specs.bits.of_big_endian bytes) × (specs.bits.big_endian $bytes result ≡ bytes)⟧ where bytes = element-packet.value ∷ (element-packet-2.value ∷ (element-packet-3.value ∷ (element-packet-4.value ∷ []))), result = from_be_bytes-mode.result; }; range : from_be_bytes-mode.result < (2 ^ 32); }
+      vec!from_zero-out : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = 0, len = 100010, result = vec!from_zero-out.result; range-facts; }
+      len-4 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = borrow-snapshot-2.new, result = len-4.result; }; range : len-4.result < (address_space target); }
+      if-len-lt8 : { is : 8 ≤ len-4.result; }
+      checked_subslice : { result : slice-RefSlice-Value ℕ; ensures : ⟦fits : I-SliceIndex.fits range slice; picks : I-SliceIndex.picks range slice result⟧ where range = { start = 4; end = 8; }, slice = borrow-snapshot-2.new, result = checked_subslice.result; range-length; range-items; }
+      try_into : { result : result-Result-Value (List ℕ) array-traits-TryFromSliceError-Value; ensures : { value : ⟦try_into_gives self result⟧ where self = checked_subslice.result, result = try_into.result; }; range-variants; }
+      unwrap-2 : { result : List ℕ; ensures : { value : ⟦holds self result⟧ where self = try_into.result, result = unwrap-2.result; }; range-length; range-items; }
+      from_be_bytes-2 : { result : ℕ; ensures : { value : ⟦(result ≡ specs.bits.of_big_endian bytes) × (specs.bits.big_endian $bytes result ≡ bytes)⟧ where bytes = unwrap-2.result, result = from_be_bytes-2.result; }; range : from_be_bytes-2.result < (2 ^ 32); }
+      n : { result : ℕ; is : n.result ≡ from_be_bytes-2.result; range : n.result < (address_space target); }
+      len-5 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = borrow-snapshot-2.new, result = len-5.result; }; range : len-5.result < (address_space target); }
+      sub : { passed : 8 ≤ len-5.result; }
+      if-n-sub : { is : n.result ≤ (len-5.result - 8); }
+      deref-else-n-sub : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = borrow-read_to_end.new; }, result = deref-else-n-sub.result; }; range-length; range-items; }
+      checked_subslice-else-n-sub : { result : slice-RefSlice-Value ℕ; ensures : ⟦fits : I-SliceIndex.fits range slice; picks : I-SliceIndex.picks range slice result⟧ where range = { start = 22; end = end.result; }, slice = deref-else-n-sub.result, result = checked_subslice-else-n-sub.result; range-length; range-items; }
+      add : { passed : (8 + n.result) < (address_space target); }
+      checked_subslice-else-n-sub-2 : { result : slice-RefSlice-Value ℕ; ensures : ⟦fits : I-SliceIndex.fits range slice; picks : I-SliceIndex.picks range slice result⟧ where range = { start = 8; end = 8 + n.result; }, slice = borrow-snapshot-2.new, result = checked_subslice-else-n-sub-2.result; range-length; range-items; }
+      add-else-n-sub : { passed : (8 + n.result) < (address_space target); }
+      checked_subslice-else-n-sub-3 : { result : slice-RefSlice-Value ℕ; ensures : ⟦fits : I-SliceIndex.fits range slice; picks : I-SliceIndex.picks range slice result⟧ where range = { start = 8 + n.result; }, slice = borrow-snapshot-2.new, result = checked_subslice-else-n-sub-3.result; range-length; range-items; }
+      deref-else-n-sub-2 : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = borrow-read_to_end.new; }, result = deref-else-n-sub-2.result; }; range-length; range-items; }
+      checked_subslice-else-n-sub-4 : { result : slice-RefSlice-Value ℕ; ensures : ⟦fits : I-SliceIndex.fits range slice; picks : I-SliceIndex.picks range slice result⟧ where range = { end = 20; }, slice = deref-else-n-sub-2.result, result = checked_subslice-else-n-sub-4.result; range-length; range-items; }
+      deref-else-n-sub-3 : { result : slice-RefSlice-Value Entry-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = snapshot-old.result; }, result = deref-else-n-sub-3.result; }; range-length : (length deref-else-n-sub-3.result.now) < (address_space target); }
+      deref-else-n-sub-4 : { result : slice-RefSlice-Value Entry-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = snapshot-new.result; }, result = deref-else-n-sub-4.result; }; range-length : (length deref-else-n-sub-4.result.now) < (address_space target); }
+      borrow-deref_mut : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value ℕ; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = vec!from_zero-out.result; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length; range-items; }
+    goal check-requires, line 33 : ⟦100010 ≤ length out.old⟧ where out = deref_mut.result
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.candidate.crate.needs use main-check-requires-goal
+      pub main-check-requires {𝓁} : main-check-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-check-requires known = grind_qf
+
+found 1 error
+[12 / 16] Checking the typing of //linkedinsert:linkedinsert; 1s processwrapper-sandbox
+INFO: Build succeeded for only 21 of 22 top-level targets
+INFO: Found 22 targets...
+INFO: Elapsed time: 10.668s, Critical Path: 8.36s
+INFO: 8 processes: 5 action cache hit, 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

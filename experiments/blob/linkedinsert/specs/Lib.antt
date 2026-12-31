@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.rebuild.specs use Entry
+from Rattle.biginsert.specs use valid
+
+-- A checked window preserves all non-target entries and uses the observed blob.
+abbrev pub staged : List ℕ → ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Entry → Type 0
+staged p mode body stored id xs ys =
+    (body ≡ stored) × valid p mode body id xs ys
