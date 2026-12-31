@@ -1,0 +1,17 @@
+load("//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "linkedallstatus",
+    deps = ["//linkedothers", "//dirfiles", "//pathstatus", "//dirstatus", "//rebuild", "//showfile", "//blob", "//linkedstatus", "//bigstatus", "//indexrecords", "//linkedpath", "//linkedshow", "//directref", "//library/std"],
+)
+
+rattle_binary(
+    name = "candidate",
+    root = "main.rs",
+    srcs = ["main.rs"],
+    proofs = [],
+    specs = [],
+    o3 = True,
+    fallback = False,
+    deps = [":linkedallstatus", "//linkedothers", "//dirfiles", "//pathstatus", "//dirstatus", "//rebuild", "//showfile", "//blob", "//linkedstatus", "//bigstatus", "//indexrecords", "//linkedpath", "//linkedshow", "//directref", "//library/std"],
+)

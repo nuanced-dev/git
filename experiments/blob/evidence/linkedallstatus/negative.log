@@ -1,0 +1,63 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedallstatus:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedallstatus:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedallstatus:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedallstatus:linkedallstatus; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedallstatus:linkedallstatus; 2s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedallstatus:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedallstatus:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedallstatus:linkedallstatus; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedallstatus/BUILD.bazel:3:15: Checking the theorem of //linkedallstatus:linkedallstatus failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedallstatus:linkedallstatus) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedallstatus --output bazel-out/k8-fastbuild/bin/linkedallstatus/linkedallstatus.theorem --threads 12 --logic-hashes ... (remaining 161 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `emit` has goals that its tactic doesn't prove
+ --> linkedallstatus/src/lib.rt:2:1
+  |
+2 | pub fn emit(prefix: &[u8], p: &[u8], tracked: &[rebuild::Entry<'_>], out: &mut [u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { prefix : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; tracked : slice-RefSlice-Value Entry-Value; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length p.now + 4⟧ where p = args.p, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prefix-length : (2 * (length args.prefix.now)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prefix.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; tracked-length : (length args.tracked.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-columns : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = 3, result = split_at_mut-columns.result; range-field-0-last_length : length split_at_mut-columns.result.0.new ≡ length split_at_mut-columns.result.0.old; range-field-0-length : (2 * (length split_at_mut-columns.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-columns.result.0.old; range-field-1-last_length : length split_at_mut-columns.result.1.new ≡ length split_at_mut-columns.result.1.old; range-field-1-length : (2 * (length split_at_mut-columns.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-columns.result.1.old; }
+      borrow-emit : { new : List ℕ; length : length borrow-emit.new ≡ length split_at_mut-columns.result.1.old; }
+      emit : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.other prefix.now p.now tracked.now; result ≡ true → out.new ≡ specs.row p.now; result ≡ false → out.new ≡ out.old⟧ where prefix = args.prefix, p = args.p, tracked = args.tracked, out = { old = split_at_mut-columns.result.1.old; new = borrow-emit.new; }, result = emit.result; }
+      ranges-returned-name : { name-length : (2 * (length borrow-emit.new)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-emit.new; }
+      if-not-emit : { is : emit.result ≡ false; }
+      end-name : split_at_mut-columns.result.1.new ≡ borrow-emit.new
+      end-columns : split_at_mut-columns.result.0.new ≡ split_at_mut-columns.result.0.old
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+      -- no longer known: if-not-emit, end-name, end-columns, ranges-returned-out, end-out
+      if-not-emit : { is : emit.result ≡ true; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-columns.result.0.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-columns.result.0.old; new = borrow-copy_from_slice.new; }, source = { now = 63 ∷ (32 ∷ (32 ∷ [])); }; }; }
+      ranges-returned-columns : { columns-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); columns-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+      end-name : split_at_mut-columns.result.1.new ≡ borrow-emit.new
+      end-columns : split_at_mut-columns.result.0.new ≡ borrow-copy_from_slice.new
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+    goal returns-clause-unnamed-2, line 11 : ⟦result ≡ true → out.new ≡ specs.unknown p.now⟧ where p = args.p, out = args.out, result = true
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedallstatus.crate.needs use emit-returns-clause-unnamed-2-goal
+      pub emit-returns-clause-unnamed-2 {𝓁} : emit-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      emit-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedallstatus:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.321s, Critical Path: 7.77s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects a missing second question mark

@@ -1,0 +1,9 @@
+{
+  "title": "GIT VERIFIED \u00a0 / \u00a0 M271 DIRECTORY STATUS \u00a0 \u00b7 \u00a0 01 / 04",
+  "browser": "Chrome/159.0.8154.113",
+  "verdict": "PASS 25 executables match their verdicts",
+  "scenario": "PASS five Git status comparisons and symlink refusal",
+  "binary": "57f19fb3cb650779004ed4a7c23bb24f4344bcb407943521837ad7018884ab0a  bazel-bin/linkedallstatus/candidate",
+  "sourceTree": "de04aaeedf72fa869d62a4cb7772473a758627ac",
+  "build": "bash linkedallstatus/check.sh < \"$pack\""
+}

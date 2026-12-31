@@ -1,0 +1,7 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, ◌∷◌
+pub from Rattle.linkedothers.specs use other
+from Rattle.dirfiles.specs use row
+
+abbrev pub unknown : List ℕ → List ℕ
+unknown p = 63 ∷ 63 ∷ 32 ∷ row p

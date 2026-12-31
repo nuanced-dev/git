@@ -980,3 +980,7 @@ example with tighter parent and size limits.
 ## M270 · List untracked files before staging and after restoring a draft
 
 [Evidence and replay](evidence/linkedothers/README.md) compare four untracked listings with Git through staging and restoring a binary draft.
+
+## M271 · Report tracked changes and untracked files in one linked directory
+
+[Evidence and replay](evidence/linkedallstatus/README.md) compare tracked and untracked status records through staging, editing and unstaging.

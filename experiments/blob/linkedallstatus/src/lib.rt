@@ -1,0 +1,17 @@
+#[total]
+pub fn emit(prefix: &[u8], p: &[u8], tracked: &[rebuild::Entry<'_>], out: &mut [u8]) -> bool
+    requires { length out.old ≡ length p.now + 4 }
+    ensures { (result ≡ true) ↔ specs.other prefix.now p.now tracked.now }
+    ensures { result ≡ true → out.new ≡ specs.unknown p.now }
+    ensures { result ≡ false → out.new ≡ out.old }
+{
+    let (columns,name) = out.split_at_mut(3);
+    if !linkedothers::emit(prefix,p,tracked,name) { return false; }
+    columns.copy_from_slice(&[63,63,32]);
+    true
+}
+
+pub fn checked(prefix: &[u8], p: &[u8], tracked: &[rebuild::Entry<'_>], out: &mut [u8]) -> bool {
+    if out.len()!=p.len()+4 { panic!("capacity"); }
+    emit(prefix,p,tracked,out)
+}
