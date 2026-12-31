@@ -1,0 +1,88 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //batchcheck:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //batchcheck:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //batchcheck:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //batchcheck:batchcheck; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //batchcheck:batchcheck; 0s processwrapper-sandbox
+ERROR: /rt/rattle/batchcheck/BUILD.bazel:3:15: Checking the theorem of //batchcheck:batchcheck failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //batchcheck:batchcheck) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name batchcheck --output bazel-out/k8-fastbuild/bin/batchcheck/batchcheck.theorem --threads 12 --logic-hashes ... (remaining 163 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `valid` has goals that its tactic doesn't prove
+  --> batchcheck/src/lib.rt:54:1
+   |
+54 | pub fn valid(xs: &[Entry<'_>], es: &[Entry<'_>], ys: &[Entry<'_>],
+   | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; es : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; records : slice-MutSlice-Value ℕ; }
+      requires : ⟦length buf.old ≡ 4160; length records.old ≡ 532480⟧ where buf = args.buf, records = args.records
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); es-length : (length args.es.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; records-last_length : length args.records.new ≡ length args.records.old; records-length : (2 * (length args.records.old)) < (address_space target); records-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.records.old; }
+      valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid xs.now⟧ where xs = args.es, result = valid.result; }; }
+      if-not-valid : { is : valid.result ≡ false; }
+      end-records : args.records.new ≡ args.records.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-not-valid, end-records, end-buf
+      if-not-valid : { is : valid.result ≡ true; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.records.old; }
+      borrow-encode-2 : { new : List ℕ; length : length borrow-encode-2.new ≡ length args.buf.old; }
+      encode-old_ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid xs.now; result.1 ≤ length out.old; result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now; result.0 ≡ true → result.1 ≡ length (specs.output xs.now)⟧ where xs = args.xs, out = { old = args.records.old; new = borrow-encode.new; }, result = encode-old_ok.result; range-field-1 : encode-old_ok.result.1 < (address_space target); }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-records : { records-length; records-items; }
+      borrow-encode-3 : { new : List ℕ; length : length borrow-encode-3.new ≡ length borrow-encode.new; }
+      borrow-encode-4 : { new : List ℕ; length : length borrow-encode-4.new ≡ length borrow-encode-2.new; }
+      encode-new_ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid xs.now; result.1 ≤ length out.old; result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now; result.0 ≡ true → result.1 ≡ length (specs.output xs.now)⟧ where xs = args.ys, out = { old = borrow-encode.new; new = borrow-encode-3.new; }, result = encode-new_ok.result; range-field-1 : encode-new_ok.result.1 < (address_space target); }
+      ranges-returned-buf-2 : { buf-length; buf-items; }
+      ranges-returned-records-2 : { records-length; records-items; }
+      after-if-old_ok : { value : Bool; branch :
+      | inl way
+        if-old_ok : { is : encode-old_ok.result.0 ≡ true; }
+        if-new_ok : { is : encode-new_ok.result.0 ≡ true; }
+        apply : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.apply es.now xs.now ys.now⟧ where es = args.es, xs = args.xs, ys = args.ys, result = apply.result; }; }
+        if-apply : { is : apply.result ≡ true; }
+        keep : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.keep xs.now es.now ys.now⟧ where xs = args.xs, es = args.es, ys = args.ys, result = keep.result; }; }
+        if-keep : { is : keep.result ≡ true; }
+        value-is : after-if-old_ok.value ≡ true
+      | inr way
+        not-then-old_ok : { branch :
+        | inl way
+          if-old_ok : { is : encode-old_ok.result.0 ≡ false; }
+        | inr (inl way)
+          if-old_ok : { is : encode-old_ok.result.0 ≡ true; }
+          if-new_ok : { is : encode-new_ok.result.0 ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through if-old_ok
+          if-new_ok : { is : encode-new_ok.result.0 ≡ true; }
+          apply : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.apply es.now xs.now ys.now⟧ where es = args.es, xs = args.xs, ys = args.ys, result = apply.result; }; }
+          if-apply : { is : apply.result ≡ false; }
+        | inr (inr (inr way))
+          -- as in the way before, through apply
+          if-apply : { is : apply.result ≡ true; }
+          keep : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.keep xs.now es.now ys.now⟧ where xs = args.xs, es = args.es, ys = args.ys, result = keep.result; }; }
+          if-keep : { is : keep.result ≡ false; }
+        }
+        value-is : after-if-old_ok.value ≡ false
+      }
+      end-records : args.records.new ≡ borrow-encode-3.new
+      end-buf : args.buf.new ≡ borrow-encode-4.new
+    goal returns, line 63 : ⟦(result ≡ true) ↔ specs.valid xs.now es.now ys.now⟧ where xs = args.xs, es = args.es, ys = args.ys, result = after-if-old_ok.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.batchcheck.crate.needs use valid-returns-goal
+      pub valid-returns {𝓁} : valid-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      valid-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //batchcheck:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.102s, Critical Path: 6.47s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects omission of the reverse preservation check

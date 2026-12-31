@@ -1,0 +1,25 @@
+from Prim.Native.Nat use ℕ
+from std.Bool use true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length
+pub from Rattle.indexsequence.specs use Entry, item
+pub from Rattle.indexlookup.specs use absent, exact
+from Rattle.indexpaths.specs use valid as snapshot
+from Rattle.stagebatch.specs use valid as request
+
+abbrev pub keep : List Entry → List Entry → List Entry → Type 0
+keep [] _ _ = true ≡ true
+keep (item i p ∷ xs) edits ys =
+    (absent p edits → exact p ys i) × keep xs edits ys
+
+abbrev pub apply : List Entry → List Entry → List Entry → Type 0
+apply [] _ _ = true ≡ true
+apply (item i p ∷ es) xs ys =
+    (length i ≡ 0 → (absent p xs → true ≢ true) × absent p ys) ×
+    (length i ≢ 0 → exact p ys i) × apply es xs ys
+
+abbrev pub valid : List Entry → List Entry → List Entry → Type 0
+valid xs es ys = snapshot xs × request es × snapshot ys ×
+    apply es xs ys × keep xs es ys × keep ys es xs

@@ -1,0 +1,70 @@
+use indexsequence::Entry;
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn exact(xs: &[Entry<'_>], p: &[u8], i: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.exact p.now xs.now i.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return false; };
+    match x {
+        Entry::Item(j,q) => {
+            if same(p,q) { return same(i,j); }
+            exact(tail,p,i)
+        }
+    }
+}
+
+#[total]
+fn keep(xs: &[Entry<'_>], es: &[Entry<'_>], ys: &[Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.keep xs.now es.now ys.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return true; };
+    match x {
+        Entry::Item(i,p) => {
+            let (edited,_) = indexlookup::find(es,p);
+            if !edited && !exact(ys,p,i) { return false; }
+            keep(tail,es,ys)
+        }
+    }
+}
+
+#[total]
+fn apply(es: &[Entry<'_>], xs: &[Entry<'_>], ys: &[Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.apply es.now xs.now ys.now }
+{
+    let Some((e,tail)) = es.split_first() else { return true; };
+    match e {
+        Entry::Item(i,p) => {
+            if i.len() == 0 {
+                let (before,_) = indexlookup::find(xs,p);
+                let (after,_) = indexlookup::find(ys,p);
+                if !before || after { return false; }
+            } else if !exact(ys,p,i) { return false; }
+            apply(tail,xs,ys)
+        }
+    }
+}
+
+#[total]
+pub fn valid(xs: &[Entry<'_>], es: &[Entry<'_>], ys: &[Entry<'_>],
+             buf: &mut [u8], records: &mut [u8]) -> bool
+    requires { length buf.old ≡ 4160 }
+    requires { length records.old ≡ 532480 }
+    ensures { (result ≡ true) ↔ specs.valid xs.now es.now ys.now }
+{
+    if !stagebatch::valid(es) { return false; }
+    let (old_ok,_) = indexpaths::encode(xs,buf,records);
+    let (new_ok,_) = indexpaths::encode(ys,buf,records);
+    old_ok && new_ok && apply(es,xs,ys) && keep(xs,es,ys) && keep(ys,es,xs)
+}
+
+pub fn checked(xs: &[Entry<'_>], es: &[Entry<'_>], ys: &[Entry<'_>],
+               buf: &mut [u8], records: &mut [u8]) -> bool {
+    if buf.len() != 4160 || records.len() != 532480 { panic!("capacity"); }
+    valid(xs,es,ys,buf,records)
+}
