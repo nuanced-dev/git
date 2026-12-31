@@ -260,3 +260,5 @@ example with tighter parent and size limits.
 [Milestone 58](evidence/batchcheck/README.md) independently checks that a proposed index contains exactly the requested changes.
 
 [Milestone 59](evidence/checkedbatch/README.md) checks the original request and proposed staging result before index installation.
+
+[Milestone 60](evidence/blobguard/README.md) reopens proposed loose blobs and checks their bytes against the captured files before staging.

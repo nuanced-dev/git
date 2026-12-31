@@ -1,0 +1,6 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.looseread.specs use matches, object
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid id name digest raw captured = matches id name digest × object raw 0 captured

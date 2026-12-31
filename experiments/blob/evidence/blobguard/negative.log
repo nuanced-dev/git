@@ -1,0 +1,73 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //blobguard:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //blobguard:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //blobguard:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //blobguard:blobguard; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //blobguard:blobguard; 1s processwrapper-sandbox
+ERROR: /rt/rattle/blobguard/BUILD.bazel:3:15: Checking the theorem of //blobguard:blobguard failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //blobguard:blobguard) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name blobguard --output bazel-out/k8-fastbuild/bin/blobguard/blobguard.theorem --threads 12 --logic-hashes ... (remaining 131 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `guard` has goals that its tactic doesn't prove
+ --> blobguard/src/lib.rt:9:1
+  |
+9 | pub fn guard(id: &[u8], name: &[u8], digest: &[u8], raw: &[u8], captured: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; captured : slice-RefSlice-Value ℕ; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; captured-length : (2 * (length args.captured.now)) < (address_space target); captured-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.captured.now; expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.out.old; }
+      borrow-verify-2 : { new : List ℕ; length : length borrow-verify-2.new ≡ length args.expected.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.scratch.old; }
+      verify-ok : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : result.0 ≡ true → specs.matches id.now name.now digest.now; result.0 ≡ true → specs.object raw.now result.1 result.2.now; result.0 ≡ true → result.1 ≡ specs.kind raw.now; result.0 ≡ true → result.2.now ≡ specs.payload raw.now; specs.matches id.now name.now digest.now → specs.object raw.now (specs.kind raw.now) (specs.payload raw.now) → result.0 ≡ true⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = verify-ok.result; range-field-1 : verify-ok.result.1 < (2 ^ 8); range-field-2-length : (2 * (length verify-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) verify-ok.result.2.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-out : { out-length; out-items; }
+      after-if-ok : { value : Bool; branch :
+      | inl way
+        if-ok : { is : verify-ok.result.0 ≡ true; }
+        if-kind-eq0 : { is : verify-ok.result.1 ≡ 0; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = verify-ok.result.2, y = verify-ok.result.2, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        value-is : after-if-ok.value ≡ true
+      | inr way
+        not-then-ok : { branch :
+        | inl way
+          if-ok : { is : verify-ok.result.0 ≡ false; }
+        | inr (inl way)
+          if-ok : { is : verify-ok.result.0 ≡ true; }
+          if-kind-eq0 : { is : ¬ (verify-ok.result.1 ≡ 0); }
+        | inr (inr way)
+          -- as in the way before, through if-ok
+          if-kind-eq0 : { is : verify-ok.result.1 ≡ 0; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = verify-ok.result.2, y = verify-ok.result.2, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+        }
+        value-is : after-if-ok.value ≡ false
+      }
+      end-out : args.out.new ≡ borrow-verify.new
+      end-scratch : args.scratch.new ≡ borrow-verify-3.new
+      end-expected : args.expected.new ≡ borrow-verify-2.new
+    goal returns, line 17 : ⟦(result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now captured.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, captured = args.captured, result = after-if-ok.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.blobguard.crate.needs use guard-returns-goal
+      pub guard-returns {𝓁} : guard-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      guard-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //blobguard:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.214s, Critical Path: 5.67s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects accepting an unrelated blob

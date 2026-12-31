@@ -1,0 +1,24 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn guard(id: &[u8], name: &[u8], digest: &[u8], raw: &[u8], captured: &[u8],
+             expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> bool
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { (result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now captured.now }
+{
+    let (ok,kind,body) = looseread::verify(id,name,digest,raw,expected,scratch,out);
+    ok && kind == 0 && same(body,captured)
+}
+
+pub fn checked(id: &[u8], name: &[u8], digest: &[u8], raw: &[u8], captured: &[u8],
+               expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> bool {
+    if expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    guard(id,name,digest,raw,captured,expected,scratch,out)
+}
