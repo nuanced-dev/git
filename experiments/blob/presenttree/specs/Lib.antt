@@ -1,0 +1,16 @@
+from std.Bool use true, false
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.List use length
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.loosepath.specs use valid, path
+
+-- A missing regular file is reported by the host as a zero-filled observation.
+abbrev pub present : List Entry → Type 0
+present [] = true ≡ true
+present (item id observed ∷ xs) = valid id × (observed ≡ path id) × present xs
+
+abbrev pub accepted : List Entry → Type 0
+accepted xs = (length xs ≤ 128) × present xs

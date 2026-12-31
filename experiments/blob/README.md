@@ -552,3 +552,7 @@ example with tighter parent and size limits.
 ## M163 · Write the full experiments tree
 
 [Evidence and replay](evidence/bigtree/README.md) compare write-tree --missing-ok against Git in separate empty object stores before and after staging the M160 implementation.
+
+## M164 · Check staged objects before writing trees
+
+[Evidence and replay](evidence/presenttree/README.md) compare ordinary write-tree on two public experiments indexes, including failure when the final staged object is missing.

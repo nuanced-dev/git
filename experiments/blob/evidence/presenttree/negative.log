@@ -1,0 +1,66 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //presenttree:presenttree; 1s processwrapper-sandbox
+[9 / 16] [Sched] Checking the theorem of //presenttree:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //presenttree:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //presenttree:presenttree; 3s processwrapper-sandbox
+ERROR: /rt/rattle/presenttree/BUILD.bazel:3:15: Checking the theorem of //presenttree:presenttree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //presenttree:presenttree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name presenttree --output bazel-out/k8-fastbuild/bin/presenttree/presenttree.theorem --threads 12 --logic-hashes ... (remaining 139 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> presenttree/src/lib.rt:9:1
+  |
+9 | fn verify(xs: &[rebuild::Entry<'_>], scratch: &mut [u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; scratch : slice-MutSlice-Value ℕ; }
+      requires : ⟦length scratch.old ≡ 41⟧ where scratch = args.scratch
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: in-None, end-scratch
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-rest : { rest-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.scratch.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.path x.now; result ≡ true → specs.canonical out.new⟧ where x = fields_of-x.field-0, out = { old = args.scratch.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      if-not-encode : { is : encode.result ≡ false; }
+      end-scratch : args.scratch.new ≡ borrow-encode.new
+      -- no longer known: if-not-encode, end-scratch
+      if-not-encode : { is : encode.result ≡ true; }
+      if : { is : false ≡ true; }
+      end-scratch : args.scratch.new ≡ borrow-encode.new
+      -- no longer known: if, end-scratch
+      if : { is : false ≡ false; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length borrow-encode.new; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.present xs.now⟧ where xs = in-Some.field-0.1, result = verify.result; }; }
+      ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+      end-scratch : args.scratch.new ≡ borrow-verify.new
+    goal returns, line 20 : ⟦(result ≡ true) ↔ specs.present xs.now⟧ where xs = args.xs, result = verify.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.presenttree.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.026s, Critical Path: 6.05s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping observed path equality

@@ -1,0 +1,33 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn verify(xs: &[rebuild::Entry<'_>], scratch: &mut [u8]) -> bool
+    requires { length scratch.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.present xs.now }
+{
+    let Some((x,rest)) = xs.split_first() else { return true; };
+    match x {
+        rebuild::Entry::Item(id,observed) => {
+            if !loosepath::encode(id,scratch) { return false; }
+            if !same(observed,scratch) { return false; }
+            verify(rest,scratch)
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[rebuild::Entry<'_>], scratch: &mut [u8]) -> bool
+    requires { length scratch.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.accepted xs.now }
+{
+    xs.len() <= 128 && verify(xs,scratch)
+}
+
+pub fn checked(xs: &[rebuild::Entry<'_>]) -> bool {
+    check(xs,&mut [0;41])
+}
