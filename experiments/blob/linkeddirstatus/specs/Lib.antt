@@ -1,0 +1,18 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Bool use true
+from std.Logic use ◌≢◌
+from std.Path use ◌≡◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.dirstatus.specs use selects
+from Rattle.linkedmultistatus.specs use ordered
+
+-- Every supplied selected name must have exactly one matching request.
+abbrev pub listed : List ℕ → List Entry → List Entry → Type 0
+listed prefix [] [] = true ≡ true
+listed prefix (item p end ∷ names) (item q r ∷ xs) =
+    selects prefix p true × (p ≡ q) × (end ≡ [ 0 ]) × listed prefix names xs
+listed _ _ _ = true ≢ true
+
+abbrev pub directory : List ℕ → List ℕ → List Entry → List Entry → List Entry → Type 0
+directory prefix line names xs ys = listed prefix names xs × ordered line [] xs ys

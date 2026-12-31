@@ -956,3 +956,7 @@ example with tighter parent and size limits.
 ## M264 · Report status for a variable selection of tracked paths
 
 [Evidence and replay](evidence/linkedmultistatus/README.md) compare ordered porcelain status with Git across clean, staged, modified and deleted files.
+
+## M265 · Report tracked changes inside a linked directory
+
+[Evidence and replay](evidence/linkeddirstatus/README.md) compare status for the tree codec directory with Git, including nested edits and a missing working file.

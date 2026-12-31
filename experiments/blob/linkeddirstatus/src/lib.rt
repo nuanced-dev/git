@@ -1,0 +1,28 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn listed(prefix: &[u8], names: &[rebuild::Entry<'_>], xs: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.listed prefix.now names.now xs.now }
+{
+    let Some((n,nt)) = names.split_first() else { return xs.is_empty(); };
+    let Some((x,xt)) = xs.split_first() else { return false; };
+    match n {
+        rebuild::Entry::Item(p,end) => match x {
+            rebuild::Entry::Item(q,_) => dirstatus::matches(prefix,p,true) &&
+                same(p,q) && same(end,&[0]) && listed(prefix,nt,xt)
+        }
+    }
+}
+
+#[total]
+pub fn directory(prefix: &[u8], line: &[u8], names: &[rebuild::Entry<'_>],
+                 xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.directory prefix.now line.now names.now xs.now ys.now }
+{
+    listed(prefix,names,xs) && linkedmultistatus::ordered(line,b"",xs,ys)
+}

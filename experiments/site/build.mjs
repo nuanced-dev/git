@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Report status for a variable selection of tracked paths.', latest, 'linkedmultistatus/README.md'],
+  ['Report tracked changes inside a linked directory.', latest, 'linkeddirstatus/README.md'],
+  ['Report status for a variable selection of tracked paths.', '64e5acdd898dfe247d516406f560cb754cc0cab2', 'linkedmultistatus/README.md'],
   ['Check out both staged edits and compare the two worktrees.', '4e1b995e1fd816962c496c09578cf5d4488de63f', 'linkededitcheckout/README.md'],
   ['Advance the linked branch while keeping two later drafts.', 'ebf550246375372826510bc36307b2189101f37e', 'linkededitadvance/README.md'],
   ['Create a child of the attached branch from two staged edits.', 'd931e0fcf4b29a4e3dcbb25f66bf2a4294e6f4e3', 'linkededitcommit/README.md'],
