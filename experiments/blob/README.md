@@ -448,3 +448,7 @@ example with tighter parent and size limits.
 ## M137 · Bind each executable to its role
 
 [Evidence and replay](evidence/setbuild/README.md) cover two generations of six tools. Each selected executable must match its role in the complete list checked against retained verdicts.
+
+## M138 · Check the approved source package for each role
+
+[Evidence and replay](evidence/rolebuild/README.md) show how a matching executable and verdict can accompany the wrong sources. The selected role now determines which approved source list must match.
