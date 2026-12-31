@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Bool use Bool
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.headref.specs use symbolic, name
+from Rattle.selfsnapshot.specs use matches
+from Rattle.refupdate.specs use allowed
+pub from Rattle.directref.specs use line
+
+abbrev pub ready : List ℕ → List ℕ → List ℕ → Bool → List ℕ → List ℕ → List ℕ → ℕ → List ℕ → Type 0
+ready head branch parent present current proposed tree kind body =
+    symbolic head × (name head ≡ branch) × (parent ≢ proposed) ×
+    matches kind tree parent body × allowed branch parent present current proposed

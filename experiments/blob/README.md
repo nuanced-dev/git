@@ -228,3 +228,5 @@ example with tighter parent and size limits.
 [Milestone 42](evidence/selfsnapshot/README.md) stages, commits and recovers the source of its own snapshot verifier.
 
 [Milestone 43](evidence/refupdate/README.md) conditionally creates or replaces one direct loose branch.
+
+[Milestone 44](evidence/advance/README.md) advances an attached branch and recovers staged sources through HEAD.

@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //advance:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //advance:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //advance:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //advance:advance; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //advance:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //advance:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //advance:advance; 3s processwrapper-sandbox
+[12 / 16] Checking the typing of //advance:advance; 0s processwrapper-sandbox
+[13 / 16] [Prepa] Checking the verdict of //advance:candidate
+[13 / 16] Checking the verdict of //advance:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish advance/candidate
+INFO: Found 1 target...
+Target //advance:candidate up-to-date:
+  bazel-bin/advance/candidate
+INFO: Elapsed time: 15.462s, Critical Path: 13.49s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions
