@@ -444,3 +444,7 @@ example with tighter parent and size limits.
 ## M136 · Check the complete set of six tools
 
 [Evidence and replay](evidence/toolset/README.md) cover fixed names, exact file bytes and coordinated omissions or reorderings in the candidate and verdict lists.
+
+## M137 · Bind each executable to its role
+
+[Evidence and replay](evidence/setbuild/README.md) cover two generations of six tools. Each selected executable must match its role in the complete list checked against retained verdicts.
