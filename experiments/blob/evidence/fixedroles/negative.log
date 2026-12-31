@@ -1,0 +1,119 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //fixedroles:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //fixedroles:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //fixedroles:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //fixedroles:fixedroles; 1s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //fixedroles:fixedroles
+[11 / 16] Checking the theorem of //fixedroles:fixedroles; 1s processwrapper-sandbox
+ERROR: /rt/rattle/fixedroles/BUILD.bazel:3:15: Checking the theorem of //fixedroles:fixedroles failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //fixedroles:fixedroles) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name fixedroles --output bazel-out/k8-fastbuild/bin/fixedroles/fixedroles.theorem --threads 12 --logic-hashes ... (remaining 349 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+  --> fixedroles/src/lib.rt:10:1
+   |
+10 | pub fn verify<'a>(checkoutall_id: &[u8], branchinstall_id: &[u8], treeindexwrite_id: &[u8], checkoutfile_id: &[u8], indexsnapshot_id: &[u8], looseread_id: &[u8], checkoutall: &[Entry<'_>], branchinstall: &[Entry<'_>], treeindexwrite: &[Entry<'_>], checkoutfile: &[Entry<'_>], indexsnapshot: &[Entry<'_>], looseread: &[Entry<'_>], tools: &[Entry<'_>], saved: &[Entry<'_>], role: &[u8], binary: &[u8], verdict: &[u8], observed: &[rebuild::Entry<'_>], final_copy: &[rebuild::Entry<'_>], replay: &[rebuild::Entry<'_>], reference: &[rebuild::Entry<'_>], copied: &[rebuild::Entry<'_>], again: &[rebuild::Entry<'_>], second: &[u8], later_head: &[u8], later_line: &[u8], pin: &[u8], tip: &[u8], depth: u8, chain: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], head: &[u8], line: &[u8], branch: &[u8], id: &[u8], path: &[u8], hash: &[u8], frame: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+   | ^
+      this-call : ThisCall
+      args : { checkoutall_id : slice-RefSlice-Value ℕ; branchinstall_id : slice-RefSlice-Value ℕ; treeindexwrite_id : slice-RefSlice-Value ℕ; checkoutfile_id : slice-RefSlice-Value ℕ; indexsnapshot_id : slice-RefSlice-Value ℕ; looseread_id : slice-RefSlice-Value ℕ; checkoutall : slice-RefSlice-Value Entry-Value; branchinstall : slice-RefSlice-Value Entry-Value; treeindexwrite : slice-RefSlice-Value Entry-Value; checkoutfile : slice-RefSlice-Value Entry-Value; indexsnapshot : slice-RefSlice-Value Entry-Value; looseread : slice-RefSlice-Value Entry-Value; tools : slice-RefSlice-Value Entry-Value; saved : slice-RefSlice-Value Entry-Value; role : slice-RefSlice-Value ℕ; binary : slice-RefSlice-Value ℕ; verdict : slice-RefSlice-Value ℕ; observed : slice-RefSlice-Value Entry-Value; final_copy : slice-RefSlice-Value Entry-Value; replay : slice-RefSlice-Value Entry-Value; reference : slice-RefSlice-Value Entry-Value; copied : slice-RefSlice-Value Entry-Value; again : slice-RefSlice-Value Entry-Value; second : slice-RefSlice-Value ℕ; later_head : slice-RefSlice-Value ℕ; later_line : slice-RefSlice-Value ℕ; pin : slice-RefSlice-Value ℕ; tip : slice-RefSlice-Value ℕ; depth : ℕ; chain : slice-RefSlice-Value Entry-Value; fs : slice-RefSlice-Value Frame-Value; head : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; path : slice-RefSlice-Value ℕ; hash : slice-RefSlice-Value ℕ; frame : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; rows : slice-RefSlice-Value Entry-Value; ds : slice-RefSlice-Value Entry-Value; cs : slice-RefSlice-Value Child-Value; files : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; records : slice-MutSlice-Value ℕ; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; checksum : slice-RefSlice-Value ℕ; installed : slice-RefSlice-Value ℕ; sources : slice-RefSlice-Value Entry-Value; frames : slice-RefSlice-Value Frame-Value; output : slice-RefSlice-Value Entry-Value; baseline : slice-RefSlice-Value Entry-Value; inputs : slice-RefSlice-Value Entry-Value; dst : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old; length buf.old ≡ 4160; length records.old ≡ 532480; 532512 ≤ length dst.old⟧ where buf = args.buf, records = args.records, ops = args.ops, expected = args.expected, scratch = args.scratch, out = args.out, dst = args.dst
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { checkoutall_id-length : (2 * (length args.checkoutall_id.now)) < (address_space target); checkoutall_id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.checkoutall_id.now; branchinstall_id-length : (2 * (length args.branchinstall_id.now)) < (address_space target); branchinstall_id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branchinstall_id.now; treeindexwrite_id-length : (2 * (length args.treeindexwrite_id.now)) < (address_space target); treeindexwrite_id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.treeindexwrite_id.now; checkoutfile_id-length : (2 * (length args.checkoutfile_id.now)) < (address_space target); checkoutfile_id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.checkoutfile_id.now; indexsnapshot_id-length : (2 * (length args.indexsnapshot_id.now)) < (address_space target); indexsnapshot_id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.indexsnapshot_id.now; looseread_id-length : (2 * (length args.looseread_id.now)) < (address_space target); looseread_id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.looseread_id.now; checkoutall-length : (length args.checkoutall.now) < (address_space target); branchinstall-length : (length args.branchinstall.now) < (address_space target); treeindexwrite-length : (length args.treeindexwrite.now) < (address_space target); checkoutfile-length : (length args.checkoutfile.now) < (address_space target); indexsnapshot-length : (length args.indexsnapshot.now) < (address_space target); looseread-length : (length args.looseread.now) < (address_space target); tools-length : (length args.tools.now) < (address_space target); saved-length : (length args.saved.now) < (address_space target); role-length : (2 * (length args.role.now)) < (address_space target); role-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.role.now; binary-length : (2 * (length args.binary.now)) < (address_space target); binary-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.binary.now; verdict-length : (2 * (length args.verdict.now)) < (address_space target); verdict-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.verdict.now; observed-length : (length args.observed.now) < (address_space target); final_copy-length : (length args.final_copy.now) < (address_space target); replay-length : (length args.replay.now) < (address_space target); reference-length : (length args.reference.now) < (address_space target); copied-length : (length args.copied.now) < (address_space target); again-length : (length args.again.now) < (address_space target); second-length : (2 * (length args.second.now)) < (address_space target); second-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.second.now; later_head-length : (2 * (length args.later_head.now)) < (address_space target); later_head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.later_head.now; later_line-length : (2 * (length args.later_line.now)) < (address_space target); later_line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.later_line.now; pin-length : (2 * (length args.pin.now)) < (address_space target); pin-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.pin.now; tip-length : (2 * (length args.tip.now)) < (address_space target); tip-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tip.now; depth : args.depth < (2 ^ 8); chain-length : (length args.chain.now) < (address_space target); fs-length : (length args.fs.now) < (address_space target); head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; path-length : (2 * (length args.path.now)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.now; hash-length : (2 * (length args.hash.now)) < (address_space target); hash-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.hash.now; frame-length : (2 * (length args.frame.now)) < (address_space target); frame-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.frame.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; rows-length : (length args.rows.now) < (address_space target); ds-length : (length args.ds.now) < (address_space target); cs-length : (length args.cs.now) < (address_space target); files-length : (length args.files.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; records-last_length : length args.records.new ≡ length args.records.old; records-length : (2 * (length args.records.old)) < (address_space target); records-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.records.old; ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; checksum-length : (2 * (length args.checksum.now)) < (address_space target); checksum-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.checksum.now; installed-length : (2 * (length args.installed.now)) < (address_space target); installed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.installed.now; sources-length : (length args.sources.now) < (address_space target); frames-length : (length args.frames.now) < (address_space target); output-length : (length args.output.now) < (address_space target); baseline-length : (length args.baseline.now) < (address_space target); inputs-length : (length args.inputs.now) < (address_space target); dst-last_length : length args.dst.new ≡ length args.dst.old; dst-length : (2 * (length args.dst.old)) < (address_space target); dst-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dst.old; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.checkoutall_id, y = { now = (&verify-string-0).now; }, result = same.result; }; }
+      if-not-same : { is : same.result ≡ false; }
+      end-dst : args.dst.new ≡ args.dst.old
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      end-records : args.records.new ≡ args.records.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-not-same, end-dst, end-out, end-scratch, end-expected, end-ops, end-records, end-buf
+      if-not-same : { is : same.result ≡ true; }
+      same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.branchinstall_id, y = { now = (&verify-string-1).now; }, result = same-2.result; }; }
+      if-not-same-2 : { is : same-2.result ≡ false; }
+      end-dst : args.dst.new ≡ args.dst.old
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      end-records : args.records.new ≡ args.records.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-not-same-2, end-dst, end-out, end-scratch, end-expected, end-ops, end-records, end-buf
+      if-not-same-2 : { is : same-2.result ≡ true; }
+      same-3 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.treeindexwrite_id, y = { now = (&verify-string-2).now; }, result = same-3.result; }; }
+      if-not-same-3 : { is : same-3.result ≡ false; }
+      end-dst : args.dst.new ≡ args.dst.old
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      end-records : args.records.new ≡ args.records.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-not-same-3, end-dst, end-out, end-scratch, end-expected, end-ops, end-records, end-buf
+      if-not-same-3 : { is : same-3.result ≡ true; }
+      same-4 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.checkoutfile_id, y = { now = (&verify-string-3).now; }, result = same-4.result; }; }
+      if-not-same-4 : { is : same-4.result ≡ false; }
+      end-dst : args.dst.new ≡ args.dst.old
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      end-records : args.records.new ≡ args.records.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-not-same-4, end-dst, end-out, end-scratch, end-expected, end-ops, end-records, end-buf
+      if-not-same-4 : { is : same-4.result ≡ true; }
+      same-5 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.indexsnapshot_id, y = { now = (&verify-string-4).now; }, result = same-5.result; }; }
+      if-not-same-5 : { is : same-5.result ≡ false; }
+      end-dst : args.dst.new ≡ args.dst.old
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      end-records : args.records.new ≡ args.records.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-not-same-5, end-dst, end-out, end-scratch, end-expected, end-ops, end-records, end-buf
+      if-not-same-5 : { is : same-5.result ≡ true; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.dst.old; }
+      borrow-verify-2 : { new : List ℕ; length : length borrow-verify-2.new ≡ length args.buf.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.records.old; }
+      borrow-verify-4 : { new : List Entry-Value; length : length borrow-verify-4.new ≡ length args.ops.old; }
+      borrow-verify-5 : { new : List ℕ; length : length borrow-verify-5.new ≡ length args.expected.old; }
+      borrow-verify-6 : { new : List ℕ; length : length borrow-verify-6.new ≡ length args.scratch.old; }
+      borrow-verify-7 : { new : List ℕ; length : length borrow-verify-7.new ≡ length args.out.old; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid checkoutall_id.now branchinstall_id.now treeindexwrite_id.now checkoutfile_id.now indexsnapshot_id.now looseread_id.now checkoutall.now branchinstall.now treeindexwrite.now checkoutfile.now indexsnapshot.now looseread.now tools.now saved.now role.now binary.now verdict.now observed.now final_copy.now replay.now reference.now copied.now again.now second.now later_head.now later_line.now pin.now tip.now depth chain.now fs.now head.now line.now branch.now id.now path.now hash.now frame.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now checksum.now installed.now sources.now frames.now output.now baseline.now inputs.now⟧ where checkoutall_id = args.checkoutall_id, branchinstall_id = args.branchinstall_id, treeindexwrite_id = args.treeindexwrite_id, checkoutfile_id = args.checkoutfile_id, indexsnapshot_id = args.indexsnapshot_id, looseread_id = args.looseread_id, checkoutall = args.checkoutall, branchinstall = args.branchinstall, treeindexwrite = args.treeindexwrite, checkoutfile = args.checkoutfile, indexsnapshot = args.indexsnapshot, looseread = args.looseread, tools = args.tools, saved = args.saved, role = args.role, binary = args.binary, verdict = args.verdict, observed = args.observed, final_copy = args.final_copy, replay = args.replay, reference = args.reference, copied = args.copied, again = args.again, second = args.second, later_head = args.later_head, later_line = args.later_line, pin = args.pin, tip = args.tip, depth = args.depth, chain = args.chain, fs = args.fs, head = args.head, line = args.line, branch = args.branch, id = args.id, path = args.path, hash = args.hash, frame = args.frame, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, xs = args.xs, checksum = args.checksum, installed = args.installed, sources = args.sources, frames = args.frames, output = args.output, baseline = args.baseline, inputs = args.inputs, result = verify.result; }; }
+      ranges-returned-out : { out-length; out-items; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-ops : { ops-length : (length borrow-verify-4.new) < (address_space target); }
+      ranges-returned-records : { records-length; records-items; }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-dst : { dst-length; dst-items; }
+      end-dst : args.dst.new ≡ borrow-verify.new
+      end-out : args.out.new ≡ borrow-verify-7.new
+      end-scratch : args.scratch.new ≡ borrow-verify-6.new
+      end-expected : args.expected.new ≡ borrow-verify-5.new
+      end-ops : args.ops.new ≡ borrow-verify-4.new
+      end-records : args.records.new ≡ borrow-verify-3.new
+      end-buf : args.buf.new ≡ borrow-verify-2.new
+    goal returns, line 28 : ⟦(result ≡ true) ↔ specs.valid checkoutall_id.now branchinstall_id.now treeindexwrite_id.now checkoutfile_id.now indexsnapshot_id.now looseread_id.now checkoutall.now branchinstall.now treeindexwrite.now checkoutfile.now indexsnapshot.now looseread.now tools.now saved.now role.now binary.now verdict.now observed.now final_copy.now replay.now reference.now copied.now again.now second.now later_head.now later_line.now pin.now tip.now depth chain.now fs.now head.now line.now branch.now id.now path.now hash.now frame.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now checksum.now installed.now sources.now frames.now output.now baseline.now inputs.now⟧ where checkoutall_id = args.checkoutall_id, branchinstall_id = args.branchinstall_id, treeindexwrite_id = args.treeindexwrite_id, checkoutfile_id = args.checkoutfile_id, indexsnapshot_id = args.indexsnapshot_id, looseread_id = args.looseread_id, checkoutall = args.checkoutall, branchinstall = args.branchinstall, treeindexwrite = args.treeindexwrite, checkoutfile = args.checkoutfile, indexsnapshot = args.indexsnapshot, looseread = args.looseread, tools = args.tools, saved = args.saved, role = args.role, binary = args.binary, verdict = args.verdict, observed = args.observed, final_copy = args.final_copy, replay = args.replay, reference = args.reference, copied = args.copied, again = args.again, second = args.second, later_head = args.later_head, later_line = args.later_line, pin = args.pin, tip = args.tip, depth = args.depth, chain = args.chain, fs = args.fs, head = args.head, line = args.line, branch = args.branch, id = args.id, path = args.path, hash = args.hash, frame = args.frame, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, xs = args.xs, checksum = args.checksum, installed = args.installed, sources = args.sources, frames = args.frames, output = args.output, baseline = args.baseline, inputs = args.inputs, result = verify.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.fixedroles.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //fixedroles:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.142s, Critical Path: 10.47s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the fixed reader ID

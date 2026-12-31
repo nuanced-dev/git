@@ -456,3 +456,7 @@ example with tighter parent and size limits.
 ## M139 · Pin each tool to a source commit
 
 [Evidence and replay](evidence/rolepin/README.md) test whether switching a tool and its source approval together can pass under the original commit pins.
+
+## M140 · Fix all six fixture commits
+
+[Evidence and replay](evidence/fixedroles/README.md) cover coordinated policy swaps and edits to unselected pins. The checker requires all six fixture IDs on every call.
