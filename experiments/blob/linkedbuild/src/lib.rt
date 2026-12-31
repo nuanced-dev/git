@@ -1,0 +1,19 @@
+#[total]
+fn rows(xs: &[rebuild::Entry<'_>], rs: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.rows xs.now rs.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return rs.is_empty(); };
+    let Some((r,rt)) = rs.split_first() else { return false; };
+    match x {
+        rebuild::Entry::Item(p,_) => match r {
+            rebuild::Entry::Item(h,b) => linkedshow::selected(p,h,b) && rows(xt,rt)
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], zs: &[rebuild::Entry<'_>], rs: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid xs.now ys.now zs.now rs.now }
+{
+    rows(xs,rs) && dirbuild::check(xs,ys,zs)
+}

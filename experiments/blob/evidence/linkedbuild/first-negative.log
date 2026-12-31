@@ -1,0 +1,72 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedbuild:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedbuild:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedbuild:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedbuild:linkedbuild; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedbuild:linkedbuild; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //linkedbuild:candidate; 0s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/linkedbuild/BUILD.bazel:3:15: Checking the theorem of //linkedbuild:linkedbuild failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedbuild:linkedbuild) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedbuild --output bazel-out/k8-fastbuild/bin/linkedbuild/linkedbuild.theorem --threads 12 --logic-hashes ... (remaining 149 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+  --> linkedbuild/src/lib.rt:15:1
+   |
+15 | pub fn check(xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], zs: &[rebuild::Entry<'_>], rs: &[rebuild::Entry<'_>]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; zs : slice-RefSlice-Value Entry-Value; rs : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); zs-length : (length args.zs.now) < (address_space target); rs-length : (length args.rs.now) < (address_space target); }
+      after-if : { value : Bool; branch :
+      | inl way
+        if : { is : true ≡ true; }
+        check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid xs.now ys.now zs.now⟧ where xs = args.xs, ys = args.ys, zs = args.zs, result = check.result; }; }
+        if-check : { is : check.result ≡ true; }
+        value-is : after-if.value ≡ true
+      | inr way
+        not-then : { branch :
+        | inl way
+          if : { is : true ≡ false; }
+        | inr way
+          if : { is : true ≡ true; }
+          check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid xs.now ys.now zs.now⟧ where xs = args.xs, ys = args.ys, zs = args.zs, result = check.result; }; }
+          if-check : { is : check.result ≡ false; }
+        }
+        value-is : after-if.value ≡ false
+      }
+    goal returns, line 18 : ⟦(result ≡ true) ↔ specs.valid xs.now ys.now zs.now rs.now⟧ where xs = args.xs, ys = args.ys, zs = args.zs, rs = args.rs, result = after-if.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedbuild.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+error: `rows` is recursive and has to end, so it needs a size
+ --> linkedbuild/src/lib.rt:2:1
+  |
+2 | fn rows(xs: &[rebuild::Entry<'_>], rs: &[rebuild::Entry<'_>]) -> bool
+  | ^
+    it may call itself
+    a size is a ℕ, from its generics and arguments, that falls at each such call
+    define it in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      use Rattle.linkedbuild.crate.given as given
+      abbrev pub rows-size {𝓁} : given.rows-size-type {𝓁}
+      rows-size xs rs = ..
+
+found 2 errors
+INFO: Found 1 target...
+Target //linkedbuild:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.150s, Critical Path: 6.26s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the staged row

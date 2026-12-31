@@ -1,0 +1,16 @@
+from std.Bool use true
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.dirbuild.specs use valid as copied
+from Rattle.linkedshow.specs use selected
+
+-- Pair each source path with its staged ID and its complete stage-zero row.
+abbrev pub rows : List Entry → List Entry → Type 0
+rows [] [] = true ≡ true
+rows (item p b ∷ xs) (item h r ∷ rs) = selected p h r × rows xs rs
+rows _ _ = true ≢ true
+
+abbrev pub valid : List Entry → List Entry → List Entry → List Entry → Type 0
+valid xs ys zs rs = rows xs rs × copied xs ys zs

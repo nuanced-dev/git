@@ -700,3 +700,7 @@ example with tighter parent and size limits.
 ## M200 · Export a staged package from linked worktrees
 
 [Evidence and replay](evidence/linkedcheckout/README.md) compare the decoder package exported from two independent indexes while the working edit stays on disk.
+
+## M201 · Rebuild both tree tools from a staged linked export
+
+[Evidence and replay](evidence/linkedbuild/README.md) trace the decoder package from a linked index to a fresh build, then use its reader and writer on the package’s own Git trees.
