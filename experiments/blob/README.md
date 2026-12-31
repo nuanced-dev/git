@@ -872,3 +872,7 @@ example with tighter parent and size limits.
 ## M243 · Resolve shared branch trees
 
 [Evidence and replay](evidence/linkedreftree/README.md) compare root tree IDs from a linked worktree as a branch moves and exercise recovery after a substituted commit.
+
+## M244 · Compare two shared branches
+
+[Evidence and replay](evidence/linkedrefdiff/README.md) compare recursive name-status output with Git in both directions from a linked worktree without an index.

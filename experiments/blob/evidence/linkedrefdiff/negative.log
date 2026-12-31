@@ -1,0 +1,79 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedrefdiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedrefdiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedrefdiff:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkedrefdiff:linkedrefdiff; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedrefdiff:linkedrefdiff; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedrefdiff:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedrefdiff:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedrefdiff:linkedrefdiff; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedrefdiff/BUILD.bazel:3:15: Checking the theorem of //linkedrefdiff:linkedrefdiff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedrefdiff:linkedrefdiff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedrefdiff --output bazel-out/k8-fastbuild/bin/linkedrefdiff/linkedrefdiff.theorem --threads 12 --logic-hashes ... (remaining 161 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+ --> linkedrefdiff/src/lib.rt:9:1
+  |
+9 | pub fn encode(a: &[u8], left: &[u8], b: &[u8], right: &[u8], prev: &[u8], old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>],
+  | ^
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; left : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; right : slice-RefSlice-Value ℕ; prev : slice-RefSlice-Value ℕ; old : slice-RefSlice-Value Entry-Value; new : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length buf.old ≡ 4097; 1048832 ≤ length out.old⟧ where old = args.old, buf = args.buf, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; left-length : (2 * (length args.left.now)) < (address_space target); left-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.left.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; right-length : (2 * (length args.right.now)) < (address_space target); right-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.right.now; prev-length : (2 * (length args.prev.now)) < (address_space target); prev-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prev.now; old-length : (length args.old.now) < (address_space target); new-length : (length args.new.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      decode-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.a, result = decode-ok.result; range-field-1-length : (2 * (length decode-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.1.now; }
+      after-if-not-ok-2 : { branch :
+      | inl way
+        if-not-ok : { is : decode-ok.result.0 ≡ false; }
+      | inr way
+        if-not-ok : { is : decode-ok.result.0 ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = decode-ok.result.1, y = args.left, result = same.result; }; }
+        if-not-same : { is : same.result ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: after-if-not-ok-2, end-out, end-buf
+      if-not-ok : { is : decode-ok.result.0 ≡ true; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = decode-ok.result.1, y = args.left, result = same.result; }; }
+      if-not-same : { is : same.result ≡ true; }
+      decode-valid : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.b, result = decode-valid.result; range-field-1-length; range-field-1-items; }
+      after-if-not-valid-2 : { branch :
+      | inl way
+        if-not-valid : { is : decode-valid.result.0 ≡ false; }
+      | inr way
+        if-not-valid : { is : decode-valid.result.0 ≡ true; }
+        if : { is : false ≡ true; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: after-if-not-valid-2, end-out, end-buf
+      if-not-valid : { is : decode-valid.result.0 ≡ true; }
+      if : { is : false ≡ false; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.out.old; }
+      borrow-encode-2 : { new : List ℕ; length : length borrow-encode-2.new ≡ length args.buf.old; }
+      encode : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid prev.now old.now new.now xs.now; result.1 ≤ length out.old; result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now; result.0 ≡ true → result.1 ≡ length (specs.output xs.now)⟧ where prev = args.prev, old = args.old, new = args.new, xs = args.xs, out = { old = args.out.old; new = borrow-encode.new; }, result = encode.result; range-field-1 : encode.result.1 < (address_space target); }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-encode.new
+      end-buf : args.buf.new ≡ borrow-encode-2.new
+    goal returns, line 22 : ⟦(result.0 ≡ true) ↔ specs.valid a.now left.now b.now right.now prev.now old.now new.now xs.now⟧ where a = args.a, left = args.left, b = args.b, right = args.right, prev = args.prev, old = args.old, new = args.new, xs = args.xs, result = encode.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedrefdiff.crate.needs use encode-returns-goal
+      pub encode-returns {𝓁} : encode-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedrefdiff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.073s, Critical Path: 8.29s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the second traversal root

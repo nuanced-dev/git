@@ -1,0 +1,13 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.directref.specs use canonical, oid
+from Rattle.rebuild.specs use Entry
+from Rattle.diffcheck.specs use Row
+from Rattle.recursivediff.specs use valid as aligned
+pub from Rattle.recursivediff.specs use output
+
+-- Both traversal IDs must match their respective resolved tree lines.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Entry → List Row → Type 0
+valid a left b right prev old new xs =
+    canonical a × (oid a ≡ left) × canonical b × (oid b ≡ right) × aligned prev old new xs
