@@ -1,0 +1,27 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedrefremove:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedrefremove:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedrefremove:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //linkedrefremove:linkedrefremove; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedrefremove:linkedrefremove; 1s processwrapper-sandbox
+ERROR: /rt/rattle/linkedrefremove/BUILD.bazel:3:15: Checking the contracts of //linkedrefremove:linkedrefremove failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //linkedrefremove:linkedrefremove) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name linkedrefremove --library-crates core,os,access,global,alloc,heap,std --output ... (remaining 167 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: give it as `◌≡◌ {A = …}`, with the operator written before its operands (braces cannot stand between an operator's parts), or put the numeral under a typed `let`
+  --> linkedrefremove/specs/Lib.antt:11:16
+   |
+11 | absent _ [] = (0 ≡ 0)
+   |                ^
+      the numeral `0` takes its meaning from the type expected here, which is not yet determined
+      it depends on ?0 (the implicit argument {A} of `◌≡◌`)
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedrefremove:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 4.590s, Critical Path: 2.51s
+INFO: 9 processes: 5 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

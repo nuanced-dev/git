@@ -896,3 +896,7 @@ example with tighter parent and size limits.
 ## M249 · Stage an absent file from another branch
 
 [Evidence and replay](evidence/linkedrefinsert/README.md) compare inserting a Rust source file with Git while preserving an independent working draft.
+
+## M250 · Unstage a file absent from the source branch
+
+[Evidence and replay](evidence/linkedrefremove/README.md) show the index returning to its original listing while a local draft remains on disk.

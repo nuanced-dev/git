@@ -1,0 +1,16 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.linkedrefshow.specs use valid as literal
+from Rattle.oidcodec.specs use valid as hex, raw
+from Rattle.bigremove.specs use valid as removal
+
+abbrev pub absent : List ℕ → List Entry → Type 0
+absent p [] = (p ≡ p)
+absent p (item q _ ∷ rest) = (p ≢ q) × absent p rest
+
+abbrev pub restored : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → ℕ → List Entry → List Entry → List Entry → Type 0
+restored arg branch line path request id count tree xs ys =
+    literal arg branch path line request × hex id × absent path tree × removal path (raw id) count xs ys
