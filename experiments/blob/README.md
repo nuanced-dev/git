@@ -660,3 +660,7 @@ example with tighter parent and size limits.
 ## M190 · Stage new files and edits in one Git index update
 
 [Evidence and replay](evidence/statmixed/README.md) compare two new files and one tracked edit with Git across 2,351 index entries.
+
+## M191 · Update a tracked directory in a populated Git index
+
+[Evidence and replay](evidence/statupdate/README.md) compare directory-wide `add -u` with Git on the decoder package.
