@@ -672,3 +672,7 @@ example with tighter parent and size limits.
 ## M193 · Report untracked files in a directory
 
 [Evidence and replay](evidence/allstatus/README.md) compare NUL-delimited porcelain status before and after staging the decoder directory, including a staged deletion that reappears as an untracked file.
+
+## M194 · Group new directories in default status
+
+[Evidence and replay](evidence/normalstatus/README.md) show how staging a new directory changes the next untracked file from a grouped entry to an individual path.
