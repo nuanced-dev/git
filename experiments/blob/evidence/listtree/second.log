@@ -1,0 +1,18 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //listtree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //listtree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //listtree:candidate (1 packages loaded, 9 targets configured).
+[11 / 16] Checking the theorem of //listtree:listtree; 0s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //listtree:listtree
+[13 / 16] [Prepa] Checking the verdict of //listtree:candidate
+[13 / 16] Checking the verdict of //listtree:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish listtree/candidate
+INFO: Found 1 target...
+Target //listtree:candidate up-to-date:
+  bazel-bin/listtree/candidate
+INFO: Elapsed time: 15.480s, Critical Path: 13.87s
+INFO: 7 processes: 9 action cache hit, 2 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions

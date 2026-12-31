@@ -180,3 +180,7 @@ example with tighter parent and size limits.
 ## Object ID representation
 
 [Milestone 21](evidence/oidcodec/README.md) converts 20 raw bytes to 40 lowercase hex digits and back.
+
+## Tree listings
+
+[Milestone 22](evidence/listtree/README.md) emits exact nonrecursive `ls-tree -z` records for bounded loose trees.

@@ -1,0 +1,68 @@
+#[total]
+fn header(dir: bool) -> &'static [u8]
+    ensures { result.now ≡ specs.header dir }
+    ensures { length result.now ≡ 12 }
+{
+    if dir { b"040000 tree " } else { b"100644 blob " }
+}
+
+#[total]
+fn size(xs: &[trees::Entry<'_>]) -> usize
+    requires { specs.profile xs.now }
+    requires { length xs.now ≤ 357 }
+    ensures { result ≡ specs.size xs.now }
+    ensures { result ≤ 309 * length xs.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return 0; };
+    match x {
+        trees::Entry::Item(_,n,_) => 54+n.len()+size(tail),
+    }
+}
+
+#[total]
+fn write(xs: &[trees::Entry<'_>], out: &mut [u8])
+    requires { specs.profile xs.now }
+    requires { length out.old ≡ specs.size xs.now }
+    ensures { out.new ≡ specs.rows xs.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return; };
+    match x {
+        trees::Entry::Item(dir,name,oid) => {
+            let (row,rest) = out.split_at_mut(54+name.len());
+            let (prefix,row) = row.split_at_mut(12);
+            let (id,row) = row.split_at_mut(40);
+            let (tab,row) = row.split_at_mut(1);
+            let (raw,nul) = row.split_at_mut(name.len());
+            prefix.copy_from_slice(header(*dir));
+            oidcodec::encode(oid,id);
+            tab.copy_from_slice(&[9]);
+            raw.copy_from_slice(name);
+            nul.copy_from_slice(&[0]);
+            write(tail,rest);
+        }
+    }
+}
+
+#[total]
+pub fn list<'a>(body: &'a [u8], ops: &mut [trees::Entry<'a>], scratch: &mut [u8], out: &mut [u8]) -> (bool,usize)
+    requires { length ops.old ≡ 357 }
+    requires { 9999 ≤ length scratch.old }
+    requires { 110313 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.canonical 357 body.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.rows (specs.unpack 357 body.now) }
+    ensures { result.0 ≡ true → result.1 ≡ specs.size (specs.unpack 357 body.now) }
+{
+    let (ok,count) = trees::decode(body,ops,scratch);
+    if !ok { return (false,0); }
+    let entries = &ops[..count];
+    let n = size(entries);
+    let (used,_) = out.split_at_mut(n);
+    write(entries,used);
+    (true,n)
+}
+
+pub fn checked<'a>(body: &'a [u8], ops: &mut [trees::Entry<'a>], scratch: &mut [u8], out: &mut [u8]) -> (bool,usize) {
+    if ops.len() != 357 || scratch.len() < 9999 || out.len() < 110313 { panic!("capacity"); }
+    list(body,ops,scratch,out)
+}

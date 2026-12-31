@@ -1,0 +1,26 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌
+from std.Bool use Bool, cond
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from native.List use length
+pub from Rattle.trees.specs use Entry, item, valid, profile, ordered, output, unpack
+from Rattle.oidcodec.specs use text
+
+abbrev pub header : Bool → List ℕ
+header dir = cond dir [ 48,52,48,48,48,48,32,116,114,101,101,32 ]
+                      [ 49,48,48,54,52,52,32,98,108,111,98,32 ]
+
+abbrev pub row : Entry → List ℕ
+row (item d n o) = header d ++ (text o ++ (9 ∷ (n ++ [ 0 ])))
+
+abbrev pub rows : List Entry → List ℕ
+rows [] = []
+rows (x ∷ xs) = row x ++ rows xs
+
+abbrev pub size : List Entry → ℕ
+size [] = 0
+size (item _ n _ ∷ xs) = 54 + length n + size xs
+
+abbrev pub canonical : ℕ → List ℕ → Type 0
+canonical cap b = (length b < 10000) × profile (unpack cap b) ×
+    ordered (unpack cap b) × (output (unpack cap b) ≡ b)
