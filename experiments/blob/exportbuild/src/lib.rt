@@ -1,0 +1,24 @@
+#[total]
+pub fn verify<'a>(again: &[rebuild::Entry<'_>], second: &[u8], later_head: &[u8], later_line: &[u8], pin: &[u8], tip: &[u8], depth: u8, chain: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], head: &[u8], line: &[u8], branch: &[u8], id: &[u8], path: &[u8], hash: &[u8], frame: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  rows: &[trees::Entry<'_>], ds: &[rebuild::Entry<'_>],
+                  cs: &[dircheck::Child<'a>], files: &[rebuild::Entry<'_>], xs: &[indexsequence::Entry<'_>], buf: &mut [u8], records: &mut [u8], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+                  scratch: &mut [u8], out: &mut [u8], checksum: &[u8], installed: &[u8], sources: &[rebuild::Entry<'_>], frames: &[manifestguard::Frame<'_>], output: &[rebuild::Entry<'_>], baseline: &[rebuild::Entry<'_>], inputs: &[rebuild::Entry<'_>], dst: &mut [u8]) -> bool
+    requires { length ops.old ≡ 128 }
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    requires { length buf.old ≡ 4160 }
+    requires { length records.old ≡ 532480 }
+    requires { 532512 ≤ length dst.old }
+    ensures { (result ≡ true) ↔ specs.valid again.now second.now later_head.now later_line.now pin.now tip.now depth chain.now fs.now head.now line.now branch.now id.now path.now hash.now frame.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now checksum.now installed.now sources.now frames.now output.now baseline.now inputs.now }
+{
+    stagebuild::check(sources,again) && installbuild::verify(second,later_head,later_line,pin,tip,depth,chain,fs,head,line,branch,id,path,hash,frame,name,digest,raw,rows,ds,cs,files,xs,buf,records,ops,expected,scratch,out,checksum,installed,sources,frames,output,baseline,inputs,dst)
+}
+
+pub fn checked<'a>(again: &[rebuild::Entry<'_>], second: &[u8], later_head: &[u8], later_line: &[u8], pin: &[u8], tip: &[u8], depth: u8, chain: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], head: &[u8], line: &[u8], branch: &[u8], id: &[u8], path: &[u8], hash: &[u8], frame: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  rows: &[trees::Entry<'_>], ds: &[rebuild::Entry<'_>],
+                   cs: &[dircheck::Child<'a>], files: &[rebuild::Entry<'_>], xs: &[indexsequence::Entry<'_>], buf: &mut [u8], records: &mut [u8], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+                   scratch: &mut [u8], out: &mut [u8], checksum: &[u8], installed: &[u8], sources: &[rebuild::Entry<'_>], frames: &[manifestguard::Frame<'_>], output: &[rebuild::Entry<'_>], baseline: &[rebuild::Entry<'_>], inputs: &[rebuild::Entry<'_>], dst: &mut [u8]) -> bool {
+    if dst.len() < 532512 || buf.len() != 4160 || records.len() != 532480 || ops.len() != 128 || expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    verify(again,second,later_head,later_line,pin,tip,depth,chain,fs,head,line,branch,id,path,hash,frame,name,digest,raw,rows,ds,cs,files,xs,buf,records,ops,expected,scratch,out,checksum,installed,sources,frames,output,baseline,inputs,dst)
+}

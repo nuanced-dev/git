@@ -412,3 +412,7 @@ example with tighter parent and size limits.
 ## M128 · Rebuild the installer and its own index
 
 [Evidence and replay](evidence/installbuild/README.md) cover the recovered installer, a second fresh installation for its own package and a valid substitute index.
+
+## M129 · Rebuild checkout and export its own sources
+
+[Evidence and replay](evidence/exportbuild/README.md) cover a fresh checkout build, a second export of the nine committed package files and four changes to the output.
