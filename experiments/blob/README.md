@@ -330,3 +330,5 @@ example with tighter parent and size limits.
 [Milestone 93](evidence/manifestdiff/README.md) checks the complete modification report against two ordered source manifests with identical paths.
 
 [Milestone 94](evidence/reviewpair/README.md) checks both recovered source exports against one reviewed modification report.
+
+[Milestone 95](evidence/byteedit/README.md) verifies a directed byte substitution and checks that every other byte stays unchanged.

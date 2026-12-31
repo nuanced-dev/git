@@ -1,0 +1,35 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //byteedit:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //byteedit:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //byteedit:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //byteedit:byteedit; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //byteedit:byteedit; 0s processwrapper-sandbox
+INFO: Found 1 target...
+Target //byteedit:candidate up-to-date:
+  bazel-bin/byteedit/candidate
+INFO: Elapsed time: 5.301s, Critical Path: 4.75s
+INFO: 6 processes: 10 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+d556a2d309d191605d70421c615a62c9f5f9cc2d512a61406b8a61b03d28d9fc  byteedit/BUILD.bazel
+5bd1bbc900a133c8a51f406a501feb272554c4b4131c1ac5ff078812aacec3ba  byteedit/src/lib.rt
+22707b38aa5236652e9755fa08bb2ef3b15defcf3d78787378c5f41dcedb1b08  byteedit/proofs/Invariants.antt
+79ec5cfa40871cab89939da5250a02f4bfb6c8346467797d8246632d83a9ebf9  byteedit/proofs/Lib.antt
+7aae3e507b4d8086724014272912bbb30678c2bfddabf1e759df9ac94e1806bc  byteedit/specs/Lib.antt
+12398468b8a8c7771d03580e7113cdaafc5539efcb42ea18725e9bc360ab1f02  byteedit/check.sh
+2c36a1be3b78f7f50e7647108be2addd44b2fc92d1ee0830275456045e0f8bf5  byteedit/main.rs
+64132bba8718865f49471e2eb364902a1b0f1a198c8e1ff7b7c0ccd2e9814d92  byteedit/test.py
+45d3f26a60aa7cddb1031eac4814d2130071bab612d0e4673bbca2c33a87d1c9  reviewbuild/src/lib.rt
+fce93514e05b9a87fa328d019463bbd50015894265fa430d7ae966c580d67e33  reviewbuild/specs/Lib.antt
+cd45481615060b0c8c857b0d7ff776ea37c0665154b7e8a554558091383ef9ad  bazel-bin/byteedit/candidate
+cd45481615060b0c8c857b0d7ff776ea37c0665154b7e8a554558091383ef9ad  bazel-bin/byteedit/candidate.verdict
+771666ca7658c9de32d2fcefef680118419b8662570ea706b9a0a829b61863c7  bazel-bin/byteedit/byteedit.theorem
+PASS executable matches its verdict
+PASS specs/Lib.antt at byte 557 changes ASCII 1 to 2
+PASS src/lib.rt at byte 337 changes ASCII 1 to 2
+PASS identical Git path reports, extra edits and reversed direction refused
+PASS 6 binary edits at the size limit and 7 invalid requests

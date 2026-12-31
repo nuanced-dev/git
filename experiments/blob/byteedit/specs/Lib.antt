@@ -1,0 +1,13 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length, take, drop
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+
+-- A directed substitution at a zero-based byte offset.
+abbrev pub valid : List ℕ → List ℕ → ℕ → ℕ → ℕ → Type 0
+valid old new i a b =
+    (length old < 10000) × (length old ≡ length new) × (i < length old) ×
+    (a ≢ b) × (take i old ≡ take i new) ×
+    (take 1 (drop i old) ≡ [ a ]) × (take 1 (drop i new) ≡ [ b ]) ×
+    (drop 1 (drop i old) ≡ drop 1 (drop i new))

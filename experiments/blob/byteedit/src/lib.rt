@@ -1,0 +1,20 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn check(old: &[u8], new: &[u8], i: usize, a: u8, b: u8) -> bool
+    ensures { (result ≡ true) ↔ specs.valid old.now new.now i a b }
+{
+    if old.len() >= 10000 || old.len() != new.len() || i >= old.len() || a == b {
+        return false;
+    }
+    let (left,x) = old.split_at(i);
+    let (right,y) = new.split_at(i);
+    let (before,tail) = x.split_at(1);
+    let (after,rest) = y.split_at(1);
+    same(left,right) && same(before,&[a]) && same(after,&[b]) && same(tail,rest)
+}

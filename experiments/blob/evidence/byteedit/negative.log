@@ -1,0 +1,113 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //byteedit:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //byteedit:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //byteedit:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //byteedit:byteedit; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //byteedit:byteedit; 0s processwrapper-sandbox
+ERROR: /rt/rattle/byteedit/BUILD.bazel:3:15: Checking the theorem of //byteedit:byteedit failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //byteedit:byteedit) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name byteedit --output bazel-out/k8-fastbuild/bin/byteedit/byteedit.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 110 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> byteedit/src/lib.rt:9:1
+  |
+9 | pub fn check(old: &[u8], new: &[u8], i: usize, a: u8, b: u8) -> bool
+  | ^
+      this-call : ThisCall
+      args : { old : slice-RefSlice-Value ℕ; new : slice-RefSlice-Value ℕ; i : ℕ; a : ℕ; b : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { old-length : (2 * (length args.old.now)) < (address_space target); old-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.old.now; new-length : (2 * (length args.new.now)) < (address_space target); new-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.new.now; i : args.i < (address_space target); a : args.a < (2 ^ 8); b : args.b < (2 ^ 8); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-ge10000-2 : { branch :
+      | inl way
+        after-if-len-ge10000-3 : { branch :
+        | inl way
+          after-if-len-ge10000-4 : { branch :
+          | inl way
+            if-len-ge10000 : { is : 10000 ≤ len.result; }
+          | inr way
+            if-len-ge10000 : { is : len.result < 10000; }
+            len-else-len-ge10000 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len-else-len-ge10000.result; }; range : len-else-len-ge10000.result < (address_space target); }
+            len-else-len-ge10000-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.new, result = len-else-len-ge10000-2.result; }; range : len-else-len-ge10000-2.result < (address_space target); }
+            if-len-len : { is : ¬ (len-else-len-ge10000.result ≡ len-else-len-ge10000-2.result); }
+          }
+        | inr way
+          if-len-ge10000 : { is : len.result < 10000; }
+          len-else-len-ge10000 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len-else-len-ge10000.result; }; range : len-else-len-ge10000.result < (address_space target); }
+          len-else-len-ge10000-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.new, result = len-else-len-ge10000-2.result; }; range : len-else-len-ge10000-2.result < (address_space target); }
+          if-len-len : { is : len-else-len-ge10000.result ≡ len-else-len-ge10000-2.result; }
+          len-else-len-len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len-else-len-len.result; }; range : len-else-len-len.result < (address_space target); }
+          if-i-len : { is : len-else-len-len.result ≤ args.i; }
+        }
+      | inr way
+        if-len-ge10000 : { is : len.result < 10000; }
+        len-else-len-ge10000 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len-else-len-ge10000.result; }; range : len-else-len-ge10000.result < (address_space target); }
+        len-else-len-ge10000-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.new, result = len-else-len-ge10000-2.result; }; range : len-else-len-ge10000-2.result < (address_space target); }
+        if-len-len : { is : len-else-len-ge10000.result ≡ len-else-len-ge10000-2.result; }
+        len-else-len-len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len-else-len-len.result; }; range : len-else-len-len.result < (address_space target); }
+        if-i-len : { is : args.i < len-else-len-len.result; }
+        if-a-b : { is : args.a ≡ args.b; }
+      }
+      -- no longer known: after-if-len-ge10000-2
+      if-len-ge10000 : { is : len.result < 10000; }
+      len-else-len-ge10000 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len-else-len-ge10000.result; }; range : len-else-len-ge10000.result < (address_space target); }
+      len-else-len-ge10000-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.new, result = len-else-len-ge10000-2.result; }; range : len-else-len-ge10000-2.result < (address_space target); }
+      if-len-len : { is : len-else-len-ge10000.result ≡ len-else-len-ge10000-2.result; }
+      len-else-len-len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len-else-len-len.result; }; range : len-else-len-len.result < (address_space target); }
+      if-i-len : { is : args.i < len-else-len-len.result; }
+      if-a-b : { is : ¬ (args.a ≡ args.b); }
+      split_at-left : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.old, middle = args.i, result = split_at-left.result; range-field-0-length : (2 * (length split_at-left.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-left.result.0.now; range-field-1-length : (2 * (length split_at-left.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-left.result.1.now; }
+      split_at-right : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.new, middle = args.i, result = split_at-right.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-before : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-left.result.1, middle = 1, result = split_at-before.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-after : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-right.result.1, middle = 1, result = split_at-after.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-left.result.0, y = split_at-right.result.0, result = same.result; }; }
+      after-if-same : { value : Bool; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-before.result.0, y = { now = args.a ∷ []; }, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        same-then-same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-after.result.0, y = { now = args.b ∷ []; }, result = same-then-same-2.result; }; }
+        if-same-then-same-2 : { is : same-then-same-2.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-same.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+        | inr (inl way)
+          if-same : { is : same.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-before.result.0, y = { now = args.a ∷ []; }, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through same-then-same
+          if-same-then-same : { is : same-then-same.result ≡ true; }
+          same-then-same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-after.result.0, y = { now = args.b ∷ []; }, result = same-then-same-2.result; }; }
+          if-same-then-same-2 : { is : same-then-same-2.result ≡ false; }
+        | inr (inr (inr way))
+          -- as in the way before, through same-then-same-2
+          if-same-then-same-2 : { is : same-then-same-2.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-same.value ≡ false
+      }
+    goal returns, line 19 : ⟦(result ≡ true) ↔ specs.valid old.now new.now i a b⟧ where old = args.old, new = args.new, i = args.i, a = args.a, b = args.b, result = after-if-same.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.byteedit.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //byteedit:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.322s, Critical Path: 5.82s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the suffix
