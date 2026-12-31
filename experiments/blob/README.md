@@ -362,3 +362,5 @@ example with tighter parent and size limits.
 [Milestone 109](evidence/messagebuild/README.md) requires the full expected child message before rebuilding both reviewed revisions.
 
 [Milestone 110](evidence/commitidentity/README.md) compares the recorded author and committer values in order, including time zones.
+
+[Milestone 111](evidence/identitybuild/README.md) checks the recorded author and committer on the reviewed child before rebuilding both revisions.
