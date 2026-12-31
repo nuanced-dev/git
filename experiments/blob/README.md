@@ -728,3 +728,7 @@ example with tighter parent and size limits.
 ## M207 · Unstage one tracked edit in a linked worktree
 
 [Evidence and replay](evidence/linkedrestore/README.md) compare the restored index with Git after staging the decoder and editing the working file again.
+
+## M208 · Write the linked index as a tree
+
+[Evidence and replay](evidence/linkedwrite/README.md) compare a linked checkout’s staged tree with Git after a second decoder edit changes the working copy.

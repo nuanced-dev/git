@@ -1,0 +1,73 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedwrite:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedwrite:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedwrite:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedwrite:linkedwrite; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedwrite:linkedwrite; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedwrite:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedwrite:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedwrite:linkedwrite; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkedwrite/BUILD.bazel:3:15: Checking the theorem of //linkedwrite:linkedwrite failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedwrite:linkedwrite) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedwrite --output bazel-out/k8-fastbuild/bin/linkedwrite/linkedwrite.theorem --threads 12 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+  --> linkedwrite/src/lib.rt:18:1
+   |
+18 | pub fn check(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8],
+   | ^
+      this-call : ThisCall
+      args : { file : slice-RefSlice-Value ℕ; back : slice-RefSlice-Value ℕ; admin : slice-RefSlice-Value ℕ; marker : slice-RefSlice-Value ℕ; common : slice-RefSlice-Value ℕ; base : slice-RefSlice-Value ℕ; prefix : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; objects : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { file-length : (2 * (length args.file.now)) < (address_space target); file-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.file.now; back-length : (2 * (length args.back.now)) < (address_space target); back-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.back.now; admin-length : (2 * (length args.admin.now)) < (address_space target); admin-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.admin.now; marker-length : (2 * (length args.marker.now)) < (address_space target); marker-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.marker.now; common-length : (2 * (length args.common.now)) < (address_space target); common-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.common.now; base-length : (2 * (length args.base.now)) < (address_space target); base-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.base.now; prefix-length : (2 * (length args.prefix.now)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prefix.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; objects-length : (2 * (length args.objects.now)) < (address_space target); objects-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.objects.now; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, result = check.result; }; }
+      after-if-check : { value : Bool; branch :
+      | inl way
+        if-check : { is : check.result ≡ true; }
+        joined : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.joined a.now b.now c.now⟧ where a = args.base, b = { now = (&check-string-0).now; }, c = args.prefix, result = joined.result; }; }
+        if-joined : { is : joined.result ≡ true; }
+        joined-then-joined : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.joined a.now b.now c.now⟧ where a = args.prefix, b = args.name, c = args.admin, result = joined-then-joined.result; }; }
+        if-joined-then-joined : { is : joined-then-joined.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-check.value ≡ true
+      | inr way
+        not-then-check : { branch :
+        | inl way
+          if-check : { is : check.result ≡ false; }
+        | inr (inl way)
+          if-check : { is : check.result ≡ true; }
+          joined : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.joined a.now b.now c.now⟧ where a = args.base, b = { now = (&check-string-0).now; }, c = args.prefix, result = joined.result; }; }
+          if-joined : { is : joined.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through joined
+          if-joined : { is : joined.result ≡ true; }
+          joined-then-joined : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.joined a.now b.now c.now⟧ where a = args.prefix, b = args.name, c = args.admin, result = joined-then-joined.result; }; }
+          if-joined-then-joined : { is : joined-then-joined.result ≡ false; }
+        | inr (inr (inr way))
+          -- as in the way before, through joined-then-joined
+          if-joined-then-joined : { is : joined-then-joined.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-check.value ≡ false
+      }
+    goal returns, line 24 : ⟦(result ≡ true) ↔ specs.bound file.now back.now admin.now marker.now common.now base.now prefix.now name.now objects.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, base = args.base, prefix = args.prefix, name = args.name, objects = args.objects, result = after-if-check.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedwrite.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedwrite:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.302s, Critical Path: 6.66s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the object directory

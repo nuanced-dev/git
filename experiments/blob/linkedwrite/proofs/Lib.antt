@@ -1,0 +1,15 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.linkedwrite.crate.needs use same-returns-goal, joined-returns-goal
+from Rattle.core.specs.Lemmas.Text.Pattern use same_bytes
+from native.List use take-append-drop, lengths, take_left, drop_left
+from std.List use [], ◌∷◌
+
+pub same-returns {𝓁} : same-returns-goal {𝓁}
+same-returns known = grind (same_bytes known.args.x.now known.args.y.now)
+
+pub joined-returns {𝓁} : joined-returns-goal {𝓁}
+joined-returns known =
+    grind (lengths, take_left known.args.a.now known.args.b.now, drop_left known.args.a.now known.args.b.now,
+        take-append-drop known.len-3.result known.args.c.now)

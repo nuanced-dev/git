@@ -1,0 +1,25 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn joined(a: &[u8], b: &[u8], c: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.joined a.now b.now c.now }
+{
+    if c.len() < a.len() { return false; }
+    let (first,last) = c.split_at(a.len());
+    same(first,a) && same(last,b)
+}
+
+#[total]
+pub fn check(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8],
+             base: &[u8], prefix: &[u8], name: &[u8], objects: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.bound file.now back.now admin.now marker.now common.now base.now prefix.now name.now objects.now }
+{
+    linkedstage::check(file,back,admin,marker,common) &&
+        joined(base,b"/worktrees/",prefix) && joined(prefix,name,admin) &&
+        joined(base,b"/objects",objects)
+}

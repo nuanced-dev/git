@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from Rattle.linkedstage.specs use valid
+
+abbrev pub joined : List ℕ → List ℕ → List ℕ → Type 0
+joined a b c = c ≡ a ++ b
+
+-- The linked admin and object store share the same supplied base.
+abbrev pub bound : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+bound file back admin marker common base prefix name objects =
+    valid file back admin marker common ×
+    joined base [ 47,119,111,114,107,116,114,101,101,115,47 ] prefix ×
+    joined prefix name admin × joined base [ 47,111,98,106,101,99,116,115 ] objects
