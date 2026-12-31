@@ -1,0 +1,80 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedrefshow:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedrefshow:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedrefshow:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedrefshow:linkedrefshow; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedrefshow:linkedrefshow; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //linkedrefshow:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedrefshow:linkedrefshow; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedrefshow/BUILD.bazel:3:15: Checking the theorem of //linkedrefshow:linkedrefshow failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedrefshow:linkedrefshow) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedrefshow --output bazel-out/k8-fastbuild/bin/linkedrefshow/linkedrefshow.theorem --threads 12 --logic-hashes ... (remaining 117 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkedrefshow/src/lib.rt:9:1
+  |
+9 | pub fn check(arg: &[u8], branch: &[u8], path: &[u8], line: &[u8], request: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { arg : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; path : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; request : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { arg-length : (2 * (length args.arg.now)) < (address_space target); arg-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.arg.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; path-length : (2 * (length args.path.now)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.arg, result = len.result; }; range : len.result < (address_space target); }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.branch, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-len-len : { is : len.result ≤ len-2.result; }
+      -- no longer known: if-len-len
+      if-len-len : { is : len-2.result < len.result; }
+      len-3 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.branch, result = len-3.result; }; range : len-3.result < (address_space target); }
+      split_at-prefix : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.arg, middle = len-3.result, result = split_at-prefix.result; range-field-0-length : (2 * (length split_at-prefix.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.0.now; range-field-1-length : (2 * (length split_at-prefix.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.1.now; }
+      split_at-sep : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-prefix.result.1, middle = 1, result = split_at-sep.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-prefix.result.0, y = args.branch, result = same.result; }; }
+      after-if-same : { value : Bool; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-sep.result.0, y = { now = 58 ∷ []; }, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        if : { is : true ≡ true; }
+        selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.path, b = args.request, result = selected.result; }; }
+        if-selected : { is : selected.result ≡ true; }
+        value-is : after-if-same.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+        | inr (inl way)
+          if-same : { is : same.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-sep.result.0, y = { now = 58 ∷ []; }, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through same-then-same
+          if-same-then-same : { is : same-then-same.result ≡ true; }
+          if : { is : true ≡ false; }
+        | inr (inr (inr way))
+          -- as in the way before, through if-same-then-same
+          if : { is : true ≡ true; }
+          selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.path, b = args.request, result = selected.result; }; }
+          if-selected : { is : selected.result ≡ false; }
+        }
+        value-is : after-if-same.value ≡ false
+      }
+    goal returns, line 16 : ⟦(result ≡ true) ↔ specs.valid arg.now branch.now path.now line.now request.now⟧ where arg = args.arg, branch = args.branch, path = args.path, line = args.line, request = args.request, result = after-if-same.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedrefshow.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedrefshow:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.266s, Critical Path: 7.72s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the literal path

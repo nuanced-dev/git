@@ -876,3 +876,7 @@ example with tighter parent and size limits.
 ## M244 · Compare two shared branches
 
 [Evidence and replay](evidence/linkedrefdiff/README.md) compare recursive name-status output with Git in both directions from a linked worktree without an index.
+
+## M245 · Read committed files across shared branches
+
+[Evidence and replay](evidence/linkedrefshow/README.md) compare changed source, an added file and a binary blob against Git while preserving a local draft.

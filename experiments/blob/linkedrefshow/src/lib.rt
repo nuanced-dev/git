@@ -1,0 +1,17 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn check(arg: &[u8], branch: &[u8], path: &[u8], line: &[u8], request: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid arg.now branch.now path.now line.now request.now }
+{
+    if arg.len() <= branch.len() { return false; }
+    let (prefix,rest) = arg.split_at(branch.len());
+    let (sep,tail) = rest.split_at(1);
+    same(prefix,branch) && same(sep,&[58]) && same(tail,path) &&
+        linkedpath::selected(line,path,request)
+}

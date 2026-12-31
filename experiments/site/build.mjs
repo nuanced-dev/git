@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Compare complete branches from a linked worktree.', latest, 'linkedrefdiff/README.md'],
+  ['Read a file from either branch in a linked worktree.', latest, 'linkedrefshow/README.md'],
+  ['Compare complete branches from a linked worktree.', 'fdc436a30316db8534737a039a8597fa8d07e1b1', 'linkedrefdiff/README.md'],
   ['Resolve shared branches to root trees from a linked worktree.', '5a77fd484ba1def8c5b9144a5ab6540c193136c1', 'linkedreftree/README.md'],
   ['Resolve shared branch refs from a linked worktree.', '6a3b82b0630613279e6dfe7aa6231c4799bc5dcc', 'linkedref/README.md'],
   ['Check out an earlier commit on a new linked branch.', '7c42f38b9489af2969abd86bad8e662407fc84ef', 'pastworktree/README.md'],
