@@ -1,0 +1,77 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //multirestore:multirestore; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //multirestore:multirestore; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //multirestore:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //multirestore:multirestore; 3s processwrapper-sandbox
+ERROR: /rt/rattle/multirestore/BUILD.bazel:3:15: Checking the theorem of //multirestore:multirestore failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //multirestore:multirestore) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name multirestore --output bazel-out/k8-fastbuild/bin/multirestore/multirestore.theorem --threads 12 --logic-hashes ... (remaining 139 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `paired` has goals that its tactic doesn't prove
+ --> multirestore/src/lib.rt:9:1
+  |
+9 | fn paired(rs: &[rebuild::Entry<'_>], hs: &[rebuild::Entry<'_>]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { rs : slice-RefSlice-Value Entry-Value; hs : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { rs-length : (length args.rs.now) < (address_space target); hs-length : (length args.hs.now) < (address_space target); }
+      split_first-r : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.rs, result = split_first-r.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-r.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-r.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.hs, result = is_empty.result; }; }
+      -- no longer known: in-None, is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-r.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-rt : { rt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-h : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.hs, result = split_first-h.result; }; range-variants; }
+      in-None-split_first : { is : split_first-h.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-h.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-ht : { ht-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-r : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-r.field-0 fields_of-r.field-1; }
+      ranges-fields_of-r : { r-field-0-length : (2 * (length fields_of-r.field-0.now)) < (address_space target); r-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-r.field-0.now; r-field-1-length : (2 * (length fields_of-r.field-1.now)) < (address_space target); r-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-r.field-1.now; }
+      fields_of-h : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-h.field-0 fields_of-h.field-1; }
+      ranges-fields_of-h : { h-field-0-length : (2 * (length fields_of-h.field-0.now)) < (address_space target); h-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-h.field-0.now; h-field-1-length : (2 * (length fields_of-h.field-1.now)) < (address_space target); h-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-h.field-1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-r.field-0, y = fields_of-r.field-0, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      -- no longer known: if-same
+      after-if-same-5 : { value : Bool; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        paired : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.paired rs.now hs.now⟧ where rs = in-Some.field-0.1, hs = in-Some-split_first.field-0.1, result = paired.result; }; }
+        if-paired : { is : paired.result ≡ true; }
+        value-is : after-if-same-5.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+        | inr way
+          if-same : { is : same.result ≡ true; }
+          paired : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.paired rs.now hs.now⟧ where rs = in-Some.field-0.1, hs = in-Some-split_first.field-0.1, result = paired.result; }; }
+          if-paired : { is : paired.result ≡ false; }
+        }
+        value-is : after-if-same-5.value ≡ false
+      }
+    goal returns, line 18 : ⟦(result ≡ true) ↔ specs.paired rs.now hs.now⟧ where rs = args.rs, hs = args.hs, result = after-if-same-5.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.multirestore.crate.needs use paired-returns-goal
+      pub paired-returns {𝓁} : paired-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      paired-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.363s, Critical Path: 6.22s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects using a different HEAD path

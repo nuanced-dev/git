@@ -1,0 +1,18 @@
+from std.Bool use true, false
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.List use length
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.multiadd.specs use valid as merge
+
+-- Requested index rows and selected HEAD rows must name exactly the same paths.
+abbrev pub paired : List Entry → List Entry → Type 0
+paired [] hs = length hs ≡ 0
+paired (_ ∷ _) [] = true ≡ false
+paired (item p _ ∷ rs) (item q _ ∷ hs) = (p ≡ q) × paired rs hs
+
+abbrev pub valid : List Entry → List Entry → List Entry → List Entry → Type 0
+valid requests head old new =
+    paired requests head × merge requests old old × merge head old new

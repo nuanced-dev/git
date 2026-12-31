@@ -596,3 +596,7 @@ example with tighter parent and size limits.
 ## M174 · Stage multiple tracked edits in one update
 
 [Evidence and replay](evidence/multiadd/README.md) compare three staged changes across two batches of the experiments index and check that a missing final file leaves the index intact.
+
+## M175 · Unstage selected edits while keeping working files
+
+[Evidence and replay](evidence/multirestore/README.md) compare a selective restore from HEAD across two index batches, then unstage the remaining decoder edit.
