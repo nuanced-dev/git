@@ -1,0 +1,94 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //exportreceipt:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //exportreceipt:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //exportreceipt:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //exportreceipt:exportreceipt; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //exportreceipt:exportreceipt; 0s processwrapper-sandbox
+ERROR: /rt/rattle/exportreceipt/BUILD.bazel:3:15: Checking the theorem of //exportreceipt:exportreceipt failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //exportreceipt:exportreceipt) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name exportreceipt --output bazel-out/k8-fastbuild/bin/exportreceipt/exportreceipt.theorem --threads 12 --logic-hashes ... (remaining 281 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> exportreceipt/src/lib.rt:2:1
+  |
+2 | pub fn verify<'a>(head: &[u8], line: &[u8], branch: &[u8], id: &[u8], path: &[u8], hash: &[u8], frame: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; path : slice-RefSlice-Value ℕ; hash : slice-RefSlice-Value ℕ; frame : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; rows : slice-RefSlice-Value Entry-Value; ds : slice-RefSlice-Value Entry-Value; cs : slice-RefSlice-Value Child-Value; files : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; records : slice-MutSlice-Value ℕ; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; checksum : slice-RefSlice-Value ℕ; installed : slice-RefSlice-Value ℕ; sources : slice-RefSlice-Value Entry-Value; frames : slice-RefSlice-Value Frame-Value; output : slice-RefSlice-Value Entry-Value; dst : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old; length buf.old ≡ 4160; length records.old ≡ 532480; 532512 ≤ length dst.old⟧ where buf = args.buf, records = args.records, ops = args.ops, expected = args.expected, scratch = args.scratch, out = args.out, dst = args.dst
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; path-length : (2 * (length args.path.now)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.now; hash-length : (2 * (length args.hash.now)) < (address_space target); hash-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.hash.now; frame-length : (2 * (length args.frame.now)) < (address_space target); frame-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.frame.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; rows-length : (length args.rows.now) < (address_space target); ds-length : (length args.ds.now) < (address_space target); cs-length : (length args.cs.now) < (address_space target); files-length : (length args.files.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; records-last_length : length args.records.new ≡ length args.records.old; records-length : (2 * (length args.records.old)) < (address_space target); records-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.records.old; ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; checksum-length : (2 * (length args.checksum.now)) < (address_space target); checksum-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.checksum.now; installed-length : (2 * (length args.installed.now)) < (address_space target); installed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.installed.now; sources-length : (length args.sources.now) < (address_space target); frames-length : (length args.frames.now) < (address_space target); output-length : (length args.output.now) < (address_space target); dst-last_length : length args.dst.new ≡ length args.dst.old; dst-length : (2 * (length args.dst.old)) < (address_space target); dst-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dst.old; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.sources, result = is_empty.result; }; }
+      if-is_empty : { is : is_empty.result ≡ true; }
+      is_empty-then-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.output, result = is_empty-then-is_empty.result; }; }
+      if-not-is_empty : { is : is_empty-then-is_empty.result ≡ false; }
+      end-dst : args.dst.new ≡ args.dst.old
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      end-records : args.records.new ≡ args.records.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-is_empty, is_empty-then-is_empty, if-not-is_empty, end-dst, end-out, end-scratch, end-expected, end-ops, end-records, end-buf
+      if-is_empty : { is : is_empty.result ≡ false; }
+      if-not : { is : true ≡ false; }
+      end-dst : args.dst.new ≡ args.dst.old
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-ops : args.ops.new ≡ args.ops.old
+      end-records : args.records.new ≡ args.records.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-is_empty, if-not, end-dst, end-out, end-scratch, end-expected, end-ops, end-records, end-buf
+      if-is_empty : { branch :
+      | inl way
+        if-is_empty : { is : is_empty.result ≡ true; }
+        is_empty-then-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.output, result = is_empty-then-is_empty.result; }; }
+        if-not-is_empty : { is : is_empty-then-is_empty.result ≡ true; }
+      | inr way
+        if-is_empty : { is : is_empty.result ≡ false; }
+        if-not : { is : true ≡ true; }
+      }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.dst.old; }
+      borrow-verify-2 : { new : List ℕ; length : length borrow-verify-2.new ≡ length args.buf.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.records.old; }
+      borrow-verify-4 : { new : List Entry-Value; length : length borrow-verify-4.new ≡ length args.ops.old; }
+      borrow-verify-5 : { new : List ℕ; length : length borrow-verify-5.new ≡ length args.expected.old; }
+      borrow-verify-6 : { new : List ℕ; length : length borrow-verify-6.new ≡ length args.scratch.old; }
+      borrow-verify-7 : { new : List ℕ; length : length borrow-verify-7.new ≡ length args.out.old; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid head.now line.now branch.now id.now path.now hash.now frame.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now checksum.now installed.now sources.now frames.now⟧ where head = args.head, line = args.line, branch = args.branch, id = args.id, path = args.path, hash = args.hash, frame = args.frame, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, xs = args.xs, checksum = args.checksum, installed = args.installed, sources = args.sources, frames = args.frames, result = verify.result; }; }
+      ranges-returned-out : { out-length; out-items; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-ops : { ops-length : (length borrow-verify-4.new) < (address_space target); }
+      ranges-returned-records : { records-length; records-items; }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-dst : { dst-length; dst-items; }
+      end-dst : args.dst.new ≡ borrow-verify.new
+      end-out : args.out.new ≡ borrow-verify-7.new
+      end-scratch : args.scratch.new ≡ borrow-verify-6.new
+      end-expected : args.expected.new ≡ borrow-verify-5.new
+      end-ops : args.ops.new ≡ borrow-verify-4.new
+      end-records : args.records.new ≡ borrow-verify-3.new
+      end-buf : args.buf.new ≡ borrow-verify-2.new
+    goal returns, line 20 : ⟦(result ≡ true) ↔ specs.valid head.now line.now branch.now id.now path.now hash.now frame.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now checksum.now installed.now sources.now frames.now output.now⟧ where head = args.head, line = args.line, branch = args.branch, id = args.id, path = args.path, hash = args.hash, frame = args.frame, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, xs = args.xs, checksum = args.checksum, installed = args.installed, sources = args.sources, frames = args.frames, output = args.output, result = verify.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.exportreceipt.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //exportreceipt:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.817s, Critical Path: 10.26s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring exported file changes

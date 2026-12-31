@@ -382,3 +382,5 @@ example with tighter parent and size limits.
 [Milestone 119](evidence/branchinstall/README.md) checks the attached branch and expected tip before installing a fresh index.
 
 [Milestone 120](evidence/indexreceipt/README.md) verifies installed index bytes against a fresh branch snapshot.
+
+[Milestone 121](evidence/exportreceipt/README.md) checks the complete exported file list and installed index against one branch snapshot.
