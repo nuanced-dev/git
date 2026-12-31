@@ -808,3 +808,7 @@ example with tighter parent and size limits.
 ## M227 · Create a local branch at HEAD and attach it in a new worktree
 
 [Evidence and replay](evidence/newbranch/README.md) compare the new loose ref, branch listing and attached worktree with an independent Git copy of the experiments repository.
+
+## M228 · Create a branch and register its worktree in one command
+
+[Evidence and replay](evidence/linkednew/README.md) compare a new branch and linked worktree against Git and check both destinations before creation.

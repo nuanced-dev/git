@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Create a local branch at HEAD and attach it in a new worktree.', latest, 'newbranch/README.md'],
+  ['Create a branch and register its worktree in one command.', latest, 'linkednew/README.md'],
+  ['Create a local branch at HEAD and attach it in a new worktree.', '6c4801b22ab047acb20dc85789a6794ae75925ef', 'newbranch/README.md'],
   ['Register two worktrees and stage and restore a decoder edit.', '0f91f8ce232e436bfffcd07ac7887a1d87c81efe', 'linkedsetup/README.md'],
   ['Attach a free local branch to a new worktree.', '69d0229154a89e75657d18a9b4269a5598aa9593', 'linkedattach/README.md'],
   ['Create an empty detached worktree with checked metadata.', '73dedd7738fc2017a5bbe837c87d2b462519dee8', 'linkedcreate/README.md'],

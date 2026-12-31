@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.newbranch.specs use valid as fresh
+from Rattle.linkedattach.specs use valid as attached
+
+-- One destination name and one proposed ref bind both operations.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid head source reference dest proposed file back admin marker common sibling =
+    fresh head source reference dest proposed ×
+    attached file back admin marker common sibling dest proposed

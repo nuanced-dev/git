@@ -1,0 +1,59 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkednew:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkednew:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkednew:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkednew:linkednew; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkednew:linkednew; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkednew:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkednew:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkednew:linkednew; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkednew/BUILD.bazel:3:15: Checking the theorem of //linkednew:linkednew failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkednew:linkednew) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkednew --output bazel-out/k8-fastbuild/bin/linkednew/linkednew.theorem --threads 12 --logic-hashes ... (remaining 133 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkednew/src/lib.rt:2:1
+  |
+2 | pub fn check(head: &[u8], source: &[u8], reference: &[u8], dest: &[u8], proposed: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; source : slice-RefSlice-Value ℕ; reference : slice-RefSlice-Value ℕ; dest : slice-RefSlice-Value ℕ; proposed : slice-RefSlice-Value ℕ; file : slice-RefSlice-Value ℕ; back : slice-RefSlice-Value ℕ; admin : slice-RefSlice-Value ℕ; marker : slice-RefSlice-Value ℕ; common : slice-RefSlice-Value ℕ; sibling : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; source-length : (2 * (length args.source.now)) < (address_space target); source-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.source.now; reference-length : (2 * (length args.reference.now)) < (address_space target); reference-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.reference.now; dest-length : (2 * (length args.dest.now)) < (address_space target); dest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dest.now; proposed-length : (2 * (length args.proposed.now)) < (address_space target); proposed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.proposed.now; file-length : (2 * (length args.file.now)) < (address_space target); file-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.file.now; back-length : (2 * (length args.back.now)) < (address_space target); back-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.back.now; admin-length : (2 * (length args.admin.now)) < (address_space target); admin-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.admin.now; marker-length : (2 * (length args.marker.now)) < (address_space target); marker-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.marker.now; common-length : (2 * (length args.common.now)) < (address_space target); common-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.common.now; sibling-length : (2 * (length args.sibling.now)) < (address_space target); sibling-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.sibling.now; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid head.now source.now reference.now dest.now proposed.now⟧ where head = args.head, source = args.source, reference = args.reference, dest = args.dest, proposed = args.proposed, result = check.result; }; }
+      after-if-check : { value : Bool; branch :
+      | inl way
+        if-check : { is : check.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-check.value ≡ true
+      | inr way
+        not-then-check : { branch :
+        | inl way
+          if-check : { is : check.result ≡ false; }
+        | inr way
+          if-check : { is : check.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-check.value ≡ false
+      }
+    goal returns, line 7 : ⟦(result ≡ true) ↔ specs.valid head.now source.now reference.now dest.now proposed.now file.now back.now admin.now marker.now common.now sibling.now⟧ where head = args.head, source = args.source, reference = args.reference, dest = args.dest, proposed = args.proposed, file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, sibling = args.sibling, result = after-if-check.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkednew.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkednew:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.547s, Critical Path: 6.75s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the sibling metadata
