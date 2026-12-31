@@ -202,3 +202,5 @@ example with tighter parent and size limits.
 [Milestone 29](evidence/indexencode/README.md) writes one stage-zero entry with the exact length flags and padding used by Git.
 
 [Milestone 30](evidence/indexround/README.md) proves exact recovery of a synthetic index entry while preserving any bytes that follow.
+
+[Milestone 31](evidence/indexsequence/README.md) writes a bounded sequence of synthetic index entries in strict path order.

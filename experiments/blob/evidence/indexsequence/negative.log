@@ -1,0 +1,67 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexsequence:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexsequence:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexsequence:candidate (1 packages loaded, 9 targets configured).
+[5 / 16] Running the bodies step of //indexsequence:indexsequence; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //indexsequence:indexsequence; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexsequence:indexsequence; 0s processwrapper-sandbox
+ERROR: /rt/rattle/indexsequence/BUILD.bazel:3:15: Checking the theorem of //indexsequence:indexsequence failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexsequence:indexsequence) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexsequence --output bazel-out/k8-fastbuild/bin/indexsequence/indexsequence.theorem --threads 12 --logic-hashes ... (remaining 135 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `size` has goals that its tactic doesn't prove
+  --> indexsequence/src/lib.rt:14:1
+   |
+14 | fn size(prev: &[u8], xs: &[Entry<'_>], buf: &mut [u8]) -> (bool,usize)
+   | ^
+      this-call : ThisCall
+      args : { prev : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; }
+      requires : ⟦length xs.now ≤ 128; length buf.old ≡ 4160⟧ where xs = args.xs, buf = args.buf
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prev-length : (2 * (length args.prev.now)) < (address_space target); prev-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prev.now; xs-length : (length args.xs.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: in-None, end-buf
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-tail : { tail-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      order : { result : cmp-Ordering-Value; ensures : { value : ⟦result ≡ specs.list_cmp specs.nat_cmp a.now b.now⟧ where a = args.prev, b = fields_of-x.field-1, result = order.result; }; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = order.result; }, other = { now = cmp-Ordering-make-Greater; }, result = eq.result; }; }
+      if-eq : { is : eq.result ≡ true; }
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-eq, end-buf
+      if-eq : { is : eq.result ≡ false; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.buf.old; }
+      encode-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.supported id.now p.now; result.1 ≤ length out.old; result.0 ≡ true → take result.1 out.new ≡ specs.entry id.now p.now; result.0 ≡ true → result.1 ≡ length (specs.entry id.now p.now)⟧ where id = fields_of-x.field-0, p = fields_of-x.field-1, out = { old = args.buf.old; new = borrow-encode.new; }, result = encode-ok.result; range-field-1 : encode-ok.result.1 < (address_space target); }
+      ranges-returned-buf : { buf-length; buf-items; }
+      if-not-ok : { is : encode-ok.result.0 ≡ false; }
+      end-buf : args.buf.new ≡ borrow-encode.new
+      -- no longer known: if-not-ok, end-buf
+      if-not-ok : { is : encode-ok.result.0 ≡ true; }
+      borrow-size : { new : List ℕ; length : length borrow-size.new ≡ length borrow-encode.new; }
+      size-valid : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.ordered prev.now xs.now; result.1 ≤ 4160 * length xs.now; result.0 ≡ true → result.1 ≡ length (specs.output xs.now)⟧ where prev = fields_of-x.field-1, xs = in-Some.field-0.1, result = size-valid.result; range-field-1 : size-valid.result.1 < (address_space target); }
+      ranges-returned-buf-2 : { buf-length; buf-items; }
+      end-buf : args.buf.new ≡ borrow-size.new
+    goal returns, line 30 : ⟦(result.0 ≡ true) ↔ specs.ordered prev.now xs.now⟧ where prev = args.prev, xs = args.xs, result = (size-valid.result.0, encode-ok.result.1 + size-valid.result.1)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexsequence.crate.needs use size-returns-goal
+      pub size-returns {𝓁} : size-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      size-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexsequence:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.125s, Critical Path: 7.17s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects allowing equal adjacent paths

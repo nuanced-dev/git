@@ -1,0 +1,22 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Bool use true
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from native.List use length
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Less
+from Rattle.indexencode.specs use supported, entry
+
+pub data Entry : Type 0 where
+  item : List ℕ → List ℕ → Entry
+
+abbrev pub ordered : List ℕ → List Entry → Type 0
+ordered _ [] = true ≡ true
+ordered prev (item id p ∷ xs) = supported id p ×
+    (list_cmp nat_cmp prev p ≡ Less) × ordered p xs
+
+abbrev pub valid : List Entry → Type 0
+valid xs = (length xs ≤ 128) × ordered [] xs
+
+abbrev pub output : List Entry → List ℕ
+output [] = []
+output (item id p ∷ xs) = entry id p ++ output xs
