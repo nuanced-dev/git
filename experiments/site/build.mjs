@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Write an edited tree decoder blob.', latest, 'largewrite/README.md'],
+  ['Stage the full tree decoder package.', latest, 'largeadd/README.md'],
+  ['Write an edited tree decoder blob.', 'cc56eee7804bfbe7957255dad50ee91f3c52a079', 'largewrite/README.md'],
   ['Read the full tree decoder source.', '7f16b596e88abbb04377572946a02cb0c20370de', 'largeblob/README.md'],
   ['Read our own source files by path.', '3b4ad461251bedc2704a83ba6eec3df28af5b980', 'treepath/README.md'],
   ['Fix the six test commits in the checker.', 'cf39e2b2df82a5c4e0d4a7eb9f9d22955f67681a', 'fixedroles/README.md'],
@@ -193,7 +194,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We check version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/largewrite/checked.log')}">test against Git</a>.</p>
+<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We check version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/largeadd/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

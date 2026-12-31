@@ -1,0 +1,60 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //largeadd:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //largeadd:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //largeadd:candidate (2 packages loaded, 13 targets configured).
+[14 / 22] Checking the contracts of //largeadd:largeadd; 0s processwrapper-sandbox
+[15 / 22] [Prepa] Checking the theorem of //largeadd:candidate.tests ... (2 actions, 0 running)
+[16 / 22] Checking the theorem of //largeadd:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[17 / 22] Checking the theorem of //largeadd:largeadd; 3s processwrapper-sandbox
+ERROR: /rt/rattle/largeadd/BUILD.bazel:3:15: Checking the theorem of //largeadd:largeadd failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //largeadd:largeadd) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name largeadd --output bazel-out/k8-fastbuild/bin/largeadd/largeadd.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 148 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> largeadd/src/lib.rt:2:1
+  |
+2 | pub fn prepare<'a>(p: &[u8], mode: u32, body: &[u8], out: &'a mut [u8]) -> (bool,&'a [u8])
+  | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; mode : ℕ; body : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦100010 ≤ length out.old⟧ where out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; mode : args.mode < (2 ^ 32); body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = args.p, result = literal.result; }; }
+      after-if-not-literal-2 : { branch :
+      | inl way
+        after-if-not-literal-3 : { branch :
+        | inl way
+          if-not-literal : { is : literal.result ≡ false; }
+        | inr way
+          if-not-literal : { is : literal.result ≡ true; }
+          if-mode-ne33188 : { is : ¬ (args.mode ≡ 33188); }
+        }
+      | inr way
+        if-not-literal : { is : literal.result ≡ true; }
+        if-mode-ne33188 : { is : args.mode ≡ 33188; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ge99999 : { is : 99999 ≤ len.result; }
+      }
+      end-out : args.out.new ≡ args.out.old
+    goal returns-then-len-ge99999, line 9 : ⟦(result.0 ≡ true) ↔ specs.allowed p.now mode body.now⟧ where p = args.p, mode = args.mode, body = args.body, result = (false, { now = []; })
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.largeadd.crate.needs use prepare-returns-then-len-ge99999-goal
+      pub prepare-returns-then-len-ge99999 {𝓁} : prepare-returns-then-len-ge99999-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns-then-len-ge99999 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //largeadd:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.103s, Critical Path: 5.98s
+INFO: 12 processes: 6 action cache hit, 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects excluding a 99999-byte file

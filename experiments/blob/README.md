@@ -472,3 +472,7 @@ example with tighter parent and size limits.
 ## M143 · Write larger source blobs
 
 [Evidence and replay](evidence/largewrite/README.md) cover raw stdin writes through 99,999 bytes, including an edited copy of the tree decoder read back by Git.
+
+## M144 · Stage the tree decoder package
+
+[Evidence and replay](evidence/largeadd/README.md) cover adding all 14 files and replacing the largest one. Git read back the edit and reproduced the original tree after restoration.

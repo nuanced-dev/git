@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.addfile.specs use literal
+pub from Rattle.largewrite.specs use serialize, five
+
+abbrev pub allowed : List ℕ → ℕ → List ℕ → Type 0
+allowed p mode body = literal p × (mode ≡ 33188) × (length body < 100000)
