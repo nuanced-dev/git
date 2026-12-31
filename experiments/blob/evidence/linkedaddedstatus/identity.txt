@@ -1,0 +1,9 @@
+{
+  "title": "GIT VERIFIED \u00a0 / \u00a0 M267 STAGED ADDITIONS \u00a0 \u00b7 \u00a0 01 / 04",
+  "browser": "Chrome/159.0.8154.113",
+  "verdict": "PASS twelve executables match their verdicts",
+  "scenario": "PASS five Git comparisons with both linked indexes preserved",
+  "binary": "d5ee087af6c28bd9672e84df4306d6219eeb20ac0a6d6535952b6d41a87f3d77  bazel-bin/linkedaddedstatus/candidate",
+  "sourceTree": "d00de706a177172577f8ce51171a56fb103d16dc",
+  "build": "bash linkedaddedstatus/check.sh < \"$pack\""
+}

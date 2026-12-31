@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Report staged deletions even when working copies remain.', latest, 'linkeddeletedstatus/README.md'],
+  ['Report newly staged files alongside edits and deletions.', latest, 'linkedaddedstatus/README.md'],
+  ['Report staged deletions even when working copies remain.', '8cc01691d1671cf2793a2890c427783e8eb453f1', 'linkeddeletedstatus/README.md'],
   ['Report tracked changes inside a linked directory.', '121b738cd2afd6e7ef6e0b6159c878af2d3a90a9', 'linkeddirstatus/README.md'],
   ['Report status for a variable selection of tracked paths.', '64e5acdd898dfe247d516406f560cb754cc0cab2', 'linkedmultistatus/README.md'],
   ['Check out both staged edits and compare the two worktrees.', '4e1b995e1fd816962c496c09578cf5d4488de63f', 'linkededitcheckout/README.md'],

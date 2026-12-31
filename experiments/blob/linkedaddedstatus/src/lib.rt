@@ -1,0 +1,45 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn absent(path: &[u8], tree: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.absent path.now tree.now }
+{
+    let Some((x,xs)) = tree.split_first() else { return true; };
+    match x {
+        rebuild::Entry::Item(p,_) => !same(path,p) && absent(path,xs)
+    }
+}
+
+#[total]
+pub fn added(prefix: &[u8], p: &[u8], id: &[u8], stage: &[u8], names: &[rebuild::Entry<'_>],
+             a: &[u8], present: bool, b: &[u8], out: &mut [u8]) -> (bool,u8)
+    requires { length out.old ≡ length p.now + 4 }
+    ensures { (result.0 ≡ true) ↔ specs.added prefix.now p.now id.now stage.now names.now a.now present b.now }
+    ensures { result.0 ≡ true → specs.column a.now present b.now result.1 }
+    ensures { result.0 ≡ true → out.new ≡ specs.row 65 result.1 p.now }
+{
+    if !dirstatus::matches(prefix,p,true) || !linkedshow::selected(p,id,stage) || !absent(p,names) {
+        return (false,0);
+    }
+    if p.len()>=4095 || !showfile::valid(16,p) { return (false,0); }
+    let (ok,code) = bigwork::classify(a,present,b);
+    if !ok { return (false,0); }
+    let y = if code == 0 { 32 } else { code };
+    let (columns,data) = out.split_at_mut(3);
+    let (name,end) = data.split_at_mut(p.len());
+    columns.copy_from_slice(&[65,y,32]);
+    name.copy_from_slice(p);
+    end.copy_from_slice(&[0]);
+    (true,y)
+}
+
+pub fn checked(prefix: &[u8], p: &[u8], id: &[u8], stage: &[u8], names: &[rebuild::Entry<'_>],
+               a: &[u8], present: bool, b: &[u8], out: &mut [u8]) -> bool {
+    if out.len()!=p.len()+4 { panic!("capacity"); }
+    added(prefix,p,id,stage,names,a,present,b,out).0
+}

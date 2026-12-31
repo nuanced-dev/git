@@ -964,3 +964,7 @@ example with tighter parent and size limits.
 ## M266 · Report staged deletions even when working copies remain
 
 [Evidence and replay](evidence/linkeddeletedstatus/README.md) compare directory status with Git after removing tracked files from the index while retaining, editing or deleting their working copies.
+
+## M267 · Report newly staged files alongside edits and deletions
+
+[Evidence and replay](evidence/linkedaddedstatus/README.md) compare new staged files with Git after edits and working deletions in the same directory.

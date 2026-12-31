@@ -1,0 +1,27 @@
+from Rattle.bigwork.specs use allowed
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length
+from Rattle.showfile.specs use path
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from std.Bool use Bool, true, false
+from Rattle.rebuild.specs use Entry, item
+from Rattle.linkedshow.specs use selected
+from Rattle.dirstatus.specs use selects
+pub from Rattle.pathstatus.specs use row
+
+abbrev pub absent : List ℕ → List Entry → Type 0
+absent p [] = (p ≡ p)
+absent p (item q _ ∷ rest) = (p ≢ q) × absent p rest
+
+abbrev pub added : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List ℕ → Bool → List ℕ → Type 0
+added prefix p id stage names a present b =
+    selects prefix p true × selected p id stage × absent p names ×
+    (length p < 4095) × path 16 p × allowed a present b
+
+abbrev pub column : List ℕ → Bool → List ℕ → ℕ → Type 0
+column a present b y =
+    (present ≡ false → y ≡ 68) ×
+    (present ≡ true → a ≡ b → y ≡ 32) ×
+    (present ≡ true → a ≢ b → y ≡ 77)
