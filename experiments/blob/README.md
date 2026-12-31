@@ -404,3 +404,7 @@ example with tighter parent and size limits.
 ## M126 · Check copied build inputs
 
 [Evidence and replay](evidence/buildinputs/README.md) cover the final package directories for both pinned revisions, four changes after copying and observations before and after compilation.
+
+## M127 · Rebuild the branch checker from Git
+
+[Evidence and replay](evidence/tipbuild/README.md) cover the recovered branch checker package, its rebuilt executable, the original tests and a second observation of the branch.
