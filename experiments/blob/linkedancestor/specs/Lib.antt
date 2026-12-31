@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.directref.specs use canonical, oid
+from Rattle.rebuild.specs use Entry
+from Rattle.chaincheck.specs use Frame, valid as chain
+pub from Rattle.chaincheck.specs use selected
+
+abbrev pub valid : List ℕ → List ℕ → ℕ → List Entry → List Frame → Type 0
+valid line tip n xs fs = canonical line × (oid line ≡ tip) × chain tip n xs fs

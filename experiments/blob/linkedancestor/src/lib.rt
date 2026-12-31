@@ -1,0 +1,20 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn select(line: &[u8], tip: &[u8], n: u8, xs: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.valid line.now tip.now n xs.now fs.now }
+    ensures { result ≡ true → out.new ≡ specs.selected xs.now }
+{
+    let (ok,id) = directref::decode(line);
+    ok && same(id,tip) && chaincheck::list(tip,n,xs,fs,out)
+}
+
+pub fn checked(line: &[u8], tip: &[u8], n: u8, xs: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], out: &mut [u8]) -> bool {
+    out.len() == 41 && select(line,tip,n,xs,fs,out)
+}

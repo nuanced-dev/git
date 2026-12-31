@@ -1,0 +1,82 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedancestor:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedancestor:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedancestor:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedancestor:linkedancestor; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedancestor:linkedancestor; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //linkedancestor:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedancestor:linkedancestor; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedancestor/BUILD.bazel:3:15: Checking the theorem of //linkedancestor:linkedancestor failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedancestor:linkedancestor) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedancestor --output bazel-out/k8-fastbuild/bin/linkedancestor/linkedancestor.theorem --threads 12 --logic-hashes ... (remaining 153 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `select` has goals that its tactic doesn't prove
+ --> linkedancestor/src/lib.rt:9:1
+  |
+9 | pub fn select(line: &[u8], tip: &[u8], n: u8, xs: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], out: &mut [u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { line : slice-RefSlice-Value ℕ; tip : slice-RefSlice-Value ℕ; n : ℕ; xs : slice-RefSlice-Value Entry-Value; fs : slice-RefSlice-Value Frame-Value; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ 41⟧ where out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; tip-length : (2 * (length args.tip.now)) < (address_space target); tip-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tip.now; n : args.n < (2 ^ 8); xs-length : (length args.xs.now) < (address_space target); fs-length : (length args.fs.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      decode-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.line, result = decode-ok.result; range-field-1-length : (2 * (length decode-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.1.now; }
+      if-ok : { is : decode-ok.result.0 ≡ true; }
+      if : { is : true ≡ true; }
+      borrow-list : { new : List ℕ; length : length borrow-list.new ≡ length args.out.old; }
+      -- no longer known: if-ok, if, borrow-list
+      after-if-ok : { out : List ℕ; value : Bool; out-keeps_length : length after-if-ok.out ≡ length args.out.old; branch :
+      | inl way
+        if-ok : { is : decode-ok.result.0 ≡ true; }
+        if : { is : true ≡ true; }
+        borrow-list : { new : List ℕ; length : length borrow-list.new ≡ length args.out.old; }
+        list : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid tip.now n xs.now fs.now; result ≡ true → out.new ≡ specs.selected xs.now⟧ where tip = args.tip, n = args.n, xs = args.xs, fs = args.fs, out = { old = args.out.old; new = borrow-list.new; }, result = list.result; }
+        ranges-returned-out : { out-length; out-items; }
+        if-list : { is : list.result ≡ true; }
+        out-is : after-if-ok.out ≡ borrow-list.new
+        value-is : after-if-ok.value ≡ true
+      | inr way
+        not-then-ok : { out : List ℕ; out-keeps_length : length not-then-ok.out ≡ length args.out.old; branch :
+        | inl way
+          if-ok : { is : decode-ok.result.0 ≡ false; }
+          out-is : not-then-ok.out ≡ args.out.old
+        | inr (inl way)
+          if-ok : { is : decode-ok.result.0 ≡ true; }
+          if : { is : true ≡ false; }
+          out-is : not-then-ok.out ≡ args.out.old
+        | inr (inr way)
+          -- as in the way before, through if-ok
+          if : { is : true ≡ true; }
+          borrow-list : { new : List ℕ; length : length borrow-list.new ≡ length args.out.old; }
+          list : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid tip.now n xs.now fs.now; result ≡ true → out.new ≡ specs.selected xs.now⟧ where tip = args.tip, n = args.n, xs = args.xs, fs = args.fs, out = { old = args.out.old; new = borrow-list.new; }, result = list.result; }
+          ranges-returned-out : { out-length; out-items; }
+          if-list : { is : list.result ≡ false; }
+          out-is : not-then-ok.out ≡ borrow-list.new
+        }
+        ranges-not-then-ok : { out-length; out-items; }
+        out-is : after-if-ok.out ≡ not-then-ok.out
+        value-is : after-if-ok.value ≡ false
+      }
+      ranges-after-if-ok : { out-length; out-items; }
+      end-out : args.out.new ≡ after-if-ok.out
+    goal returns, line 15 : ⟦(result ≡ true) ↔ specs.valid line.now tip.now n xs.now fs.now⟧ where line = args.line, tip = args.tip, n = args.n, xs = args.xs, fs = args.fs, result = after-if-ok.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedancestor.crate.needs use select-returns-goal
+      pub select-returns {𝓁} : select-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      select-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedancestor:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.410s, Critical Path: 7.05s
+INFO: 9 processes: 3 action cache hit, 2 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the linked tip

@@ -740,3 +740,7 @@ example with tighter parent and size limits.
 ## M210 · Advance the linked checkout’s attached branch
 
 [Evidence and replay](evidence/linkedadvance/README.md) compare a conditional branch update in a disposable linked checkout with Git in a separate repository.
+
+## M211 · First-parent history in linked worktrees
+
+[Evidence and replay](evidence/linkedancestor/README.md) compare attached and detached `HEAD~N` lookups with Git, including requests beyond the root.

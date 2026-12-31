@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Advance an attached branch in a disposable linked checkout.', latest, 'linkedadvance/README.md'],
+  ['Resolve first-parent revisions in linked worktrees.', latest, 'linkedancestor/README.md'],
+  ['Advance an attached branch in a disposable linked checkout.', '5e0e9e877f66f15d746f611a23a564a1a28f45b3', 'linkedadvance/README.md'],
   ['Create a commit from a linked index without moving refs.', '0f5128b5cd9626eddd4d88ac2b71f3009f8aca31', 'linkedcommit/README.md'],
   ['Write the staged tree from a linked worktree.', 'f8ba33288797ffdaa71192ddd7a40f6799abf76e', 'linkedwrite/README.md'],
   ['Unstage a tracked edit in a linked worktree.', 'b2027be00eb417b502c4549f42aeeb1fc1c95a3a', 'linkedrestore/README.md'],
