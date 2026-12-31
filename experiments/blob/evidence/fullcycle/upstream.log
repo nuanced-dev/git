@@ -1,0 +1,771 @@
+ok 1 - setup
+ok 2 - "add" an existing worktree
+ok 3 - "add" an existing empty worktree
+ok 4 - "add" using shorthand - fails when no previous branch
+ok 5 - "add" using - shorthand
+ok 6 - "add" refuses to checkout locked branch
+ok 7 - "add" rejects an empty path
+ok 8 - checking out paths not complaining about linked checkouts
+ok 9 - "add" worktree
+ok 10 - "add" worktree with lock
+ok 11 - "add" worktree with lock and reason
+ok 12 - "add" worktree with reason but no lock
+ok 13 - "add" worktree from a subdir
+ok 14 - "add" from a linked checkout
+ok 15 - "add" worktree creating new branch
+ok 16 - die the same branch is already checked out
+ok 17 - refuse to reset a branch in use elsewhere
+ok 18 - die the same branch is already checked out (symlink)
+ok 19 - not die the same branch is already checked out
+ok 20 - not die on re-checking out current branch
+ok 21 - "add" from a bare repo
+ok 22 - checkout from a bare repo without "add"
+ok 23 - "add" default branch of a bare repo
+ok 24 - "add" to bare repo with worktree config
+ok 25 - checkout with grafts
+ok 26 - "add" from relative HEAD
+ok 27 - "add -b" with <branch> omitted
+ok 28 - "add --detach" with <branch> omitted
+ok 29 - "add" with <branch> omitted
+ok 30 - "add" with trailing slash and <branch> omitted
+ok 31 - "add" checks out existing branch of dwimd name
+ok 32 - "add <path>" dwim fails with checked out branch
+ok 33 - "add --force" with existing dwimd name doesnt die
+ok 34 - "add" no auto-vivify with --detach and <branch> omitted
+ok 35 - 'worktree add' with '-b poodle -B poodle bamboo main' has mutually exclusive options
+ok 36 - 'worktree add' with '-b poodle --detach bamboo main' has mutually exclusive options
+ok 37 - 'worktree add' with '-B poodle --detach bamboo main' has mutually exclusive options
+ok 38 - 'worktree add' with '--orphan --detach bamboo' has mutually exclusive options
+ok 39 - 'worktree add' with '--orphan --no-checkout bamboo' has mutually exclusive options
+ok 40 - 'worktree add' with '--orphan bamboo main' has mutually exclusive options
+ok 41 - 'worktree add' with '--orphan -b bamboo wtdir/ main' has mutually exclusive options
+ok 42 - "add -B" fails if the branch is checked out
+ok 43 - add -B
+ok 44 - add --quiet
+ok 45 - add --quiet -b
+ok 46 - "add --orphan"
+ok 47 - "add --orphan (no -b)"
+ok 48 - "add --orphan with trailing slash (no -b)"
+ok 49 - "add --orphan --quiet"
+ok 50 - "add --orphan" fails if the branch already exists
+ok 51 - "add --orphan" with empty repository
+ok 52 - "add" worktree with orphan branch and lock
+ok 53 - "add" worktree with orphan branch, lock, and reason
+ok 54 - 'worktree add' show orphan hint in bad/orphan HEAD w/ no opts
+ok 55 - 'worktree add' show orphan hint in bad/orphan HEAD w/ -b
+ok 56 - 'worktree add' show orphan hint in bad/orphan HEAD w/ -B
+ok 57 - 'worktree add' doesn't show orphan hint in bad/orphan HEAD w/ --quiet
+ok 58 - local clone from linked checkout
+ok 59 - local clone --shared from linked checkout
+ok 60 - "add" worktree with --no-checkout
+ok 61 - "add" worktree with --checkout
+ok 62 - put a worktree under rebase
+ok 63 - add a worktree, checking out a rebased branch
+ok 64 - checking out a rebased branch from another worktree
+ok 65 - not allow to delete a branch under rebase
+ok 66 - rename a branch under rebase not allowed
+ok 67 - check out from current worktree branch ok
+ok 68 - checkout a branch under bisect
+ok 69 - rename a branch under bisect not allowed
+ok 70 - --track sets up tracking
+ok 71 - "add" <path> <remote/branch> w/ no HEAD
+ok 72 - --no-track avoids setting up tracking
+ok 73 - "add" <path> <non-existent-branch> fails
+ok 74 - "add" <path> <branch> dwims
+ok 75 - "add" <path> <branch> does not dwim with -b
+ok 76 - "add" <path> <branch> dwims with checkout.defaultRemote
+ok 77 - git worktree add does not match remote
+ok 78 - git worktree add --guess-remote sets up tracking
+ok 79 - git worktree add --guess-remote fails if there are multiple matches
+ok 80 - git worktree add --guess-remote sets up tracking (quiet)
+ok 81 - git worktree --no-guess-remote (quiet)
+ok 82 - git worktree add with worktree.guessRemote sets up tracking
+ok 83 - git worktree --no-guess-remote option overrides config
+ok 84 - "add" DWIM infer --orphan w/ empty repo, DWIM (no --branch), no --quiet (expect output), 'cd repo && git', no --branch
+ok 85 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd repo && git', no --branch, >=1 local branches, valid HEAD
+ok 86 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd repo && git', no --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 87 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd repo && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 88 - "add" error need fetch w/ DWIM (no --branch), no --quiet (expect output), 'cd repo && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 89 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd repo && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote, --force
+ok 90 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd repo && git', no --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 91 - "add" DWIM infer --orphan w/ empty repo, no --quiet (expect output), 'cd repo && git', --branch
+ok 92 - "add" DWIM doesnt infer --orphan w/ no --quiet (expect output), 'cd repo && git', --branch, >=1 local branches, valid HEAD
+ok 93 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'cd repo && git', --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 94 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'cd repo && git', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 95 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'cd repo && git', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 96 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'cd repo && git', --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 97 - "add" error, warn on bad HEAD, hint use orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd repo && git', no --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 98 - "add" error, warn on bad HEAD, hint use orphan w/ no --quiet (expect output), 'cd repo && git', --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 99 - "add" error, warn on bad HEAD, hint use orphan w/ no --quiet (expect output), 'cd repo && git', --detach, >=1 local branches, invalid (or orphan) HEAD
+ok 100 - "add" DWIM infer --orphan w/ empty repo, DWIM (no --branch), no --quiet (expect output), 'cd wt && git', no --branch
+ok 101 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd wt && git', no --branch, >=1 local branches, valid HEAD
+ok 102 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd wt && git', no --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 103 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd wt && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 104 - "add" error need fetch w/ DWIM (no --branch), no --quiet (expect output), 'cd wt && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 105 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd wt && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote, --force
+ok 106 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd wt && git', no --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 107 - "add" DWIM infer --orphan w/ empty repo, no --quiet (expect output), 'cd wt && git', --branch
+ok 108 - "add" DWIM doesnt infer --orphan w/ no --quiet (expect output), 'cd wt && git', --branch, >=1 local branches, valid HEAD
+ok 109 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'cd wt && git', --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 110 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'cd wt && git', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 111 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'cd wt && git', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 112 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'cd wt && git', --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 113 - "add" error, warn on bad HEAD, hint use orphan w/ DWIM (no --branch), no --quiet (expect output), 'cd wt && git', no --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 114 - "add" error, warn on bad HEAD, hint use orphan w/ no --quiet (expect output), 'cd wt && git', --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 115 - "add" error, warn on bad HEAD, hint use orphan w/ no --quiet (expect output), 'cd wt && git', --detach, >=1 local branches, invalid (or orphan) HEAD
+ok 116 - "add" DWIM infer --orphan w/ empty repo, DWIM (no --branch), no --quiet (expect output), 'git -C repo', no --branch
+ok 117 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C repo', no --branch, >=1 local branches, valid HEAD
+ok 118 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C repo', no --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 119 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C repo', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 120 - "add" error need fetch w/ DWIM (no --branch), no --quiet (expect output), 'git -C repo', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 121 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C repo', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote, --force
+ok 122 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C repo', no --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 123 - "add" DWIM infer --orphan w/ empty repo, no --quiet (expect output), 'git -C repo', --branch
+ok 124 - "add" DWIM doesnt infer --orphan w/ no --quiet (expect output), 'git -C repo', --branch, >=1 local branches, valid HEAD
+ok 125 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'git -C repo', --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 126 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'git -C repo', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 127 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'git -C repo', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 128 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'git -C repo', --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 129 - "add" error, warn on bad HEAD, hint use orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C repo', no --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 130 - "add" error, warn on bad HEAD, hint use orphan w/ no --quiet (expect output), 'git -C repo', --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 131 - "add" error, warn on bad HEAD, hint use orphan w/ no --quiet (expect output), 'git -C repo', --detach, >=1 local branches, invalid (or orphan) HEAD
+ok 132 - "add" DWIM infer --orphan w/ empty repo, DWIM (no --branch), no --quiet (expect output), 'git -C wt', no --branch
+ok 133 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C wt', no --branch, >=1 local branches, valid HEAD
+ok 134 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C wt', no --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 135 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C wt', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 136 - "add" error need fetch w/ DWIM (no --branch), no --quiet (expect output), 'git -C wt', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 137 - "add" DWIM infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C wt', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote, --force
+ok 138 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C wt', no --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 139 - "add" DWIM infer --orphan w/ empty repo, no --quiet (expect output), 'git -C wt', --branch
+ok 140 - "add" DWIM doesnt infer --orphan w/ no --quiet (expect output), 'git -C wt', --branch, >=1 local branches, valid HEAD
+ok 141 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'git -C wt', --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 142 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'git -C wt', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 143 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'git -C wt', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 144 - "add" DWIM infer --orphan w/ no --quiet (expect output), 'git -C wt', --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 145 - "add" error, warn on bad HEAD, hint use orphan w/ DWIM (no --branch), no --quiet (expect output), 'git -C wt', no --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 146 - "add" error, warn on bad HEAD, hint use orphan w/ no --quiet (expect output), 'git -C wt', --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 147 - "add" error, warn on bad HEAD, hint use orphan w/ no --quiet (expect output), 'git -C wt', --detach, >=1 local branches, invalid (or orphan) HEAD
+ok 148 - "add" error inferred "--orphan" gives illegal opts combo w/ empty repo, DWIM (no --branch), no --quiet (expect output), no --branch, --no-checkout
+ok 149 - "add" error inferred "--orphan" gives illegal opts combo w/ empty repo, DWIM (no --branch), no --quiet (expect output), no --branch, --track
+ok 150 - "add" error inferred "--orphan" gives illegal opts combo w/ empty repo, no --quiet (expect output), --branch, --no-checkout
+ok 151 - "add" error inferred "--orphan" gives illegal opts combo w/ empty repo, no --quiet (expect output), --branch, --track
+ok 152 - "add" DWIM infer --orphan w/ empty repo, DWIM (no --branch), --quiet, 'cd repo && git', no --branch
+ok 153 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), --quiet, 'cd repo && git', no --branch, >=1 local branches, valid HEAD
+ok 154 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'cd repo && git', no --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 155 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'cd repo && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 156 - "add" error need fetch w/ DWIM (no --branch), --quiet, 'cd repo && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 157 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'cd repo && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote, --force
+ok 158 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), --quiet, 'cd repo && git', no --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 159 - "add" DWIM infer --orphan w/ empty repo, --quiet, 'cd repo && git', --branch
+ok 160 - "add" DWIM doesnt infer --orphan w/ --quiet, 'cd repo && git', --branch, >=1 local branches, valid HEAD
+ok 161 - "add" DWIM infer --orphan w/ --quiet, 'cd repo && git', --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 162 - "add" DWIM infer --orphan w/ --quiet, 'cd repo && git', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 163 - "add" DWIM infer --orphan w/ --quiet, 'cd repo && git', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 164 - "add" DWIM infer --orphan w/ --quiet, 'cd repo && git', --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 165 - "add" error, warn on bad HEAD, hint use orphan w/ DWIM (no --branch), --quiet, 'cd repo && git', no --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 166 - "add" error, warn on bad HEAD, hint use orphan w/ --quiet, 'cd repo && git', --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 167 - "add" error, warn on bad HEAD, hint use orphan w/ --quiet, 'cd repo && git', --detach, >=1 local branches, invalid (or orphan) HEAD
+ok 168 - "add" DWIM infer --orphan w/ empty repo, DWIM (no --branch), --quiet, 'cd wt && git', no --branch
+ok 169 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), --quiet, 'cd wt && git', no --branch, >=1 local branches, valid HEAD
+ok 170 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'cd wt && git', no --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 171 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'cd wt && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 172 - "add" error need fetch w/ DWIM (no --branch), --quiet, 'cd wt && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 173 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'cd wt && git', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote, --force
+ok 174 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), --quiet, 'cd wt && git', no --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 175 - "add" DWIM infer --orphan w/ empty repo, --quiet, 'cd wt && git', --branch
+ok 176 - "add" DWIM doesnt infer --orphan w/ --quiet, 'cd wt && git', --branch, >=1 local branches, valid HEAD
+ok 177 - "add" DWIM infer --orphan w/ --quiet, 'cd wt && git', --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 178 - "add" DWIM infer --orphan w/ --quiet, 'cd wt && git', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 179 - "add" DWIM infer --orphan w/ --quiet, 'cd wt && git', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 180 - "add" DWIM infer --orphan w/ --quiet, 'cd wt && git', --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 181 - "add" error, warn on bad HEAD, hint use orphan w/ DWIM (no --branch), --quiet, 'cd wt && git', no --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 182 - "add" error, warn on bad HEAD, hint use orphan w/ --quiet, 'cd wt && git', --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 183 - "add" error, warn on bad HEAD, hint use orphan w/ --quiet, 'cd wt && git', --detach, >=1 local branches, invalid (or orphan) HEAD
+ok 184 - "add" DWIM infer --orphan w/ empty repo, DWIM (no --branch), --quiet, 'git -C repo', no --branch
+ok 185 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), --quiet, 'git -C repo', no --branch, >=1 local branches, valid HEAD
+ok 186 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'git -C repo', no --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 187 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'git -C repo', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 188 - "add" error need fetch w/ DWIM (no --branch), --quiet, 'git -C repo', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 189 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'git -C repo', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote, --force
+ok 190 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), --quiet, 'git -C repo', no --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 191 - "add" DWIM infer --orphan w/ empty repo, --quiet, 'git -C repo', --branch
+ok 192 - "add" DWIM doesnt infer --orphan w/ --quiet, 'git -C repo', --branch, >=1 local branches, valid HEAD
+ok 193 - "add" DWIM infer --orphan w/ --quiet, 'git -C repo', --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 194 - "add" DWIM infer --orphan w/ --quiet, 'git -C repo', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 195 - "add" DWIM infer --orphan w/ --quiet, 'git -C repo', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 196 - "add" DWIM infer --orphan w/ --quiet, 'git -C repo', --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 197 - "add" error, warn on bad HEAD, hint use orphan w/ DWIM (no --branch), --quiet, 'git -C repo', no --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 198 - "add" error, warn on bad HEAD, hint use orphan w/ --quiet, 'git -C repo', --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 199 - "add" error, warn on bad HEAD, hint use orphan w/ --quiet, 'git -C repo', --detach, >=1 local branches, invalid (or orphan) HEAD
+ok 200 - "add" DWIM infer --orphan w/ empty repo, DWIM (no --branch), --quiet, 'git -C wt', no --branch
+ok 201 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), --quiet, 'git -C wt', no --branch, >=1 local branches, valid HEAD
+ok 202 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'git -C wt', no --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 203 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'git -C wt', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 204 - "add" error need fetch w/ DWIM (no --branch), --quiet, 'git -C wt', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 205 - "add" DWIM infer --orphan w/ DWIM (no --branch), --quiet, 'git -C wt', no --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote, --force
+ok 206 - "add" DWIM doesnt infer --orphan w/ DWIM (no --branch), --quiet, 'git -C wt', no --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 207 - "add" DWIM infer --orphan w/ empty repo, --quiet, 'git -C wt', --branch
+ok 208 - "add" DWIM doesnt infer --orphan w/ --quiet, 'git -C wt', --branch, >=1 local branches, valid HEAD
+ok 209 - "add" DWIM infer --orphan w/ --quiet, 'git -C wt', --branch, 0 local branches, 0 remotes, 0 fetched remote branches, --no-guess-remote
+ok 210 - "add" DWIM infer --orphan w/ --quiet, 'git -C wt', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --no-guess-remote
+ok 211 - "add" DWIM infer --orphan w/ --quiet, 'git -C wt', --branch, 0 local branches, >=1 remotes, 0 fetched remote branches, --guess-remote
+ok 212 - "add" DWIM infer --orphan w/ --quiet, 'git -C wt', --branch, 0 local branches, >=1 remotes, >=1 fetched remote branches, --guess-remote
+ok 213 - "add" error, warn on bad HEAD, hint use orphan w/ DWIM (no --branch), --quiet, 'git -C wt', no --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 214 - "add" error, warn on bad HEAD, hint use orphan w/ --quiet, 'git -C wt', --branch, >=1 local branches, invalid (or orphan) HEAD
+ok 215 - "add" error, warn on bad HEAD, hint use orphan w/ --quiet, 'git -C wt', --detach, >=1 local branches, invalid (or orphan) HEAD
+ok 216 - "add" error inferred "--orphan" gives illegal opts combo w/ empty repo, DWIM (no --branch), --quiet, no --branch, --no-checkout
+ok 217 - "add" error inferred "--orphan" gives illegal opts combo w/ empty repo, DWIM (no --branch), --quiet, no --branch, --track
+ok 218 - "add" error inferred "--orphan" gives illegal opts combo w/ empty repo, --quiet, --branch, --no-checkout
+ok 219 - "add" error inferred "--orphan" gives illegal opts combo w/ empty repo, --quiet, --branch, --track
+ok 220 - "add" invokes post-checkout hook (branch)
+ok 221 - "add" invokes post-checkout hook (detached)
+ok 222 - "add --no-checkout" suppresses post-checkout hook
+ok 223 - "add" in other worktree invokes post-checkout hook
+ok 224 - "add" in bare repo invokes post-checkout hook
+ok 225 - "add" an existing but missing worktree
+ok 226 - "add" an existing locked but missing worktree
+ok 227 - "add" not tripped up by magic worktree matching"
+ok 228 - sanitize generated worktree name
+ok 229 - "add" should not fail because of another bad worktree
+ok 230 - "add" with uninitialized submodule, with submodule.recurse unset
+ok 231 - "add" with uninitialized submodule, with submodule.recurse set
+ok 232 - "add" with initialized submodule, with submodule.recurse unset
+ok 233 - "add" with initialized submodule, with submodule.recurse set
+ok 234 - can create worktrees with relative paths
+ok 235 - can create worktrees with absolute paths
+ok 236 - move repo without breaking relative internal links
+ok 237 - relative worktree sets extension config
+# passed all 237 test(s)
+1..237
+ok 1 - setup
+ok 2 - refuse to overwrite: checked out in worktree
+ok 3 - refuse to overwrite: worktree in bisect
+ok 4 - refuse to overwrite: worktree in rebase (apply)
+ok 5 - refuse to overwrite: worktree in rebase (merge)
+ok 6 - refuse to overwrite: worktree in rebase with --update-refs
+ok 7 - refuse to fetch over ref: checked out
+ok 8 - refuse to fetch over ref: worktree in bisect
+ok 9 - refuse to fetch over ref: worktree in rebase
+ok 10 - refuse to overwrite when in error states
+ok 11 - refuse to overwrite during rebase with --update-refs
+ok 12 - $EDITOR and friends are unchanged
+# passed all 12 test(s)
+1..12
+ok 1 - setup
+ok 2 - create refs/heads/main
+ok 3 - create refs/heads/main with oldvalue verification
+ok 4 - fail to delete refs/heads/main with stale ref
+ok 5 - delete refs/heads/main
+ok 6 - delete refs/heads/main without oldvalue verification
+ok 7 - fail to create  due to file/directory conflict
+ok 8 - create refs/heads/main (by HEAD)
+ok 9 - create refs/heads/main (by HEAD) with oldvalue verification
+ok 10 - fail to delete refs/heads/main (by HEAD) with stale ref
+ok 11 - delete refs/heads/main (by HEAD)
+ok 12 - deleting current branch adds message to HEAD's log
+ok 13 - deleting by HEAD adds message to HEAD's log
+ok 14 - update-ref does not create reflogs by default
+ok 15 - update-ref creates reflogs with --create-reflog
+ok 16 - creates no reflog in bare repository
+ok 17 - core.logAllRefUpdates=true creates reflog in bare repository
+ok 18 - core.logAllRefUpdates=true does not create reflog by default
+ok 19 - core.logAllRefUpdates=always creates reflog by default
+ok 20 - core.logAllRefUpdates=always creates reflog for ORIG_HEAD
+ok 21 - --no-create-reflog overrides core.logAllRefUpdates=always
+ok 22 - core.logAllRefUpdates can be set up via onbranch condition
+ok 23 - create refs/heads/main (by HEAD)
+ok 24 - pack refs
+ok 25 - move refs/heads/main (by HEAD)
+ok 26 - delete refs/heads/main (by HEAD) should remove both packed and loose refs/heads/main
+ok 27 - delete symref without dereference
+ok 28 - delete symref without dereference when the referred ref is packed
+ok 29 - update-ref -d is not confused by self-reference
+ok 30 - update-ref --no-deref -d can delete self-reference
+ok 31 - update-ref --no-deref -d can delete reference to bad ref
+ok 32 - (not) create HEAD with old sha1
+ok 33 - (not) prior created .git/refs/heads/main
+ok 34 - create HEAD
+ok 35 - (not) change HEAD with wrong SHA1
+ok 36 - (not) changed .git/refs/heads/main
+ok 37 - clean up reflog
+ok 38 - create refs/heads/main (logged by touch)
+ok 39 - update refs/heads/main (logged by touch)
+ok 40 - set refs/heads/main (logged by touch)
+ok 41 - verifying refs/heads/main's log (logged by touch)
+ok 42 - create refs/heads/main (logged by config)
+ok 43 - update refs/heads/main (logged by config)
+ok 44 - set refs/heads/main (logged by config)
+ok 45 - verifying refs/heads/main's log (logged by config)
+ok 46 - set up for querying the reflog
+ok 47 - Query "main@{May 25 2005}" (before history)
+ok 48 - Query main@{2005-05-25} (before history)
+ok 49 - Query "main@{May 26 2005 23:31:59}" (1 second before history)
+ok 50 - Query "main@{May 26 2005 23:32:00}" (exactly history start)
+ok 51 - Query "main@{May 26 2005 23:32:30}" (first non-creation change)
+ok 52 - Query "main@{2005-05-26 23:33:01}" (middle of history with gap)
+ok 53 - Query "main@{2005-05-26 23:38:00}" (middle of history)
+ok 54 - Query "main@{2005-05-26 23:43:00}" (exact end of history)
+ok 55 - Query "main@{2005-05-28}" (past end of history)
+ok 56 - query reflog with gap
+ok 57 - creating initial files
+ok 58 - git commit logged updates
+ok 59 - git cat-file blob main:F (expect OTHER)
+ok 60 - git cat-file blob main@{2005-05-26 23:30}:F (expect TEST)
+ok 61 - git cat-file blob main@{2005-05-26 23:42}:F (expect OTHER)
+ok 62 - given old value for missing root ref, do not create
+ok 63 - create root ref
+ok 64 - overwrite root ref with no old value given
+ok 65 - overwrite root ref with correct old value
+ok 66 - do not overwrite root ref with wrong old value
+ok 67 - delete root ref
+ok 68 - do not delete root ref with wrong old value
+ok 69 - delete root ref with correct old value
+ok 70 - create root ref with old OID zero
+ok 71 - do not overwrite root ref with old OID zero
+ok 72 - stdin test setup
+ok 73 - -z fails without --stdin
+ok 74 - stdin works with no input
+ok 75 - stdin fails on empty line
+ok 76 - stdin fails on only whitespace
+ok 77 - stdin fails on leading whitespace
+ok 78 - stdin fails on unknown command
+ok 79 - stdin fails on unbalanced quotes
+ok 80 - stdin fails on invalid escape
+ok 81 - stdin fails on junk after quoted argument
+ok 82 - stdin fails create with no ref
+ok 83 - stdin fails create with no new value
+ok 84 - stdin fails create with too many arguments
+ok 85 - stdin fails update with no ref
+ok 86 - stdin fails update with no new value
+ok 87 - stdin fails update with too many arguments
+ok 88 - stdin fails delete with no ref
+ok 89 - stdin fails delete with too many arguments
+ok 90 - stdin fails verify with too many arguments
+ok 91 - stdin fails option with unknown name
+ok 92 - stdin fails with duplicate refs
+ok 93 - stdin create ref works
+ok 94 - stdin does not create reflogs by default
+ok 95 - stdin creates reflogs with --create-reflog
+ok 96 - stdin succeeds with quoted argument
+ok 97 - stdin succeeds with escaped character
+ok 98 - stdin update ref creates with zero old value
+ok 99 - stdin update ref creates with empty old value
+ok 100 - stdin create ref works with path with space to blob
+ok 101 - stdin update ref fails with wrong old value
+ok 102 - stdin update ref fails with bad old value
+ok 103 - stdin create ref fails with bad new value
+ok 104 - stdin create ref fails with zero new value
+ok 105 - stdin update ref works with right old value
+ok 106 - stdin delete ref fails with wrong old value
+ok 107 - stdin delete ref fails with zero old value
+ok 108 - stdin update symref works option no-deref
+ok 109 - stdin delete symref works option no-deref
+ok 110 - stdin update symref works flag --no-deref
+ok 111 - stdin delete symref works flag --no-deref
+ok 112 - stdin delete ref works with right old value
+ok 113 - stdin update/create/verify combination works
+ok 114 - stdin verify succeeds for correct value
+ok 115 - stdin verify succeeds for missing reference
+ok 116 - stdin verify treats no value as missing
+ok 117 - stdin verify fails for wrong value
+ok 118 - stdin verify fails for mistaken null value
+ok 119 - stdin verify fails for mistaken empty value
+ok 120 - stdin update refs works with identity updates
+ok 121 - stdin update refs fails with wrong old value
+ok 122 - stdin delete refs works with packed and loose refs
+ok 123 - stdin -z works on empty input
+ok 124 - stdin -z fails on empty line
+ok 125 - stdin -z fails on empty command
+ok 126 - stdin -z fails on only whitespace
+ok 127 - stdin -z fails on leading whitespace
+ok 128 - stdin -z fails on unknown command
+ok 129 - stdin -z fails create with no ref
+ok 130 - stdin -z fails create with no new value
+ok 131 - stdin -z fails create with too many arguments
+ok 132 - stdin -z fails update with no ref
+ok 133 - stdin -z fails update with too few args
+ok 134 - stdin -z emits warning with empty new value
+ok 135 - stdin -z fails update with no new value
+ok 136 - stdin -z fails update with no old value
+ok 137 - stdin -z fails update with too many arguments
+ok 138 - stdin -z fails delete with no ref
+ok 139 - stdin -z fails delete with no old value
+ok 140 - stdin -z fails delete with too many arguments
+ok 141 - stdin -z fails verify with too many arguments
+ok 142 - stdin -z fails verify with no old value
+ok 143 - stdin -z fails option with unknown name
+ok 144 - stdin -z fails with duplicate refs
+ok 145 - stdin -z create ref works
+ok 146 - stdin -z update ref creates with zero old value
+ok 147 - stdin -z update ref creates with empty old value
+ok 148 - stdin -z create ref works with path with space to blob
+ok 149 - stdin -z update ref fails with wrong old value
+ok 150 - stdin -z update ref fails with bad old value
+ok 151 - stdin -z create ref fails when ref exists
+ok 152 - stdin -z create ref fails with bad new value
+ok 153 - stdin -z create ref fails with empty new value
+ok 154 - stdin -z create ref fails with non commit object
+ok 155 - stdin -z update ref fails with non commit object
+ok 156 - stdin -z update ref works with right old value
+ok 157 - stdin -z delete ref fails with wrong old value
+ok 158 - stdin -z delete ref fails with zero old value
+ok 159 - stdin -z update symref works option no-deref
+ok 160 - stdin -z delete symref works option no-deref
+ok 161 - stdin -z delete ref works with right old value
+ok 162 - stdin -z update/create/verify combination works
+ok 163 - stdin -z verify succeeds for correct value
+ok 164 - stdin -z verify succeeds for missing reference
+ok 165 - stdin -z verify treats no value as missing
+ok 166 - stdin -z verify fails for wrong value
+ok 167 - stdin -z verify fails for mistaken null value
+ok 168 - stdin -z verify fails for mistaken empty value
+ok 169 - stdin -z update refs works with identity updates
+ok 170 - stdin -z update refs fails with wrong old value
+ok 171 - stdin -z delete refs works with packed and loose refs
+ok 172 - fails with duplicate HEAD update
+ok 173 - fails with duplicate ref update via symref
+ok 174 - large transaction creating branches does not burst open file limit
+ok 175 - large transaction deleting branches does not burst open file limit
+ok 176 - handle per-worktree refs in refs/bisect
+ok 177 - transaction handles empty commit
+ok 178 - transaction handles empty commit with missing prepare
+ok 179 - transaction handles sole commit
+ok 180 - transaction handles empty abort
+ok 181 - transaction exits on multiple aborts
+ok 182 - transaction exits on start after prepare
+ok 183 - transaction handles empty abort with missing prepare
+ok 184 - transaction handles sole abort
+ok 185 - transaction can handle commit
+ok 186 - transaction can handle abort
+ok 187 - transaction aborts by default
+ok 188 - transaction with prepare aborts by default
+ok 189 - transaction can commit multiple times
+ok 190 - transaction can create and delete
+ok 191 - transaction can commit after abort
+ok 192 - transaction cannot restart ongoing transaction
+ok 193 - transaction flushes status updates
+ok 194 - stdin  symref-verify fails without --no-deref
+ok 195 - stdin  symref-verify fails with too many arguments
+ok 196 - stdin  symref-verify succeeds for correct value
+ok 197 - stdin  symref-verify fails with no value
+ok 198 - stdin  symref-verify succeeds for dangling reference
+ok 199 - stdin  symref-verify fails for missing reference
+ok 200 - stdin  symref-verify fails for wrong value
+ok 201 - stdin  symref-verify fails for mistaken null value
+ok 202 - stdin  symref-delete fails without --no-deref
+ok 203 - stdin  symref-delete fails with no ref
+ok 204 - stdin  symref-delete fails deleting regular ref
+ok 205 - stdin  symref-delete fails with too many arguments
+ok 206 - stdin  symref-delete fails with wrong old value
+ok 207 - stdin  symref-delete works with right old value
+ok 208 - stdin  symref-delete works with empty old value
+ok 209 - stdin  symref-delete succeeds for dangling reference
+ok 210 - stdin  symref-delete deletes regular ref without target
+ok 211 - stdin  symref-create fails with too many arguments
+ok 212 - stdin  symref-create fails with no target
+ok 213 - stdin  symref-create fails with empty target
+ok 214 - stdin  symref-create works
+ok 215 - stdin  symref-create works with --no-deref
+ok 216 - stdin  create dangling symref ref works
+ok 217 - stdin  symref-create does not create reflogs by default
+ok 218 - stdin  symref-create reflogs with --create-reflog
+ok 219 - stdin  symref-update fails with too many arguments
+ok 220 - stdin  symref-update fails with wrong old value argument
+ok 221 - stdin  symref-update creates with zero old value
+ok 222 - stdin  symref-update creates with no old value
+ok 223 - stdin  symref-update creates dangling
+ok 224 - stdin  symref-update fails with wrong old value
+ok 225 - stdin  symref-update updates dangling ref
+ok 226 - stdin  symref-update updates dangling ref with old value
+ok 227 - stdin  symref-update fails update dangling ref with wrong old value
+ok 228 - stdin  symref-update works with right old value
+ok 229 - stdin  symref-update works with no old value
+ok 230 - stdin  symref-update fails with empty old ref-target
+ok 231 - stdin  symref-update creates (with deref)
+ok 232 - stdin  symref-update regular ref to symref with correct old-oid
+ok 233 - stdin  symref-update regular ref to symref fails with wrong old-oid
+ok 234 - stdin  symref-update regular ref to symref fails with invalid old-oid
+ok 235 - stdin  symref-update existing symref with zero old-oid
+ok 236 - stdin  symref-update regular ref to symref (with deref)
+ok 237 - stdin  symref-update regular ref to symref
+ok 238 - stdin  batch-updates
+ok 239 - stdin  batch-updates with invalid new_oid
+ok 240 - stdin  batch-updates with non-commit new_oid
+ok 241 - stdin  batch-updates with non-existent ref
+ok 242 - stdin  batch-updates with dangling symref
+ok 243 - stdin  batch-updates with regular ref as symref
+ok 244 - stdin  batch-updates with invalid old_oid
+ok 245 - stdin  batch-updates with incorrect old oid
+ok 246 - stdin  batch-updates refname conflict
+ok 247 - stdin  batch-updates refname conflict new ref
+ok 248 # skip stdin  batch-updates existing reference (missing CASE_INSENSITIVE_FS of CASE_INSENSITIVE_FS,REFFILES)
+ok 249 # skip stdin  batch-updates existing reference (missing CASE_INSENSITIVE_FS)
+ok 250 - stdin  batch-updates delete incorrect symbolic ref
+ok 251 - stdin  batch-updates delete with incorrect old_oid
+ok 252 - stdin  batch-updates delete non-existent ref
+ok 253 - stdin -z symref-verify fails without --no-deref
+ok 254 - stdin -z symref-verify fails with too many arguments
+ok 255 - stdin -z symref-verify succeeds for correct value
+ok 256 - stdin -z symref-verify fails with no value
+ok 257 - stdin -z symref-verify succeeds for dangling reference
+ok 258 - stdin -z symref-verify fails for missing reference
+ok 259 - stdin -z symref-verify fails for wrong value
+ok 260 - stdin -z symref-verify fails for mistaken null value
+ok 261 - stdin -z symref-delete fails without --no-deref
+ok 262 - stdin -z symref-delete fails with no ref
+ok 263 - stdin -z symref-delete fails deleting regular ref
+ok 264 - stdin -z symref-delete fails with too many arguments
+ok 265 - stdin -z symref-delete fails with wrong old value
+ok 266 - stdin -z symref-delete works with right old value
+ok 267 - stdin -z symref-delete works with empty old value
+ok 268 - stdin -z symref-delete succeeds for dangling reference
+ok 269 - stdin -z symref-delete deletes regular ref without target
+ok 270 - stdin -z symref-create fails with too many arguments
+ok 271 - stdin -z symref-create fails with no target
+ok 272 - stdin -z symref-create fails with empty target
+ok 273 - stdin -z symref-create works
+ok 274 - stdin -z symref-create works with --no-deref
+ok 275 - stdin -z create dangling symref ref works
+ok 276 - stdin -z symref-create does not create reflogs by default
+ok 277 - stdin -z symref-create reflogs with --create-reflog
+ok 278 - stdin -z symref-update fails with too many arguments
+ok 279 - stdin -z symref-update fails with wrong old value argument
+ok 280 - stdin -z symref-update creates with zero old value
+ok 281 - stdin -z symref-update creates with no old value
+ok 282 - stdin -z symref-update creates dangling
+ok 283 - stdin -z symref-update fails with wrong old value
+ok 284 - stdin -z symref-update updates dangling ref
+ok 285 - stdin -z symref-update updates dangling ref with old value
+ok 286 - stdin -z symref-update fails update dangling ref with wrong old value
+ok 287 - stdin -z symref-update works with right old value
+ok 288 - stdin -z symref-update works with no old value
+ok 289 - stdin -z symref-update fails with empty old ref-target
+ok 290 - stdin -z symref-update creates (with deref)
+ok 291 - stdin -z symref-update regular ref to symref with correct old-oid
+ok 292 - stdin -z symref-update regular ref to symref fails with wrong old-oid
+ok 293 - stdin -z symref-update regular ref to symref fails with invalid old-oid
+ok 294 - stdin -z symref-update existing symref with zero old-oid
+ok 295 - stdin -z symref-update regular ref to symref (with deref)
+ok 296 - stdin -z symref-update regular ref to symref
+ok 297 - stdin -z batch-updates
+ok 298 - stdin -z batch-updates with invalid new_oid
+ok 299 - stdin -z batch-updates with non-commit new_oid
+ok 300 - stdin -z batch-updates with non-existent ref
+ok 301 - stdin -z batch-updates with dangling symref
+ok 302 - stdin -z batch-updates with regular ref as symref
+ok 303 - stdin -z batch-updates with invalid old_oid
+ok 304 - stdin -z batch-updates with incorrect old oid
+ok 305 - stdin -z batch-updates refname conflict
+ok 306 - stdin -z batch-updates refname conflict new ref
+ok 307 # skip stdin -z batch-updates existing reference (missing CASE_INSENSITIVE_FS of CASE_INSENSITIVE_FS,REFFILES)
+ok 308 # skip stdin -z batch-updates existing reference (missing CASE_INSENSITIVE_FS)
+ok 309 - stdin -z batch-updates delete incorrect symbolic ref
+ok 310 - stdin -z batch-updates delete with incorrect old_oid
+ok 311 - stdin -z batch-updates delete non-existent ref
+ok 312 - update-ref should also create reflog for HEAD
+ok 313 - empty directories are pruned when aborting a transaction
+ok 314 - empty directories are pruned when not committing
+ok 315 - dangling symref not overwritten by creation
+ok 316 - dangling symref overwritten without old oid
+# passed all 316 test(s)
+1..316
+ok 1 - test preparation: write empty tree
+ok 2 - construct commit
+ok 3 - read commit
+ok 4 - compare commit
+ok 5 - flags and then non flags
+# passed all 5 test(s)
+1..5
+ok 1 - Test of git add
+ok 2 - Test with no pathspecs
+ok 3 - Post-check that foo is in the index
+ok 4 - Test that "git add -- -q" works
+ok 5 - git add: core.fsyncmethod=batch
+ok 6 - git update-index: core.fsyncmethod=batch
+ok 7 - git add: Test that executable bit is not used if core.filemode=0
+ok 8 - git add: filemode=0 should not get confused by symlink
+ok 9 - git update-index --add: Test that executable bit is not used...
+ok 10 - git add: filemode=0 should not get confused by symlink
+ok 11 - git update-index --add: Test that executable bit is not used...
+ok 12 - .gitignore test setup
+ok 13 - .gitignore is honored
+ok 14 - error out when attempting to add ignored ones without -f
+ok 15 - error out when attempting to add ignored ones without -f
+ok 16 - error out when attempting to add ignored ones but add others
+ok 17 - add ignored ones with -f
+ok 18 - add ignored ones with -f
+ok 19 - add ignored ones with -f
+ok 20 - .gitignore with subdirectory
+ok 21 - check correct prefix detection
+ok 22 - git add with filemode=0, symlinks=0, and unmerged entries
+ok 23 - git add with filemode=0, symlinks=0 prefers stage 2 over stage 1
+ok 24 - git add --refresh
+ok 25 - git add --refresh with pathspec
+ok 26 - git add --refresh correctly reports no match error
+ok 27 # skip git add should fail atomically upon an unreadable file (missing SANITY of POSIXPERM,SANITY)
+ok 28 # skip git add --ignore-errors (missing SANITY of POSIXPERM,SANITY)
+ok 29 # skip git add (add.ignore-errors) (missing SANITY of POSIXPERM,SANITY)
+ok 30 # skip git add (add.ignore-errors = false) (missing SANITY of POSIXPERM,SANITY)
+ok 31 # skip --no-ignore-errors overrides config (missing SANITY of POSIXPERM,SANITY)
+ok 32 - git add 'fo\[ou\]bar' ignores foobar
+ok 33 - git add to resolve conflicts on otherwise ignored path
+ok 34 - "add non-existent" should fail
+ok 35 - git add -A on empty repo does not error out
+ok 36 - "git add ." in empty repo
+ok 37 - "git add" a embedded repository
+ok 38 - error on a repository with no commits
+ok 39 - git add --dry-run of existing changed file
+ok 40 - git add --dry-run of non-existing file
+ok 41 - git add --dry-run of an existing file output
+ok 42 - git add --dry-run --ignore-missing of non-existing file
+ok 43 - git add --dry-run --ignore-missing of non-existing file output
+ok 44 - git add --dry-run --interactive should fail
+ok 45 - git add empty string should fail
+ok 46 - git add --chmod=[+-]x stages correctly
+ok 47 - git add --chmod=+x with symlinks
+ok 48 - git add --chmod=[+-]x changes index with already added file
+ok 49 - git add --chmod=[+-]x does not change the working tree
+ok 50 - git add --chmod fails with non regular files (but updates the other paths)
+ok 51 - git add --chmod honors --dry-run
+ok 52 - git add --chmod --dry-run reports error for non regular files
+ok 53 - git add --chmod --dry-run reports error for unmatched pathspec
+ok 54 - no file status change if no pathspec is given
+ok 55 - no file status change if no pathspec is given in subdir
+ok 56 - all statuses changed in folder if . is given
+ok 57 - cannot add a submodule of a different algorithm
+ok 58 # skip path is case-insensitive (missing CASE_INSENSITIVE_FS)
+# passed all 58 test(s)
+1..58
+ok 1 - status -h in broken repository
+ok 2 - commit -h in broken repository
+ok 3 - create upstream branch
+ok 4 - setup
+ok 5 - status (1)
+ok 6 - status --column
+ok 7 - status --column status.displayCommentPrefix=false
+ok 8 - status with status.displayCommentPrefix=true
+ok 9 - status with status.displayCommentPrefix=false
+ok 10 - status -v
+ok 11 - status -v -v
+ok 12 - setup fake editor
+ok 13 - commit ignores status.displayCommentPrefix=false in COMMIT_EDITMSG
+ok 14 - status (advice.statusHints false)
+ok 15 - status -s
+ok 16 - status with gitignore
+ok 17 - status with gitignore (nothing untracked)
+ok 18 - status -s -b
+ok 19 - status -s -z -b
+ok 20 - setup dir3
+ok 21 - status -uno
+ok 22 - status (status.showUntrackedFiles no)
+ok 23 - status (status.showUntrackedFiles false)
+ok 24 - status (status.showUntrackedFiles 0)
+ok 25 - status -uno (advice.statusHints false)
+ok 26 - status -s -uno
+ok 27 - status -s (status.showUntrackedFiles no)
+ok 28 - status -unormal
+ok 29 - status (status.showUntrackedFiles normal)
+ok 30 - status (status.showUntrackedFiles true)
+ok 31 - status (status.showUntrackedFiles 1)
+ok 32 - status -s -unormal
+ok 33 - status -s (status.showUntrackedFiles normal)
+ok 34 - status -uall
+ok 35 - status (status.showUntrackedFiles all)
+ok 36 - teardown dir3
+ok 37 - status -s -uall
+ok 38 - status -s (status.showUntrackedFiles all)
+ok 39 - status with relative paths
+ok 40 - status -s with relative paths
+ok 41 - status --porcelain ignores relative paths setting
+ok 42 - setup unique colors
+ok 43 # skip status with color.ui (missing TTY)
+ok 44 # skip status with color.status (missing TTY)
+ok 45 # skip status -s with color.ui (missing TTY)
+ok 46 # skip status -s with color.status (missing TTY)
+ok 47 # skip status -s keeps colors with -z (missing TTY)
+ok 48 # skip status -s -b with color.status (missing TTY)
+ok 49 # skip status --porcelain ignores color.ui (missing TTY)
+ok 50 # skip status --porcelain ignores color.status (missing TTY)
+ok 51 - status --porcelain respects -b
+ok 52 - status without relative paths
+ok 53 - status -s without relative paths
+ok 54 - status -s without relative paths
+ok 55 - dry-run of partial commit excluding new file in index
+ok 56 - status refreshes the index
+ok 57 - status shows detached HEAD properly after checking out non-local upstream branch
+ok 58 - setup status submodule summary
+ok 59 - status submodule summary is disabled by default
+ok 60 - status --untracked-files=all does not show submodule
+ok 61 - status -s submodule summary is disabled by default
+ok 62 - status -s --untracked-files=all does not show submodule
+ok 63 - status submodule summary
+ok 64 - status submodule summary with status.displayCommentPrefix=false
+ok 65 - commit with submodule summary ignores status.displayCommentPrefix
+ok 66 - status -s submodule summary
+ok 67 - status submodule summary (clean submodule): commit
+ok 68 - status -s submodule summary (clean submodule)
+ok 69 - status -z implies porcelain
+ok 70 - commit --dry-run submodule summary (--amend)
+ok 71 # skip status succeeds in a read-only repository (missing SANITY of POSIXPERM,SANITY)
+ok 72 - --ignore-submodules=untracked suppresses submodules with untracked content
+ok 73 - .gitmodules ignore=untracked suppresses submodules with untracked content
+ok 74 - .git/config ignore=untracked suppresses submodules with untracked content
+ok 75 - --ignore-submodules=dirty suppresses submodules with untracked content
+ok 76 - .gitmodules ignore=dirty suppresses submodules with untracked content
+ok 77 - .git/config ignore=dirty suppresses submodules with untracked content
+ok 78 - --ignore-submodules=dirty suppresses submodules with modified content
+ok 79 - .gitmodules ignore=dirty suppresses submodules with modified content
+ok 80 - .git/config ignore=dirty suppresses submodules with modified content
+ok 81 - --ignore-submodules=untracked doesn't suppress submodules with modified content
+ok 82 - .gitmodules ignore=untracked doesn't suppress submodules with modified content
+ok 83 - .git/config ignore=untracked doesn't suppress submodules with modified content
+ok 84 - --ignore-submodules=untracked doesn't suppress submodule summary
+ok 85 - .gitmodules ignore=untracked doesn't suppress submodule summary
+ok 86 - .git/config ignore=untracked doesn't suppress submodule summary
+ok 87 - --ignore-submodules=dirty doesn't suppress submodule summary
+ok 88 - .gitmodules ignore=dirty doesn't suppress submodule summary
+ok 89 - .git/config ignore=dirty doesn't suppress submodule summary
+ok 90 - status (core.commentchar with submodule summary)
+ok 91 - status (core.commentchar with two chars with submodule summary)
+ok 92 - --ignore-submodules=all suppresses submodule summary
+ok 93 - .gitmodules ignore=all suppresses unstaged submodule summary
+ok 94 - .git/config ignore=all suppresses unstaged submodule summary
+ok 95 - setup of test environment
+ok 96 - "status.short=true" same as "-s"
+ok 97 - "status.short=true" weaker than "--no-short"
+ok 98 - "status.short=false" same as "--no-short"
+ok 99 - "status.short=false" weaker than "-s"
+ok 100 - "status.branch=true" same as "-b"
+ok 101 - "status.branch=true" different from "--no-branch"
+ok 102 - "status.branch=true" weaker than "--no-branch"
+ok 103 - "status.branch=true" weaker than "--porcelain"
+ok 104 - "status.branch=false" same as "--no-branch"
+ok 105 - "status.branch=false" weaker than "-b"
+ok 106 - Restore default test environment
+ok 107 - git commit will commit a staged but ignored submodule
+ok 108 - git commit --dry-run will show a staged but ignored submodule
+ok 109 - git commit -m will commit a staged but ignored submodule
+ok 110 - show stash info with "--show-stash"
+ok 111 - no stash info with "--show-stash --no-show-stash"
+ok 112 - "status.showStash=false" weaker than "--show-stash"
+ok 113 - "status.showStash=true" weaker than "--no-show-stash"
+ok 114 - no additional info if no stash entries
+ok 115 - "No commits yet" should be noted in status output
+ok 116 - "No commits yet" should not be noted in status output
+ok 117 - "Initial commit" should be noted in commit template
+ok 118 - "Initial commit" should not be noted in commit template
+ok 119 - --no-optional-locks prevents index update
+ok 120 - status keeps an index update made after it read the index (index.skipHash=false)
+ok 121 - status keeps an index update made after it read the index (index.skipHash=true)
+ok 122 - status does not block index updates while collecting
+ok 123 - status refresh does not overwrite an index update made while collecting (index.skipHash=false)
+ok 124 - status refresh does not overwrite an index update made while collecting (index.skipHash=true)
+ok 125 - racy timestamps will be fixed for clean worktree
+ok 126 - racy timestamps will be fixed for dirty worktree
+ok 127 - setup slow status advice
+ok 128 - slow status advice when core.untrackedCache and fsmonitor are unset
+ok 129 - slow status advice when core.untrackedCache true, but not fsmonitor
+ok 130 - slow status advice when core.untrackedCache true, and fsmonitor
+ok 131 # skip status does not re-read unchanged 4 or 8 GiB file (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT)
+# passed all 131 test(s)
+1..131

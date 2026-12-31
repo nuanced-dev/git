@@ -1,0 +1,34 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn prepare<'a>(head: &[u8], name: &[u8], digest: &[u8], raw: &[u8], initial: &[u8],
+                   staged: &[u8], p: &[u8], who: &[u8], m: &[u8],
+                   expected: &mut [u8], scratch: &mut [u8], decoded: &mut [u8],
+                   line: &mut [u8], out: &'a mut [u8]) -> (bool,&'a [u8])
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length decoded.old }
+    requires { length line.old ≡ 41 }
+    requires { length p.now ≤ 40 }
+    requires { length who.now ≤ 255 }
+    requires { length m.now ≤ 10000 }
+    requires { 9999 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid head.now name.now digest.now raw.now initial.now staged.now p.now who.now m.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.child staged.now p.now who.now m.now }
+{
+    if !linkedtree::resolve(head,name,digest,raw,expected,scratch,decoded,line) { return (false,&[]); }
+    if !same(line,initial) { return (false,&[]); }
+    linkedcommit::prepare(head,staged,p,who,m,out)
+}
+
+pub fn checked<'a>(head: &[u8], name: &[u8], digest: &[u8], raw: &[u8], initial: &[u8],
+                   staged: &[u8], p: &[u8], who: &[u8], m: &[u8], out: &'a mut [u8]) -> (bool,&'a [u8]) {
+    if p.len()!=40 || who.len()>255 || m.len()>10000 || out.len()<9999 { return (false,&[]); }
+    prepare(head,name,digest,raw,initial,staged,p,who,m,
+            &mut [0;41],&mut [0;10009],&mut [0;10011],&mut [0;41],out)
+}

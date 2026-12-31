@@ -832,3 +832,7 @@ example with tighter parent and size limits.
 ## M233 · Populate a linked worktree from an existing branch
 
 [Evidence and replay](evidence/linkedexisting/README.md) compare a checkout one commit behind main with an independent Git checkout of the same branch.
+
+## M234 · Commit a staged decoder edit from a full checkout
+
+[Evidence and replay](evidence/fullcycle/README.md) trace the checkout root through the parent of a new commit and compare its staged content with the later working edit.

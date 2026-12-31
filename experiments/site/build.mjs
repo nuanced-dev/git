@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Populate a worktree from an existing branch behind main.', latest, 'linkedexisting/README.md'],
+  ['Commit the staged decoder edit from a full checkout and keep the next edit local.', latest, 'fullcycle/README.md'],
+  ['Populate a worktree from an existing branch behind main.', '2ee1b6a66a909d180cc4924e00c15ad8e906b7c8', 'linkedexisting/README.md'],
   ['Check out a detached worktree at the primary revision.', '0b7cd16c927ae26fb9abeb29ce8367f2747d49dd', 'linkeddetach/README.md'],
   ['Create a branch and populate its worktree in one command.', '4ceda446983706f89db2e667ba1f4e751a5e6a69', 'linkedfull/README.md'],
   ['Check out all 2,349 files from a fresh linked index.', 'ef91bf628b4ef54597e2735c9771b4cb7f2d17c0', 'linkedall/README.md'],

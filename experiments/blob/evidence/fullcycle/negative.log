@@ -1,0 +1,76 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //fullcycle:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //fullcycle:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //fullcycle:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //fullcycle:fullcycle; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //fullcycle:fullcycle; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //fullcycle:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //fullcycle:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //fullcycle:fullcycle; 3s processwrapper-sandbox
+ERROR: /rt/rattle/fullcycle/BUILD.bazel:3:15: Checking the theorem of //fullcycle:fullcycle failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //fullcycle:fullcycle) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name fullcycle --output bazel-out/k8-fastbuild/bin/fullcycle/fullcycle.theorem --threads 12 --logic-hashes ... (remaining 145 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> fullcycle/src/lib.rt:9:1
+  |
+9 | pub fn prepare<'a>(head: &[u8], name: &[u8], digest: &[u8], raw: &[u8], initial: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; initial : slice-RefSlice-Value ℕ; staged : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; who : slice-RefSlice-Value ℕ; m : slice-RefSlice-Value ℕ; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; decoded : slice-MutSlice-Value ℕ; line : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length decoded.old; length line.old ≡ 41; length p.now ≤ 40; length who.now ≤ 255; length m.now ≤ 10000; 9999 ≤ length out.old⟧ where p = args.p, who = args.who, m = args.m, expected = args.expected, scratch = args.scratch, decoded = args.decoded, line = args.line, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; initial-length : (2 * (length args.initial.now)) < (address_space target); initial-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.initial.now; staged-length : (2 * (length args.staged.now)) < (address_space target); staged-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.staged.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; who-length : (2 * (length args.who.now)) < (address_space target); who-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.who.now; m-length : (2 * (length args.m.now)) < (address_space target); m-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.m.now; expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; decoded-last_length : length args.decoded.new ≡ length args.decoded.old; decoded-length : (2 * (length args.decoded.old)) < (address_space target); decoded-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.decoded.old; line-last_length : length args.line.new ≡ length args.line.old; line-length : (2 * (length args.line.old)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-resolve : { new : List ℕ; length : length borrow-resolve.new ≡ length args.line.old; }
+      borrow-resolve-2 : { new : List ℕ; length : length borrow-resolve-2.new ≡ length args.expected.old; }
+      borrow-resolve-3 : { new : List ℕ; length : length borrow-resolve-3.new ≡ length args.scratch.old; }
+      borrow-resolve-4 : { new : List ℕ; length : length borrow-resolve-4.new ≡ length args.decoded.old; }
+      resolve : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.accepted head.now name.now digest.now raw.now; result ≡ true → line.new ≡ specs.line (specs.root raw.now)⟧ where head = args.head, name = args.name, digest = args.digest, raw = args.raw, line = { old = args.line.old; new = borrow-resolve.new; }, result = resolve.result; }
+      ranges-returned-decoded : { decoded-length; decoded-items; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-line : { line-length; line-items; }
+      if-not-resolve : { is : resolve.result ≡ false; }
+      end-out : args.out.new ≡ args.out.old
+      end-line : args.line.new ≡ borrow-resolve.new
+      end-decoded : args.decoded.new ≡ borrow-resolve-4.new
+      end-scratch : args.scratch.new ≡ borrow-resolve-3.new
+      end-expected : args.expected.new ≡ borrow-resolve-2.new
+      -- no longer known: if-not-resolve, end-out, end-line, end-decoded, end-scratch, end-expected
+      if-not-resolve : { is : resolve.result ≡ true; }
+      if-not : { is : true ≡ false; }
+      end-out : args.out.new ≡ args.out.old
+      end-line : args.line.new ≡ borrow-resolve.new
+      end-decoded : args.decoded.new ≡ borrow-resolve-4.new
+      end-scratch : args.scratch.new ≡ borrow-resolve-3.new
+      end-expected : args.expected.new ≡ borrow-resolve-2.new
+      -- no longer known: if-not, end-out, end-line, end-decoded, end-scratch, end-expected
+      if-not : { is : true ≡ true; }
+      borrow-prepare : { new : List ℕ; length : length borrow-prepare.new ≡ length args.out.old; }
+      prepare : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.accepts head.now line.now p.now who.now m.now; result.0 ≡ true → result.1.now ≡ specs.child line.now p.now who.now m.now⟧ where head = args.head, line = args.staged, p = args.p, who = args.who, m = args.m, result = prepare.result; range-field-1-length : (2 * (length prepare.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) prepare.result.1.now; }
+      end-out : args.out.new ≡ borrow-prepare.new
+      end-line : args.line.new ≡ borrow-resolve.new
+      end-decoded : args.decoded.new ≡ borrow-resolve-4.new
+      end-scratch : args.scratch.new ≡ borrow-resolve-3.new
+      end-expected : args.expected.new ≡ borrow-resolve-2.new
+    goal returns, line 26 : ⟦(result.0 ≡ true) ↔ specs.valid head.now name.now digest.now raw.now initial.now staged.now p.now who.now m.now⟧ where head = args.head, name = args.name, digest = args.digest, raw = args.raw, initial = args.initial, staged = args.staged, p = args.p, who = args.who, m = args.m, result = prepare.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.fullcycle.crate.needs use prepare-returns-goal
+      pub prepare-returns {𝓁} : prepare-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //fullcycle:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 12.182s, Critical Path: 9.64s
+INFO: 9 processes: 3 action cache hit, 2 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the checkout root
