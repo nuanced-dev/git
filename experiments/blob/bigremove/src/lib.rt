@@ -1,0 +1,37 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn verify(target: &[u8], id: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.inserted target.now id.now xs.now ys.now }
+{
+    let Some((y,yt)) = ys.split_first() else { return xs.is_empty(); };
+    match y {
+        rebuild::Entry::Item(q,b) => {
+            let Some((x,xt)) = xs.split_first() else {
+                return same(q,target) && same(b,id) && verify(target,id,xs,yt);
+            };
+            match x {
+                rebuild::Entry::Item(p,a) => {
+                    if same(q,target) {
+                        return same(b,id) && verify(target,id,xs,yt);
+                    }
+                    same(p,q) && same(a,b) && verify(target,id,xt,yt)
+                }
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(p: &[u8], id: &[u8], count: u8, old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid p.now id.now count old.now new.now }
+{
+    addfile::literal(p) && id.len() == 20 && old.len() <= 128 &&
+        new.len() <= 128 && count <= 1 && new.len() + (count as usize) == old.len() &&
+        verify(p,id,new,old)
+}

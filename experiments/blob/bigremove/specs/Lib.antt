@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ, ◌≤◌, ◌+◌
+from native.List use length
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.rebuild.specs use Entry
+from Rattle.addfile.specs use literal
+pub from Rattle.biginsert.specs use inserted
+
+-- Count zero preserves the batch. Count one removes exactly the named row.
+abbrev pub valid : List ℕ → List ℕ → ℕ → List Entry → List Entry → Type 0
+valid p id count old new = literal p × (length id ≡ 20) × (length old ≤ 128) ×
+    (count ≤ 1) × (length new + count ≡ length old) × inserted p id new old

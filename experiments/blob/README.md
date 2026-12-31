@@ -544,3 +544,7 @@ example with tighter parent and size limits.
 ## M161 · Add a new source file to the full index
 
 [Evidence and replay](evidence/biginsert/README.md) compare literal add of M160’s own implementation against Git, bringing the experiments index to 2,350 staged paths.
+
+## M162 · Remove a staged path and preserve working edits
+
+[Evidence and replay](evidence/bigremove/README.md) compare update-index --force-remove with Git for a newly staged implementation and a tracked decoder in the full experiments index.
