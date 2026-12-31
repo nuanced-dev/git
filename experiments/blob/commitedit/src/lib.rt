@@ -1,0 +1,63 @@
+use rebuild::Entry;
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn walk(xs: &[Entry<'_>], ys: &[Entry<'_>], path: &[u8], i: usize) -> bool
+    ensures { (result ≡ true) ↔ specs.at_path xs.now ys.now path.now i }
+{
+    let Some((x,xt)) = xs.split_first() else { return false; };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        Entry::Item(p,a) => match y {
+            Entry::Item(q,b) => {
+                if !same(p,q) { return false; }
+                if same(p,path) { return byteedit::check(a,b,i,49,50); }
+                walk(xt,yt,path,i)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn verify<'a>(
+    a: &[u8], ap: &[u8], ah: &[u8], af: &[u8], an: &[u8], ad: &[u8], ar: &'a [u8],
+    ax: &[trees::Entry<'_>], asrc: &[rebuild::Entry<'_>], ac: &[dircheck::Child<'a>],
+    ai: &[rebuild::Entry<'_>], old: &[rebuild::Entry<'_>], aw: &[manifestguard::Frame<'_>],
+    b: &[u8], bp: &[u8], bh: &[u8], bf: &[u8], bn: &[u8], bd: &[u8], br: &'a [u8],
+    bx: &[trees::Entry<'_>], bsrc: &[rebuild::Entry<'_>], bc: &[dircheck::Child<'a>],
+    bi: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>], bw: &[manifestguard::Frame<'_>],
+    report: &[u8], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+    scratch: &mut [u8], out: &mut [u8]) -> bool
+    requires { length ops.old ≡ 128 }
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures {
+        (result ≡ true) ↔ specs.valid
+            a.now ap.now ah.now af.now an.now ad.now ar.now ax.now asrc.now ac.now ai.now old.now aw.now
+            b.now bp.now bh.now bf.now bn.now bd.now br.now bx.now bsrc.now bc.now bi.now new.now bw.now report.now
+    }
+{
+    commitreview::verify(a,ap,ah,af,an,ad,ar,ax,asrc,ac,ai,old,aw,b,bp,bh,bf,bn,bd,br,bx,bsrc,bc,bi,new,bw,report,ops,expected,scratch,out) &&
+        same(report,b"M\0specs/Lib.antt\0M\0src/lib.rt\0") &&
+        walk(old,new,b"specs/Lib.antt",557) &&
+        walk(old,new,b"src/lib.rt",337)
+}
+
+pub fn checked<'a>(
+    a: &[u8], ap: &[u8], ah: &[u8], af: &[u8], an: &[u8], ad: &[u8], ar: &'a [u8],
+    ax: &[trees::Entry<'_>], asrc: &[rebuild::Entry<'_>], ac: &[dircheck::Child<'a>],
+    ai: &[rebuild::Entry<'_>], old: &[rebuild::Entry<'_>], aw: &[manifestguard::Frame<'_>],
+    b: &[u8], bp: &[u8], bh: &[u8], bf: &[u8], bn: &[u8], bd: &[u8], br: &'a [u8],
+    bx: &[trees::Entry<'_>], bsrc: &[rebuild::Entry<'_>], bc: &[dircheck::Child<'a>],
+    bi: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>], bw: &[manifestguard::Frame<'_>],
+    report: &[u8], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+    scratch: &mut [u8], out: &mut [u8]) -> bool {
+    if ops.len() != 128 || expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    verify(a,ap,ah,af,an,ad,ar,ax,asrc,ac,ai,old,aw,b,bp,bh,bf,bn,bd,br,bx,bsrc,bc,bi,new,bw,report,ops,expected,scratch,out)
+}

@@ -1,0 +1,28 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from std.Bool use true
+from Rattle.rebuild.specs use Entry as Pair, item
+from Rattle.trees.specs use Entry
+from Rattle.dircheck.specs use Child
+from Rattle.manifestguard.specs use Frame
+from Rattle.commitreview.specs use valid as reviewed
+from Rattle.byteedit.specs use valid as change
+
+abbrev pub at_path : List Pair → List Pair → List ℕ → ℕ → Type 0
+at_path (item p x ∷ xs) (item q y ∷ ys) path i =
+    (p ≡ q) × (p ≡ path → change x y i 49 50) ×
+    (p ≢ path → at_path xs ys path i)
+at_path _ _ _ _ = true ≢ true
+
+abbrev pub valid :
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+    List Entry → List Pair → List Child → List Pair → List Pair → List Frame →
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+    List Entry → List Pair → List Child → List Pair → List Pair → List Frame → List ℕ → Type 0
+valid a ap ah af an ad ar ax asrc ac ai old aw b bp bh bf bn bd br bx bsrc bc bi new bw report =
+    reviewed a ap ah af an ad ar ax asrc ac ai old aw b bp bh bf bn bd br bx bsrc bc bi new bw report ×
+    (report ≡ [ 77,0,115,112,101,99,115,47,76,105,98,46,97,110,116,116,0,77,0,115,114,99,47,108,105,98,46,114,116,0 ]) ×
+    at_path old new [ 115,112,101,99,115,47,76,105,98,46,97,110,116,116 ] 557 ×
+    at_path old new [ 115,114,99,47,108,105,98,46,114,116 ] 337

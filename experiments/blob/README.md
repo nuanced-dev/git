@@ -342,3 +342,5 @@ example with tighter parent and size limits.
 [Milestone 99](evidence/commitsources/README.md) checks the complete source snapshot against the tree named by a requested commit.
 
 [Milestone 100](evidence/commitreview/README.md) checks a modification report against complete source snapshots from two explicit commits.
+
+[Milestone 101](evidence/commitedit/README.md) checks two exact version changes across committed source snapshots.
