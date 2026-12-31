@@ -1,0 +1,26 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+// (accepted, unchanged). Refusal always clears the second flag.
+#[total]
+pub fn decide(expected: bool, before: &[u8], present: bool, current: &[u8],
+              oldsum: &[u8], proposed: &[u8], checksum: &[u8]) -> (bool,bool)
+    ensures { (result.0 ≡ true) ↔ specs.allowed expected before.now present current.now oldsum.now proposed.now checksum.now }
+    ensures { result.0 ≡ false → result.1 ≡ false }
+    ensures { result.0 ≡ true → ((result.1 ≡ true) ↔ (current.now ≡ proposed.now)) }
+{
+    if expected != present || !same(before,current) { return (false,false); }
+    if present {
+        let (valid,_,_) = indexfile::parse(current,oldsum);
+        if !valid { return (false,false); }
+    } else if !same(current,&[]) {
+        return (false,false);
+    }
+    let (ok,_,_) = indexfile::parse(proposed,checksum);
+    if !ok { return (false,false); }
+    (true,same(current,proposed))
+}

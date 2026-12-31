@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, []
+from std.Bool use Bool, true, false
+from std.Path use ◌≡◌
+from Rattle.indexfile.specs use valid
+
+abbrev pub allowed : Bool → List ℕ → Bool → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+allowed expected before present current oldsum proposed checksum =
+    (expected ≡ present) × (before ≡ current) ×
+    (present ≡ false → current ≡ []) ×
+    (present ≡ true → valid current oldsum) × valid proposed checksum

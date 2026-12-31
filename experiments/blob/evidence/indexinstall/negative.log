@@ -1,0 +1,66 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexinstall:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexinstall:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexinstall:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //indexinstall:indexinstall; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexinstall:indexinstall; 0s processwrapper-sandbox
+ERROR: /rt/rattle/indexinstall/BUILD.bazel:3:15: Checking the theorem of //indexinstall:indexinstall failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexinstall:indexinstall) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexinstall --output bazel-out/k8-fastbuild/bin/indexinstall/indexinstall.theorem --threads 12 --logic-hashes ... (remaining 133 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decide` has goals that its tactic doesn't prove
+  --> indexinstall/src/lib.rt:10:1
+   |
+10 | pub fn decide(expected: bool, before: &[u8], present: bool, current: &[u8],
+   | ^
+      this-call : ThisCall
+      args : { expected : Bool; before : slice-RefSlice-Value ℕ; present : Bool; current : slice-RefSlice-Value ℕ; oldsum : slice-RefSlice-Value ℕ; proposed : slice-RefSlice-Value ℕ; checksum : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { before-length : (2 * (length args.before.now)) < (address_space target); before-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.before.now; current-length : (2 * (length args.current.now)) < (address_space target); current-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.current.now; oldsum-length : (2 * (length args.oldsum.now)) < (address_space target); oldsum-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.oldsum.now; proposed-length : (2 * (length args.proposed.now)) < (address_space target); proposed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.proposed.now; checksum-length : (2 * (length args.checksum.now)) < (address_space target); checksum-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.checksum.now; }
+      if-expected-present : { is : beq args.expected args.present ≡ false; }
+      -- no longer known: if-expected-present
+      if-expected-present : { is : beq args.expected args.present ≡ true; }
+      if-present : { is : args.present ≡ true; }
+      parse-valid : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now digest.now; specs.valid bs.now digest.now → result.0 ≡ true; result.0 ≡ true → result.1 ≡ specs.entries (specs.content bs.now); result.0 ≡ true → result.2.now ≡ specs.content bs.now; result.0 ≡ true → result.1 ≤ 128⟧ where bs = args.current, digest = args.oldsum, result = parse-valid.result; range-field-1 : parse-valid.result.1 < (2 ^ 32); range-field-2-length : (2 * (length parse-valid.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-valid.result.2.now; }
+      if-not-valid : { is : parse-valid.result.0 ≡ false; }
+      -- no longer known: if-present, parse-valid, if-not-valid
+      if-present : { is : args.present ≡ false; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.current, y = { now = []; }, result = same.result; }; }
+      if-not-same : { is : same.result ≡ false; }
+      -- no longer known: if-present, same, if-not-same
+      if-present : { branch :
+      | inl way
+        if-present : { is : args.present ≡ true; }
+        parse-valid : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now digest.now; specs.valid bs.now digest.now → result.0 ≡ true; result.0 ≡ true → result.1 ≡ specs.entries (specs.content bs.now); result.0 ≡ true → result.2.now ≡ specs.content bs.now; result.0 ≡ true → result.1 ≤ 128⟧ where bs = args.current, digest = args.oldsum, result = parse-valid.result; range-field-1; range-field-2-length; range-field-2-items; }
+        if-not-valid : { is : parse-valid.result.0 ≡ true; }
+      | inr way
+        if-present : { is : args.present ≡ false; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.current, y = { now = []; }, result = same.result; }; }
+        if-not-same : { is : same.result ≡ true; }
+      }
+      parse-ok : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now digest.now; specs.valid bs.now digest.now → result.0 ≡ true; result.0 ≡ true → result.1 ≡ specs.entries (specs.content bs.now); result.0 ≡ true → result.2.now ≡ specs.content bs.now; result.0 ≡ true → result.1 ≤ 128⟧ where bs = args.proposed, digest = args.checksum, result = parse-ok.result; range-field-1; range-field-2-length; range-field-2-items; }
+      if-not-ok : { is : parse-ok.result.0 ≡ false; }
+      -- no longer known: if-not-ok
+      if-not-ok : { is : parse-ok.result.0 ≡ true; }
+      same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.current, y = args.proposed, result = same-2.result; }; }
+    goal returns, line 25 : ⟦(result.0 ≡ true) ↔ specs.allowed expected before.now present current.now oldsum.now proposed.now checksum.now⟧ where expected = args.expected, before = args.before, present = args.present, current = args.current, oldsum = args.oldsum, proposed = args.proposed, checksum = args.checksum, result = (true, same-2.result)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexinstall.crate.needs use decide-returns-goal
+      pub decide-returns {𝓁} : decide-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decide-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexinstall:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.675s, Critical Path: 6.37s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping the old byte comparison

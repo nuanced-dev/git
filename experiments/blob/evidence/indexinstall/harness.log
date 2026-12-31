@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "<test>/indexinstall/test.py", line 76, in <module>
+    refuse(InterruptedError,api.install,directory,a,second)
+  File "<test>/indexinstall/test.py", line 26, in refuse
+    fn(*args)
+  File "<test>/indexinstall/install.py", line 56, in install
+    proposed = render(packet)
+               ^^^^^^^^^^^^^^
+  File "<test>/indexwrite/emit.py", line 19, in render
+    first = encode(bytes(20))
+            ^^^^^^^^^^^^^^^^^
+  File "<test>/indexwrite/emit.py", line 16, in encode
+    return subprocess.run([CANDIDATE], input=trailer+packet, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 1207, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 2070, in _communicate
+    self._input_offset += os.write(key.fd, chunk)
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<test>/indexinstall/test.py", line 72, in interrupt
+    assert lock.read_bytes() == b[:7] and index.read_bytes() == a
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1051, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '.git/index.lock'

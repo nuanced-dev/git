@@ -208,3 +208,5 @@ example with tighter parent and size limits.
 [Milestone 32](evidence/indexpaths/README.md) excludes file and directory conflicts across all pairs of staged paths.
 
 [Milestone 33](evidence/indexwrite/README.md) emits a complete version 2 index with a host-computed SHA-1 trailer.
+
+[Milestone 34](evidence/indexinstall/README.md) checks an expected snapshot before replacing an index under lock.

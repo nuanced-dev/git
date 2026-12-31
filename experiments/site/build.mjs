@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Serialize a complete version 2 index with a supplied checksum.', latest, 'indexwrite/README.md'],
+  ['Check for stale index bytes before replacing a snapshot under lock.', latest, 'indexinstall/README.md'],
+  ['Serialize a complete version 2 index with a supplied checksum.', '851be9746a38fa72f929de98545b3cfceeca2bf3', 'indexwrite/README.md'],
   ['Reject file and directory conflicts anywhere in the index.', '2b0330c2bd056a49ffcfaed58c2b4a6ce590edac', 'indexpaths/README.md'],
   ['Write up to 128 index entries in strict path order.', '42292cb59d26c432317ca54fe6c76918b15a6f17', 'indexsequence/README.md'],
   ['Read back a written index entry and preserve every byte after it.', '26d060bd46cb415acbebc636a6eaa66bb31ab64d', 'indexround/README.md'],
@@ -83,7 +84,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/indexwrite/checked.log')}">test against Git</a>.</p>
+<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/indexinstall/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>
