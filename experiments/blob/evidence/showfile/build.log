@@ -1,0 +1,43 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //showfile:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //showfile:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //showfile:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //showfile:showfile; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[9 / 16] [Prepa] Checking the theorem of //showfile:candidate.tests
+[10 / 16] Checking the theorem of //showfile:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //showfile:showfile; 3s processwrapper-sandbox
+ERROR: /rt/rattle/showfile/BUILD.bazel:3:15: Checking the theorem of //showfile:showfile failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //showfile:showfile) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name showfile --output bazel-out/k8-fastbuild/bin/showfile/showfile.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 114 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `split` has goals that its tactic doesn't prove
+  --> showfile/src/lib.rt:29:1
+   |
+29 | pub fn split(p: &[u8]) -> (&[u8], &[u8])
+   | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; }
+      scan : { result : ℕ; ensures : ⟦value : result ≡ specs.width k bytes.now; result ≤ length bytes.now⟧ where k = 256, bytes = args.p, result = scan.result; range : scan.result < (address_space target); }
+      split_at : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.p, middle = scan.result, result = split_at.result; range-field-0-length : (2 * (length split_at.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at.result.0.now; range-field-1-length : (2 * (length split_at.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at.result.1.now; }
+    goal returns-clause-unnamed-3, line 34 : ⟦p.now ≡ result.0.now ++ result.1.now⟧ where p = args.p, result = split_at.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.showfile.crate.needs use split-returns-clause-unnamed-3-goal
+      pub split-returns-clause-unnamed-3 {𝓁} : split-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      split-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //showfile:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.862s, Critical Path: 8.99s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

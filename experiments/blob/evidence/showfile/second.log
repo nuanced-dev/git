@@ -1,0 +1,24 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //showfile:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //showfile:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //showfile:candidate (1 packages loaded, 9 targets configured).
+[11 / 16] Checking the theorem of //showfile:showfile; 1s processwrapper-sandbox
+ERROR: /rt/rattle/showfile/BUILD.bazel:3:15: Checking the theorem of //showfile:showfile failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //showfile:showfile) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name showfile --output bazel-out/k8-fastbuild/bin/showfile/showfile.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 114 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: a `from` line stands at the top of its file, above every declaration, fixity line and block, so that a name means the same all the way down; move this line there
+ --> showfile/proofs/Lib.antt:9:1
+  |
+9 | from native.List use take-append-drop
+  | ^^^^
+
+found 1 error
+INFO: Found 1 target...
+Target //showfile:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 4.159s, Critical Path: 3.06s
+INFO: 3 processes: 9 action cache hit, 2 internal, 1 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,47 @@
+#[total]
+fn scan(k: usize, bytes: &[u8]) -> usize
+    ensures { result ≡ specs.width k bytes.now }
+    ensures { result ≤ length bytes.now }
+{
+    if k == 0 { return 0; }
+    let Some((b, rest)) = bytes.split_first() else { return 0; };
+    if *b == 47 { return 0; }
+    1 + scan(k-1, rest)
+}
+
+#[total]
+fn clean(name: &[u8]) -> bool
+    ensures { result ≡ true → specs.clean name.now }
+    ensures { specs.clean name.now → result ≡ true }
+{
+    let Some((b, rest)) = name.split_first() else { return true; };
+    *b != 0 && *b != 47 && clean(rest)
+}
+
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn split(p: &[u8]) -> (&[u8], &[u8])
+    ensures { result.0.now ≡ specs.head p.now }
+    ensures { result.1.now ≡ specs.rest p.now }
+    ensures { p.now ≡ result.0.now ++ result.1.now }
+{
+    p.split_at(scan(256,p))
+}
+
+#[total]
+pub fn valid(k: usize, p: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.path k p.now }
+{
+    if k == 0 { return false; }
+    let (n, tail) = split(p);
+    if n.is_empty() || n.len() >= 256 || !clean(n) { return false; }
+    if same(n,&[46]) || same(n,&[46,46]) { return false; }
+    let Some((sep, rest)) = tail.split_first() else { return true; };
+    *sep == 47 && !rest.is_empty() && valid(k-1,rest)
+}

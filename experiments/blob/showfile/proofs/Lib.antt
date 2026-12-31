@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.showfile.crate.needs use same-returns-goal
+from Rattle.core.specs.Lemmas.Text.Pattern use same_bytes
+from native.List use take-append-drop
+from Rattle.showfile.crate.needs use split-returns-clause-unnamed-3-goal
+pub same-returns {𝓁} : same-returns-goal {𝓁}
+same-returns known = grind (same_bytes known.args.x.now known.args.y.now)
+
+pub split-returns-clause-unnamed-3 {𝓁} : split-returns-clause-unnamed-3-goal {𝓁}
+split-returns-clause-unnamed-3 known =
+    grind (take-append-drop known.scan.result known.args.p.now)
