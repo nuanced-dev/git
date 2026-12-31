@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Write nested trees from staged regular files.', latest, 'nestedtree/README.md'],
+  ['Create a commit with one message and up to two parents.', latest, 'makecommit/README.md'],
+  ['Write nested trees from staged regular files.', '7e156917dd18203f355655bb4494bbd6754584c7', 'nestedtree/README.md'],
   ['Group staged paths by their first directory.', '04f77d0f139285a14dee5a3349ab072755381065', 'treegroup/README.md'],
   ['Write a flat tree from staged regular files.', '4b88f407da7ac85bfdba43c1e263cf4d5b46b920', 'flattree/README.md'],
   ['Stage one regular file from a literal worktree path.', '98d1b7a9f78766d7fb5d19b233ff8350efacb5af', 'addfile/README.md'],
@@ -90,7 +91,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/nestedtree/checked.log')}">test against Git</a>.</p>
+<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/makecommit/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

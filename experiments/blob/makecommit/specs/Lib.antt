@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ, ◌-◌
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length, drop
+pub from Rattle.commits.specs use body, parent
+
+abbrev pub last : List ℕ → List ℕ
+last m = drop (length m - 1) m
+
+abbrev pub complete : List ℕ → List ℕ → Type 0
+complete m r = (m ≡ [] → r ≡ []) ×
+    (last m ≡ [ 10 ] → r ≡ m) ×
+    (m ≢ [] → last m ≢ [ 10 ] → r ≡ m ++ [ 10 ])

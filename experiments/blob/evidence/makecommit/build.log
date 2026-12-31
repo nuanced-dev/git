@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //makecommit:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //makecommit:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //makecommit:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //makecommit:makecommit; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //makecommit:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //makecommit:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //makecommit:makecommit; 3s processwrapper-sandbox
+[12 / 16] Checking the typing of //makecommit:makecommit; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //makecommit:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish makecommit/candidate
+INFO: Found 1 target...
+Target //makecommit:candidate up-to-date:
+  bazel-bin/makecommit/candidate
+INFO: Elapsed time: 14.631s, Critical Path: 12.67s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

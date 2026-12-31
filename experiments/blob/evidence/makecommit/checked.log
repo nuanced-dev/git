@@ -1,0 +1,79 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 3 targets (1 packages loaded, 0 targets configured)
+Analyzing: 3 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 3 targets (1 packages loaded, 9 targets configured).
+INFO: Found 3 targets...
+INFO: Elapsed time: 1.362s, Critical Path: 0.13s
+INFO: 1 process: 15 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fadb7d5cefda1575ed170268b81ad6f7e239f6ecddc22a1e32f641ef80d47579  frames/BUILD.bazel
+aa67a2173218397bddc6305fb7796769fca7a38970ed34e8cae26d644fc54167  frames/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  frames/proofs/Lib.antt
+f9ecc22349524fd4ec1f1f0045dc69b93d222fc5e43ae18799d2c61cf6fdca09  frames/specs/Lib.antt
+154c53af30c998f6f0815c7d7e0fd40793eb2c1b3005c6b03b0c87147b660afb  unframe/BUILD.bazel
+53fc7962e4ede5e4dd95d50b457fde115b58fdf401200b2823451587ecb2db06  unframe/src/lib.rt
+5847e42c61e162b88f11a3f3232254323a157db9800d75eab918d04c5c9a2707  unframe/proofs/Lib.antt
+95171ad6775ee9e5e9ba3eb14f30f84e42d90ee1c6df87e387fa957b1bc1cc26  unframe/specs/Lib.antt
+28c046e4dfd551074e59eebf8601e2681ab7860d97ca2dcde4ce24ac3ded090a  loosepath/BUILD.bazel
+1dedefb3581d24eae5307b1908ecdff1c00008233418adf42e17db04ef337ac3  loosepath/src/lib.rt
+0f769384d69dac72b76943bfdc6c83db949c63a75c8172602f5ac3468dcbd797  loosepath/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  loosepath/proofs/Lib.antt
+234c919e3d05ecbd7a2f0279082aa1c181b7373441aa1d04fb0c4a29b22c8504  loosepath/specs/Lib.antt
+f3e033996d4cef2872a38c30330b5104868ac8244cc0dbc0a223cb02e8500232  looseread/BUILD.bazel
+b28453994772ee3f666e440c7f9aee4366d6c83f1ddfe1529779c3632e34e6bb  looseread/src/lib.rt
+13eff532ac51f65d229e14dfee21a4ce23c935c9aa29d743ab459327400b34d5  looseread/proofs/Lib.antt
+fe8f77783d24850a03a410b52c20bf7da1f540187dac23e6c5c72af514aee1da  looseread/specs/Lib.antt
+4d55a54f115b085f67343ee9d07903c9560bd30fde1de189e5fc7a6a0d1ba866  commits/BUILD.bazel
+4267a3c342fd8826a58aec5766ff2b670a80da777bb6d365410906e35d476530  commits/src/lib.rt
+67f2ded052f59ca23196700b3f4efcd5ade2b7cb06f02259461626e693eef00e  commits/proofs/Invariants.antt
+8bbfb410422999557a314cd71685ac5ea6604a35c81a1740f13f4050b9a15e24  commits/proofs/Lib.antt
+7b0e6c810cbf3e5a20e3981e90ba799e3ad743d7c4a5fb3a14423dbfc841d550  commits/specs/Lib.antt
+2726d372ae7fe40008553bbd95194e222b296adf64faefc7e9a914c0734538fa  commitwrite/BUILD.bazel
+488ef809987b4e8908bb844e68f02d1d042ef0da99082fcba1caa136122bfef7  commitwrite/src/lib.rt
+71b96006ffa2a73472a08bdd863dc7c0a1c1cb8625e05869ebaf78554cbaddbc  commitwrite/proofs/Lib.antt
+3f79eb5858626f2ba342842b86e0e83eb11b05333f63e4f6a3f0a31042b26c9e  commitwrite/specs/Lib.antt
+9b43140cf8d7dd5d6c8782dce8a63c62350782a2ec78a4631699a831ddaf330d  makecommit/BUILD.bazel
+7fe00ff959ab2f916124d80777334b8f7446756b495295a06e17949afb493f0c  makecommit/src/lib.rt
+22707b38aa5236652e9755fa08bb2ef3b15defcf3d78787378c5f41dcedb1b08  makecommit/proofs/Invariants.antt
+50edfadcd72df78b2fbe7395ddb7c262ce5dc32c2df7305d0deb6a6bae8c194a  makecommit/proofs/Lib.antt
+a35ae95f349fce9a9f1ebce1562f807003fd20b6bd06475abe0f7924fefb8c9c  makecommit/specs/Lib.antt
+0a1858c6085522cd6c02c4c27045cdfce0f1d097a665937f6ac423a27328c496  looseread/main.rs
+903811df9709775f2148f36c46e7cae1f68e8b4f8d6d81b3c750f05fa6ed12cd  looseread/read.py
+e5934a44429494f8e871a6dddc796b1526c6612686acc4604e8705acd8395fbc  loosewrite/write.py
+e8738d7262975f9bb25fc404a90efaa9aec5610227fd69131e33361a73918b3c  commitwrite/main.rs
+5e07f31ed536b49ab8414a17e437b291c243fff2b53cd71640672f4a7ba5ab7b  makecommit/main.rs
+520db093cf1e3d05f24efc5cb230dda83b38216a678251aa8ad6dc37a1c9bcc2  makecommit/create.py
+6e41036fb88be1e6d142d8461e3d80758c573d16cc0648497aaffe10b2e2db4a  makecommit/test.py
+355ff62e8644f66f212bd586598dcc9603eae35840c330e1f9218da136137ce3  makecommit/check.sh
+e263b3cb214c1eeb89cf4a87f0e41836fb1cf5d4c474684166aab31107c50995  bazel-bin/makecommit/candidate
+e263b3cb214c1eeb89cf4a87f0e41836fb1cf5d4c474684166aab31107c50995  bazel-bin/makecommit/candidate.verdict
+2248fb96b69ad078028d8eff3f85364fdb7875b583c0fb90b0fc6978ec4a3e72  bazel-bin/makecommit/makecommit.theorem
+7dbd781273aeb28aff679bba2f927506535a64969cc0cf923c2e35ded8d141f4  bazel-bin/commitwrite/candidate
+7dbd781273aeb28aff679bba2f927506535a64969cc0cf923c2e35ded8d141f4  bazel-bin/commitwrite/candidate.verdict
+d7041b0fe0bc55fdd541976fb685ff2a9eba78b8a7d8ed6ae501077bf4a9d459  bazel-bin/commitwrite/commitwrite.theorem
+4d4af5806479e7cdba4df559db646b3ae3f2016a52c859c4dab587889523b258  bazel-bin/looseread/candidate
+4d4af5806479e7cdba4df559db646b3ae3f2016a52c859c4dab587889523b258  bazel-bin/looseread/candidate.verdict
+428ee5371ad709ca4dad8bfe08fbbea03b2d39afe1546cfed3b84580e99c5bcf  bazel-bin/looseread/looseread.theorem
+PASS three tested executables match their verdicts
+empty        0 parents  146 bytes  commit 85d8b1d02c1a
+append LF    1 parents  199 bytes  commit c859577dbd51
+keep LF      1 parents  199 bytes  commit c859577dbd51
+keep LFs     1 parents  201 bytes  commit 3db45f38c9bd
+merge        2 parents  248 bytes  commit f2eceba97ebb
+reversed     2 parents  248 bytes  commit 9c31ae4de55d
+CR           0 parents  151 bytes  commit 662de1d6a5f5
+LF           0 parents  147 bytes  commit 137f88680e39
+UTF-8        0 parents  161 bytes  commit 962040e63feb
+limit        0 parents 9999 bytes  commit d57c80c669a9
+PASS 10 Git IDs, stored bodies and ordered parent lists
+PASS 10 unsupported forms, bad targets and size violations refused
+PASS strict Git fsck and unchanged HEAD with no refs created

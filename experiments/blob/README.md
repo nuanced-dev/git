@@ -222,3 +222,5 @@ example with tighter parent and size limits.
 [Milestone 39](evidence/treegroup/README.md) finds the exact run of staged paths belonging to a directory.
 
 [Milestone 40](evidence/nestedtree/README.md) writes nested trees from a bounded index snapshot.
+
+[Milestone 41](evidence/makecommit/README.md) creates a bounded commit from one message and up to two explicit parents.

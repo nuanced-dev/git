@@ -1,0 +1,12 @@
+PASS 10 Git IDs, stored bodies and ordered parent lists
+PASS 10 unsupported forms, bad targets and size violations refused
+Traceback (most recent call last):
+  File "<test>/makecommit/test.py", line 73, in <module>
+    git(repo,"fsck","--strict","--no-dangling",merge)
+  File "<test>/makecommit/test.py", line 27, in git
+    return call(root,"/git/git",*args,data=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<test>/makecommit/test.py", line 20, in call
+    assert p.returncode == status, (args[:3],p.returncode,p.stderr[:200])
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('/git/git', 'fsck', '--strict'), 8, b"git: 'refs' is not a git command. See 'git --help'.\n\nThe most similar commands are\n\trebase\n\treflog\n")

@@ -1,0 +1,63 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn finish<'a>(m: &[u8], buf: &'a mut [u8]) -> &'a [u8]
+    requires { length m.now < length buf.old }
+    ensures { specs.complete m.now result.now }
+    ensures { length result.now ≤ length m.now + 1 }
+{
+    if m.is_empty() { return &[]; }
+    let (_,end) = m.split_at(m.len()-1);
+    if same(end,b"\n") {
+        let (used,_) = buf.split_at_mut(m.len());
+        used.copy_from_slice(m);
+        return used;
+    }
+    let (used,_) = buf.split_at_mut(m.len()+1);
+    let (text,lf) = used.split_at_mut(m.len());
+    text.copy_from_slice(m);
+    lf.copy_from_slice(b"\n");
+    used
+}
+
+#[total]
+fn width(p: &[u8]) -> usize
+    requires { length p.now ≤ 40 }
+    ensures { result ≡ length (specs.parent p.now) }
+    ensures { result ≤ 48 }
+{
+    if p.is_empty() { 0 } else { 8+p.len() }
+}
+
+#[total]
+pub fn make<'a>(t: &[u8], p: &[u8], q: &[u8], who: &[u8], m: &[u8],
+                out: &'a mut [u8]) -> (bool,&'a [u8])
+    requires { length t.now ≡ 40 }
+    requires { length p.now ≤ 40 }
+    requires { length q.now ≤ 40 }
+    requires { length who.now ≤ 255 }
+    requires { length m.now ≤ 10000 }
+    requires { 9999 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ (length (specs.body t.now p.now q.now who.now who.now m.now) < 10000) }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.body t.now p.now q.now who.now who.now m.now }
+{
+    let n = 66+width(p)+width(q)+who.len()+who.len()+m.len();
+    if n >= 10000 { return (false,&[]); }
+    let (used,_) = out.split_at_mut(n);
+    commits::encode(t,p,q,who,who,m,used);
+    (true,used)
+}
+
+pub fn checked<'a>(t: &[u8], p: &[u8], q: &[u8], who: &[u8], raw: &[u8],
+                   buf: &mut [u8], out: &'a mut [u8]) -> (bool,&'a [u8]) {
+    if t.len() != 40 || p.len() > 40 || q.len() > 40 || who.len() > 255 ||
+       raw.len() >= 10000 || buf.len() < 10000 || out.len() < 9999 ||
+       (!q.is_empty() && (p.is_empty() || same(p,q))) { return (false,&[]); }
+    let msg = finish(raw,buf);
+    make(t,p,q,who,msg,out)
+}
