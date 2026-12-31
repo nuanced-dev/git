@@ -280,3 +280,5 @@ example with tighter parent and size limits.
 [Milestone 68](evidence/checkoutall/README.md) checks every staged object ID and destination in index order before exporting the complete source tree.
 
 [Milestone 69](evidence/stagebuild/README.md) checks a complete exported package against its expected source paths and bytes before rebuilding the checker.
+
+[Milestone 70](evidence/readtree/README.md) checks a fresh index against ordered tree rows and compares the reconstructed tree ID with Git.

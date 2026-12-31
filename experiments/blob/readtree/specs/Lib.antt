@@ -1,0 +1,18 @@
+from std.Bool use true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.indexsequence.specs use Entry, item
+from Rattle.indexpaths.specs use valid as snapshot
+from Rattle.addfile.specs use literal
+from Rattle.oidcodec.specs use text
+from native.List use length
+
+abbrev pub aligned : List Entry → List Entry → Type 0
+aligned [] [] = true ≡ true
+aligned (item i p ∷ xs) (item j q ∷ ys) =
+    (length i ≡ 20) × (text i ≡ j) × literal p × (p ≡ q) × aligned xs ys
+aligned _ _ = true ≢ true
+
+abbrev pub valid : List Entry → List Entry → Type 0
+valid xs ys = snapshot xs × aligned xs ys

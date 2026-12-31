@@ -1,0 +1,105 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //readtree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //readtree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //readtree:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //readtree:readtree; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //readtree:readtree
+[11 / 16] Checking the theorem of //readtree:readtree; 1s processwrapper-sandbox
+ERROR: /rt/rattle/readtree/BUILD.bazel:3:15: Checking the theorem of //readtree:readtree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //readtree:readtree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name readtree --output bazel-out/k8-fastbuild/bin/readtree/readtree.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 158 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `aligned` has goals that its tactic doesn't prove
+ --> readtree/src/lib.rt:9:1
+  |
+9 | fn aligned(xs: &[indexsequence::Entry<'_>], ys: &[indexsequence::Entry<'_>]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.ys, result = is_empty.result; }; }
+      -- no longer known: in-None, is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-xt : { xt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-y : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.ys, result = split_first-y.result; }; range-variants; }
+      in-None-split_first : { is : split_first-y.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-y.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-yt : { yt-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      fields_of-y : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-y.field-0 fields_of-y.field-1; }
+      ranges-fields_of-y : { y-field-0-length : (2 * (length fields_of-y.field-0.now)) < (address_space target); y-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-0.now; y-field-1-length : (2 * (length fields_of-y.field-1.now)) < (address_space target); y-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-1.now; }
+      borrow-encode : { new : List ℕ; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ (length xs.now ≡ 20); result ≡ true → specs.valid out.new; result ≡ true → out.new ≡ specs.text xs.now; result ≡ true → specs.raw out.new ≡ xs.now⟧ where xs = fields_of-x.field-0, out = { old = replicate 40 0; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-hex : { hex-length : length borrow-encode.new ≡ 40; hex-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-encode.new; }
+      if-encode : { is : encode.result ≡ true; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = { now = borrow-encode.new; }, y = fields_of-y.field-0, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = fields_of-x.field-1, result = literal.result; }; }
+      if-literal : { is : literal.result ≡ true; }
+      same-then-literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = fields_of-x.field-1, result = same-then-literal.result; }; }
+      if-same-then-literal : { is : same-then-literal.result ≡ true; }
+      -- no longer known: if-encode, same, if-same, literal, if-literal, same-then-literal, if-same-then-literal
+      after-if-encode-5 : { value : Bool; branch :
+      | inl way
+        if-encode : { is : encode.result ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = { now = borrow-encode.new; }, y = fields_of-y.field-0, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = fields_of-x.field-1, result = literal.result; }; }
+        if-literal : { is : literal.result ≡ true; }
+        same-then-literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = fields_of-x.field-1, result = same-then-literal.result; }; }
+        if-same-then-literal : { is : same-then-literal.result ≡ true; }
+        aligned : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.aligned xs.now ys.now⟧ where xs = in-Some.field-0.1, ys = in-Some-split_first.field-0.1, result = aligned.result; }; }
+        if-aligned : { is : aligned.result ≡ true; }
+        value-is : after-if-encode-5.value ≡ true
+      | inr way
+        not-then-encode : { branch :
+        | inl way
+          if-encode : { is : encode.result ≡ false; }
+        | inr (inl way)
+          if-encode : { is : encode.result ≡ true; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = { now = borrow-encode.new; }, y = fields_of-y.field-0, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through same
+          if-same : { is : same.result ≡ true; }
+          literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = fields_of-x.field-1, result = literal.result; }; }
+          if-literal : { is : literal.result ≡ false; }
+        | inr (inr (inr (inl way)))
+          -- as in the way before, through literal
+          if-literal : { is : literal.result ≡ true; }
+          same-then-literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = fields_of-x.field-1, result = same-then-literal.result; }; }
+          if-same-then-literal : { is : same-then-literal.result ≡ false; }
+        | inr (inr (inr (inr way)))
+          -- as in the way before, through same-then-literal
+          if-same-then-literal : { is : same-then-literal.result ≡ true; }
+          aligned : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.aligned xs.now ys.now⟧ where xs = in-Some.field-0.1, ys = in-Some-split_first.field-0.1, result = aligned.result; }; }
+          if-aligned : { is : aligned.result ≡ false; }
+        }
+        value-is : after-if-encode-5.value ≡ false
+      }
+    goal returns, line 22 : ⟦(result ≡ true) ↔ specs.aligned xs.now ys.now⟧ where xs = args.xs, ys = args.ys, result = after-if-encode-5.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.readtree.crate.needs use aligned-returns-goal
+      pub aligned-returns {𝓁} : aligned-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      aligned-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //readtree:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.832s, Critical Path: 7.18s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring path substitution
