@@ -1,0 +1,41 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌-◌, ◌%◌, ◌<◌, ◌≤◌, suc, zero
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from std.Bool use true
+from native.List use length, take, drop
+from Rattle.showfile.specs use path, head, rest
+
+abbrev pub ordinary : ℕ → List ℕ → Type 0
+ordinary zero _ = true ≡ true
+ordinary (suc k) p = (head p ≢ [ 46,103,105,116 ]) ×
+    (0 < length (rest p) → ordinary k (drop 1 (rest p)))
+
+abbrev pub zeros : List ℕ → Type 0
+zeros [] = true ≡ true
+zeros (x ∷ xs) = (x ≡ 0) × zeros xs
+
+abbrev pub flags : List ℕ → ℕ
+flags (a ∷ b ∷ _) = 256 * a + b
+flags _ = 0
+
+abbrev pub width : List ℕ → ℕ
+width bs = flags (drop 60 bs)
+
+abbrev pub pad : ℕ → ℕ
+pad n = 8 - ((62 + n) % 8)
+
+abbrev pub oid : List ℕ → List ℕ
+oid bs = take 20 (drop 40 bs)
+
+abbrev pub name : List ℕ → List ℕ
+name bs = take (width bs) (drop 62 bs)
+
+abbrev pub tail : List ℕ → List ℕ
+tail bs = drop (pad (width bs)) (drop (width bs) (drop 62 bs))
+
+abbrev pub valid : List ℕ → Type 0
+valid bs = (62 ≤ length bs) × (take 4 (drop 24 bs) ≡ [ 0,0,129,164 ]) ×
+    (width bs < 4095) × (width bs + pad (width bs) ≤ length (drop 62 bs)) ×
+    path 16 (name bs) × ordinary 16 (name bs) ×
+    zeros (take (pad (width bs)) (drop (width bs) (drop 62 bs)))

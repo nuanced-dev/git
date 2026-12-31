@@ -1,0 +1,91 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexentry:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexentry:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexentry:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //indexentry:indexentry; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //indexentry:indexentry
+[11 / 16] Checking the theorem of //indexentry:indexentry; 1s processwrapper-sandbox
+ERROR: /rt/rattle/indexentry/BUILD.bazel:3:15: Checking the theorem of //indexentry:indexentry failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexentry:indexentry) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexentry --output bazel-out/k8-fastbuild/bin/indexentry/indexentry.theorem --threads 12 --logic-hashes ... (remaining 119 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `parse` has goals that its tactic doesn't prove
+  --> indexentry/src/lib.rt:37:1
+   |
+37 | pub fn parse(bs: &[u8]) -> (bool,&[u8],&[u8],&[u8])
+   | ^
+      this-call : ThisCall
+      args : { bs : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { bs-length : (2 * (length args.bs.now)) < (address_space target); bs-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bs.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bs, result = len.result; }; range : len.result < (address_space target); }
+      if-len-lt62 : { is : len.result < 62; }
+      -- no longer known: if-len-lt62
+      if-len-lt62 : { is : 62 ≤ len.result; }
+      split_at-at_mode : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.bs, middle = 24, result = split_at-at_mode.result; range-field-0-length : (2 * (length split_at-at_mode.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-at_mode.result.0.now; range-field-1-length : (2 * (length split_at-at_mode.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-at_mode.result.1.now; }
+      split_at-mode : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-at_mode.result.1, middle = 4, result = split_at-mode.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-mode.result.0, y = { now = 0 ∷ (0 ∷ (129 ∷ (165 ∷ []))); }, result = same.result; }; }
+      if-not-same : { is : same.result ≡ false; }
+    goal returns-then-not-same-clause-unnamed-2, line 49 : ⟦specs.valid bs.now → result.0 ≡ true⟧ where bs = args.bs, result = { 0 = false; 1 = { now = []; }; 2 = { now = []; }; 3 = { now = []; }; }
+      -- no longer known: if-not-same
+      if-not-same : { is : same.result ≡ true; }
+      split_at-at_flags : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.bs, middle = 60, result = split_at-at_flags.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      width-n : { result : ℕ; ensures : { value : ⟦result ≡ specs.flags bs.now⟧ where bs = split_at-at_flags.result.1, result = width-n.result; }; range : width-n.result < (address_space target); }
+      if-n-ge4095 : { is : 4095 ≤ width-n.result; }
+      -- no longer known: if-n-ge4095
+      if-n-ge4095 : { is : width-n.result < 4095; }
+      pad : { result : ℕ; is : pad.result ≡ 8 - ((62 + width-n.result) % 8); range : pad.result < (address_space target); }
+      split_at-data : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.bs, middle = 62, result = split_at-data.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = split_at-data.result.1, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-n-len : { is : len-2.result < (width-n.result + pad.result); }
+      -- no longer known: if-n-len
+      if-n-len : { is : (width-n.result + pad.result) ≤ len-2.result; }
+      split_at-name : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-data.result.1, middle = width-n.result, result = split_at-name.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-padding : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-name.result.1, middle = pad.result, result = split_at-padding.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      zeros : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.zeros name.now⟧ where name = split_at-padding.result.0, result = zeros.result; }; }
+      after-if-not-zeros-2 : { branch :
+      | inl way
+        after-if-not-zeros-3 : { branch :
+        | inl way
+          if-not-zeros : { is : zeros.result ≡ false; }
+        | inr way
+          if-not-zeros : { is : zeros.result ≡ true; }
+          valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = split_at-name.result.0, result = valid.result; }; }
+          if-not-valid : { is : valid.result ≡ false; }
+        }
+      | inr way
+        if-not-zeros : { is : zeros.result ≡ true; }
+        valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = split_at-name.result.0, result = valid.result; }; }
+        if-not-valid : { is : valid.result ≡ true; }
+        ordinary : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.ordinary k p.now⟧ where k = 16, p = split_at-name.result.0, result = ordinary.result; }; }
+        if-not-ordinary : { is : ordinary.result ≡ false; }
+      }
+      -- no longer known: after-if-not-zeros-2
+      if-not-zeros : { is : zeros.result ≡ true; }
+      valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = split_at-name.result.0, result = valid.result; }; }
+      if-not-valid : { is : valid.result ≡ true; }
+      ordinary : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.ordinary k p.now⟧ where k = 16, p = split_at-name.result.0, result = ordinary.result; }; }
+      if-not-ordinary : { is : ordinary.result ≡ true; }
+      split_at-at_oid : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.bs, middle = 40, result = split_at-at_oid.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-oid : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-at_oid.result.1, middle = 20, result = split_at-oid.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+    goal returns, line 63 : ⟦result.0 ≡ true → specs.valid bs.now⟧ where bs = args.bs, result = { 0 = true; 1 = split_at-oid.result.0; 2 = split_at-name.result.0; 3 = split_at-padding.result.1; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexentry.crate.needs use parse-returns-then-not-same-clause-unnamed-2-goal
+      pub parse-returns-then-not-same-clause-unnamed-2 {𝓁} : parse-returns-then-not-same-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      parse-returns-then-not-same-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexentry:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.858s, Critical Path: 9.16s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects accepting an incorrect mode

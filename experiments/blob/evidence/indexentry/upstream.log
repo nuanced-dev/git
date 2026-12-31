@@ -1,0 +1,8 @@
+ok 1 - ls-files in empty repository
+ok 2 - ls-files with nonexistent path
+ok 3 - ls-files with nonsense option
+ok 4 - ls-files -h in corrupt repository
+ok 5 - ls-files does not crash with -h
+ok 6 - ls-files with absolute paths to symlinks
+# passed all 6 test(s)
+1..6

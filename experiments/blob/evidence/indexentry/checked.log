@@ -1,0 +1,47 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexentry:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //indexentry:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexentry:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //indexentry:indexentry; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexentry:indexentry; 0s processwrapper-sandbox
+INFO: Found 1 target...
+Target //indexentry:candidate up-to-date:
+  bazel-bin/indexentry/candidate
+INFO: Elapsed time: 11.191s, Critical Path: 10.57s
+INFO: 6 processes: 7 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fac878de29e109e269746f52526593b69b64c538a6cf5e59f686515c20163b8a  showfile/BUILD.bazel
+ae228898fc199d34b6030b2c26368eaeebd75f6a59bbb3debe36d3ae42686b2d  showfile/src/lib.rt
+04ee81eaebfe95d8f2cc6c374dd8044d94b2bde940d7ed86a524e7a6c7d8c97c  showfile/proofs/Invariants.antt
+35be487d36c9a3d8ba78eb11046c56b67009484e656c7af1a7c3448eddb0060b  showfile/proofs/Lib.antt
+622f61692f5117b4fc8f5011334cb76ce2a46cc8c53a318be567c8c246484550  showfile/specs/Lib.antt
+ecf2a021a0796cbae32bcb02d57237471626047b17412da57ff3b7c04e8ce28b  indexentry/BUILD.bazel
+e687b07a2e69df9400b4a19fff5caa8ad4672df383f197125616635cf80fa1ad  indexentry/src/lib.rt
+1dd971d657c2f2db3bdb3ba00b1ffc834287389cd86e35de4aae38c7f710ba3b  indexentry/proofs/Invariants.antt
+07df7eceaee64261d1e42e99da11327a5e0fdaeddaa7ff2330000bcf219d050f  indexentry/proofs/Lib.antt
+fd80646ed6a00abdc0ab957db2c5d64344e8592caa65f4a370852af1ba2498fe  indexentry/specs/Lib.antt
+441b86830b1ad00004703645d9140fb3c1a36ecae0721831e15ad8e07d6c99b1  indexentry/main.rs
+ec1a9cf0ff992f5a05653fbe127d277193e2e1ab91aa8865e5f58afc81dce609  indexentry/test.py
+61505649d9e8b9b72507151571b8f6bc58bd72ce0029d2b276eb535d5372885c  indexentry/check.sh
+a90e83102cdb0da01a1ed5d158da0db1b221d57e14eaabf4b4ff305ddd48dad4  bazel-bin/indexentry/candidate
+a90e83102cdb0da01a1ed5d158da0db1b221d57e14eaabf4b4ff305ddd48dad4  bazel-bin/indexentry/candidate.verdict
+e8d3f212ef73aabf375ca649015ddb6c3803b4ce44ee8263364090425628bb10  bazel-bin/indexentry/indexentry.theorem
+PASS tested executable matches its verdict
+    1 path bytes   1 zero bytes    64 entry bytes
+    2 path bytes   8 zero bytes    72 entry bytes
+    3 path bytes   7 zero bytes    72 entry bytes
+  255 path bytes   3 zero bytes   320 entry bytes
+PASS 11 Git entries, all eight alignments and exact remaining bytes
+PASS real executable and stage-two entries excluded
+PASS 4094-byte path and arbitrary suffix, sentinel length rejected
+PASS 72 truncations and eight nonzero padding positions rejected
+PASS five flag combinations and 12 invalid or excluded paths rejected

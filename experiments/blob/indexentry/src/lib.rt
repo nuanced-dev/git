@@ -1,0 +1,64 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn ordinary(k: usize, p: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.ordinary k p.now }
+{
+    if k == 0 { return true; }
+    let (first,rest) = showfile::split(p);
+    if same(first,b".git") { return false; }
+    let Some((_,tail)) = rest.split_first() else { return true; };
+    ordinary(k-1,tail)
+}
+
+#[total]
+fn zeros(name: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.zeros name.now }
+{
+    let Some((b,rest)) = name.split_first() else { return true; };
+    *b == 0 && zeros(rest)
+}
+
+#[total]
+fn width(bs: &[u8]) -> usize
+    ensures { result ≡ specs.flags bs.now }
+{
+    let Some((hi,rest)) = bs.split_first() else { return 0; };
+    let Some((lo,_)) = rest.split_first() else { return 0; };
+    (*hi as usize)*256 + (*lo as usize)
+}
+
+#[total]
+pub fn parse(bs: &[u8]) -> (bool,&[u8],&[u8],&[u8])
+    ensures { result.0 ≡ true → specs.valid bs.now }
+    ensures { specs.valid bs.now → result.0 ≡ true }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.oid bs.now }
+    ensures { result.0 ≡ true → length result.1.now ≡ 20 }
+    ensures { result.0 ≡ true → result.2.now ≡ specs.name bs.now }
+    ensures { result.0 ≡ true → result.3.now ≡ specs.tail bs.now }
+    ensures { result.0 ≡ true → length result.3.now < length bs.now }
+{
+    if bs.len() < 62 { return (false,&[],&[],&[]); }
+    let (_,at_mode) = bs.split_at(24);
+    let (mode,_) = at_mode.split_at(4);
+    if !same(mode,&[0,0,129,164]) { return (false,&[],&[],&[]); }
+    let (_,at_flags) = bs.split_at(60);
+    let n = width(at_flags);
+    if n >= 4095 { return (false,&[],&[],&[]); }
+    let pad = 8 - ((62+n)%8);
+    let (_,data) = bs.split_at(62);
+    if n+pad > data.len() { return (false,&[],&[],&[]); }
+    let (name,rest) = data.split_at(n);
+    let (padding,tail) = rest.split_at(pad);
+    if !zeros(padding) || !showfile::valid(16,name) || !ordinary(16,name) {
+        return (false,&[],&[],&[]);
+    }
+    let (_,at_oid) = bs.split_at(40);
+    let (oid,_) = at_oid.split_at(20);
+    (true,oid,name,tail)
+}

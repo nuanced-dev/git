@@ -188,3 +188,5 @@ example with tighter parent and size limits.
 ## Index
 
 [Milestone 23](evidence/indexheader/README.md) reads and writes the version 2 header and its 32-bit entry count.
+
+[Milestone 24](evidence/indexentry/README.md) parses a stage-zero file entry and preserves the bytes that follow it.
