@@ -1,0 +1,6 @@
+#[total]
+pub fn bound(line: &[u8], path: &[u8], request: &[u8], id: &[u8], row: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.bound line.now path.now request.now id.now row.now }
+{
+    linkedpath::selected(line,path,request) && linkedshow::selected(path,id,row)
+}

@@ -1,0 +1,8 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.linkedpath.specs use selected as committed
+from Rattle.linkedshow.specs use selected as staged
+
+-- Both observations refer to the same literal file.
+abbrev pub bound : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+bound line p request id row = committed line p request × staged p id row

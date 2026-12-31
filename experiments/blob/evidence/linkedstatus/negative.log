@@ -1,0 +1,58 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedstatus:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedstatus:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedstatus:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedstatus:linkedstatus; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedstatus:linkedstatus; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //linkedstatus:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedstatus:linkedstatus; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedstatus/BUILD.bazel:3:15: Checking the theorem of //linkedstatus:linkedstatus failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedstatus:linkedstatus) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedstatus --output bazel-out/k8-fastbuild/bin/linkedstatus/linkedstatus.theorem --threads 12 --logic-hashes ... (remaining 121 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `bound` has goals that its tactic doesn't prove
+ --> linkedstatus/src/lib.rt:2:1
+  |
+2 | pub fn bound(line: &[u8], path: &[u8], request: &[u8], id: &[u8], row: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { line : slice-RefSlice-Value ℕ; path : slice-RefSlice-Value ℕ; request : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; row : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; path-length : (2 * (length args.path.now)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.now; request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; row-length : (2 * (length args.row.now)) < (address_space target); row-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.row.now; }
+      selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.path, b = args.request, result = selected.result; }; }
+      after-if-selected : { value : Bool; branch :
+      | inl way
+        if-selected : { is : selected.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-selected.value ≡ true
+      | inr way
+        not-then-selected : { branch :
+        | inl way
+          if-selected : { is : selected.result ≡ false; }
+        | inr way
+          if-selected : { is : selected.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-selected.value ≡ false
+      }
+    goal returns, line 5 : ⟦(result ≡ true) ↔ specs.bound line.now path.now request.now id.now row.now⟧ where line = args.line, path = args.path, request = args.request, id = args.id, row = args.row, result = after-if-selected.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedstatus.crate.needs use bound-returns-goal
+      pub bound-returns {𝓁} : bound-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      bound-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedstatus:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.331s, Critical Path: 6.93s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the staged row

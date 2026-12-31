@@ -716,3 +716,7 @@ example with tighter parent and size limits.
 ## M204 · Read committed files in a linked worktree
 
 [Evidence and replay](evidence/linkedpath/README.md) compare `git show HEAD:path` with the checked reader across a shared branch move and divergent staged and working copies of the decoder.
+
+## M205 · Check one tracked file in a linked worktree
+
+[Evidence and replay](evidence/linkedstatus/README.md) compare porcelain v1 status for the decoder in two linked checkouts with independent Git-generated indexes.
