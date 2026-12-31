@@ -1,0 +1,19 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Bool use Bool, true, false
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length, take, drop
+from Rattle.trees.specs use Entry
+from Rattle.rebuild.specs use Entry as Pair, item as pair
+from Rattle.dircheck.specs use Child, child
+from Rattle.indexabletree.specs use valid as snapshot
+from Rattle.indexsequence.specs use Entry as Stage, item as stage
+from Rattle.treeindexwrite.specs use valid as encoded
+from Rattle.indexinstall.specs use allowed
+pub from Rattle.indexwrite.specs use file
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair → List Child → List Pair → List Stage → List ℕ → Bool → List ℕ → List ℕ → Type 0
+valid id name digest raw rows dirs cs files xs checksum present current computed =
+    encoded id name digest raw rows dirs cs files xs checksum ×
+    allowed false [] present current [] (file xs checksum) computed

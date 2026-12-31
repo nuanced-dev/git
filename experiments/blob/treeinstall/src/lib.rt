@@ -1,0 +1,31 @@
+#[total]
+pub fn encode<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  rows: &[trees::Entry<'_>], ds: &[rebuild::Entry<'_>],
+                  cs: &[dircheck::Child<'a>], files: &[rebuild::Entry<'_>], xs: &[indexsequence::Entry<'_>], buf: &mut [u8], records: &mut [u8], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+                  scratch: &mut [u8], out: &mut [u8], checksum: &[u8], present: bool, current: &[u8], computed: &[u8], dst: &mut [u8]) -> (bool,usize)
+    requires { length ops.old ≡ 128 }
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    requires { length buf.old ≡ 4160 }
+    requires { length records.old ≡ 532480 }
+    requires { 532512 ≤ length dst.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now checksum.now present current.now computed.now }
+    ensures { result.1 ≤ length dst.old }
+    ensures { result.0 ≡ true → take result.1 dst.new ≡ specs.file xs.now checksum.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.file xs.now checksum.now) }
+    ensures { result.0 ≡ false → result.1 ≡ 0 }
+{
+    let (ok,n) = treeindexwrite::encode(id,name,digest,raw,rows,ds,cs,files,xs,buf,records,ops,expected,scratch,out,checksum,dst);
+    if !ok { return (false,0); }
+    let (allowed,_) = indexinstall::decide(false,&[],present,current,&[],&dst[..n],computed);
+    if allowed { (true,n) } else { (false,0) }
+}
+
+pub fn checked<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  rows: &[trees::Entry<'_>], ds: &[rebuild::Entry<'_>],
+                   cs: &[dircheck::Child<'a>], files: &[rebuild::Entry<'_>], xs: &[indexsequence::Entry<'_>], buf: &mut [u8], records: &mut [u8], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+                   scratch: &mut [u8], out: &mut [u8], checksum: &[u8], present: bool, current: &[u8], computed: &[u8], dst: &mut [u8]) -> (bool,usize) {
+    if dst.len() < 532512 || buf.len() != 4160 || records.len() != 532480 || ops.len() != 128 || expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    encode(id,name,digest,raw,rows,ds,cs,files,xs,buf,records,ops,expected,scratch,out,checksum,present,current,computed,dst)
+}

@@ -1,0 +1,25 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treeinstall:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //treeinstall:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treeinstall:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //treeinstall:treeinstall; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //treeinstall:treeinstall; 1s processwrapper-sandbox
+ERROR: /rt/rattle/treeinstall/BUILD.bazel:3:15: Checking the contracts of //treeinstall:treeinstall failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //treeinstall:treeinstall) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name treeinstall --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/treeinstall/treeinstall.contracts ... (remaining 222 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this is applied to an argument but has type `List ℕ`, which is not a function or extension (path) type — this call writes 3 explicit arguments more than `file` takes
+  --> treeinstall/src/lib.rt:15:57
+   |
+15 |     ensures { result.0 ≡ true → take result.1 dst.new ≡ specs.file xs.now checksum.now present current.now computed.now }
+   |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 1 error
+INFO: Found 1 target...
+Target //treeinstall:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 4.379s, Critical Path: 2.53s
+INFO: 9 processes: 5 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

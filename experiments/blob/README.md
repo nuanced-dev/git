@@ -372,3 +372,5 @@ example with tighter parent and size limits.
 [Milestone 114](evidence/treeindex/README.md) checks staged paths and raw object IDs against a two-level tree.
 
 [Milestone 115](evidence/treeindexwrite/README.md) serializes a complete version 2 index from checked two-level tree entries.
+
+[Milestone 116](evidence/treeinstall/README.md) checks a fresh index under lock and installs it without overwriting an existing file.

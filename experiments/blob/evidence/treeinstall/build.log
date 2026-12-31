@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treeinstall:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //treeinstall:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treeinstall:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //treeinstall:treeinstall; 0s processwrapper-sandbox ... (2 actions running)
+[9 / 16] [Prepa] Checking the theorem of //treeinstall:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //treeinstall:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //treeinstall:candidate; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //treeinstall:treeinstall; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //treeinstall:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish treeinstall/candidate
+INFO: Found 1 target...
+Target //treeinstall:candidate up-to-date:
+  bazel-bin/treeinstall/candidate
+INFO: Elapsed time: 17.150s, Critical Path: 14.93s
+INFO: 12 processes: 4 action cache hit, 2 internal, 10 processwrapper-sandbox.
+INFO: Build completed successfully, 12 total actions
