@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from native.List use length
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.indexentry.specs use valid, name, oid, tail
+
+-- Consume exactly one index record per source path, including its full raw ID.
+abbrev pub exact : List Entry → List ℕ → Type 0
+exact [] bs = length bs ≡ 0
+exact (item p h ∷ xs) bs = valid bs × (p ≡ name bs) × (h ≡ oid bs) × exact xs (tail bs)

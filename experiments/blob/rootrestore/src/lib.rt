@@ -1,0 +1,18 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn verify(xs: &[rebuild::Entry<'_>], bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.exact xs.now bs.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return bs.is_empty(); };
+    let (ok,id,path,tail) = indexentry::parse(bs);
+    if !ok { return false; }
+    match x {
+        rebuild::Entry::Item(p,h) => same(p,path) && same(h,id) && verify(xt,tail)
+    }
+}

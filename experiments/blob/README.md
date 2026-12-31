@@ -628,3 +628,7 @@ example with tighter parent and size limits.
 ## M182 · Restore a staged directory from an earlier commit
 
 [Evidence and replay](evidence/pastrestore/README.md) compare restoring a package absent from the parent and a site file with different contents in that parent.
+
+## M183 · Restore the whole index from an earlier commit
+
+[Evidence and replay](evidence/rootrestore/README.md) compare full-index restores from a parent snapshot, an empty ancestor and the current tip with a local edit on disk.
