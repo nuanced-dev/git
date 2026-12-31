@@ -840,3 +840,7 @@ example with tighter parent and size limits.
 ## M235 · List attached and detached worktrees
 
 [Evidence and replay](evidence/worktreelist/README.md) compare NUL-delimited records with Git on the same repository before and after moving a branch.
+
+## M236 · Lock a linked worktree and list the reason
+
+[Evidence and replay](evidence/worktreelock/README.md) compare marker files and NUL-delimited listings with Git on an attached worktree and a detached one.

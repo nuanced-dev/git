@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+
+-- prefix includes the final field delimiter, excluding the blank record separator.
+abbrev pub marker : List ℕ → List ℕ
+marker reason = reason ++ [ 10 ]
+
+abbrev pub explained : List ℕ → List ℕ → List ℕ
+explained prefix reason = prefix ++ ([ 108,111,99,107,101,100,32 ] ++ (reason ++ [ 0,0 ]))
+
+abbrev pub plain : List ℕ → List ℕ
+plain prefix = prefix ++ [ 108,111,99,107,101,100,0,0 ]

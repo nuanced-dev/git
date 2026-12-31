@@ -1,0 +1,42 @@
+#[total]
+pub fn explain(prefix: &[u8], reason: &[u8], file: &mut [u8], out: &mut [u8])
+    requires { length file.old ≡ length reason.now + 1 }
+    requires { length out.old ≡ length prefix.now + length reason.now + 9 }
+    ensures { file.new ≡ specs.marker reason.now }
+    ensures { out.new ≡ specs.explained prefix.now reason.now }
+{
+    let (msg,lf) = file.split_at_mut(reason.len());
+    msg.copy_from_slice(reason);
+    lf.copy_from_slice(&[10]);
+    let (start,rest) = out.split_at_mut(prefix.len());
+    start.copy_from_slice(prefix);
+    let (tag,value) = rest.split_at_mut(7);
+    tag.copy_from_slice(b"locked ");
+    let (text,end) = value.split_at_mut(reason.len());
+    text.copy_from_slice(reason);
+    end.copy_from_slice(&[0,0]);
+}
+
+#[total]
+pub fn plain(prefix: &[u8], file: &mut [u8], out: &mut [u8])
+    requires { length file.old ≡ 0 }
+    requires { length out.old ≡ length prefix.now + 8 }
+    ensures { file.new ≡ [] }
+    ensures { out.new ≡ specs.plain prefix.now }
+{
+    file.copy_from_slice(b"");
+    let (start,end) = out.split_at_mut(prefix.len());
+    start.copy_from_slice(prefix);
+    end.copy_from_slice(b"locked\0\0");
+}
+
+pub fn checked(prefix: &[u8], reason: &[u8], file: &mut [u8], out: &mut [u8]) {
+    if prefix.len()>8192 || reason.len()>255 { panic!("input"); }
+    if reason.is_empty() {
+        if !file.is_empty() || out.len()!=prefix.len()+8 { panic!("capacity"); }
+        plain(prefix,file,out);
+    } else {
+        if file.len()!=reason.len()+1 || out.len()!=prefix.len()+reason.len()+9 { panic!("capacity"); }
+        explain(prefix,reason,file,out);
+    }
+}
