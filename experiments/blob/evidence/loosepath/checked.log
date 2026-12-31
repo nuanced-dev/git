@@ -1,0 +1,39 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //loosepath:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //loosepath:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //loosepath:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //loosepath:loosepath; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //loosepath:loosepath; 0s processwrapper-sandbox
+INFO: Found 1 target...
+Target //loosepath:candidate up-to-date:
+  bazel-bin/loosepath/candidate
+INFO: Elapsed time: 6.443s, Critical Path: 5.59s
+INFO: 6 processes: 7 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+28c046e4dfd551074e59eebf8601e2681ab7860d97ca2dcde4ce24ac3ded090a  loosepath/BUILD.bazel
+1dedefb3581d24eae5307b1908ecdff1c00008233418adf42e17db04ef337ac3  loosepath/src/lib.rt
+0f769384d69dac72b76943bfdc6c83db949c63a75c8172602f5ac3468dcbd797  loosepath/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  loosepath/proofs/Lib.antt
+234c919e3d05ecbd7a2f0279082aa1c181b7373441aa1d04fb0c4a29b22c8504  loosepath/specs/Lib.antt
+e45ecef32245ae8651ec7a5c1fad1f0ad67f4d60132b98623a2989d23e66f6ef  loosepath/main.rs
+7c6970588640a54d8a48c903c9882afe7153657828d99f4963c59342e3980299  loosepath/test.py
+7ffc53ef8b4b3c7b6994a93798cdb78dc9e1c1ed2af32d29668883d4c2ad6f7d  loosepath/check.sh
+01809dd2aa7332d5a87b13053b8945261b55cff864015d74db8544d762a91df4  bazel-bin/loosepath/candidate
+01809dd2aa7332d5a87b13053b8945261b55cff864015d74db8544d762a91df4  bazel-bin/loosepath/candidate.verdict
+d44eb2a677ffc406c3a6cda1c1d13748e4db0d52b8d6a4a85ab9eeab59f52d3e  bazel-bin/loosepath/loosepath.theorem
+PASS path executable matches the Rattle verdict
+warning: templates not found in <default template directory>
+PASS 12 actual loose object paths under .git/objects
+PASS 12 actual loose object paths under other
+  ID    6dd1c7735e502725deec5b05d8084095ec0a7c28
+  path  6d/d1c7735e502725deec5b05d8084095ec0a7c28
+  read  6dd1c7735e502725deec5b05d8084095ec0a7c28
+PASS Git resolves uppercase IDs, strict path format excludes them
+PASS 11 protocol, length and traversal cases rejected
+PASS all 256 two-digit directory prefixes round trip
+PASS 768 byte probes across directory, separator and filename

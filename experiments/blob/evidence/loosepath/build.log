@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //loosepath:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //loosepath:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //loosepath:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //loosepath:loosepath; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //loosepath:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //loosepath:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //loosepath:loosepath; 3s processwrapper-sandbox
+[13 / 16] [Prepa] Checking the verdict of //loosepath:candidate
+[13 / 16] Checking the verdict of //loosepath:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish loosepath/candidate
+INFO: Found 1 target...
+Target //loosepath:candidate up-to-date:
+  bazel-bin/loosepath/candidate
+INFO: Elapsed time: 13.927s, Critical Path: 12.14s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

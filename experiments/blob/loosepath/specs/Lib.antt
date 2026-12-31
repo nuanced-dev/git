@@ -1,0 +1,24 @@
+from Prim.Native.Nat use ℕ, ◌≤◌, ◌<◌
+from std.List use List, [], ◌∷◌
+from std.Bool use true, false
+from std.Path use ◌≡◌
+from native.List use length
+
+abbrev pub hex : List ℕ → Type 0
+hex [] = true ≡ true
+hex (b ∷ bs) = (48 ≤ b) × (b ≤ 102) × (57 < b → 97 ≤ b) × hex bs
+
+abbrev pub valid : List ℕ → Type 0
+valid x = (length x ≡ 40) × hex x
+
+abbrev pub path : List ℕ → List ℕ
+path (a ∷ b ∷ xs) = a ∷ b ∷ 47 ∷ xs
+path _ = []
+
+abbrev pub oid : List ℕ → List ℕ
+oid (a ∷ b ∷ _ ∷ xs) = a ∷ b ∷ xs
+oid _ = []
+
+abbrev pub canonical : List ℕ → Type 0
+canonical (a ∷ b ∷ s ∷ xs) = (s ≡ 47) × valid (a ∷ b ∷ xs)
+canonical _ = true ≡ false

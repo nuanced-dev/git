@@ -1,0 +1,85 @@
+#[total]
+fn hex(bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.hex bs.now }
+{
+    let Some((b, rest)) = bs.split_first() else { return true; };
+    if *b < 48 || *b > 102 || (*b > 57 && *b < 97) { return false; }
+    hex(rest)
+}
+
+#[total]
+pub fn encode(x: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.valid x.now }
+    ensures { result ≡ true → out.new ≡ specs.path x.now }
+    ensures { result ≡ true → specs.canonical out.new }
+{
+    if x.len() != 40 || !hex(x) { return false; }
+    let Some((a, rest)) = x.split_first() else { return false; };
+    let Some((b, tail)) = rest.split_first() else { return false; };
+    let (prefix, suffix) = out.split_at_mut(3);
+    prefix.copy_from_slice(&[*a,*b,47]);
+    suffix.copy_from_slice(tail);
+    true
+}
+
+#[total]
+pub fn decode(p: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 40 }
+    ensures { (result ≡ true) ↔ specs.canonical p.now }
+    ensures { result ≡ true → out.new ≡ specs.oid p.now }
+    ensures { result ≡ true → specs.valid out.new }
+    ensures { result ≡ true → specs.path out.new ≡ p.now }
+{
+    let Some((a, rest)) = p.split_first() else { return false; };
+    let Some((b, rest)) = rest.split_first() else { return false; };
+    let Some((sep, tail)) = rest.split_first() else { return false; };
+    if *sep != 47 || tail.len() != 38 { return false; }
+    let (prefix, suffix) = out.split_at_mut(2);
+    prefix.copy_from_slice(&[*a,*b]);
+    suffix.copy_from_slice(tail);
+    hex(out)
+}
+
+pub fn checked(forward: bool, x: &[u8], out: &mut [u8]) -> bool {
+    if forward {
+        if out.len() != 41 { panic!("path buffer"); }
+        encode(x,out)
+    } else {
+        if out.len() != 40 { panic!("ID buffer"); }
+        decode(x,out)
+    }
+}
+
+#[total]
+pub fn round_trip(x: &[u8], path: &mut [u8], id: &mut [u8]) -> bool
+    requires { length path.old ≡ 41 }
+    requires { length id.old ≡ 40 }
+    requires { specs.valid x.now }
+    ensures { result ≡ true }
+    ensures { id.new ≡ x.now }
+{
+    if !encode(x,path) { return false; }
+    decode(path,id)
+}
+
+#[total]
+pub fn reverse(p: &[u8], id: &mut [u8], path: &mut [u8]) -> bool
+    requires { length id.old ≡ 40 }
+    requires { length path.old ≡ 41 }
+    requires { specs.canonical p.now }
+    ensures { result ≡ true }
+    ensures { path.new ≡ p.now }
+{
+    if !decode(p,id) { return false; }
+    encode(id,path)
+}
+
+#[total]
+pub fn injective(x: &[u8], y: &[u8])
+    requires { specs.valid x.now }
+    requires { specs.valid y.now }
+    requires { specs.path x.now ≡ specs.path y.now }
+    ensures { x.now ≡ y.now }
+{
+}

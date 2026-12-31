@@ -148,3 +148,7 @@ example with tighter parent and size limits.
 [Milestone 8](evidence/frames/README.md) verifies the type, byte count and payload before compression for blobs, trees and commits.
 
 [Milestone 9](evidence/unframe/README.md) proves that reading these frames recovers the original object type and payload.
+
+## Loose objects
+
+[Milestone 10](evidence/loosepath/README.md) maps full lowercase SHA-1 IDs to relative loose object paths and back.
