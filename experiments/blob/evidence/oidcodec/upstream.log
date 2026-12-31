@@ -1,0 +1,22 @@
+ok 1 - ls-tree --format usage
+ok 2 - setup
+ok 3 - ls-tree --format='%(path) %(path) %(path)' HEAD top-file
+ok 4 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options ' '
+ok 5 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 6 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname) %(objectsize:padded)%x09%(path)>' is like options '--long '
+ok 7 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname) %(objectsize:padded)%x09%(path)>' on optimized v.s. non-optimized path
+ok 8 - ls-tree '--format=<%(path)>' is like options '--name-only '
+ok 9 - ls-tree '--format=<%(path)>' on optimized v.s. non-optimized path
+ok 10 - ls-tree '--format=<%(objectname)>' is like options '--object-only '
+ok 11 - ls-tree '--format=<%(objectname)>' on optimized v.s. non-optimized path
+ok 12 - ls-tree '--format=<%(objectname)>' is like options '--object-only --abbrev --abbrev'
+ok 13 - ls-tree '--format=<%(objectname)>' on optimized v.s. non-optimized path
+ok 14 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '-t -t'
+ok 15 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 16 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '--full-name --full-name'
+ok 17 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 18 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '--full-tree --full-tree'
+ok 19 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 20 - ls-tree --format with -z does not quote paths
+# passed all 20 test(s)
+1..20

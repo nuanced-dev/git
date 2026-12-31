@@ -1,0 +1,110 @@
+#[total]
+fn digit(n: u8) -> u8
+    requires { n < 16 }
+    ensures { result ≡ specs.digit n }
+    ensures { specs.value result ≡ n }
+    ensures { 48 ≤ result × result ≤ 102 × (57 < result → 97 ≤ result) }
+{
+    if n < 10 { 48+n } else { 87+n }
+}
+
+#[total]
+fn value(c: u8) -> (bool,u8)
+    ensures { (result.0 ≡ true) ↔ ((48 ≤ c) × (c ≤ 102) × (57 < c → 97 ≤ c)) }
+    ensures { result.0 ≡ true → result.1 ≡ specs.value c }
+    ensures { result.0 ≡ true → result.1 < 16 }
+    ensures { result.0 ≡ true → specs.digit result.1 ≡ c }
+{
+    if c >= 48 && c <= 57 { return (true,c-48); }
+    if c >= 97 && c <= 102 { return (true,c-87); }
+    (false,0)
+}
+
+#[total]
+fn emit(xs: &[u8], out: &mut [u8])
+    requires { length out.old ≡ 2 * length xs.now }
+    ensures { out.new ≡ specs.text xs.now }
+    ensures { specs.hex out.new }
+    ensures { specs.raw out.new ≡ xs.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return; };
+    let (pair,rest) = out.split_at_mut(2);
+    pair.copy_from_slice(&[digit(*x/16),digit(*x%16)]);
+    emit(tail,rest);
+}
+
+#[total]
+fn parse(xs: &[u8], out: &mut [u8]) -> bool
+    requires { length xs.now ≡ 2 * length out.old }
+    ensures { (result ≡ true) ↔ specs.hex xs.now }
+    ensures { result ≡ true → out.new ≡ specs.raw xs.now }
+    ensures { result ≡ true → specs.text out.new ≡ xs.now }
+{
+    let Some((a,tail)) = xs.split_first() else { return true; };
+    let Some((b,tail)) = tail.split_first() else { return false; };
+    let (ok,hi) = value(*a);
+    if !ok { return false; }
+    let (ok,lo) = value(*b);
+    if !ok { return false; }
+    let (one,rest) = out.split_at_mut(1);
+    one[0] = hi*16+lo;
+    parse(tail,rest)
+}
+
+#[total]
+pub fn encode(xs: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 40 }
+    ensures { (result ≡ true) ↔ (length xs.now ≡ 20) }
+    ensures { result ≡ true → specs.valid out.new }
+    ensures { result ≡ true → out.new ≡ specs.text xs.now }
+    ensures { result ≡ true → specs.raw out.new ≡ xs.now }
+{
+    if xs.len() != 20 { return false; }
+    emit(xs,out);
+    true
+}
+
+#[total]
+pub fn decode(xs: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 20 }
+    ensures { (result ≡ true) ↔ specs.valid xs.now }
+    ensures { result ≡ true → out.new ≡ specs.raw xs.now }
+    ensures { result ≡ true → specs.text out.new ≡ xs.now }
+{
+    if xs.len() != 40 { return false; }
+    parse(xs,out)
+}
+
+#[total]
+pub fn recover(xs: &[u8], text: &mut [u8], raw: &mut [u8]) -> bool
+    requires { length xs.now ≡ 20 }
+    requires { length text.old ≡ 40 }
+    requires { length raw.old ≡ 20 }
+    ensures { result ≡ true }
+    ensures { raw.new ≡ xs.now }
+{
+    encode(xs,text);
+    decode(text,raw)
+}
+
+#[total]
+pub fn reverse(xs: &[u8], raw: &mut [u8], text: &mut [u8]) -> bool
+    requires { specs.valid xs.now }
+    requires { length raw.old ≡ 20 }
+    requires { length text.old ≡ 40 }
+    ensures { result ≡ true }
+    ensures { text.new ≡ xs.now }
+{
+    decode(xs,raw);
+    encode(raw,text)
+}
+
+pub fn checked(forward: bool, xs: &[u8], out: &mut [u8]) -> bool {
+    if forward {
+        if out.len() != 40 { panic!("text buffer"); }
+        encode(xs,out)
+    } else {
+        if out.len() != 20 { panic!("raw buffer"); }
+        decode(xs,out)
+    }
+}

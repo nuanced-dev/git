@@ -1,0 +1,20 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Bool use ltb
+from std.Bool use cond
+from std.List use List, [], ◌∷◌
+pub from Rattle.loosepath.specs use valid, hex
+
+abbrev pub digit : ℕ → ℕ
+digit n = cond (ltb n 10) (48 + n) (87 + n)
+
+abbrev pub value : ℕ → ℕ
+value c = cond (ltb c 58) (c - 48) (c - 87)
+
+abbrev pub text : List ℕ → List ℕ
+text [] = []
+text (x ∷ xs) = digit (x / 16) ∷ digit (x % 16) ∷ text xs
+
+abbrev pub raw : List ℕ → List ℕ
+raw [] = []
+raw (_ ∷ []) = []
+raw (a ∷ b ∷ xs) = (16 * value a + value b) ∷ raw xs

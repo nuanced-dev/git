@@ -1,0 +1,64 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //oidcodec:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //oidcodec:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //oidcodec:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //oidcodec:oidcodec; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //oidcodec:oidcodec; 0s processwrapper-sandbox
+ERROR: /rt/rattle/oidcodec/BUILD.bazel:3:15: Checking the theorem of //oidcodec:oidcodec failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //oidcodec:oidcodec) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name oidcodec --output bazel-out/k8-fastbuild/bin/oidcodec/oidcodec.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 114 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `digit` has goals that its tactic doesn't prove
+ --> oidcodec/src/lib.rt:2:1
+  |
+2 | fn digit(n: u8) -> u8
+  | ^
+      this-call : ThisCall
+      args : { n : ℕ; }
+      requires : ⟦n < 16⟧ where n = args.n
+      ranges : { n : args.n < (2 ^ 8); }
+      if-n-lt10 : { is : args.n < 10; }
+      -- no longer known: if-n-lt10
+      if-n-lt10 : { is : 10 ≤ args.n; }
+      -- no longer known: if-n-lt10
+      if-n-lt10 : { value : ℕ; branch :
+      | inl way
+        if-n-lt10 : { is : args.n < 10; }
+        value-is : if-n-lt10.value ≡ 48 + args.n
+      | inr way
+        if-n-lt10 : { is : 10 ≤ args.n; }
+        value-is : if-n-lt10.value ≡ 86 + args.n
+      }
+      ranges-if-n-lt10 : { value : if-n-lt10.value < (2 ^ 8); }
+    goal returns, line 8 : ⟦result ≡ specs.digit n⟧ where n = args.n, result = if-n-lt10.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.oidcodec.crate.contracts.digit-ensures-value {𝓁} record {} known.this-call known.args.n known.if-n-lt10.value`
+      -- at `Rattle.oidcodec.specs.digit known.args.n` = `97`, `known.if-n-lt10.value` = `96`, `known.args.n` = `10`, `Prim.Native.Nat.compare (Prim.Native.Nat.suc known.args.n) 10` = `Prim.Native.Nat.gt`
+      -- `native.Bool.ltb known.args.n 10` = `std.Bool.false`
+    goal returns-clause-unnamed-2, line 8 : ⟦specs.value result ≡ n⟧ where n = args.n, result = if-n-lt10.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.oidcodec.crate.contracts.digit-ensures-unnamed-2 {𝓁} record {} known.this-call known.args.n known.if-n-lt10.value`
+      -- at `Rattle.oidcodec.specs.value known.if-n-lt10.value` = `9`, `known.args.n` = `10`, `known.if-n-lt10.value` = `96`, `Prim.Native.Nat.compare (Prim.Native.Nat.suc known.if-n-lt10.value) 58`
+      -- = `Prim.Native.Nat.gt`, `native.Bool.ltb known.if-n-lt10.value 58` = `std.Bool.false`, `Prim.Native.Nat.◌-◌ known.if-n-lt10.value 48` = `48`, `Prim.Native.Nat.◌-◌ known.if-n-lt10.value 87` = `9`
+    goal returns-clause-unnamed-3, line 8 : ⟦48 ≤ result × result ≤ 102 × (57 < result → 97 ≤ result)⟧ where result = if-n-lt10.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ 97 known.if-n-lt10.value`, at `known.if-n-lt10.value` = `96`, `known.args.n` = `10`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.oidcodec.crate.needs use digit-returns-goal
+      pub digit-returns {𝓁} : digit-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      digit-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //oidcodec:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.100s, Critical Path: 6.43s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects shifting hexadecimal letters by one

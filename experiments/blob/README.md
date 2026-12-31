@@ -176,3 +176,7 @@ example with tighter parent and size limits.
 [Milestone 19](evidence/headref/README.md) distinguishes symbolic and detached HEAD and resolves the current loose commit.
 
 [Milestone 20](evidence/headfile/README.md) reads committed file bytes with `show HEAD:path --` in a bounded loose repository.
+
+## Object ID representation
+
+[Milestone 21](evidence/oidcodec/README.md) converts 20 raw bytes to 40 lowercase hex digits and back.
