@@ -580,3 +580,7 @@ example with tighter parent and size limits.
 ## M170 · Check status for a whole directory
 
 [Evidence and replay](evidence/dirstatus/README.md) compare literal directory status for the decoder package, overlapping selections and a similarly named sibling.
+
+## M171 · List tracked files in selected directories
+
+[Evidence and replay](evidence/dirfiles/README.md) compare NUL-delimited names and stage records for literal paths in the experiments index.

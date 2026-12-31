@@ -1,0 +1,18 @@
+#[total]
+pub fn emit(prefix: &[u8], p: &[u8], directory: bool, out: &mut [u8]) -> bool
+    requires { length out.old ≡ length p.now + 1 }
+    ensures { (result ≡ true) ↔ specs.selects prefix.now p.now directory }
+    ensures { result ≡ true → out.new ≡ specs.row p.now }
+    ensures { result ≡ false → out.new ≡ out.old }
+{
+    if !dirstatus::matches(prefix,p,directory) { return false; }
+    let (name,end) = out.split_at_mut(p.len());
+    name.copy_from_slice(p);
+    end.copy_from_slice(&[0]);
+    true
+}
+
+pub fn checked(prefix: &[u8], p: &[u8], directory: bool, out: &mut [u8]) -> bool {
+    if out.len()!=p.len()+1 { panic!("capacity"); }
+    emit(prefix,p,directory,out)
+}

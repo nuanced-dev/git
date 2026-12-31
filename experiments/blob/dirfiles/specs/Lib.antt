@@ -1,0 +1,7 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+pub from Rattle.dirstatus.specs use selects
+
+-- ls-files -z emits the original path, including any tabs or line feeds.
+abbrev pub row : List ℕ → List ℕ
+row p = p ++ [ 0 ]
