@@ -624,3 +624,7 @@ example with tighter parent and size limits.
 ## M181 · Unstage a directory while keeping outside edits staged
 
 [Evidence and replay](evidence/dirrestore/README.md) compare a literal directory restore with Git on the decoder package and check that an unrelated change stays staged.
+
+## M182 · Restore a staged directory from an earlier commit
+
+[Evidence and replay](evidence/pastrestore/README.md) compare restoring a package absent from the parent and a site file with different contents in that parent.

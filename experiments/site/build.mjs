@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Unstage a directory while keeping outside edits staged.', latest, 'dirrestore/README.md'],
+  ['Restore a staged directory from an earlier commit.', latest, 'pastrestore/README.md'],
+  ['Unstage a directory while keeping outside edits staged.', '8b1b6a920da3f1652dcb3c99cc437810917b93cd', 'dirrestore/README.md'],
   ['Unstage additions, edits and deletions together.', 'c34fe5ee6a4e22a2a4437a82ec309f3c915b5ab7', 'restoreall/README.md'],
   ['Unstage deletions and edits together.', '50281fdead7468216f6d22ae548d71ff3aca2ecb', 'restoredeleted/README.md'],
   ['Stage tracked edits and deletions in a directory.', '242dabbd166fc3dbc77898864be552e3af66d638', 'trackedupdate/README.md'],
@@ -231,7 +232,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can report staged and working changes for tracked files in selected directories, list their staged names and object IDs, export up to 128 named files into a fresh directory, compare them with an earlier tree and stage or unstage up to 128 new or edited files together in a synthetic index. We can stage tracked edits and deletions under one literal directory with up to 128 tracked files. We can unstage added, deleted and edited paths together by name or by directory while preserving working changes. We can write trees with up to 256 entries per directory and check for missing loose objects. We can create a child commit from that index and conditionally advance an attached loose branch in a private repository. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/dirrestore/checked.log')}">test against Git</a>.</p>
+<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can report staged and working changes for tracked files in selected directories, list their staged names and object IDs, export up to 128 named files into a fresh directory, compare them with an earlier tree and stage or unstage up to 128 new or edited files together in a synthetic index. We can stage tracked edits and deletions under one literal directory with up to 128 tracked files. We can unstage added, deleted and edited paths together by name or by directory while preserving working changes. We can also restore a staged directory from an earlier first-parent commit. We can write trees with up to 256 entries per directory and check for missing loose objects. We can create a child commit from that index and conditionally advance an attached loose branch in a private repository. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/pastrestore/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

@@ -1,0 +1,73 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //pastrestore:pastrestore; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //pastrestore:pastrestore; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //pastrestore:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //pastrestore:pastrestore; 4s processwrapper-sandbox
+ERROR: /rt/rattle/pastrestore/BUILD.bazel:3:15: Checking the theorem of //pastrestore:pastrestore failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //pastrestore:pastrestore) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name pastrestore --output bazel-out/k8-fastbuild/bin/pastrestore/pastrestore.theorem --threads 12 --logic-hashes ... (remaining 173 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> pastrestore/src/lib.rt:9:1
+  |
+9 | pub fn verify<'a>(requested: u8, root: &[u8], head: &[u8], line: &[u8], branch: &[u8], tip: &[u8], n: u8, chain: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+  | ^
+      this-call : ThisCall
+      args : { requested : ℕ; root : slice-RefSlice-Value ℕ; head : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; tip : slice-RefSlice-Value ℕ; n : ℕ; chain : slice-RefSlice-Value Entry-Value; fs : slice-RefSlice-Value Frame-Value; id : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { requested : args.requested < (2 ^ 8); root-length : (2 * (length args.root.now)) < (address_space target); root-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.root.now; head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; tip-length : (2 * (length args.tip.now)) < (address_space target); tip-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tip.now; n : args.n < (2 ^ 8); chain-length : (length args.chain.now) < (address_space target); fs-length : (length args.fs.now) < (address_space target); id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-select : { new : List ℕ; length : length borrow-select.new ≡ length args.out.old; }
+      borrow-select-2 : { new : List ℕ; length : length borrow-select-2.new ≡ length args.expected.old; }
+      borrow-select-3 : { new : List ℕ; length : length borrow-select-3.new ≡ length args.scratch.old; }
+      select-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid head.now line.now branch.now tip.now n chain.now fs.now id.now name.now digest.now raw.now; result.0 ≡ true → result.1.now ≡ specs.tree raw.now; result.0 ≡ true → specs.oid result.1.now⟧ where head = args.head, line = args.line, branch = args.branch, tip = args.tip, n = args.n, chain = args.chain, fs = args.fs, id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = select-ok.result; range-field-1-length : (2 * (length select-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) select-ok.result.1.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-out : { out-length; out-items; }
+      after-if-requested-n : { value : Bool; branch :
+      | inl way
+        if-requested-n : { is : args.requested ≡ args.n; }
+        if-ok : { is : select-ok.result.0 ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-requested-n.value ≡ true
+      | inr way
+        not-then-requested-n : { branch :
+        | inl way
+          if-requested-n : { is : ¬ (args.requested ≡ args.n); }
+        | inr (inl way)
+          if-requested-n : { is : args.requested ≡ args.n; }
+          if-ok : { is : select-ok.result.0 ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through if-requested-n
+          if-ok : { is : select-ok.result.0 ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-requested-n.value ≡ false
+      }
+      end-out : args.out.new ≡ borrow-select.new
+      end-scratch : args.scratch.new ≡ borrow-select-3.new
+      end-expected : args.expected.new ≡ borrow-select-2.new
+    goal returns, line 17 : ⟦(result ≡ true) ↔ specs.valid requested root.now head.now line.now branch.now tip.now n chain.now fs.now id.now name.now digest.now raw.now⟧ where requested = args.requested, root = args.root, head = args.head, line = args.line, branch = args.branch, tip = args.tip, n = args.n, chain = args.chain, fs = args.fs, id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = after-if-requested-n.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.pastrestore.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.538s, Critical Path: 9.19s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the selected root
