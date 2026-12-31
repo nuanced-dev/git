@@ -784,3 +784,7 @@ example with tighter parent and size limits.
 ## M221 · Commit the staged decoder and keep the next edit in the working file
 
 [Evidence and replay](evidence/linkedcycle/README.md) follow a disposable linked worktree from a missing index to a child commit, then compare the committed decoder with its staged and working versions.
+
+## M222 · Check out the committed decoder in a fresh linked worktree
+
+[Evidence and replay](evidence/linkedrecheckout/README.md) compare the new package with Git and check that the original unstaged edit stays in its own worktree.

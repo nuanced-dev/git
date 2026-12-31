@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Commit a staged decoder edit and keep the next edit in the working file.', latest, 'linkedcycle/README.md'],
+  ['Check out the committed decoder in a fresh linked worktree.', latest, 'linkedrecheckout/README.md'],
+  ['Commit a staged decoder edit and keep the next edit in the working file.', '847f7fe208805cd55f91e8ca75b4f47bf0c18ee8', 'linkedcycle/README.md'],
   ['Stage and unstage a decoder edit in a checked linked checkout.', 'da071140819dfe8c1b8b8f231ab87db871bfb829', 'linkededit/README.md'],
   ['Rebuild both tree tools from a checked linked checkout.', '1f658ea2b1de90b50120ee6acc04ee1339121c00', 'linkedrebuild/README.md'],
   ['Select linked checkout paths from checked stage rows.', '02857603b6073447c0b11cc0f2336dffc38c8e4a', 'linkedfiles/README.md'],

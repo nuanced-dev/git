@@ -1,0 +1,87 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedrecheckout:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedrecheckout:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedrecheckout:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkedrecheckout:linkedrecheckout; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedrecheckout:linkedrecheckout; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedrecheckout:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedrecheckout:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedrecheckout:linkedrecheckout; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkedrecheckout/BUILD.bazel:3:15: Checking the theorem of //linkedrecheckout:linkedrecheckout failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedrecheckout:linkedrecheckout) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedrecheckout --output bazel-out/k8-fastbuild/bin/linkedrecheckout/linkedrecheckout.theorem --threads 12 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkedrecheckout/src/lib.rt:9:1
+  |
+9 | pub fn check(p: &[u8], id: &[u8], source: &[u8], sibling: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; source : slice-RefSlice-Value ℕ; sibling : slice-RefSlice-Value ℕ; staged : slice-RefSlice-Value ℕ; committed : slice-RefSlice-Value ℕ; copied : slice-RefSlice-Value ℕ; working : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; source-length : (2 * (length args.source.now)) < (address_space target); source-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.source.now; sibling-length : (2 * (length args.sibling.now)) < (address_space target); sibling-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.sibling.now; staged-length : (2 * (length args.staged.now)) < (address_space target); staged-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.staged.now; committed-length : (2 * (length args.committed.now)) < (address_space target); committed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.committed.now; copied-length : (2 * (length args.copied.now)) < (address_space target); copied-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.copied.now; working-length : (2 * (length args.working.now)) < (address_space target); working-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.working.now; }
+      selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected p.now h.now b.now⟧ where p = args.p, h = args.id, b = args.source, result = selected.result; }; }
+      after-if-selected : { value : Bool; branch :
+      | inl way
+        if-selected : { is : selected.result ≡ true; }
+        selected-then-selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected p.now h.now b.now⟧ where p = args.p, h = args.id, b = args.sibling, result = selected-then-selected.result; }; }
+        if-selected-then-selected : { is : selected-then-selected.result ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.source, y = args.sibling, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.staged, y = args.committed, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        if : { is : true ≡ true; }
+        same-then : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.copied, y = args.working, result = same-then.result; }; }
+        if-not-same : { is : same-then.result ≡ false; }
+        value-is : after-if-selected.value ≡ true
+      | inr way
+        not-then-selected : { branch :
+        | inl way
+          if-selected : { is : selected.result ≡ false; }
+        | inr (inl way)
+          if-selected : { is : selected.result ≡ true; }
+          selected-then-selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected p.now h.now b.now⟧ where p = args.p, h = args.id, b = args.sibling, result = selected-then-selected.result; }; }
+          if-selected-then-selected : { is : selected-then-selected.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through selected-then-selected
+          if-selected-then-selected : { is : selected-then-selected.result ≡ true; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.source, y = args.sibling, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+        | inr (inr (inr (inl way)))
+          -- as in the way before, through same
+          if-same : { is : same.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.staged, y = args.committed, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        | inr (inr (inr (inr (inl way))))
+          -- as in the way before, through same-then-same
+          if-same-then-same : { is : same-then-same.result ≡ true; }
+          if : { is : true ≡ false; }
+        | inr (inr (inr (inr (inr way))))
+          -- as in the way before, through if-same-then-same
+          if : { is : true ≡ true; }
+          same-then : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.copied, y = args.working, result = same-then.result; }; }
+          if-not-same : { is : same-then.result ≡ true; }
+        }
+        value-is : after-if-selected.value ≡ false
+      }
+    goal returns, line 15 : ⟦(result ≡ true) ↔ specs.valid p.now id.now source.now sibling.now staged.now committed.now copied.now working.now⟧ where p = args.p, id = args.id, source = args.source, sibling = args.sibling, staged = args.staged, committed = args.committed, copied = args.copied, working = args.working, result = after-if-selected.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedrecheckout.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedrecheckout:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.282s, Critical Path: 7.53s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the copied body

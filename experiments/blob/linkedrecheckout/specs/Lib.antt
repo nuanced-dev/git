@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.linkedshow.specs use selected
+
+-- The source and sibling stage records identify one path and object.
+-- The sibling contains exactly the staged version, excluding the later edit.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid p id source sibling staged committed copied working =
+    selected p id source × selected p id sibling × (source ≡ sibling) ×
+    (staged ≡ committed) × (staged ≡ copied) × (copied ≢ working)
