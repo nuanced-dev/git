@@ -1,0 +1,38 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn verify(adds: &[rebuild::Entry<'_>], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.inserted adds.now xs.now ys.now }
+{
+    let Some((y,yt)) = ys.split_first() else { return adds.is_empty() && xs.is_empty(); };
+    match y {
+        rebuild::Entry::Item(q,b) => {
+            if let Some((e,es)) = adds.split_first() {
+                match e {
+                    rebuild::Entry::Item(t,id) => {
+                        if same(q,t) {
+                            return id.len()==20 && same(b,id) && verify(es,xs,yt);
+                        }
+                    }
+                }
+            }
+            let Some((x,xt)) = xs.split_first() else { return false; };
+            match x {
+                rebuild::Entry::Item(p,a) => same(p,q) && same(a,b) && verify(adds,xt,yt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(edits: &[rebuild::Entry<'_>], adds: &[rebuild::Entry<'_>], old: &[rebuild::Entry<'_>],
+             mid: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid edits.now adds.now old.now mid.now new.now }
+{
+    new.len()<=128 && multiadd::check(edits,old,mid) && verify(adds,mid,new)
+}

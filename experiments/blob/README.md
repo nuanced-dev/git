@@ -600,3 +600,7 @@ example with tighter parent and size limits.
 ## M175 · Unstage selected edits while keeping working files
 
 [Evidence and replay](evidence/multirestore/README.md) compare a selective restore from HEAD across two index batches, then unstage the remaining decoder edit.
+
+## M176 · Stage new files alongside tracked edits
+
+[Evidence and replay](evidence/mixedadd/README.md) compare one index replacement adding two staging sources and editing three tracked files with Git.

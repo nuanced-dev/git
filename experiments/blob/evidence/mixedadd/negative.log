@@ -1,0 +1,103 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //mixedadd:mixedadd; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //mixedadd:mixedadd; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //mixedadd:candidate; 0s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/mixedadd/BUILD.bazel:3:15: Checking the theorem of //mixedadd:mixedadd failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //mixedadd:mixedadd) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name mixedadd --output bazel-out/k8-fastbuild/bin/mixedadd/mixedadd.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 138 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> mixedadd/src/lib.rt:9:1
+  |
+9 | fn verify(adds: &[rebuild::Entry<'_>], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { adds : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { adds-length : (length args.adds.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      split_first-y : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.ys, result = split_first-y.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-y.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-y.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.adds, result = is_empty.result; }; }
+      after-if-is_empty : { value : Bool; branch :
+      | inl way
+        if-is_empty : { is : is_empty.result ≡ true; }
+        is_empty-then-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.xs, result = is_empty-then-is_empty.result; }; }
+        if-is_empty-then-is_empty : { is : is_empty-then-is_empty.result ≡ true; }
+        value-is : after-if-is_empty.value ≡ true
+      | inr way
+        not-then-is_empty : { branch :
+        | inl way
+          if-is_empty : { is : is_empty.result ≡ false; }
+        | inr way
+          if-is_empty : { is : is_empty.result ≡ true; }
+          is_empty-then-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.xs, result = is_empty-then-is_empty.result; }; }
+          if-is_empty-then-is_empty : { is : is_empty-then-is_empty.result ≡ false; }
+        }
+        value-is : after-if-is_empty.value ≡ false
+      }
+      -- no longer known: in-None, is_empty, after-if-is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-y.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-yt : { yt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-y : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-y.field-0 fields_of-y.field-1; }
+      ranges-fields_of-y : { y-field-0-length : (2 * (length fields_of-y.field-0.now)) < (address_space target); y-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-0.now; y-field-1-length : (2 * (length fields_of-y.field-1.now)) < (address_space target); y-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-1.now; }
+      split_first : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.adds, result = split_first.result; }; range-variants; }
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-es : { es-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-e : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-e.field-0 fields_of-e.field-1; }
+      ranges-fields_of-e : { e-field-0-length : (2 * (length fields_of-e.field-0.now)) < (address_space target); e-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-e.field-0.now; e-field-1-length : (2 * (length fields_of-e.field-1.now)) < (address_space target); e-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-e.field-1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-y.field-0, y = fields_of-e.field-0, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-e.field-1, result = len.result; }; range : len.result < (address_space target); }
+      if-len-eq20 : { is : len.result ≡ 20; }
+      same-then-len-eq20 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-y.field-1, y = fields_of-y.field-1, result = same-then-len-eq20.result; }; }
+      if-same-then-len-eq20 : { is : same-then-len-eq20.result ≡ true; }
+      -- no longer known: if-len-eq20, same-then-len-eq20, if-same-then-len-eq20
+      after-if-len-eq20 : { value : Bool; branch :
+      | inl way
+        if-len-eq20 : { is : len.result ≡ 20; }
+        same-then-len-eq20 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-y.field-1, y = fields_of-y.field-1, result = same-then-len-eq20.result; }; }
+        if-same-then-len-eq20 : { is : same-then-len-eq20.result ≡ true; }
+        verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.inserted adds.now xs.now ys.now⟧ where adds = in-Some-split_first.field-0.1, xs = args.xs, ys = in-Some.field-0.1, result = verify.result; }; }
+        if-verify : { is : verify.result ≡ true; }
+        value-is : after-if-len-eq20.value ≡ true
+      | inr way
+        not-then-len-eq20 : { branch :
+        | inl way
+          if-len-eq20 : { is : ¬ (len.result ≡ 20); }
+        | inr (inl way)
+          if-len-eq20 : { is : len.result ≡ 20; }
+          same-then-len-eq20 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-y.field-1, y = fields_of-y.field-1, result = same-then-len-eq20.result; }; }
+          if-same-then-len-eq20 : { is : same-then-len-eq20.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through same-then-len-eq20
+          if-same-then-len-eq20 : { is : same-then-len-eq20.result ≡ true; }
+          verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.inserted adds.now xs.now ys.now⟧ where adds = in-Some-split_first.field-0.1, xs = args.xs, ys = in-Some.field-0.1, result = verify.result; }; }
+          if-verify : { is : verify.result ≡ false; }
+        }
+        value-is : after-if-len-eq20.value ≡ false
+      }
+    goal returns-then-same, line 19 : ⟦(result ≡ true) ↔ specs.inserted adds.now xs.now ys.now⟧ where adds = args.adds, xs = args.xs, ys = args.ys, result = after-if-len-eq20.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.mixedadd.crate.needs use verify-returns-then-same-goal
+      pub verify-returns-then-same {𝓁} : verify-returns-then-same-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns-then-same known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+[16 / 16] no actions running
+INFO: Elapsed time: 8.581s, Critical Path: 6.42s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects a substituted inserted object ID

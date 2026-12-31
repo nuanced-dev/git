@@ -1,0 +1,24 @@
+from std.Bool use true, false
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.List use length
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.multiadd.specs use valid as replaced
+
+-- Removing exactly the supplied new rows must recover the edited old rows.
+abbrev pub inserted : List Entry → List Entry → List Entry → Type 0
+inserted adds xs [] = (length adds ≡ 0) × (length xs ≡ 0)
+inserted [] [] (_ ∷ _) = true ≡ false
+inserted [] (item p a ∷ xs) (item q b ∷ ys) =
+    (p ≡ q) × (a ≡ b) × inserted [] xs ys
+inserted (item t id ∷ es) [] (item q b ∷ ys) =
+    (q ≡ t) × (length id ≡ 20) × (b ≡ id) × inserted es [] ys
+inserted (item t id ∷ es) (item p a ∷ xs) (item q b ∷ ys) =
+    (q ≡ t → (length id ≡ 20) × (b ≡ id) × inserted es (item p a ∷ xs) ys) ×
+    (q ≢ t → (p ≡ q) × (a ≡ b) × inserted (item t id ∷ es) xs ys)
+
+abbrev pub valid : List Entry → List Entry → List Entry → List Entry → List Entry → Type 0
+valid edits adds old mid new =
+    (length new ≤ 128) × replaced edits old mid × inserted adds mid new
