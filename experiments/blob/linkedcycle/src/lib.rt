@@ -1,0 +1,16 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn check(p: &[u8], old: &[u8], fresh: &[u8], before: &[u8], added: &[u8],
+             staged: &[u8], committed: &[u8], working: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid p.now old.now fresh.now before.now added.now staged.now committed.now working.now }
+{
+    !same(old,fresh) && linkedshow::selected(p,old,before) &&
+        linkedshow::selected(p,fresh,added) && same(staged,committed) &&
+        !same(committed,working)
+}

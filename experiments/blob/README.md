@@ -780,3 +780,7 @@ example with tighter parent and size limits.
 ## M220 · Stage and unstage a decoder edit in a checked linked checkout
 
 [Evidence and replay](evidence/linkededit/README.md) trace the decoder through five status observations and compare the complete stage listing with an independent Git index at checkout, add and restore.
+
+## M221 · Commit the staged decoder and keep the next edit in the working file
+
+[Evidence and replay](evidence/linkedcycle/README.md) follow a disposable linked worktree from a missing index to a child commit, then compare the committed decoder with its staged and working versions.
