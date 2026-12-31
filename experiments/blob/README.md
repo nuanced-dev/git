@@ -776,3 +776,7 @@ example with tighter parent and size limits.
 ## M219 · Rebuild both tree tools from a checked linked checkout
 
 [Evidence and replay](evidence/linkedrebuild/README.md) follow the decoder package from a missing linked index through checkout, manifest verification and a fresh build of both tools.
+
+## M220 · Stage and unstage a decoder edit in a checked linked checkout
+
+[Evidence and replay](evidence/linkededit/README.md) trace the decoder through five status observations and compare the complete stage listing with an independent Git index at checkout, add and restore.

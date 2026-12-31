@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Rebuild both tree tools from a checked linked checkout.', latest, 'linkedrebuild/README.md'],
+  ['Stage and unstage a decoder edit in a checked linked checkout.', latest, 'linkededit/README.md'],
+  ['Rebuild both tree tools from a checked linked checkout.', '1f658ea2b1de90b50120ee6acc04ee1339121c00', 'linkedrebuild/README.md'],
   ['Select linked checkout paths from checked stage rows.', '02857603b6073447c0b11cc0f2336dffc38c8e4a', 'linkedfiles/README.md'],
   ['Populate working files from a checked linked index.', '369cd9a348dc75be9003b3f30e3094bc0630548a', 'linkedpopulate/README.md'],
   ['Create a missing linked index from history.', '0392ca1e866daa83c6a619be255782be8eddabc1', 'linkedread/README.md'],

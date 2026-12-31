@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.linkedshow.specs use selected
+
+-- The requested working path remains fixed over an edit and its unstage.
+-- The middle ID changes and the final stage row returns to the original ID.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid p working old fresh before added restored =
+    (p ≡ working) × (old ≢ fresh) × selected p old before ×
+    selected p fresh added × selected p old restored
