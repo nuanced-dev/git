@@ -400,3 +400,7 @@ example with tighter parent and size limits.
 ## M125 · Pin both revisions before rebuilding
 
 [Evidence and replay](evidence/ancestorbuild/README.md) cover exact commit IDs, ancestor recovery and fresh builds of both recovered checker versions.
+
+## M126 · Check copied build inputs
+
+[Evidence and replay](evidence/buildinputs/README.md) cover the final package directories for both pinned revisions, four changes after copying and observations before and after compilation.
