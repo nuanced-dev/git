@@ -1,0 +1,89 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //manifestdiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //manifestdiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //manifestdiff:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //manifestdiff:manifestdiff; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //manifestdiff:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //manifestdiff:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //manifestdiff:manifestdiff; 3s processwrapper-sandbox
+ERROR: /rt/rattle/manifestdiff/BUILD.bazel:3:15: Checking the theorem of //manifestdiff:manifestdiff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //manifestdiff:manifestdiff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name manifestdiff --output bazel-out/k8-fastbuild/bin/manifestdiff/manifestdiff.theorem --threads 12 --logic-hashes ... (remaining 135 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `walk` has goals that its tactic doesn't prove
+  --> manifestdiff/src/lib.rt:22:1
+   |
+22 | fn walk(xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], raw: &[u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; raw : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.ys, result = is_empty.result; }; }
+      after-if-is_empty : { value : Bool; branch :
+      | inl way
+        if-is_empty : { is : is_empty.result ≡ true; }
+        is_empty-then-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.raw, result = is_empty-then-is_empty.result; }; }
+        if-is_empty-then-is_empty : { is : is_empty-then-is_empty.result ≡ true; }
+        value-is : after-if-is_empty.value ≡ true
+      | inr way
+        not-then-is_empty : { branch :
+        | inl way
+          if-is_empty : { is : is_empty.result ≡ false; }
+        | inr way
+          if-is_empty : { is : is_empty.result ≡ true; }
+          is_empty-then-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.raw, result = is_empty-then-is_empty.result; }; }
+          if-is_empty-then-is_empty : { is : is_empty-then-is_empty.result ≡ false; }
+        }
+        value-is : after-if-is_empty.value ≡ false
+      }
+      -- no longer known: in-None, is_empty, after-if-is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-xt : { xt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-y : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.ys, result = split_first-y.result; }; range-variants; }
+      in-None-split_first : { is : split_first-y.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-y.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-yt : { yt-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      fields_of-y : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-y.field-0 fields_of-y.field-1; }
+      ranges-fields_of-y : { y-field-0-length : (2 * (length fields_of-y.field-0.now)) < (address_space target); y-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-0.now; y-field-1-length : (2 * (length fields_of-y.field-1.now)) < (address_space target); y-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-1.now; }
+      literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = fields_of-x.field-0, result = literal.result; }; }
+      after-if-not-literal-6 : { branch :
+      | inl way
+        if-not-literal : { is : literal.result ≡ false; }
+      | inr way
+        if-not-literal : { is : literal.result ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-0, y = fields_of-y.field-0, result = same.result; }; }
+        if-not-same : { is : same.result ≡ false; }
+      }
+      -- no longer known: after-if-not-literal-6
+      if-not-literal : { is : literal.result ≡ true; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-0, y = fields_of-y.field-0, result = same.result; }; }
+      if-not-same : { is : same.result ≡ true; }
+      if : { is : true ≡ true; }
+      walk : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.exact xs.now ys.now raw.now⟧ where xs = in-Some.field-0.1, ys = in-Some-split_first.field-0.1, raw = args.raw, result = walk.result; }; }
+    goal returns-then, line 31 : ⟦(result ≡ true) ↔ specs.exact xs.now ys.now raw.now⟧ where xs = args.xs, ys = args.ys, raw = args.raw, result = walk.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.manifestdiff.crate.needs use walk-returns-then-goal
+      pub walk-returns-then {𝓁} : walk-returns-then-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      walk-returns-then known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //manifestdiff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.240s, Critical Path: 7.09s
+INFO: 9 processes: 3 action cache hit, 2 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects treating every file as unchanged

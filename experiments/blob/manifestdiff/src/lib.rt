@@ -1,0 +1,44 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn consume<'a>(p: &[u8], raw: &'a [u8]) -> (bool,&'a [u8])
+    ensures { (result.0 ≡ true) ↔ specs.row p.now raw.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.rest p.now raw.now }
+{
+    if raw.len() < 2 { return (false,&[]); }
+    let (code,data) = raw.split_at(2);
+    if !same(code,b"M\0") || p.len() >= data.len() { return (false,&[]); }
+    let (name,suffix) = data.split_at(p.len());
+    let (nul,tail) = suffix.split_at(1);
+    (same(name,p) && same(nul,b"\0"),tail)
+}
+
+#[total]
+fn walk(xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], raw: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.exact xs.now ys.now raw.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return ys.is_empty() && raw.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        rebuild::Entry::Item(p,b) => match y {
+            rebuild::Entry::Item(q,c) => {
+                if !addfile::literal(p) || !same(p,q) { return false; }
+                if same(b,c) { return walk(xt,yt,raw); }
+                let (ok,tail) = consume(p,raw);
+                ok && walk(xt,yt,tail)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], raw: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid xs.now ys.now raw.now }
+{
+    rebuild::check(xs,xs) && rebuild::check(ys,ys) && walk(xs,ys,raw)
+}

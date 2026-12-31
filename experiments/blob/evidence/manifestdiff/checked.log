@@ -1,0 +1,66 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //manifestdiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //manifestdiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //manifestdiff:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //manifestdiff:manifestdiff; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //manifestdiff:manifestdiff
+[11 / 16] Checking the theorem of //manifestdiff:manifestdiff; 1s processwrapper-sandbox
+[13 / 16] [Prepa] Checking the verdict of //manifestdiff:candidate
+[13 / 16] Checking the verdict of //manifestdiff:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish manifestdiff/candidate
+INFO: Found 1 target...
+Target //manifestdiff:candidate up-to-date:
+  bazel-bin/manifestdiff/candidate
+INFO: Elapsed time: 12.231s, Critical Path: 10.55s
+INFO: 9 processes: 7 action cache hit, 2 internal, 7 processwrapper-sandbox.
+INFO: Build completed successfully, 9 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fac878de29e109e269746f52526593b69b64c538a6cf5e59f686515c20163b8a  showfile/BUILD.bazel
+ae228898fc199d34b6030b2c26368eaeebd75f6a59bbb3debe36d3ae42686b2d  showfile/src/lib.rt
+04ee81eaebfe95d8f2cc6c374dd8044d94b2bde940d7ed86a524e7a6c7d8c97c  showfile/proofs/Invariants.antt
+35be487d36c9a3d8ba78eb11046c56b67009484e656c7af1a7c3448eddb0060b  showfile/proofs/Lib.antt
+622f61692f5117b4fc8f5011334cb76ce2a46cc8c53a318be567c8c246484550  showfile/specs/Lib.antt
+ecf2a021a0796cbae32bcb02d57237471626047b17412da57ff3b7c04e8ce28b  indexentry/BUILD.bazel
+e687b07a2e69df9400b4a19fff5caa8ad4672df383f197125616635cf80fa1ad  indexentry/src/lib.rt
+1dd971d657c2f2db3bdb3ba00b1ffc834287389cd86e35de4aae38c7f710ba3b  indexentry/proofs/Invariants.antt
+07df7eceaee64261d1e42e99da11327a5e0fdaeddaa7ff2330000bcf219d050f  indexentry/proofs/Lib.antt
+fd80646ed6a00abdc0ab957db2c5d64344e8592caa65f4a370852af1ba2498fe  indexentry/specs/Lib.antt
+fadb7d5cefda1575ed170268b81ad6f7e239f6ecddc22a1e32f641ef80d47579  frames/BUILD.bazel
+aa67a2173218397bddc6305fb7796769fca7a38970ed34e8cae26d644fc54167  frames/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  frames/proofs/Lib.antt
+f9ecc22349524fd4ec1f1f0045dc69b93d222fc5e43ae18799d2c61cf6fdca09  frames/specs/Lib.antt
+6d3c995aa28bff81fb9e7ebe26dc2dfbfedf71548d48a67c3328fe64eedf839a  addfile/BUILD.bazel
+06dcf5722f7efba230ad86ee13ef1eec07e4eb7c5d2f78ac591571232788daa6  addfile/src/lib.rt
+17385e4889c1dea6e2d68d428dfa7f560ac50e70ff5dde429e7b66e86abb84ed  addfile/proofs/Invariants.antt
+d8db433a1e27728902d0c1552356159f553f64f9827b224f092977db469731aa  addfile/proofs/Lib.antt
+58341b2c44fe9715b43406760fdcdab46632d4dcb623c8f7bb6916a063b736a7  addfile/specs/Lib.antt
+8b46978924eb5424fafbff1b55b22b4a09478d41ad6edf053ca030315d20cece  rebuild/BUILD.bazel
+b9c42003903419b8fb531de4f38db699208655a52ce7572b30fbc7ba2774c5cc  rebuild/src/lib.rt
+8bc21521c2fb4b65a06d0505d44b942285d6d39f627779700e132cddcfa7b7b1  rebuild/proofs/Invariants.antt
+cdfbd05bee515f7cad7c5e4c0dd86362f2a5d13261fcb91a68e010e1df71b349  rebuild/proofs/Lib.antt
+85cb71aa6af14937274918076ed9f541cfa0322e7bae30d79619b88c2be3ecfb  rebuild/specs/Lib.antt
+7a9db70c81f9d42807c5abcf7389d78ea3e82046c8c1995e7c9cd3c3df41b741  manifestdiff/BUILD.bazel
+585ace7c283b8b1e5b6469bfb5fdacbddbf7d5bcbe01587ad29c852295528005  manifestdiff/src/lib.rt
+9bfc0d206f5b295ff38144a9681f9e12ea1c49647a73bb0898931e2f24d21840  manifestdiff/proofs/Invariants.antt
+6197219060fec38689ad67fdf6cfdd407e863a6fdb7ab237dd973d65bdae0b55  manifestdiff/proofs/Lib.antt
+449f31a1e808cde950117515dd73cbfb7aeb6892adc3a656deb7b9da65ea249d  manifestdiff/specs/Lib.antt
+6ebb29e87a3b1c891c86311fa3f45f19e8726e602e8b194c8467d62da01893ae  manifestdiff/check.sh
+ad0b40147f8d506983d8e832aad2aa20d5ed37fa9465c53ec38168c4ee3a8e43  manifestdiff/main.rs
+fa203925a62706cb6215479258a2001cdfd384583cac826f5054e98d8a6c2c8d  manifestdiff/test.py
+3b2ff6485c8d379b2f2ffaaac1cd73c8bdf12d46a8cb29c84a2fb0826785d715  bazel-bin/manifestdiff/candidate
+3b2ff6485c8d379b2f2ffaaac1cd73c8bdf12d46a8cb29c84a2fb0826785d715  bazel-bin/manifestdiff/candidate.verdict
+db16445e879a9fcf72ebfe8cf5e0035de8a7311e6f74b3b54631a2487afedc60  bazel-bin/manifestdiff/manifestdiff.theorem
+PASS executable matches its verdict
+PASS 8 Git reports accepted and 56 mismatched reports rejected
+PASS the two-file report fails when a third file changes
+PASS 7 ordering, delimiter, status and name mutations refused
+PASS 10 unsupported or misaligned manifest pairs refused
+PASS 128 changed paths at 4094 bytes with 9999-byte bodies, 4133250 packet bytes
