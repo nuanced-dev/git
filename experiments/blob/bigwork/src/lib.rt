@@ -1,0 +1,45 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn classify(a: &[u8], present: bool, b: &[u8]) -> (bool,u8)
+    ensures { (result.0 ≡ true) ↔ specs.allowed a.now present b.now }
+    ensures { result.0 ≡ true → specs.status a.now present b.now result.1 }
+    ensures { result.0 ≡ false → result.1 ≡ 0 }
+{
+    if a.len() >= 100000 || b.len() >= 100000 { return (false,0); }
+    if !present {
+        if !b.is_empty() { return (false,0); }
+        return (true,68);
+    }
+    if same(a,b) { return (true,0); }
+    (true,77)
+}
+
+#[total]
+pub fn render(a: &[u8], present: bool, b: &[u8], p: &[u8], out: &mut [u8]) -> (bool,u8)
+    requires { length out.old ≡ length p.now + 3 }
+    ensures { (result.0 ≡ true) ↔ specs.valid a.now present b.now p.now }
+    ensures { result.0 ≡ false → result.1 ≡ 0 }
+    ensures { result.0 ≡ true → specs.status a.now present b.now result.1 }
+    ensures { result.1 ≢ 0 → out.new ≡ specs.row result.1 p.now }
+{
+    let (ok,code) = classify(a,present,b);
+    if !ok || !addfile::literal(p) { return (false,0); }
+    if code == 0 { return (true,0); }
+    let (prefix,data) = out.split_at_mut(2);
+    let (name,end) = data.split_at_mut(p.len());
+    prefix.copy_from_slice(&[code,0]);
+    name.copy_from_slice(p);
+    end.copy_from_slice(&[0]);
+    (true,code)
+}
+
+pub fn checked(a: &[u8], present: bool, b: &[u8], p: &[u8], out: &mut [u8]) -> (bool,u8) {
+    if out.len()!=p.len()+3 { panic!("capacity"); }
+    render(a,present,b,p,out)
+}

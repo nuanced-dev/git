@@ -564,3 +564,7 @@ example with tighter parent and size limits.
 ## M166 · Advance the branch to the staged child
 
 [Evidence and replay](evidence/bigadvance/README.md) compare a conditional update of an attached loose branch with Git after adding a source file to the full experiments index.
+
+## M167 · Compare a working file with the full index
+
+[Evidence and replay](evidence/bigwork/README.md) compare literal name-status output for the tree decoder before and after staging an edit, including empty, binary and deleted files.

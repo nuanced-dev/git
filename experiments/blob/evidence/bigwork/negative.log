@@ -1,0 +1,60 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //bigwork:bigwork; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //bigwork:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //bigwork:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //bigwork:bigwork; 4s processwrapper-sandbox
+ERROR: /rt/rattle/bigwork/BUILD.bazel:3:15: Checking the theorem of //bigwork:bigwork failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //bigwork:bigwork) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bigwork --output bazel-out/k8-fastbuild/bin/bigwork/bigwork.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 150 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `classify` has goals that its tactic doesn't prove
+ --> bigwork/src/lib.rt:9:1
+  |
+9 | pub fn classify(a: &[u8], present: bool, b: &[u8]) -> (bool,u8)
+  | ^
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; present : Bool; b : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.a, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-ge100000-2 : { branch :
+      | inl way
+        if-len-ge100000 : { is : 100000 ≤ len.result; }
+      | inr way
+        if-len-ge100000 : { is : len.result < 100000; }
+        len-else-len-ge100000 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len-else-len-ge100000.result; }; range : len-else-len-ge100000.result < (address_space target); }
+        if-len-ge100000-else-len-ge100000 : { is : 100000 ≤ len-else-len-ge100000.result; }
+      }
+      -- no longer known: after-if-len-ge100000-2
+      if-len-ge100000 : { is : len.result < 100000; }
+      len-else-len-ge100000 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len-else-len-ge100000.result; }; range : len-else-len-ge100000.result < (address_space target); }
+      if-len-ge100000-else-len-ge100000 : { is : len-else-len-ge100000.result < 100000; }
+      if-not-present : { is : args.present ≡ false; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.b, result = is_empty.result; }; }
+      if-not-is_empty : { is : is_empty.result ≡ false; }
+      -- no longer known: if-not-is_empty
+      if-not-is_empty : { is : is_empty.result ≡ true; }
+    goal returns-then-not-present-clause-unnamed-2, line 17 : ⟦result.0 ≡ true → specs.status a.now present b.now result.1⟧ where a = args.a, present = args.present, b = args.b, result = (true, 77)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bigwork.crate.needs use classify-returns-then-not-present-clause-unnamed-2-goal
+      pub classify-returns-then-not-present-clause-unnamed-2 {𝓁} : classify-returns-then-not-present-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      classify-returns-then-not-present-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.346s, Critical Path: 7.26s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects reporting deletion as modification
