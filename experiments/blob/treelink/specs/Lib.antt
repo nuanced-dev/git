@@ -1,0 +1,22 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.Bool use Bool, true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length
+pub from Rattle.trees.specs use Entry, item, profile, ordered, output, unpack
+
+abbrev pub absent : List ℕ → List Entry → Type 0
+absent _ [] = true ≡ true
+absent key (item _ n _ ∷ xs) = (key ≢ n) × absent key xs
+
+abbrev pub exact : List ℕ → List Entry → Bool → List ℕ → Type 0
+exact _ [] _ _ = true ≢ true
+exact key (item d n o ∷ xs) dir oid =
+    (key ≡ n → (dir ≡ d) × (oid ≡ o)) ×
+    (key ≢ n → exact key xs dir oid)
+
+abbrev pub canonical : ℕ → ℕ → List ℕ → Type 0
+canonical source cap b =
+    (source ≡ 1) × (length b < 10000) × profile (unpack cap b) ×
+    ordered (unpack cap b) × (output (unpack cap b) ≡ b)

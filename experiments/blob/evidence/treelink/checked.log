@@ -1,0 +1,69 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //treelink:treelink; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //treelink:treelink
+[11 / 16] Checking the theorem of //treelink:treelink; 1s processwrapper-sandbox
+INFO: Found 2 targets...
+INFO: Elapsed time: 6.785s, Critical Path: 5.32s
+INFO: 6 processes: 10 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fadb7d5cefda1575ed170268b81ad6f7e239f6ecddc22a1e32f641ef80d47579  frames/BUILD.bazel
+aa67a2173218397bddc6305fb7796769fca7a38970ed34e8cae26d644fc54167  frames/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  frames/proofs/Lib.antt
+f9ecc22349524fd4ec1f1f0045dc69b93d222fc5e43ae18799d2c61cf6fdca09  frames/specs/Lib.antt
+154c53af30c998f6f0815c7d7e0fd40793eb2c1b3005c6b03b0c87147b660afb  unframe/BUILD.bazel
+53fc7962e4ede5e4dd95d50b457fde115b58fdf401200b2823451587ecb2db06  unframe/src/lib.rt
+5847e42c61e162b88f11a3f3232254323a157db9800d75eab918d04c5c9a2707  unframe/proofs/Lib.antt
+95171ad6775ee9e5e9ba3eb14f30f84e42d90ee1c6df87e387fa957b1bc1cc26  unframe/specs/Lib.antt
+28c046e4dfd551074e59eebf8601e2681ab7860d97ca2dcde4ce24ac3ded090a  loosepath/BUILD.bazel
+1dedefb3581d24eae5307b1908ecdff1c00008233418adf42e17db04ef337ac3  loosepath/src/lib.rt
+0f769384d69dac72b76943bfdc6c83db949c63a75c8172602f5ac3468dcbd797  loosepath/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  loosepath/proofs/Lib.antt
+234c919e3d05ecbd7a2f0279082aa1c181b7373441aa1d04fb0c4a29b22c8504  loosepath/specs/Lib.antt
+f3e033996d4cef2872a38c30330b5104868ac8244cc0dbc0a223cb02e8500232  looseread/BUILD.bazel
+b28453994772ee3f666e440c7f9aee4366d6c83f1ddfe1529779c3632e34e6bb  looseread/src/lib.rt
+13eff532ac51f65d229e14dfee21a4ce23c935c9aa29d743ab459327400b34d5  looseread/proofs/Lib.antt
+fe8f77783d24850a03a410b52c20bf7da1f540187dac23e6c5c72af514aee1da  looseread/specs/Lib.antt
+07db2057ce8e681b3c61755f4a93f1497bf1663f5f18551a19afde72ee686dca  trees/BUILD.bazel
+8b1634d03bc76151dffe86dfa59edf16362494b646b0af6473da6ce877179d44  trees/src/lib.rt
+1428c1bd6338dbb631fb0f1b7ecf344db499bbcf3722174a4052cd1a9dd29915  trees/proofs/Invariants.antt
+a86e26d55dec57a290f65fc2f4496c6aa6a2df1261702fa289071092251279b6  trees/proofs/Lib.antt
+4933ca6d9bb35962c324df3175e92a4c4c082e52f98b5054028987127d8b3240  trees/specs/Lib.antt
+e6c5420219302e07802481391cf1cb1c532d82111433ad8eae7100a194cadc8f  treelink/BUILD.bazel
+968415734dee811276788f16f1726ca4a2615327e42ece185d38d4239f7fab4f  treelink/src/lib.rt
+70d5859e27dc44e992bb29812fef5100b4b13e3fe8fbb57a3df9c25c438d0bd5  treelink/proofs/Invariants.antt
+e47fcf75d5939e70eb7bc2d5f50e49f8a1a9e67376f7fb19f45e4b6aaa345710  treelink/proofs/Lib.antt
+14986b79a44a77b5eea7ea79d4ac32b1fd5c9e7b34a28401ef5a2fba5b569663  treelink/specs/Lib.antt
+0a1858c6085522cd6c02c4c27045cdfce0f1d097a665937f6ac423a27328c496  looseread/main.rs
+903811df9709775f2148f36c46e7cae1f68e8b4f8d6d81b3c750f05fa6ed12cd  looseread/read.py
+3807496a6ac3c9ade62ba49ba3dd0c24dc69a3bb6e6b4f4fdf9ad36036dd1375  treelink/main.rs
+09ee27fe23134439ff1f3709462c8e820c2c06219bc75dc4f5f64b52c3423f8e  treelink/resolve.py
+beb6cce75bd10ce00c8012e829384b6976c99964f6c5f7ee90803074ad718b03  treelink/test.py
+35f750b2c535011ac917a6853c54653933d10d2d70b3ca7347b19f29fc3b8e51  treelink/check.sh
+ca0fea3ebc4b1b3fa3d8e9cad254040812a5102439be255383ccdd8ae4c50b1e  bazel-bin/treelink/candidate
+ca0fea3ebc4b1b3fa3d8e9cad254040812a5102439be255383ccdd8ae4c50b1e  bazel-bin/treelink/candidate.verdict
+4d4af5806479e7cdba4df559db646b3ae3f2016a52c859c4dab587889523b258  bazel-bin/looseread/candidate
+4d4af5806479e7cdba4df559db646b3ae3f2016a52c859c4dab587889523b258  bazel-bin/looseread/candidate.verdict
+7b5f3e86b241e1ee2697e82cdaf892ed0d6a83de44c69ef8a246efc53f66d694  bazel-bin/treelink/treelink.theorem
+PASS treelink executable matches its verdict
+PASS looseread executable matches its verdict
+  a.c    blob  6bc0e647512d
+  a      tree  4b825dc642cb
+  a0     blob  c545f2f98139
+PASS nine Git names including binary, tab, LF and 255 bytes
+PASS four absent names including empty tree and prefixes
+PASS final entry of 344 at 9999 bytes and over-cap rejection
+PASS seven invalid or excluded trees and five invalid requests
+PASS four mistyped, missing or substituted targets
+PASS five direct packet rejections

@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treelink:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //treelink:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treelink:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //treelink:treelink; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //treelink:treelink
+[11 / 16] Checking the theorem of //treelink:treelink; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //treelink:treelink
+[13 / 16] [Prepa] Checking the verdict of //treelink:candidate
+[13 / 16] Checking the verdict of //treelink:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish treelink/candidate
+INFO: Found 1 target...
+Target //treelink:candidate up-to-date:
+  bazel-bin/treelink/candidate
+INFO: Elapsed time: 13.440s, Critical Path: 12.01s
+INFO: 10 processes: 6 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions

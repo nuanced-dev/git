@@ -1,0 +1,12 @@
+ok 1 - setup
+ok 2 - ls-tree fails with non-zero exit code on broken tree
+ok 3 - usage: incompatible options: --long --name-only
+ok 4 - usage: incompatible options: --long and --format
+ok 5 - usage: incompatible options: --name-only --name-status
+ok 6 - usage: incompatible options: --name-only and --format
+ok 7 - usage: incompatible options: --name-status --object-only
+ok 8 - usage: incompatible options: --name-status and --format
+ok 9 - usage: incompatible options: --object-only --long
+ok 10 - usage: incompatible options: --object-only and --format
+# passed all 10 test(s)
+1..10

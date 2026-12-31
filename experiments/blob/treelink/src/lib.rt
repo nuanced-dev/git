@@ -1,0 +1,38 @@
+#[total]
+fn find<'a>(xs: &[trees::Entry<'a>], key: &[u8]) -> (bool,bool,&'a [u8])
+    ensures { result.0 ≡ false ↔ specs.absent key.now xs.now }
+    ensures { result.0 ≡ true → specs.exact key.now xs.now result.1 result.2.now }
+{
+    let Some((first, rest)) = xs.split_first() else { return (false,false,&[]); };
+    match first {
+        trees::Entry::Item(dir, name, oid) => {
+            if same(key,*name) { return (true,*dir,*oid); }
+            find(rest,key)
+        }
+    }
+}
+
+#[total]
+pub fn link<'a>(source: u8, b: &'a [u8], key: &[u8], ops: &mut [trees::Entry<'a>], scratch: &mut [u8]) -> (bool,bool,&'a [u8])
+    requires { 9999 ≤ length scratch.old }
+    ensures { result.0 ≡ true → specs.canonical source (length ops.old) b.now }
+    ensures { result.0 ≡ true → specs.exact key.now (specs.unpack (length ops.old) b.now) result.1 result.2.now }
+    ensures { specs.canonical source (length ops.old) b.now → (result.0 ≡ false ↔ specs.absent key.now (specs.unpack (length ops.old) b.now)) }
+{
+    if source != 1 { return (false,false,&[]); }
+    let (ok,count) = trees::decode(b,ops,scratch);
+    if !ok { return (false,false,&[]); }
+    find(&ops[..count],key)
+}
+
+pub fn checked<'a>(source: u8, b: &'a [u8], key: &[u8], ops: &mut [trees::Entry<'a>], scratch: &mut [u8]) -> (bool,bool,&'a [u8]) {
+    if scratch.len() < 9999 { panic!("capacity"); }
+    link(source,b,key,ops,scratch)
+}
+
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}

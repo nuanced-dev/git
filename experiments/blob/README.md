@@ -164,3 +164,5 @@ example with tighter parent and size limits.
 ## Object lookup
 
 [Milestone 15](evidence/commitlink/README.md) follows one loose commit to its tree or either parent in stored order.
+
+[Milestone 16](evidence/treelink/README.md) selects one file or directory by its exact name in a validated tree.
