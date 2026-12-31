@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.directref.specs use canonical, oid
+from Rattle.linkedcommit.specs use accepts as linked
+pub from Rattle.linkedcommit.specs use child
+
+-- The tree opened in the shared store must match the paired readback line.
+abbrev pub accepts : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+accepts head line root p who m = canonical line × (oid line ≡ root) × linked head line p who m

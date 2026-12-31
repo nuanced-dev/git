@@ -912,3 +912,7 @@ example with tighter parent and size limits.
 ## M253 · Write a tree and check both staged files
 
 [Evidence and replay](evidence/linkedpairtree/README.md) compare the written tree with Git in a separate object store and read back both staged sources.
+
+## M254 · Create a child from the paired tree and linked parent
+
+[Evidence and replay](evidence/linkedpaircommit/README.md) compare the child with an independent Git commit and read back the staged sources without moving refs.
