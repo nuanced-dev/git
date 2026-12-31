@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Rattle.rebuild.specs use Entry
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length
+from std.Path use ◌≡◌
+from RattleOwnership.References use MutValue, RefValue
+from std.List use List
+from Rattle.manifestguard.specs use Frame
+abbrev pub walk-size : RefValue (List Entry) → RefValue (List Entry) → RefValue (List Frame) →
+    MutValue (List ℕ) → MutValue (List ℕ) → MutValue (List ℕ) → ℕ
+walk-size ds _ _ _ _ _ = length ds.now

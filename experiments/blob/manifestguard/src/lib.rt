@@ -1,0 +1,48 @@
+use std::marker::Model;
+use rebuild::Entry;
+
+#[derive(Drop)]
+pub enum Frame<'a> {
+    Item(&'a [u8], &'a [u8], &'a [u8]),
+}
+
+impl<'a> Model for Frame<'a> {
+    ghost Value = { specs.Frame };
+    ghost Item = { λ p d r. specs.frame p.now d.now r.now };
+}
+
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn walk(xs: &[Entry<'_>], ys: &[Entry<'_>], fs: &[Frame<'_>], path: &mut [u8], scratch: &mut [u8], buf: &mut [u8]) -> bool
+    requires { length path.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length buf.old }
+    ensures { (result ≡ true) ↔ specs.complete xs.now ys.now fs.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return ys.is_empty() && fs.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    let Some((f,ft)) = fs.split_first() else { return false; };
+    match x {
+        Entry::Item(p,id) => match y {
+            Entry::Item(q,body) => match f {
+                Frame::Item(name,digest,raw) => {
+                    same(p,q) && blobguard::guard(id,name,digest,raw,body,path,scratch,buf)
+                        && walk(xt,yt,ft,path,scratch,buf)
+                }
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[Entry<'_>], ys: &[Entry<'_>], fs: &[Frame<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.accepted xs.now ys.now fs.now }
+{
+    rebuild::check(ys,ys) && walk(xs,ys,fs,&mut [0;41],&mut [0;10009],&mut [0;10011])
+}

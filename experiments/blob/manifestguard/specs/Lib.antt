@@ -1,0 +1,20 @@
+from Rattle.blobguard.specs use valid
+from Prim.Native.Nat use ℕ
+from std.Bool use true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item, match_all
+
+pub data Frame : Type 0 where
+  frame : List ℕ → List ℕ → List ℕ → Frame
+
+
+abbrev pub complete : List Entry → List Entry → List Frame → Type 0
+complete [] [] [] = true ≡ true
+complete (item p id ∷ xs) (item q body ∷ ys) (frame name digest raw ∷ fs) =
+    (p ≡ q) × valid id name digest raw body × complete xs ys fs
+complete _ _ _ = true ≢ true
+
+abbrev pub accepted : List Entry → List Entry → List Frame → Type 0
+accepted xs ys fs = match_all ys ys × complete xs ys fs

@@ -1,0 +1,25 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //manifestguard:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //manifestguard:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //manifestguard:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //manifestguard:manifestguard; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //manifestguard:manifestguard; 1s processwrapper-sandbox
+ERROR: /rt/rattle/manifestguard/BUILD.bazel:3:15: Checking the contracts of //manifestguard:manifestguard failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //manifestguard:manifestguard) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name manifestguard --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/manifestguard/manifestguard.contracts ... (remaining 142 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: a `from` line stands at the top of its file, above every declaration, fixity line and block, so that a name means the same all the way down; move this line there
+  --> manifestguard/specs/Lib.antt:11:1
+   |
+11 | from Rattle.rebuild.specs use match_all
+   | ^^^^
+
+found 1 error
+INFO: Found 1 target...
+Target //manifestguard:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.862s, Critical Path: 2.16s
+INFO: 9 processes: 5 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

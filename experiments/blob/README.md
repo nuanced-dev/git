@@ -334,3 +334,5 @@ example with tighter parent and size limits.
 [Milestone 95](evidence/byteedit/README.md) verifies a directed byte substitution and checks that every other byte stays unchanged.
 
 [Milestone 96](evidence/reviewedit/README.md) verifies the direction and exact contents of both version edits across complete exports.
+
+[Milestone 97](evidence/manifestguard/README.md) checks every ordered source path and its contents against supplied Git IDs and loose blob frames.
