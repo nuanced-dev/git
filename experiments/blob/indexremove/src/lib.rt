@@ -1,0 +1,48 @@
+use indexsequence::Entry;
+
+#[total]
+fn filter<'a>(p: &[u8], xs: &[Entry<'a>], out: &mut [Entry<'a>]) -> usize
+    requires { length xs.now ≤ length out.old }
+    ensures { result ≤ length xs.now }
+    ensures { take result out.new ≡ specs.remove p.now xs.now }
+    ensures { specs.absent p.now xs.now → take result out.new ≡ xs.now }
+    ensures { (result ≡ length xs.now) ↔ specs.absent p.now xs.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return 0; };
+    match x {
+        Entry::Item(i,q) => {
+            let order = indexrecords::order(p,q);
+            if order == std::cmp::Ordering::Equal {
+                return filter(p,tail,out);
+            }
+            let (slot,rest) = out.split_at_mut(1);
+            slot[0] = Entry::Item(i,q);
+            1+filter(p,tail,rest)
+        }
+    }
+}
+
+#[total]
+pub fn remove<'a>(p: &[u8], xs: &[Entry<'a>], out: &mut [Entry<'a>],
+                  buf: &mut [u8], records: &mut [u8]) -> (bool,usize)
+    requires { length out.old ≡ 128 }
+    requires { length buf.old ≡ 4160 }
+    requires { length records.old ≡ 532480 }
+    ensures { (result.0 ≡ true) ↔ (specs.valid xs.now × specs.target p.now) }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.remove p.now xs.now }
+    ensures { result.0 ≡ true → specs.absent p.now xs.now → take result.1 out.new ≡ xs.now }
+    ensures { result.0 ≡ true → ((result.1 ≡ length xs.now) ↔ specs.absent p.now xs.now) }
+{
+    let (ok,_) = indexpaths::encode(xs,buf,records);
+    if !ok { return (false,0); }
+    let (valid,_) = indexencode::encode(&[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],p,buf);
+    if !valid { return (false,0); }
+    (true,filter(p,xs,out))
+}
+
+pub fn checked<'a>(p: &[u8], xs: &[Entry<'a>], out: &mut [Entry<'a>],
+                   buf: &mut [u8], records: &mut [u8]) -> (bool,usize) {
+    if out.len() != 128 || buf.len() != 4160 || records.len() != 532480 { panic!("capacity"); }
+    remove(p,xs,out,buf,records)
+}

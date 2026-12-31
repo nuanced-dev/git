@@ -1,0 +1,73 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexremove:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexremove:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexremove:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //indexremove:indexremove; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //indexremove:indexremove
+[11 / 16] Checking the theorem of //indexremove:indexremove; 1s processwrapper-sandbox
+ERROR: /rt/rattle/indexremove/BUILD.bazel:3:15: Checking the theorem of //indexremove:indexremove failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexremove:indexremove) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexremove --output bazel-out/k8-fastbuild/bin/indexremove/indexremove.theorem --threads 12 --logic-hashes ... (remaining 143 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `filter` has goals that its tactic doesn't prove
+ --> indexremove/src/lib.rt:4:1
+  |
+4 | fn filter<'a>(p: &[u8], xs: &[Entry<'a>], out: &mut [Entry<'a>]) -> usize
+  | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; out : slice-MutSlice-Value Entry-Value; }
+      requires : ⟦length xs.now ≤ length out.old⟧ where xs = args.xs, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; xs-length : (length args.xs.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (length args.out.old) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: in-None, end-out
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-tail : { tail-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      order-order : { result : cmp-Ordering-Value; ensures : { value : ⟦result ≡ specs.list_cmp specs.nat_cmp a.now b.now⟧ where a = args.p, b = fields_of-x.field-1, result = order-order.result; }; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = order-order.result; }, other = { now = cmp-Ordering-make-Less; }, result = eq.result; }; }
+      if-eq : { is : eq.result ≡ true; }
+      borrow-filter : { new : List Entry-Value; length : length borrow-filter.new ≡ length args.out.old; }
+      filter : { result : ℕ; ensures : ⟦value : result ≤ length xs.now; take result out.new ≡ specs.remove p.now xs.now; specs.absent p.now xs.now → take result out.new ≡ xs.now; (result ≡ length xs.now) ↔ specs.absent p.now xs.now⟧ where p = args.p, xs = in-Some.field-0.1, out = { old = args.out.old; new = borrow-filter.new; }, result = filter.result; range : filter.result < (address_space target); }
+      ranges-returned-out : { out-length : (length borrow-filter.new) < (address_space target); }
+      end-out : args.out.new ≡ borrow-filter.new
+    goal returns-then-eq-clause-unnamed-2, line 16 : ⟦take result out.new ≡ specs.remove p.now xs.now⟧ where p = args.p, xs = args.xs, out = args.out, result = filter.result
+    goal returns-then-eq-clause-unnamed-3, line 16 : ⟦specs.absent p.now xs.now → take result out.new ≡ xs.now⟧ where p = args.p, xs = args.xs, out = args.out, result = filter.result
+    goal returns-then-eq-clause-unnamed-4, line 16 : ⟦(result ≡ length xs.now) ↔ specs.absent p.now xs.now⟧ where p = args.p, xs = args.xs, result = filter.result
+      -- no longer known: if-eq, borrow-filter, filter, ranges-returned-out, end-out
+      if-eq : { is : eq.result ≡ false; }
+      borrow-split_at_mut : { new : List Entry-Value; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-slot : { result : TupleOf (cons (slice-MutSlice-Value Entry-Value) (cons (slice-MutSlice-Value Entry-Value) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = 1, result = split_at_mut-slot.result; range-field-0-last_length : length split_at_mut-slot.result.0.new ≡ length split_at_mut-slot.result.0.old; range-field-0-length : (length split_at_mut-slot.result.0.old) < (address_space target); range-field-1-last_length : length split_at_mut-slot.result.1.new ≡ length split_at_mut-slot.result.1.old; range-field-1-length : (length split_at_mut-slot.result.1.old) < (address_space target); }
+      element-slot : { value : Entry-Value; is : get_elem? split_at_mut-slot.result.0.old 0 ≡ Some element-slot.value; }
+      borrow-filter-2 : { new : List Entry-Value; length : length borrow-filter-2.new ≡ length split_at_mut-slot.result.1.old; }
+      filter-2 : { result : ℕ; ensures : ⟦value : result ≤ length xs.now; take result out.new ≡ specs.remove p.now xs.now; specs.absent p.now xs.now → take result out.new ≡ xs.now; (result ≡ length xs.now) ↔ specs.absent p.now xs.now⟧ where p = args.p, xs = in-Some.field-0.1, out = { old = split_at_mut-slot.result.1.old; new = borrow-filter-2.new; }, result = filter-2.result; range : filter-2.result < (address_space target); }
+      ranges-returned-rest : { rest-length : (length borrow-filter-2.new) < (address_space target); }
+      end-rest : split_at_mut-slot.result.1.new ≡ borrow-filter-2.new
+      end-slot : split_at_mut-slot.result.0.new ≡ set split_at_mut-slot.result.0.old 0 (Entry-make-Item fields_of-x.field-0 fields_of-x.field-1)
+      ranges-returned-out : { out-length : (length borrow-split_at_mut.new) < (address_space target); }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+    goal returns-clause-unnamed-2, line 22 : ⟦take result out.new ≡ specs.remove p.now xs.now⟧ where p = args.p, xs = args.xs, out = args.out, result = 1 + filter-2.result
+    goal returns-clause-unnamed-4, line 22 : ⟦(result ≡ length xs.now) ↔ specs.absent p.now xs.now⟧ where p = args.p, xs = args.xs, result = 1 + filter-2.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexremove.crate.needs use filter-returns-then-eq-clause-unnamed-2-goal
+      pub filter-returns-then-eq-clause-unnamed-2 {𝓁} : filter-returns-then-eq-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      filter-returns-then-eq-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexremove:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.788s, Critical Path: 6.09s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects removing a smaller path instead of an equal path

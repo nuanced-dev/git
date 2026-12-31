@@ -250,3 +250,5 @@ example with tighter parent and size limits.
 [Milestone 53](evidence/repostatus/README.md) emits repository-wide tracked porcelain v1 status for bounded snapshots.
 
 [Milestone 54](evidence/unborn/README.md) checks tracked status before the first commit and through branch creation.
+
+[Milestone 55](evidence/indexremove/README.md) removes one exact staged path while preserving unrelated entries and worktree files.

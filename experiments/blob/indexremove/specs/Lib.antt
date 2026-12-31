@@ -1,0 +1,25 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from std.Bool use true
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Ordering, Less, Equal, Greater
+pub from Rattle.indexpaths.specs use Entry, item, valid
+pub from Rattle.indexencode.specs use supported
+
+abbrev pub keep : Ordering → Entry → List Entry → List Entry
+keep Less x xs = x ∷ xs
+keep Equal _ xs = xs
+keep Greater x xs = x ∷ xs
+
+abbrev pub remove : List ℕ → List Entry → List Entry
+remove _ [] = []
+remove p (item i q ∷ xs) = keep (list_cmp nat_cmp p q) (item i q) (remove p xs)
+
+abbrev pub absent : List ℕ → List Entry → Type 0
+absent _ [] = true ≡ true
+absent p (item _ q ∷ xs) = (list_cmp nat_cmp p q ≢ Equal) × absent p xs
+
+-- Only the path is used. A placeholder ID lets M29 check its profile.
+abbrev pub target : List ℕ → Type 0
+target p = supported [ 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 ] p

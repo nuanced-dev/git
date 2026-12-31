@@ -1,0 +1,25 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexremove:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexremove:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexremove:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //indexremove:indexremove; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //indexremove:indexremove; 2s processwrapper-sandbox
+ERROR: /rt/rattle/indexremove/BUILD.bazel:3:15: Checking the contracts of //indexremove:indexremove failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //indexremove:indexremove) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name indexremove --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/indexremove/indexremove.contracts ... (remaining 142 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `[0` is not in scope; the brackets of a list, a system or `elim`'s cases need spaces inside, `[ a, b ]`, and a tactic's list stands in parentheses, `rw (a, b) t`
+  --> indexremove/src/lib.rt:31:73
+   |
+31 |     ensures { (result.0 ≡ true) ↔ (specs.valid xs.now × specs.supported [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] p.now) }
+   |                                                                         ^^
+
+found 1 error
+INFO: Found 1 target...
+Target //indexremove:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.643s, Critical Path: 2.10s
+INFO: 9 processes: 5 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
