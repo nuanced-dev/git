@@ -1,0 +1,29 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn decide(name: &[u8], expected: &[u8], present: bool, current: &[u8],
+              proposed: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.allowed name.now expected.now present current.now proposed.now }
+    ensures { result ≡ true → out.new ≡ specs.line proposed.now }
+{
+    if !directref::branch(name) { return false; }
+    if present {
+        let (ok,id) = directref::decode(current);
+        if !ok || !same(id,expected) { return false; }
+    } else if !expected.is_empty() || !current.is_empty() {
+        return false;
+    }
+    directref::encode(proposed,out)
+}
+
+pub fn checked(name: &[u8], expected: &[u8], present: bool, current: &[u8],
+               proposed: &[u8], out: &mut [u8]) -> bool {
+    if out.len() != 41 { panic!("capacity"); }
+    decide(name,expected,present,current,proposed,out)
+}

@@ -226,3 +226,5 @@ example with tighter parent and size limits.
 [Milestone 41](evidence/makecommit/README.md) creates a bounded commit from one message and up to two explicit parents.
 
 [Milestone 42](evidence/selfsnapshot/README.md) stages, commits and recovers the source of its own snapshot verifier.
+
+[Milestone 43](evidence/refupdate/README.md) conditionally creates or replaces one direct loose branch.

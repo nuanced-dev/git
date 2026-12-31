@@ -1,0 +1,19 @@
+PASS three tested executables match their verdicts
+missing old     candidate 2   Git 128
+create          candidate 0   Git 0
+create again    candidate 2   Git 128
+advance         candidate 0   Git 0
+stale           candidate 2   Git 128
+unchanged       candidate 0   Git 0
+wrong type      candidate 2   Git 128
+missing new     candidate 2   Git 128
+restore         candidate 0   Git 0
+PASS 9 decisions match Git and leave identical branch state
+Traceback (most recent call last):
+  File "<test>/refupdate/test.py", line 85, in <module>
+    update.update(gitdir,b"topic",b,a)
+  File "<test>/refupdate/update.py", line 82, in update
+    locked(directory,name,new,old)
+  File "<test>/refupdate/update.py", line 61, in locked
+    os.replace(lock,name,src_dir_fd=directory,dst_dir_fd=directory)
+TypeError: failure() got an unexpected keyword argument 'src_dir_fd'

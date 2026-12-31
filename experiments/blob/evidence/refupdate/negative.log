@@ -1,0 +1,88 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //refupdate:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //refupdate:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //refupdate:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //refupdate:refupdate; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //refupdate:refupdate; 1s processwrapper-sandbox
+ERROR: /rt/rattle/refupdate/BUILD.bazel:3:15: Checking the theorem of //refupdate:refupdate failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //refupdate:refupdate) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name refupdate --output bazel-out/k8-fastbuild/bin/refupdate/refupdate.theorem --threads 12 --logic-hashes ... (remaining 123 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decide` has goals that its tactic doesn't prove
+ --> refupdate/src/lib.rt:9:1
+  |
+9 | pub fn decide(name: &[u8], expected: &[u8], present: bool, current: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { name : slice-RefSlice-Value ℕ; expected : slice-RefSlice-Value ℕ; present : Bool; current : slice-RefSlice-Value ℕ; proposed : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ 41⟧ where out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; expected-length : (2 * (length args.expected.now)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.now; current-length : (2 * (length args.current.now)) < (address_space target); current-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.current.now; proposed-length : (2 * (length args.proposed.now)) < (address_space target); proposed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.proposed.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = args.name, result = branch.result; }; }
+      if-not-branch : { is : branch.result ≡ false; }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: if-not-branch, end-out
+      if-not-branch : { is : branch.result ≡ true; }
+      if-present : { is : args.present ≡ true; }
+      decode-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.current, result = decode-ok.result; range-field-1-length : (2 * (length decode-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.1.now; }
+      after-if-not-ok-then-present : { branch :
+      | inl way
+        if-not-ok : { is : decode-ok.result.0 ≡ false; }
+      | inr way
+        if-not-ok : { is : decode-ok.result.0 ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = decode-ok.result.1, y = decode-ok.result.1, result = same.result; }; }
+        if-not-same : { is : same.result ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: if-present, decode-ok, after-if-not-ok-then-present, end-out
+      if-present : { is : args.present ≡ false; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.expected, result = is_empty.result; }; }
+      after-if-not-is_empty-else-present : { branch :
+      | inl way
+        if-not-is_empty : { is : is_empty.result ≡ false; }
+      | inr way
+        if-not-is_empty : { is : is_empty.result ≡ true; }
+        is_empty-else-not-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.current, result = is_empty-else-not-is_empty.result; }; }
+        if-not-is_empty-else-not-is_empty : { is : is_empty-else-not-is_empty.result ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: if-present, is_empty, after-if-not-is_empty-else-present, end-out
+      if-present : { branch :
+      | inl way
+        if-present : { is : args.present ≡ true; }
+        decode-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.current, result = decode-ok.result; range-field-1-length; range-field-1-items; }
+        if-not-ok : { is : decode-ok.result.0 ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = decode-ok.result.1, y = decode-ok.result.1, result = same.result; }; }
+        if-not-same : { is : same.result ≡ true; }
+      | inr way
+        if-present : { is : args.present ≡ false; }
+        is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.expected, result = is_empty.result; }; }
+        if-not-is_empty : { is : is_empty.result ≡ true; }
+        is_empty-else-not-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.current, result = is_empty-else-not-is_empty.result; }; }
+        if-not-is_empty-else-not-is_empty : { is : is_empty-else-not-is_empty.result ≡ true; }
+      }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.out.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.line x.now⟧ where x = args.proposed, out = { old = args.out.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-encode.new
+    goal returns, line 22 : ⟦(result ≡ true) ↔ specs.allowed name.now expected.now present current.now proposed.now⟧ where name = args.name, expected = args.expected, present = args.present, current = args.current, proposed = args.proposed, result = encode.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.refupdate.crate.needs use decide-returns-goal
+      pub decide-returns {𝓁} : decide-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decide-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //refupdate:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.659s, Critical Path: 6.98s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the old branch value

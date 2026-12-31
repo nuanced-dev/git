@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, []
+from std.Bool use Bool, true, false
+from std.Path use ◌≡◌
+from Rattle.directref.specs use branch, canonical, oid, valid
+pub from Rattle.directref.specs use line
+
+abbrev pub allowed : List ℕ → List ℕ → Bool → List ℕ → List ℕ → Type 0
+allowed name expected present current proposed =
+    branch name × valid proposed ×
+    (present ≡ false → (current ≡ []) × (expected ≡ [])) ×
+    (present ≡ true → canonical current × (oid current ≡ expected))

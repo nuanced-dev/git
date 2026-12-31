@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //refupdate:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //refupdate:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //refupdate:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //refupdate:refupdate; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //refupdate:refupdate; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //refupdate:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //refupdate:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //refupdate:refupdate; 3s processwrapper-sandbox
+[12 / 16] Checking the typing of //refupdate:refupdate; 0s processwrapper-sandbox
+[13 / 16] Checking the verdict of //refupdate:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish refupdate/candidate
+INFO: Found 1 target...
+Target //refupdate:candidate up-to-date:
+  bazel-bin/refupdate/candidate
+INFO: Elapsed time: 16.333s, Critical Path: 13.86s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions
