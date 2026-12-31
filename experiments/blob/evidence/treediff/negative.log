@@ -1,0 +1,89 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treediff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //treediff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treediff:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //treediff:treediff; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //treediff:treediff
+[11 / 16] Checking the theorem of //treediff:treediff; 1s processwrapper-sandbox
+ERROR: /rt/rattle/treediff/BUILD.bazel:3:15: Checking the theorem of //treediff:treediff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //treediff:treediff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name treediff --output bazel-out/k8-fastbuild/bin/treediff/treediff.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 138 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> treediff/proofs/Lib.antt:13:5
+   |
+13 |     grind (lengths, take_left known.split_at_mut-used.result.0.new known.split_at_mut-used.result.1.new)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `2 ^ this_target.target.are_powers.0`, `2 ^ this_target.target.are_powers.1`, `length_in {𝓁} ℕ known.split_at_mut-used.result.1.new`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `Path ℕ x8 known.args.c`, at `known.args.c` = `1`, `known.split_at_mut-used.result.0.new` =
+        `x8 ∷ (elim x9 as (λ xs. List ℕ) [ [] ↦ [] | ◌∷◌ x10 xs ↦ x10 ∷ take {A = ℕ} 2 xs ])`
+      `length known.split_at_mut-used.result.0.new` = `4`, `known.split_at_mut-used.result.0.new ++ known.split_at_mut-used.result.1.new` = `x8 ∷ x9`, `known.n.result` = `4`, `known.args.buf.new`
+      = `x8 ∷ x9`, `compare known.args.c 0` = `gt`, `eqb known.args.c 0` = `false`, `known.args.p.now` = `x' ∷ take {A = ℕ} (elim x'' as (λ x3. ℕ) [ [] ↦ 0 | ◌∷◌ b bs ↦ cond (eqb b 47) 0 (suc (width 254 bs)) ]) x''`
+      `known.args.p.now ++ 0 ∷ []` = `x' ∷ ◌++◌ {A = ℕ} x'' (0 ∷ [])`, `known.borrow-split_at_mut.new` = `x8 ∷ x9`, `known.borrow-render.new` = `x8 ∷ (elim x9 as (λ xs. List ℕ) [ [] ↦ [] | ◌∷◌ x10 xs ↦ x10 ∷ take {A = ℕ} 2 xs ])`
+      and 131 more terms
+      the first search took no instance of `known.ranges-returned-used.used-items`, `known.ranges-returned-buf.buf-items`, `known.split_at_mut-used.range-field-0-items` (if the goal needs one, list it with its arguments)
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`, `std.List.zip_with`
+      (to paste this, add: from Prim.Native.Nat use compare, gt, suc; from Rattle.showfile.specs use width; from RattleGenerated.Prelude use List, [], cond, eqb, false, ℕ, ◌++◌, ◌^◌, ◌∷◌; from RattleTyping.Ranges use length_in; from native.List use length, take)
+
+error: `line` has goals that its tactic doesn't prove
+  --> treediff/src/lib.rt:14:1
+   |
+14 | fn line(x: &[u8], y: &[u8], c: u8, p: &[u8], buf: &mut [u8]) -> (bool,usize)
+   | ^
+      this-call : ThisCall
+      args : { x : slice-RefSlice-Value ℕ; y : slice-RefSlice-Value ℕ; c : ℕ; p : slice-RefSlice-Value ℕ; buf : slice-MutSlice-Value ℕ; }
+      requires : ⟦length buf.old ≡ 4097⟧ where buf = args.buf
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { x-length : (2 * (length args.x.now)) < (address_space target); x-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.x.now; y-length : (2 * (length args.y.now)) < (address_space target); y-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.y.now; c : args.c < (2 ^ 8); p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge4095 : { is : 4095 ≤ len.result; }
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-len-ge4095, end-buf
+      if-len-ge4095 : { is : len.result < 4095; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len-2.result; }; range : len-2.result < (address_space target); }
+      n : { result : ℕ; is : n.result ≡ len-2.result + 3; range : n.result < (address_space target); }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.buf.old; }
+      split_at_mut-used : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.buf.old; new = borrow-split_at_mut.new; }, middle = n.result, result = split_at_mut-used.result; range-field-0-last_length : length split_at_mut-used.result.0.new ≡ length split_at_mut-used.result.0.old; range-field-0-length : (2 * (length split_at_mut-used.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-used.result.0.old; range-field-1-last_length : length split_at_mut-used.result.1.new ≡ length split_at_mut-used.result.1.old; range-field-1-length : (2 * (length split_at_mut-used.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-used.result.1.old; }
+      end-value-field-1 : split_at_mut-used.result.1.new ≡ split_at_mut-used.result.1.old
+      borrow-render : { new : List ℕ; length : length borrow-render.new ≡ length split_at_mut-used.result.0.old; }
+      render-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid a.now b.now p.now; result.0 ≡ false → result.1 ≡ 0; result.0 ≡ true → specs.status a.now b.now result.1; result.0 ≡ true → ((result.1 ≡ 0) ↔ (a.now ≡ b.now)); result.1 ≢ 0 → out.new ≡ specs.row result.1 p.now⟧ where a = args.x, b = args.y, p = args.p, out = { old = split_at_mut-used.result.0.old; new = borrow-render.new; }, result = render-ok.result; range-field-1 : render-ok.result.1 < (2 ^ 8); }
+      ranges-returned-used : { used-length : (2 * (length borrow-render.new)) < (address_space target); used-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-render.new; }
+      end-used : split_at_mut-used.result.0.new ≡ borrow-render.new
+      ranges-returned-buf : { buf-length; buf-items; }
+      after-if-not-ok-2 : { branch :
+      | inl way
+        if-not-ok : { is : render-ok.result.0 ≡ false; }
+      | inr way
+        if-not-ok : { is : render-ok.result.0 ≡ true; }
+        if : { is : false ≡ true; }
+      }
+      end-buf : args.buf.new ≡ borrow-split_at_mut.new
+      -- no longer known: after-if-not-ok-2, end-buf
+      if-not-ok : { is : render-ok.result.0 ≡ true; }
+      if : { is : false ≡ false; }
+      if-c-eq0 : { is : args.c ≡ 0; }
+      end-buf : args.buf.new ≡ borrow-split_at_mut.new
+    goal returns-then-c-eq0, line 26 : ⟦(result.0 ≡ true) ↔ specs.supported x.now y.now c p.now⟧ where x = args.x, y = args.y, c = args.c, p = args.p, result = (true, 0)
+      -- no longer known: if-c-eq0, end-buf
+      if-c-eq0 : { is : ¬ (args.c ≡ 0); }
+      end-buf : args.buf.new ≡ borrow-split_at_mut.new
+    goal returns, line 27 : ⟦(result.0 ≡ true) ↔ specs.supported x.now y.now c p.now⟧ where x = args.x, y = args.y, c = args.c, p = args.p, result = (true, n.result)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.treediff.crate.needs use line-returns-then-c-eq0-goal
+      pub line-returns-then-c-eq0 {𝓁} : line-returns-then-c-eq0-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      line-returns-then-c-eq0 known = grind_qf
+
+found 2 errors
+INFO: Found 1 target...
+Target //treediff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.201s, Critical Path: 9.57s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring a wrong status byte

@@ -1,0 +1,22 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treediff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //treediff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treediff:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //treediff:treediff; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //treediff:treediff; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //treediff:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //treediff:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //treediff:treediff; 4s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //treediff:treediff
+[12 / 16] Checking the typing of //treediff:treediff; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //treediff:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish treediff/candidate
+INFO: Found 1 target...
+Target //treediff:candidate up-to-date:
+  bazel-bin/treediff/candidate
+INFO: Elapsed time: 20.199s, Critical Path: 17.63s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

@@ -1,0 +1,29 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Bool use true, cond
+from native.Bool use eqb
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from native.List use length
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Less
+pub from Rattle.revisiondiff.specs use valid as slots, row, status
+
+pub data Entry : Type 0 where
+  item : List ℕ → List ℕ → ℕ → List ℕ → Entry
+
+abbrev pub supported : List ℕ → List ℕ → ℕ → List ℕ → Type 0
+supported x y c p = slots x y p × status x y c
+
+abbrev pub ordered : List ℕ → List Entry → Type 0
+ordered _ [] = true ≡ true
+ordered prev (item x y c p ∷ xs) = supported x y c p ×
+    (list_cmp nat_cmp prev p ≡ Less) × ordered p xs
+
+abbrev pub valid : List Entry → Type 0
+valid xs = (length xs ≤ 256) × ordered [] xs
+
+abbrev pub line : ℕ → List ℕ → List ℕ
+line c p = cond (eqb c 0) [] (row c p)
+
+abbrev pub output : List Entry → List ℕ
+output [] = []
+output (item x y c p ∷ xs) = line c p ++ output xs

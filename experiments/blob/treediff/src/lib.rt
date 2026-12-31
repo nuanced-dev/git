@@ -1,0 +1,88 @@
+use std::marker::Model;
+
+#[derive(Drop)]
+pub enum Entry<'a> {
+    Item(&'a [u8], &'a [u8], u8, &'a [u8]),
+}
+
+impl<'a> Model for Entry<'a> {
+    ghost Value = { specs.Entry };
+    ghost Item = { λ x y c p. specs.item x.now y.now c p.now };
+}
+
+#[total]
+fn line(x: &[u8], y: &[u8], c: u8, p: &[u8], buf: &mut [u8]) -> (bool,usize)
+    requires { length buf.old ≡ 4097 }
+    ensures { (result.0 ≡ true) ↔ specs.supported x.now y.now c p.now }
+    ensures { result.1 ≤ 4097 }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.line c p.now) }
+    ensures { result.0 ≡ true → take result.1 buf.new ≡ specs.line c p.now }
+{
+    if p.len() >= 4095 { return (false,0); }
+    let n = p.len()+3;
+    let (used,_) = buf.split_at_mut(n);
+    let (ok,code) = revisiondiff::render(x,y,p,used);
+    if !ok || c != code { return (false,0); }
+    if c == 0 { return (true,0); }
+    (true,n)
+}
+
+#[total]
+fn size(prev: &[u8], xs: &[Entry<'_>], buf: &mut [u8]) -> (bool,usize)
+    requires { length xs.now ≤ 256 }
+    requires { length buf.old ≡ 4097 }
+    ensures { (result.0 ≡ true) ↔ specs.ordered prev.now xs.now }
+    ensures { result.1 ≤ 4097 * length xs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.output xs.now) }
+{
+    let Some((x,tail)) = xs.split_first() else { return (true,0); };
+    match x {
+        Entry::Item(x,y,c,p) => {
+            if indexrecords::order(prev,p) != std::cmp::Ordering::Less { return (false,0); }
+            let (ok,n) = line(x,y,*c,p,buf);
+            if !ok { return (false,0); }
+            let (valid,rest) = size(p,tail,buf);
+            (valid,n+rest)
+        }
+    }
+}
+
+#[total]
+fn write(prev: &[u8], xs: &[Entry<'_>], buf: &mut [u8], out: &mut [u8])
+    requires { specs.ordered prev.now xs.now }
+    requires { length buf.old ≡ 4097 }
+    requires { length out.old ≡ length (specs.output xs.now) }
+    ensures { out.new ≡ specs.output xs.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return; };
+    match x {
+        Entry::Item(x,y,c,p) => {
+            let (_,n) = line(x,y,*c,p,buf);
+            let (first,rest) = out.split_at_mut(n);
+            first.copy_from_slice(&buf[..n]);
+            write(p,tail,buf,rest);
+        }
+    }
+}
+
+#[total]
+pub fn encode(xs: &[Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize)
+    requires { length buf.old ≡ 4097 }
+    requires { 1048832 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid xs.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.output xs.now) }
+{
+    if xs.len() > 256 { return (false,0); }
+    let (ok,n) = size(&[],xs,buf);
+    if !ok { return (false,0); }
+    let (used,_) = out.split_at_mut(n);
+    write(&[],xs,buf,used);
+    (true,n)
+}
+
+pub fn checked(xs: &[Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize) {
+    if buf.len() != 4097 || out.len() < 1048832 { panic!("capacity"); }
+    encode(xs,buf,out)
+}

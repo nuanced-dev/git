@@ -292,3 +292,5 @@ example with tighter parent and size limits.
 [Milestone 74](evidence/revisionbuild/README.md) recovers two complete revisions and checks that each rebuilt executable accepts its own protocol byte.
 
 [Milestone 75](evidence/revisiondiff/README.md) compares a literal path between a first-parent ancestor and HEAD, preserving raw name-status bytes.
+
+[Milestone 76](evidence/treediff/README.md) verifies the complete ordered name-status report for supplied pairs of committed file IDs.
