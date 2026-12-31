@@ -1,0 +1,17 @@
+load("//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "restoreall",
+    deps = ["//restoredeleted", "//multirestore", "//mixedadd", "//multiadd", "//rebuild", "//indexrecords", "//indexheader", "//indexentry", "//showfile", "//blob", "//library/std"],
+)
+
+rattle_binary(
+    name = "candidate",
+    root = "main.rs",
+    srcs = ["main.rs"],
+    proofs = [],
+    specs = [],
+    o3 = True,
+    fallback = False,
+    deps = [":restoreall", "//restoredeleted", "//multirestore", "//mixedadd", "//multiadd", "//rebuild", "//indexrecords", "//indexheader", "//indexentry", "//showfile", "//blob", "//library/std"],
+)

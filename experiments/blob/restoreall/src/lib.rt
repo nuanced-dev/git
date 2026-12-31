@@ -1,0 +1,7 @@
+#[total]
+pub fn check(drops: &[rebuild::Entry<'_>], adds: &[rebuild::Entry<'_>], requests: &[rebuild::Entry<'_>], head: &[rebuild::Entry<'_>],
+             old: &[rebuild::Entry<'_>], kept: &[rebuild::Entry<'_>], mid: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid drops.now adds.now requests.now head.now old.now kept.now mid.now new.now }
+{
+    mixedadd::check(&[],drops,kept,kept,old) && restoredeleted::check(adds,requests,head,kept,mid,new)
+}

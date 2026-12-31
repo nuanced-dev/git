@@ -616,3 +616,7 @@ example with tighter parent and size limits.
 ## M179 · Unstage deletions and edits together
 
 [Evidence and replay](evidence/restoredeleted/README.md) show how restoring selected HEAD rows to the index leaves a script deleted on disk and preserves working edits.
+
+## M180 · Unstage additions, edits and deletions together
+
+[Evidence and replay](evidence/restoreall/README.md) show a single staged restore across three change types while leaving an unselected decoder edit staged.

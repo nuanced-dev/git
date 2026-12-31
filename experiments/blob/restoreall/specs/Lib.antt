@@ -1,0 +1,10 @@
+from std.List use List, []
+from Rattle.rebuild.specs use Entry
+from Rattle.mixedadd.specs use valid as insertions
+from Rattle.restoredeleted.specs use valid as restore
+
+-- Reinsert the selected additions to recover the prior batch from kept rows.
+-- Restore selected edits and missing paths using the supplied HEAD observations.
+abbrev pub valid : List Entry → List Entry → List Entry → List Entry → List Entry → List Entry → List Entry → List Entry → Type 0
+valid drops adds requests head old kept mid new =
+    insertions [] drops kept kept old × restore adds requests head kept mid new
