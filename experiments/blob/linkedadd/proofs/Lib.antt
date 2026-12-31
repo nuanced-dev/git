@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.linkedadd.crate.needs use same-returns-goal, index-returns-goal, lock-returns-goal
+from Rattle.core.specs.Lemmas.Text.Pattern use same_bytes
+from native.List use take-append-drop, lengths, take_left, drop_left
+from std.List use [], ◌∷◌
+
+pub same-returns {𝓁} : same-returns-goal {𝓁}
+same-returns known = grind (same_bytes known.args.x.now known.args.y.now)
+
+pub index-returns {𝓁} : index-returns-goal {𝓁}
+index-returns known =
+    grind (lengths, take_left known.args.admin.now [ 47,105,110,100,101,120 ], drop_left known.args.admin.now [ 47,105,110,100,101,120 ],
+        take-append-drop known.len-3.result known.args.dst.now)
+pub lock-returns {𝓁} : lock-returns-goal {𝓁}
+lock-returns known =
+    grind (lengths, take_left known.args.admin.now [ 47,105,110,100,101,120,46,108,111,99,107 ], drop_left known.args.admin.now [ 47,105,110,100,101,120,46,108,111,99,107 ],
+        take-append-drop known.len-3.result known.args.tmp.now)

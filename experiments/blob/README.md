@@ -720,3 +720,7 @@ example with tighter parent and size limits.
 ## M205 · Check one tracked file in a linked worktree
 
 [Evidence and replay](evidence/linkedstatus/README.md) compare porcelain v1 status for the decoder in two linked checkouts with independent Git-generated indexes.
+
+## M206 · Stage a tracked edit in a linked worktree
+
+[Evidence and replay](evidence/linkedadd/README.md) cover staging and restoring the decoder in the review index while preserving the primary and detached indexes.

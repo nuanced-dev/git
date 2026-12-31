@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from Rattle.linkedstage.specs use valid
+
+abbrev pub index : List ℕ → List ℕ
+index admin = admin ++ [ 47,105,110,100,101,120 ]
+
+abbrev pub lock : List ℕ → List ℕ
+lock admin = admin ++ [ 47,105,110,100,101,120,46,108,111,99,107 ]
+
+abbrev pub bound : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+bound file back admin marker common dst tmp =
+    valid file back admin marker common × (dst ≡ index admin) × (tmp ≡ lock admin)

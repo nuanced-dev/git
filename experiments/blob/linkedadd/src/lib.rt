@@ -1,0 +1,32 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn index(admin: &[u8], dst: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (dst.now ≡ specs.index admin.now) }
+{
+    if dst.len() <= admin.len() { return false; }
+    let (prefix,end) = dst.split_at(admin.len());
+    same(prefix,admin) && same(end,b"/index")
+}
+
+#[total]
+fn lock(admin: &[u8], tmp: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (tmp.now ≡ specs.lock admin.now) }
+{
+    if tmp.len() <= admin.len() { return false; }
+    let (prefix,end) = tmp.split_at(admin.len());
+    same(prefix,admin) && same(end,b"/index.lock")
+}
+
+#[total]
+pub fn check(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8],
+             dst: &[u8], tmp: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.bound file.now back.now admin.now marker.now common.now dst.now tmp.now }
+{
+    linkedstage::check(file,back,admin,marker,common) && index(admin,dst) && lock(admin,tmp)
+}
