@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+
+-- The caller supplies both expected absolute paths independently of the files.
+abbrev pub line : List ℕ → List ℕ
+line path = path ++ [ 10 ]
+
+abbrev pub linked : List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+linked file back admin marker =
+    (file ≡ [ 103,105,116,100,105,114,58,32 ] ++ line admin) × (back ≡ line marker)

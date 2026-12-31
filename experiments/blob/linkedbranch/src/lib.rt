@@ -1,0 +1,24 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn line(raw: &[u8], path: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (raw.now ≡ specs.line path.now) }
+{
+    if raw.len() <= path.len() { return false; }
+    let (value,end) = raw.split_at(path.len());
+    same(value,path) && same(end,&[10])
+}
+
+#[total]
+pub fn linked(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.linked file.now back.now admin.now marker.now }
+{
+    if file.len() < 8 { return false; }
+    let (prefix,tail) = file.split_at(8);
+    same(prefix,b"gitdir: ") && line(tail,admin) && line(back,marker)
+}

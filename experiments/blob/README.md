@@ -684,3 +684,7 @@ example with tighter parent and size limits.
 ## M196 · Print the current branch
 
 [Evidence and replay](evidence/currentbranch/README.md) cover symbolic HEAD before and after the first commit and silent success on two detached snapshots.
+
+## M197 · Read a linked worktree’s branch
+
+[Evidence and replay](evidence/linkedbranch/README.md) compare attached, detached and unborn branch output in two disposable linked worktrees while the primary checkout stays on main.

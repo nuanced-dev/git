@@ -1,0 +1,86 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedbranch:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedbranch:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedbranch:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //linkedbranch:linkedbranch; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //linkedbranch:linkedbranch
+[11 / 16] Checking the theorem of //linkedbranch:linkedbranch; 1s processwrapper-sandbox
+ERROR: /rt/rattle/linkedbranch/BUILD.bazel:3:15: Checking the theorem of //linkedbranch:linkedbranch failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedbranch:linkedbranch) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedbranch --output bazel-out/k8-fastbuild/bin/linkedbranch/linkedbranch.theorem --threads 12 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `same` has goals that its tactic doesn't prove
+ --> linkedbranch/src/lib.rt:2:1
+  |
+2 | fn same(x: &[u8], y: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { x : slice-RefSlice-Value ℕ; y : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { x-length : (2 * (length args.x.now)) < (address_space target); x-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.x.now; y-length : (2 * (length args.y.now)) < (address_space target); y-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.y.now; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = args.x; }, other = { now = args.y; }, result = eq.result; }; }
+    goal returns, line 5 : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.x, y = args.y, result = eq.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedbranch.crate.needs use same-returns-goal
+      pub same-returns {𝓁} : same-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      same-returns known = grind_qf
+
+error: `line` has goals that its tactic doesn't prove
+ --> linkedbranch/src/lib.rt:9:1
+  |
+9 | fn line(raw: &[u8], path: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { raw : slice-RefSlice-Value ℕ; path : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; path-length : (2 * (length args.path.now)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.raw, result = len.result; }; range : len.result < (address_space target); }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.path, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-len-len : { is : len.result ≤ len-2.result; }
+      -- no longer known: if-len-len
+      if-len-len : { is : len-2.result < len.result; }
+      len-3 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.path, result = len-3.result; }; range : len-3.result < (address_space target); }
+      split_at-value : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.raw, middle = len-3.result, result = split_at-value.result; range-field-0-length : (2 * (length split_at-value.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-value.result.0.now; range-field-1-length : (2 * (length split_at-value.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-value.result.1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-value.result.0, y = args.path, result = same.result; }; }
+      after-if-same : { value : Bool; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-value.result.1, y = { now = 10 ∷ []; }, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        value-is : after-if-same.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+        | inr way
+          if-same : { is : same.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-value.result.1, y = { now = 10 ∷ []; }, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        }
+        value-is : after-if-same.value ≡ false
+      }
+    goal returns, line 14 : ⟦(result ≡ true) ↔ (raw.now ≡ specs.line path.now)⟧ where raw = args.raw, path = args.path, result = after-if-same.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedbranch.crate.needs use line-returns-goal
+      pub line-returns {𝓁} : line-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      line-returns known = grind_qf
+
+found 2 errors
+INFO: Found 1 target...
+Target //linkedbranch:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.208s, Critical Path: 5.58s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

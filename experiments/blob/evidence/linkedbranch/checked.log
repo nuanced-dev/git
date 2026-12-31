@@ -1,0 +1,63 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedbranch:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //linkedbranch:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedbranch:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //linkedbranch:linkedbranch; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //linkedbranch:linkedbranch; 0s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //linkedbranch:linkedbranch
+[12 / 16] Checking the typing of //linkedbranch:linkedbranch; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //linkedbranch:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish linkedbranch/candidate
+INFO: Found 1 target...
+Target //linkedbranch:candidate up-to-date:
+  bazel-bin/linkedbranch/candidate
+INFO: Elapsed time: 12.660s, Critical Path: 12.16s
+INFO: 10 processes: 3 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+28c046e4dfd551074e59eebf8601e2681ab7860d97ca2dcde4ce24ac3ded090a  loosepath/BUILD.bazel
+1dedefb3581d24eae5307b1908ecdff1c00008233418adf42e17db04ef337ac3  loosepath/src/lib.rt
+0f769384d69dac72b76943bfdc6c83db949c63a75c8172602f5ac3468dcbd797  loosepath/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  loosepath/proofs/Lib.antt
+234c919e3d05ecbd7a2f0279082aa1c181b7373441aa1d04fb0c4a29b22c8504  loosepath/specs/Lib.antt
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+d46d18b713e87be6ab1c8039dbc90b5955ac6200781d2d3a5f78e34e38134f24  directref/BUILD.bazel
+f89c5d79176c80cf21b3053ec55ff345b69d4acce6e3e68a81811551ff4343dc  directref/src/lib.rt
+89f9eef70ee39569ea3ade26fff0292113be8aa15bc9d855b39f5b8f99399ab6  directref/proofs/Invariants.antt
+9043fa46f0a751bf845ba24d232b76113d8f6f8687106170a2ba0939d23de703  directref/proofs/Lib.antt
+1778b0faf25e351bfd39dffc934b0ba3360678e200989c2d2bc09e7e1feda168  directref/specs/Lib.antt
+bdb5f87b873390a8b41f0c22b073a5296fc7c54d07b70a32ddb8b4f267b8b13b  headref/BUILD.bazel
+4d9425533cc7a2cf7479fae7ac96829e6dfb4aadc7e8541c1f6bdfd689217dc3  headref/src/lib.rt
+7e5c813cd65c2c4e9892920fc2b94ee5e0a00d5ada60e35fed2353d7f8ecfc91  headref/proofs/Lib.antt
+236f45ad82138c427476a9634bb21e5592892960cb0567d89d15368a5a035ee6  headref/specs/Lib.antt
+7a4b0e8683db5627c97dd42a6c611f1707dbb2752c5f669b36b5f043e9eecf32  currentbranch/BUILD.bazel
+f426b969967ece07c5c3100d877d7c10c71d104c1fce2fbf6c20468d26c99ad8  currentbranch/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  currentbranch/proofs/Lib.antt
+69a2ccc9aefc2d533a4e72dbd41af19941041646ed4f5824ddb694fcdc5dea4f  currentbranch/specs/Lib.antt
+18ab6a8e729ef50412c463bd8c97f78f0fe9064db17722b9889773bdb75ae6bd  linkedbranch/BUILD.bazel
+d845a81fde5c1281beadcb5665ea884262d8a47c29547c00ca19cc669c259cd1  linkedbranch/src/lib.rt
+643210ac3687af7e0fc1d80cbb16aa72a3ebb32564b47804ac52a832ef785bba  linkedbranch/proofs/Lib.antt
+74a5619cacaf69f29d507f84e96b00b410df79d69a2a101830ab106b1bd80b1d  linkedbranch/specs/Lib.antt
+2e7c7904a7338a2b92ada8b6470fe504b6dcb49728f97784a293f742b7c903f6  linkedbranch/main.rs
+fd17dfdd03d182d0bdb57fa26808334904f5feb8bed710ff1d53f8616467b8f7  linkedbranch/cli.py
+b23b620bf2bcd29919365ecd7765e61be2667e23230e2752f4593e91a76c5b30  linkedbranch/test.py
+82f14f4d92f8a60275f9c01ba4523c7dfb08c99fb84cf8e9337295130ec1467c  linkedbranch/check.sh
+3650323b9026e1027ac59c22ac7f398c98c0a05ce4dab46b6c4fc563d6f24489  bazel-bin/linkedbranch/candidate
+3650323b9026e1027ac59c22ac7f398c98c0a05ce4dab46b6c4fc563d6f24489  bazel-bin/linkedbranch/candidate.verdict
+46850b6f05f96334d93c27f0f6ad1cc3db913220acb673c21caccdc90e7b3c21  bazel-bin/linkedbranch/linkedbranch.theorem
+PASS linkedbranch executable matches its verdict
+SOURCE two Git worktrees at adjacent public experiments snapshots
+MATCH review 13 bytes b'verified-git\n'
+MATCH prior 0 bytes b''
+MATCH prior 10 bytes b'new-topic\n'
+MATCH review 0 bytes b''
+PASS attached, detached and unborn results match Git
+PASS forged forward link, backlink, common directory and HEAD refused
+PASS symlink refused and primary HEAD still names main

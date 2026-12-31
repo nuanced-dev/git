@@ -1,0 +1,68 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedbranch:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedbranch:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedbranch:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //linkedbranch:linkedbranch; 0s processwrapper-sandbox
+[11 / 16] Checking the theorem of //linkedbranch:linkedbranch; 0s processwrapper-sandbox
+ERROR: /rt/rattle/linkedbranch/BUILD.bazel:3:15: Checking the theorem of //linkedbranch:linkedbranch failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedbranch:linkedbranch) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedbranch --output bazel-out/k8-fastbuild/bin/linkedbranch/linkedbranch.theorem --threads 12 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `linked` has goals that its tactic doesn't prove
+  --> linkedbranch/src/lib.rt:18:1
+   |
+18 | pub fn linked(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { file : slice-RefSlice-Value ℕ; back : slice-RefSlice-Value ℕ; admin : slice-RefSlice-Value ℕ; marker : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { file-length : (2 * (length args.file.now)) < (address_space target); file-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.file.now; back-length : (2 * (length args.back.now)) < (address_space target); back-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.back.now; admin-length : (2 * (length args.admin.now)) < (address_space target); admin-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.admin.now; marker-length : (2 * (length args.marker.now)) < (address_space target); marker-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.marker.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.file, result = len.result; }; range : len.result < (address_space target); }
+      if-len-lt8 : { is : len.result < 8; }
+      -- no longer known: if-len-lt8
+      if-len-lt8 : { is : 8 ≤ len.result; }
+      split_at-prefix : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.file, middle = 8, result = split_at-prefix.result; range-field-0-length : (2 * (length split_at-prefix.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.0.now; range-field-1-length : (2 * (length split_at-prefix.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-prefix.result.0, y = { now = (&linked-string-0).now; }, result = same.result; }; }
+      after-if-same : { value : Bool; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        line : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (raw.now ≡ specs.line path.now)⟧ where raw = split_at-prefix.result.1, path = args.admin, result = line.result; }; }
+        if-line : { is : line.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-same.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+        | inr (inl way)
+          if-same : { is : same.result ≡ true; }
+          line : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (raw.now ≡ specs.line path.now)⟧ where raw = split_at-prefix.result.1, path = args.admin, result = line.result; }; }
+          if-line : { is : line.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through line
+          if-line : { is : line.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-same.value ≡ false
+      }
+    goal returns, line 23 : ⟦(result ≡ true) ↔ specs.linked file.now back.now admin.now marker.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, result = after-if-same.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedbranch.crate.needs use linked-returns-goal
+      pub linked-returns {𝓁} : linked-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      linked-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedbranch:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.053s, Critical Path: 6.38s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the backlink
