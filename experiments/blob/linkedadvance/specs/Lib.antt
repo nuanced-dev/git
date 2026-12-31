@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Bool use true
+from std.Path use ◌≡◌
+from Rattle.linkedhead.specs use valid
+from Rattle.bigadvance.specs use ready as permitted
+
+-- The resolved linked revision must still equal the current shared branch line.
+abbrev pub ready : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → ℕ → List ℕ → List ℕ → Type 0
+ready resolved head branch parent current proposed tree kind intended body =
+    (resolved ≡ current) × valid true head branch current ×
+    permitted head branch parent current proposed tree kind intended body

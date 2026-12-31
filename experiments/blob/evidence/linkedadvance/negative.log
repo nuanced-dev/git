@@ -1,0 +1,62 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedadvance:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedadvance:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedadvance:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedadvance:linkedadvance; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedadvance:linkedadvance; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedadvance:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedadvance:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedadvance:linkedadvance; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedadvance/BUILD.bazel:3:15: Checking the theorem of //linkedadvance:linkedadvance failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedadvance:linkedadvance) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedadvance --output bazel-out/k8-fastbuild/bin/linkedadvance/linkedadvance.theorem --threads 12 --logic-hashes ... (remaining 157 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decide` has goals that its tactic doesn't prove
+ --> linkedadvance/src/lib.rt:9:1
+  |
+9 | pub fn decide(resolved: &[u8], head: &[u8], branch: &[u8], parent: &[u8], current: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { resolved : slice-RefSlice-Value ℕ; head : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; parent : slice-RefSlice-Value ℕ; current : slice-RefSlice-Value ℕ; proposed : slice-RefSlice-Value ℕ; tree : slice-RefSlice-Value ℕ; kind : ℕ; intended : slice-RefSlice-Value ℕ; body : slice-RefSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; line : slice-MutSlice-Value ℕ; }
+      requires : ⟦9999 ≤ length scratch.old; length line.old ≡ 41⟧ where scratch = args.scratch, line = args.line
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { resolved-length : (2 * (length args.resolved.now)) < (address_space target); resolved-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.resolved.now; head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; parent-length : (2 * (length args.parent.now)) < (address_space target); parent-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.parent.now; current-length : (2 * (length args.current.now)) < (address_space target); current-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.current.now; proposed-length : (2 * (length args.proposed.now)) < (address_space target); proposed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.proposed.now; tree-length : (2 * (length args.tree.now)) < (address_space target); tree-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tree.now; kind : args.kind < (2 ^ 8); intended-length : (2 * (length args.intended.now)) < (address_space target); intended-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.intended.now; body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; line-last_length : length args.line.new ≡ length args.line.old; line-length : (2 * (length args.line.old)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.old; }
+      if-not : { is : true ≡ false; }
+      end-line : args.line.new ≡ args.line.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: if-not, end-line, end-scratch
+      if-not : { is : true ≡ true; }
+      resolve-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid attached head.now branch.now reference.now; result.0 ≡ true → result.1.now ≡ specs.line (specs.oid reference.now); result.0 ≡ false → result.1.now ≡ []⟧ where attached = true, head = args.head, branch = args.branch, reference = args.current, result = resolve-ok.result; range-field-1-length : (2 * (length resolve-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) resolve-ok.result.1.now; }
+      if-not-ok : { is : resolve-ok.result.0 ≡ false; }
+      end-line : args.line.new ≡ args.line.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: if-not-ok, end-line, end-scratch
+      if-not-ok : { is : resolve-ok.result.0 ≡ true; }
+      borrow-decide : { new : List ℕ; length : length borrow-decide.new ≡ length args.line.old; }
+      borrow-decide-2 : { new : List ℕ; length : length borrow-decide-2.new ≡ length args.scratch.old; }
+      decide : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.ready head.now branch.now parent.now current.now proposed.now tree.now kind intended.now body.now; result ≡ true → line.new ≡ proposed.now⟧ where head = args.head, branch = args.branch, parent = args.parent, current = args.current, proposed = args.proposed, tree = args.tree, kind = args.kind, intended = args.intended, body = args.body, line = { old = args.line.old; new = borrow-decide.new; }, result = decide.result; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-line : { line-length; line-items; }
+      end-line : args.line.new ≡ borrow-decide.new
+      end-scratch : args.scratch.new ≡ borrow-decide-2.new
+    goal returns, line 20 : ⟦(result ≡ true) ↔ specs.ready resolved.now head.now branch.now parent.now current.now proposed.now tree.now kind intended.now body.now⟧ where resolved = args.resolved, head = args.head, branch = args.branch, parent = args.parent, current = args.current, proposed = args.proposed, tree = args.tree, kind = args.kind, intended = args.intended, body = args.body, result = decide.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedadvance.crate.needs use decide-returns-goal
+      pub decide-returns {𝓁} : decide-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decide-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedadvance:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.911s, Critical Path: 9.42s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the resolved linked revision

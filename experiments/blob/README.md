@@ -736,3 +736,7 @@ example with tighter parent and size limits.
 ## M209 · Create a child from a linked worktree
 
 [Evidence and replay](evidence/linkedcommit/README.md) compare a child built from the linked index with Git in a separate object store, without moving refs.
+
+## M210 · Advance the linked checkout’s attached branch
+
+[Evidence and replay](evidence/linkedadvance/README.md) compare a conditional branch update in a disposable linked checkout with Git in a separate repository.
