@@ -612,3 +612,7 @@ example with tighter parent and size limits.
 ## M178 · Stage tracked edits and deletions in a directory
 
 [Evidence and replay](evidence/trackedupdate/README.md) compare a literal directory update with Git while excluding a new file and an edit outside the decoder package.
+
+## M179 · Unstage deletions and edits together
+
+[Evidence and replay](evidence/restoredeleted/README.md) show how restoring selected HEAD rows to the index leaves a script deleted on disk and preserves working edits.

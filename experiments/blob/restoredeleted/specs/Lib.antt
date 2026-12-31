@@ -1,0 +1,8 @@
+from std.List use List, []
+from Rattle.rebuild.specs use Entry
+from Rattle.mixedadd.specs use valid as insertions
+from Rattle.multirestore.specs use valid as restore
+
+abbrev pub valid : List Entry → List Entry → List Entry → List Entry → List Entry → List Entry → Type 0
+valid adds requests head old mid new =
+    restore requests head old mid × insertions head adds old mid new

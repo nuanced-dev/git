@@ -1,0 +1,7 @@
+#[total]
+pub fn check(adds: &[rebuild::Entry<'_>], requests: &[rebuild::Entry<'_>], head: &[rebuild::Entry<'_>],
+             old: &[rebuild::Entry<'_>], mid: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid adds.now requests.now head.now old.now mid.now new.now }
+{
+    multirestore::check(requests,head,old,mid) && mixedadd::check(head,adds,old,mid,new)
+}
