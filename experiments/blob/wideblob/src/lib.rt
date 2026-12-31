@@ -1,0 +1,67 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn matches(id: &[u8], name: &[u8], digest: &[u8], expected: &mut [u8]) -> bool
+    requires { length expected.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.matches id.now name.now digest.now }
+{
+    loosepath::encode(id,expected) && same(expected,name) && same(digest,id)
+}
+
+#[total]
+fn digit(x: usize) -> u8
+    ensures { result ≡ specs.digit x }
+{
+    48 + (x % 10) as u8
+}
+
+#[total]
+pub fn verify6<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  expected: &mut [u8]) -> (bool,&'a [u8])
+    requires { length expected.old ≡ 41 }
+    ensures { (result.0 ≡ true) ↔ specs.valid6 id.now name.now digest.now raw.now }
+    ensures { result.0 ≡ true → result.1.now ≡ drop 12 raw.now }
+    ensures { result.0 ≡ false → result.1.now ≡ [] }
+{
+    if raw.len()<100012 || raw.len()>1000011 || !matches(id,name,digest,expected) {
+        return (false,&[]);
+    }
+    let (head,body) = raw.split_at(12);
+    let n = body.len();
+    if !same(head,&[98,108,111,98,32,digit(n/100000),digit(n/10000),digit(n/1000),digit(n/100),digit(n/10),digit(n),0]) {
+        return (false,&[]);
+    }
+    (true,body)
+}
+
+#[total]
+pub fn verify7<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  expected: &mut [u8]) -> (bool,&'a [u8])
+    requires { length expected.old ≡ 41 }
+    ensures { (result.0 ≡ true) ↔ specs.valid7 id.now name.now digest.now raw.now }
+    ensures { result.0 ≡ true → result.1.now ≡ drop 13 raw.now }
+    ensures { result.0 ≡ false → result.1.now ≡ [] }
+{
+    if raw.len()<1000013 || raw.len()>10000012 || !matches(id,name,digest,expected) {
+        return (false,&[]);
+    }
+    let (head,body) = raw.split_at(13);
+    let n = body.len();
+    if !same(head,&[98,108,111,98,32,digit(n/1000000),digit(n/100000),digit(n/10000),digit(n/1000),digit(n/100),digit(n/10),digit(n),0]) {
+        return (false,&[]);
+    }
+    (true,body)
+}
+
+pub fn checked<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8]) -> (bool,&'a [u8]) {
+    if raw.len() <= 1000011 {
+        verify6(id,name,digest,raw,&mut [0;41])
+    } else {
+        verify7(id,name,digest,raw,&mut [0;41])
+    }
+}

@@ -812,3 +812,7 @@ example with tighter parent and size limits.
 ## M228 · Create a branch and register its worktree in one command
 
 [Evidence and replay](evidence/linkednew/README.md) compare a new branch and linked worktree against Git and check both destinations before creation.
+
+## M229 · Read every oversized blob in the experiments snapshot
+
+[Evidence and replay](evidence/wideblob/README.md) compare the 154 files beyond the previous five-digit limit against Git and exercise the six- and seven-digit boundaries.

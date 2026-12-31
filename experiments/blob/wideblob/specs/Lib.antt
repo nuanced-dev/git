@@ -1,0 +1,25 @@
+from Prim.Native.Nat use ℕ, ◌/◌, ◌<◌, ◌≤◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from native.List use length, take, drop
+pub from Rattle.blob.specs use digit
+pub from Rattle.looseread.specs use matches
+
+-- Six and seven decimal digits respectively. Bounds include the entire header.
+abbrev pub header6 : ℕ → List ℕ
+header6 n = [ 98,108,111,98,32,digit (n / 100000),digit (n / 10000),digit (n / 1000),digit (n / 100),digit (n / 10),digit n,0 ]
+
+abbrev pub valid6 : List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid6 id name digest raw =
+    matches id name digest ×
+    (100012 ≤ length raw) × (length raw < 1000012) ×
+    (take 12 raw ≡ header6 (length (drop 12 raw)))
+
+abbrev pub header7 : ℕ → List ℕ
+header7 n = [ 98,108,111,98,32,digit (n / 1000000),digit (n / 100000),digit (n / 10000),digit (n / 1000),digit (n / 100),digit (n / 10),digit n,0 ]
+
+abbrev pub valid7 : List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid7 id name digest raw =
+    matches id name digest ×
+    (1000013 ≤ length raw) × (length raw < 10000013) ×
+    (take 13 raw ≡ header7 (length (drop 13 raw)))

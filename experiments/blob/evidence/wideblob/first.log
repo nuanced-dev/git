@@ -1,0 +1,144 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //wideblob:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //wideblob:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //wideblob:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //wideblob:wideblob; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //wideblob:wideblob; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //wideblob:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //wideblob:candidate; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/wideblob/BUILD.bazel:8:14: Checking the theorem of //wideblob:candidate failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //wideblob:candidate) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name candidate --output bazel-out/k8-fastbuild/bin/wideblob/candidate.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 128 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `main` has goals that proofs/ doesn't answer
+ --> wideblob/main.rs:3:1
+  |
+3 | fn main() {
+  | ^
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      enter_main : { result : ⊤; }
+      new-packet : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-packet.result; }; range-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) new-packet.result; }
+      stdin : { result : io-input-Stdin-Value; }
+      take : { result : io-adapters-Take-Value io-input-Stdin-Value; ensures : { value : ⟦result ≡ record { inner = self; limit = limit }⟧ where self = stdin.result, limit = 10000134, result = take.result; }; }
+      borrow-read_to_end : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      borrow-read_to_end-2 : { new : io-adapters-Take-Value io-input-Stdin-Value; }
+      read_to_end : { result : result-Result-Value ℕ io-error-Error-Value; ensures : { value : ⟦read_to_end_gives self.old bytes.old bytes.new result self.new⟧ where self = { old = take.result; new = borrow-read_to_end-2.new; }, bytes = { old = new-packet.result; new = borrow-read_to_end.new; }, result = read_to_end.result; }; range-variants : { Ok : (this-field-0 : ℕ) → (read_to_end.result ≡ result-Result-make-Ok ℕ io-error-Error-Value this-field-0) → this-field-0 < (address_space target); }; }
+      ranges-returned-packet : { packet-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) borrow-read_to_end.new; }
+      unwrap : { result : ℕ; ensures : { value : ⟦holds self result⟧ where self = read_to_end.result, result = unwrap.result; }; range : unwrap.result < (address_space target); }
+      drop-value : ⟦dropped self⟧ where self = borrow-read_to_end-2.new
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = borrow-read_to_end.new; }, result = len.result; }; range : len.result < (address_space target); }
+      if-len-lt121 : { is : 121 ≤ len.result; }
+      deref : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = borrow-read_to_end.new; }, result = deref.result; }; range-length : (2 * (length deref.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) deref.result.now; }
+      split_at-id : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦fits : middle ≤ length self.now; front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = deref.result, middle = 40, result = split_at-id.result; range-field-0-length : (2 * (length split_at-id.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-id.result.0.now; range-field-1-length : (2 * (length split_at-id.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-id.result.1.now; }
+      split_at-name : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦fits : middle ≤ length self.now; front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-id.result.1, middle = 41, result = split_at-name.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-digest : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦fits : middle ≤ length self.now; front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-name.result.1, middle = 40, result = split_at-digest.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = split_at-digest.result.1, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-len-le1000011 : { is : len-2.result ≤ 1000011; }
+      borrow-verify6 : { new : List ℕ; }
+    goal verify6-ok-requires, line 12 : ⟦length expected.old ≡ 41⟧ where expected = { old = replicate 41 0; new = borrow-verify6.new; }
+      -- no longer known: if-len-le1000011, borrow-verify6
+      if-len-le1000011 : { is : 1000011 < len-2.result; }
+      borrow-verify7 : { new : List ℕ; }
+    goal verify7-ok-requires, line 14 : ⟦length expected.old ≡ 41⟧ where expected = { old = replicate 41 0; new = borrow-verify7.new; }
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.candidate.crate.needs use main-verify6-ok-requires-goal
+      pub main-verify6-ok-requires {𝓁} : main-verify6-ok-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-verify6-ok-requires known = grind_qf
+
+found 1 error
+[11 / 16] Checking the theorem of //wideblob:wideblob; 3s processwrapper-sandbox
+ERROR: /rt/rattle/wideblob/BUILD.bazel:3:15: Checking the theorem of //wideblob:wideblob failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //wideblob:wideblob) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name wideblob --output bazel-out/k8-fastbuild/bin/wideblob/wideblob.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 128 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify7` has goals that its tactic doesn't prove
+  --> wideblob/src/lib.rt:43:1
+   |
+43 | pub fn verify7<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+   | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; expected : slice-MutSlice-Value ℕ; }
+      requires : ⟦length expected.old ≡ 41⟧ where expected = args.expected
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.raw, result = len.result; }; range : len.result < (address_space target); }
+      if-len-lt1000013 : { is : 1000013 ≤ len.result; }
+      len-else-len-lt1000013 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.raw, result = len-else-len-lt1000013.result; }; range : len-else-len-lt1000013.result < (address_space target); }
+      if-len-gt10000012 : { is : len-else-len-lt1000013.result ≤ 10000012; }
+      borrow-matches : { new : List ℕ; length : length borrow-matches.new ≡ length args.expected.old; }
+      -- no longer known: if-len-lt1000013, len-else-len-lt1000013, if-len-gt10000012, borrow-matches
+      after-if-len-lt1000013-2 : { expected : List ℕ; expected-keeps_length : length after-if-len-lt1000013-2.expected ≡ length args.expected.old; branch :
+      | inl way
+        after-if-len-lt1000013-3 : { branch :
+        | inl way
+          if-len-lt1000013 : { is : len.result < 1000013; }
+        | inr way
+          if-len-lt1000013 : { is : 1000013 ≤ len.result; }
+          len-else-len-lt1000013 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.raw, result = len-else-len-lt1000013.result; }; range : len-else-len-lt1000013.result < (address_space target); }
+          if-len-gt10000012 : { is : 10000012 < len-else-len-lt1000013.result; }
+        }
+        expected-is : after-if-len-lt1000013-2.expected ≡ args.expected.old
+      | inr way
+        if-len-lt1000013 : { is : 1000013 ≤ len.result; }
+        len-else-len-lt1000013 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.raw, result = len-else-len-lt1000013.result; }; range : len-else-len-lt1000013.result < (address_space target); }
+        if-len-gt10000012 : { is : len-else-len-lt1000013.result ≤ 10000012; }
+        borrow-matches : { new : List ℕ; length : length borrow-matches.new ≡ length args.expected.old; }
+        matches : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.matches id.now name.now digest.now⟧ where id = args.id, name = args.name, digest = args.digest, result = matches.result; }; }
+        ranges-returned-expected : { expected-length; expected-items; }
+        if-not-matches : { is : matches.result ≡ false; }
+        expected-is : after-if-len-lt1000013-2.expected ≡ borrow-matches.new
+      }
+      ranges-after-if-len-lt1000013-2 : { expected-length; expected-items; }
+      end-expected : args.expected.new ≡ after-if-len-lt1000013-2.expected
+      -- no longer known: after-if-len-lt1000013-2, ranges-after-if-len-lt1000013-2, end-expected
+      if-len-lt1000013 : { is : 1000013 ≤ len.result; }
+      len-else-len-lt1000013 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.raw, result = len-else-len-lt1000013.result; }; range : len-else-len-lt1000013.result < (address_space target); }
+      if-len-gt10000012 : { is : len-else-len-lt1000013.result ≤ 10000012; }
+      borrow-matches : { new : List ℕ; length : length borrow-matches.new ≡ length args.expected.old; }
+      matches : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.matches id.now name.now digest.now⟧ where id = args.id, name = args.name, digest = args.digest, result = matches.result; }; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      if-not-matches : { is : matches.result ≡ true; }
+      split_at-head : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.raw, middle = 13, result = split_at-head.result; range-field-0-length : (2 * (length split_at-head.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-head.result.0.now; range-field-1-length : (2 * (length split_at-head.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-head.result.1.now; }
+      len-n : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = split_at-head.result.1, result = len-n.result; }; range : len-n.result < (address_space target); }
+      digit : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 100000, result = digit.result; }; range : digit.result < (2 ^ 8); }
+      digit-2 : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 100000, result = digit-2.result; }; range : digit-2.result < (2 ^ 8); }
+      digit-3 : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 10000, result = digit-3.result; }; range : digit-3.result < (2 ^ 8); }
+      digit-4 : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 1000, result = digit-4.result; }; range : digit-4.result < (2 ^ 8); }
+      digit-5 : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 100, result = digit-5.result; }; range : digit-5.result < (2 ^ 8); }
+      digit-6 : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 10, result = digit-6.result; }; range : digit-6.result < (2 ^ 8); }
+      digit-7 : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result, result = digit-7.result; }; range : digit-7.result < (2 ^ 8); }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-head.result.0, y = { now = 98 ∷ (108 ∷ (111 ∷ (98 ∷ (32 ∷ (digit.result ∷ (digit-2.result ∷ (digit-3.result ∷ (digit-4.result ∷ (digit-5.result ∷ (digit-6.result ∷ (digit-7.result ∷ (0 ∷ [])))))))))))); }, result = same.result; }; }
+      if-not-same : { is : same.result ≡ false; }
+      end-expected : args.expected.new ≡ borrow-matches.new
+    goal returns-then-not-same, line 56 : ⟦(result.0 ≡ true) ↔ specs.valid7 id.now name.now digest.now raw.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = (false, { now = []; })
+      -- no longer known: if-not-same, end-expected
+      if-not-same : { is : same.result ≡ true; }
+      end-expected : args.expected.new ≡ borrow-matches.new
+    goal returns, line 58 : ⟦(result.0 ≡ true) ↔ specs.valid7 id.now name.now digest.now raw.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = (true, split_at-head.result.1)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.wideblob.crate.needs use verify7-returns-then-not-same-goal
+      pub verify7-returns-then-not-same {𝓁} : verify7-returns-then-not-same-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify7-returns-then-not-same known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //wideblob:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.953s, Critical Path: 7.43s
+INFO: 12 processes: 6 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects repeating the second length digit
