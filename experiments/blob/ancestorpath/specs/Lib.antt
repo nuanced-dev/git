@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.branchtip.specs use matches
+from Rattle.readhead.specs use valid as commit
+pub from Rattle.readhead.specs use tree, oid
+from Rattle.directref.specs use valid as identifier, line
+from Rattle.chaincheck.specs use valid as history, selected, Frame
+from Rattle.rebuild.specs use Entry
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → ℕ → List Entry → List Frame → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid head ref branch tip n chain fs id name digest raw =
+    matches head ref branch tip × history tip n chain fs × identifier id ×
+    (selected chain ≡ line id) × commit id name digest raw

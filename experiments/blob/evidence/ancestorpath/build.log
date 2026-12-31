@@ -1,0 +1,17 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 19 targets (0 packages loaded, 0 targets configured)
+Analyzing: 19 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 19 targets (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //ancestorpath:ancestorpath; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //ancestorpath:ancestorpath; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //ancestorpath:ancestorpath
+[12 / 16] Checking the typing of //ancestorpath:ancestorpath; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //ancestorpath:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish ancestorpath/candidate
+INFO: Found 19 targets...
+INFO: Elapsed time: 14.729s, Critical Path: 14.26s
+INFO: 10 processes: 3 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions

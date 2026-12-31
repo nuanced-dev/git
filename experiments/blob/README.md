@@ -492,3 +492,7 @@ example with tighter parent and size limits.
 ## M148 · Read committed paths through HEAD
 
 [Evidence and replay](evidence/headpath/README.md) cover literal HEAD path lookup and blob reads across three decoder commits, including a staged edit and a different worktree edit.
+
+## M149 · Read earlier versions by path
+
+[Evidence and replay](evidence/ancestorpath/README.md) cover first-parent ID and content lookup after restoring the original tree decoder. The previous commit still exposes the edit.

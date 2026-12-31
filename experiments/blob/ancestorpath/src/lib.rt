@@ -1,0 +1,30 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn select<'a>(head: &[u8], line: &[u8], branch: &[u8], tip: &[u8], n: u8, chain: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> (bool,&'a [u8])
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid head.now line.now branch.now tip.now n chain.now fs.now id.now name.now digest.now raw.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.tree raw.now }
+    ensures { result.0 ≡ true → specs.oid result.1.now }
+{
+    if !branchtip::check(head,line,branch,tip) { return (false,&[]); }
+    let mut chosen = [0u8;41];
+    let mut target = [0u8;41];
+    if !chaincheck::list(tip,n,chain,fs,&mut chosen) { return (false,&[]); }
+    if !directref::encode(id,&mut target) || !same(&chosen,&target) { return (false,&[]); }
+    readhead::select(id,name,digest,raw,expected,scratch,out)
+}
+
+pub fn checked<'a>(head: &[u8], line: &[u8], branch: &[u8], tip: &[u8], n: u8, chain: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                   expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> (bool,&'a [u8]) {
+    if expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    select(head,line,branch,tip,n,chain,fs,id,name,digest,raw,expected,scratch,out)
+}
