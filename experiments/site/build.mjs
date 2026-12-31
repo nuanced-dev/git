@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Create a branch at an earlier commit and attach a worktree.', latest, 'pastbranch/README.md'],
+  ['Check out an earlier commit on a new linked branch.', latest, 'pastworktree/README.md'],
+  ['Create a branch at an earlier commit and attach a worktree.', 'ecba87950c58bc10a01fb8b80371423d99a8448f', 'pastbranch/README.md'],
   ['Check out all files on a new locked branch.', 'a2b7bbc12862ca487de0348884f96d47d8a4d3cd', 'lockedfull/README.md'],
   ['Create a locked worktree on a new branch without checking out files.', 'bf27a7b43ba4ffba80a2c9cc2fb5c3ed79afe2b6', 'lockedadd/README.md'],
   ['Unlock one worktree while preserving the other lock.', 'a2462beaade99746f494da972a84682bca62f8c9', 'worktreeunlock/README.md'],

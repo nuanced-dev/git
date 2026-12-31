@@ -860,3 +860,7 @@ example with tighter parent and size limits.
 ## M240 · Create a branch at an earlier commit
 
 [Evidence and replay](evidence/pastbranch/README.md) compare new branch refs at three depths and attach a linked worktree to the parent snapshot.
+
+## M241 · Check out an earlier commit on a new linked branch
+
+[Evidence and replay](evidence/pastworktree/README.md) compare the branch, linked HEAD, entire index and working files against a separate Git checkout of the parent.

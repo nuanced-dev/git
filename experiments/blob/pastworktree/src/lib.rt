@@ -1,0 +1,13 @@
+#[total]
+pub fn select(sibling: &[u8], head: &[u8], source: &[u8], dest: &[u8], proposed: &[u8], line: &[u8], tip: &[u8], n: u8, xs: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.valid sibling.now head.now source.now line.now dest.now proposed.now tip.now n xs.now fs.now }
+{
+    let (ok,_) = linkedhead::resolve(true,sibling,dest,proposed);
+    if !ok { return false; }
+    pastbranch::select(head,source,dest,proposed,line,tip,n,xs,fs,out)
+}
+
+pub fn checked(sibling: &[u8], head: &[u8], source: &[u8], dest: &[u8], proposed: &[u8], line: &[u8], tip: &[u8], n: u8, xs: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>], out: &mut [u8]) -> bool {
+    out.len() == 41 && select(sibling,head,source,dest,proposed,line,tip,n,xs,fs,out)
+}

@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Bool use true
+from Rattle.pastbranch.specs use valid as branch
+from Rattle.linkedhead.specs use valid as resolved
+from Rattle.rebuild.specs use Entry
+from Rattle.chaincheck.specs use Frame
+
+-- The new worktree must name the branch selected from the primary history.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → ℕ → List Entry → List Frame → Type 0
+valid sibling head source line dest proposed tip n xs fs =
+    resolved true sibling dest proposed × branch head source line dest proposed tip n xs fs
