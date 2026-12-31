@@ -1,0 +1,17 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.List use List, []
+from std.Path use ◌≡◌
+from native.List use length
+from Rattle.looseread.specs use matches, object, kind, payload
+from Rattle.commits.specs use Commit, fields, unpack, profile, output
+
+abbrev pub exact : List ℕ → Commit → Type 0
+exact msg (fields _ _ _ _ _ m) = m ≡ msg
+
+abbrev pub direct : List ℕ → List ℕ → Type 0
+direct msg body = (length body < 10000) × profile (unpack body) ×
+    (output (unpack body) ≡ body) × exact msg (unpack body)
+
+abbrev pub linked : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+linked msg id name digest raw = matches id name digest ×
+    object raw (kind raw) (payload raw) × (kind raw ≡ 2) × direct msg (payload raw)

@@ -356,3 +356,5 @@ example with tighter parent and size limits.
 [Milestone 106](evidence/branchbuild/README.md) requires the reviewed child on the expected branch before rebuilding both exports.
 
 [Milestone 107](evidence/pinnedbuild/README.md) checks the expected parent commit ID even when both source trees match.
+
+[Milestone 108](evidence/commitmessage/README.md) checks the exact expected message bytes in a loose commit, including final newlines.
