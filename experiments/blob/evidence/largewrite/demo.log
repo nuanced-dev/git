@@ -1,0 +1,8 @@
+path=blob/trees/src/lib.rt
+Original 11268 bytes
+Append a local comment
+Edited 11283 bytes
+candidate --git-dir dest/.git hash-object -w --stdin <edited.rt
+8a46023c8f2f2d80f8932ba10d1533c7704ade89
+PASS Git printed the same ID
+PASS Git read back every edited byte

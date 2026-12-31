@@ -1,0 +1,37 @@
+#[total]
+fn digit(x: usize) -> u8
+    ensures { result ≡ specs.digit x }
+{
+    48 + (x % 10) as u8
+}
+
+#[total]
+fn join<'a>(header: &[u8], b: &[u8], out: &'a mut [u8]) -> &'a [u8]
+    requires { length header.now + length b.now ≤ length out.old }
+    ensures { result.now ≡ header.now ++ b.now }
+{
+    let n = header.len() + b.len();
+    let (used, _) = out.split_at_mut(n);
+    let (head, body) = used.split_at_mut(header.len());
+    head.copy_from_slice(header);
+    body.copy_from_slice(b);
+    used
+}
+
+#[total]
+pub fn encode<'a>(b: &[u8], out: &'a mut [u8]) -> &'a [u8]
+    requires { 100010 ≤ length out.old }
+    ensures { length b.now < 10000 → result.now ≡ specs.serialize b.now }
+    ensures { 10000 ≤ length b.now → length b.now < 100000 → result.now ≡ specs.five b.now }
+    ensures { 100000 ≤ length b.now → result.now ≡ [] }
+{
+    let n = b.len();
+    if n >= 100000 { return &[]; }
+    if n < 10000 { return blob::serialize(b,out); }
+    join(&[98,108,111,98,32,digit(n/10000),digit(n/1000),digit(n/100),digit(n/10),digit(n),0],b,out)
+}
+
+pub fn checked<'a>(b: &[u8], out: &'a mut [u8]) -> &'a [u8] {
+    if out.len() < 100010 { panic!("capacity"); }
+    encode(b,out)
+}

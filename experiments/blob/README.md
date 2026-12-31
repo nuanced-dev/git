@@ -468,3 +468,7 @@ example with tighter parent and size limits.
 ## M142 · Read larger source files by path
 
 [Evidence and replay](evidence/largeblob/README.md) cover five-digit loose blob reads through 99,999 bytes, including the tree decoder source and all 23 oversized non-evidence files under the tested blob directory.
+
+## M143 · Write larger source blobs
+
+[Evidence and replay](evidence/largewrite/README.md) cover raw stdin writes through 99,999 bytes, including an edited copy of the tree decoder read back by Git.

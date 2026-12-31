@@ -1,0 +1,62 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //largewrite:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //largewrite:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //largewrite:candidate (2 packages loaded, 13 targets configured).
+[14 / 22] Checking the contracts of //largewrite:largewrite; 0s processwrapper-sandbox
+[15 / 22] [Prepa] Checking the theorem of //largewrite:candidate.tests ... (2 actions, 0 running)
+[16 / 22] Checking the theorem of //largewrite:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[17 / 22] Checking the theorem of //largewrite:largewrite; 3s processwrapper-sandbox
+ERROR: /rt/rattle/largewrite/BUILD.bazel:3:15: Checking the theorem of //largewrite:largewrite failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //largewrite:largewrite) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name largewrite --output bazel-out/k8-fastbuild/bin/largewrite/largewrite.theorem --threads 12 --logic-hashes ... (remaining 133 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+  --> largewrite/src/lib.rt:22:1
+   |
+22 | pub fn encode<'a>(b: &[u8], out: &'a mut [u8]) -> &'a [u8]
+   | ^
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦100010 ≤ length out.old⟧ where out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      len-n : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len-n.result; }; range : len-n.result < (address_space target); }
+      if-n-ge100000 : { is : 100000 ≤ len-n.result; }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: if-n-ge100000, end-out
+      if-n-ge100000 : { is : len-n.result < 100000; }
+      if-n-lt10000 : { is : len-n.result < 10000; }
+      borrow-serialize : { new : List ℕ; length : length borrow-serialize.new ≡ length args.out.old; }
+      serialize : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦result.now ≡ specs.serialize b.now⟧ where b = args.b, result = serialize.result; }; range-length : (2 * (length serialize.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) serialize.result.now; }
+      end-out : args.out.new ≡ borrow-serialize.new
+      -- no longer known: if-n-lt10000, borrow-serialize, serialize, end-out
+      if-n-lt10000 : { is : 10000 ≤ len-n.result; }
+      digit : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 1000, result = digit.result; }; range : digit.result < (2 ^ 8); }
+      digit-2 : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 1000, result = digit-2.result; }; range : digit-2.result < (2 ^ 8); }
+      digit-3 : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 100, result = digit-3.result; }; range : digit-3.result < (2 ^ 8); }
+      digit-4 : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result / 10, result = digit-4.result; }; range : digit-4.result < (2 ^ 8); }
+      digit-5 : { result : ℕ; ensures : { value : ⟦result ≡ specs.digit x⟧ where x = len-n.result, result = digit-5.result; }; range : digit-5.result < (2 ^ 8); }
+      borrow-join : { new : List ℕ; length : length borrow-join.new ≡ length args.out.old; }
+      join : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦result.now ≡ header.now ++ b.now⟧ where header = { now = 98 ∷ (108 ∷ (111 ∷ (98 ∷ (32 ∷ (digit.result ∷ (digit-2.result ∷ (digit-3.result ∷ (digit-4.result ∷ (digit-5.result ∷ (0 ∷ [])))))))))); }, b = args.b, result = join.result; }; range-length; range-items; }
+      end-out : args.out.new ≡ borrow-join.new
+    goal returns-clause-unnamed-2, line 31 : ⟦10000 ≤ length b.now → length b.now < 100000 → result.now ≡ specs.five b.now⟧ where b = args.b, result = join.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.largewrite.crate.needs use encode-returns-clause-unnamed-2-goal
+      pub encode-returns-clause-unnamed-2 {𝓁} : encode-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //largewrite:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.158s, Critical Path: 6.11s
+INFO: 12 processes: 6 action cache hit, 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects wrong ten-thousands digit

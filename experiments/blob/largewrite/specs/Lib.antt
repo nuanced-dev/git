@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ
+from native.List use length
+from std.List use List, ◌++◌
+from std.Path use ap, ◌≡◌
+pub from Rattle.blob.specs use digit, serialize
+from Rattle.largeblob.specs use header
+
+-- For lengths 10000 through 99999. Short inputs retain M1 serialization.
+abbrev pub five : List ℕ → List ℕ
+five b = header (length b) ++ b
+
+pub hash_five : (h : List ℕ → List ℕ) (actual b : List ℕ) →
+    actual ≡ five b → h actual ≡ h (five b)
+hash_five h actual b eq = ap h eq

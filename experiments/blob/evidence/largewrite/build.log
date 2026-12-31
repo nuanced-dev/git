@@ -1,0 +1,17 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 4 targets (0 packages loaded, 0 targets configured)
+Analyzing: 4 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 4 targets (0 packages loaded, 3 targets configured).
+[17 / 25] Checking the contracts of //largewrite:largewrite; 1s processwrapper-sandbox
+[20 / 25] Checking the theorem of //largewrite:largewrite; 0s processwrapper-sandbox
+[21 / 25] [Prepa] Checking the typing of //largewrite:largewrite
+[22 / 25] [Prepa] Checking the verdict of //largewrite:candidate
+[22 / 25] Checking the verdict of //largewrite:candidate; 1s processwrapper-sandbox
+[23 / 25] [Prepa] RattlePublish largewrite/candidate
+INFO: Found 4 targets...
+INFO: Elapsed time: 13.272s, Critical Path: 12.22s
+INFO: 10 processes: 12 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions
