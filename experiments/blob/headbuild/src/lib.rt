@@ -1,0 +1,6 @@
+#[total]
+pub fn check(xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], raw: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid xs.now ys.now raw.now }
+{
+    selfstage::check(xs,xs,raw) && stagebuild::check(xs,ys)
+}

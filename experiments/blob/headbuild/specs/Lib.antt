@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.selfstage.specs use names
+from Rattle.stagebuild.specs use exported
+from Rattle.rebuild.specs use Entry, match_all
+
+abbrev pub valid : List Entry → List Entry → List ℕ → Type 0
+valid expected files listing =
+    match_all expected expected × (names expected ≡ listing) × exported expected files
