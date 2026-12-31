@@ -644,3 +644,7 @@ example with tighter parent and size limits.
 ## M186 · Restore one staged file while preserving sibling records
 
 [Evidence and replay](evidence/statfile/README.md) compare Git version 2 index records during single-file restores from two commits.
+
+## M187 · Replace one staged object ID in a Git index
+
+[Evidence and replay](evidence/statreplace/README.md) compare complete index records with Git after same-ID and changed-ID cacheinfo updates.
