@@ -944,3 +944,7 @@ example with tighter parent and size limits.
 ## M261 · Create a child of the attached branch from two staged edits
 
 [Evidence and replay](evidence/linkededitcommit/README.md) compare the child with an independent Git commit and check that both working drafts and all refs remain unchanged.
+
+## M262 · Advance the linked branch while keeping two later drafts
+
+[Evidence and replay](evidence/linkededitadvance/README.md) compare the two-file child and branch update with Git and show both staged changes becoming working-only edits.

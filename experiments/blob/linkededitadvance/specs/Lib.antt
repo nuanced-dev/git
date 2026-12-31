@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.linkedpairadvance.specs use ready as permitted
+
+-- Recheck the original symbolic HEAD immediately before authorizing the ref update.
+abbrev pub ready : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → ℕ → List ℕ → List ℕ → Type 0
+ready initial root resolved head branch parent current proposed tree kind intended body =
+    (initial ≡ head) × permitted root resolved head branch parent current proposed tree kind intended body

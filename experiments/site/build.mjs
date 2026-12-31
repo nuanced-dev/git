@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Create a child of the attached branch from two staged edits.', latest, 'linkededitcommit/README.md'],
+  ['Advance the linked branch while keeping two later drafts.', latest, 'linkededitadvance/README.md'],
+  ['Create a child of the attached branch from two staged edits.', 'd931e0fcf4b29a4e3dcbb25f66bf2a4294e6f4e3', 'linkededitcommit/README.md'],
   ['Write a tree from two staged edits and exclude later drafts.', '4cf136fecc48ecd3f7578c60ababfef8dd80854d', 'linkededittree/README.md'],
   ['Unstage two tracked edits and keep both working drafts.', '5e2021482e1d439e8cd9b10c0ee4565fe14d427f', 'linkedpairrestore/README.md'],
   ['Stage two tracked edits under one linked index lock.', 'fbce6fa34f29cc840169ed6c09d97cb11829e8cd', 'linkedpairadd/README.md'],
