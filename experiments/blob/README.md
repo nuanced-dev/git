@@ -692,3 +692,7 @@ example with tighter parent and size limits.
 ## M198 · List a linked worktree’s staged files
 
 [Evidence and replay](evidence/linkedstage/README.md) compare independent staged listings at adjacent snapshots before and after a removal in one worktree.
+
+## M199 · Read staged blobs from linked worktrees
+
+[Evidence and replay](evidence/linkedshow/README.md) compare the staged decoder across two linked indexes sharing a loose object store while a separate edit remains on disk.
