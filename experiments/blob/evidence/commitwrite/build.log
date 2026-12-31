@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //commitwrite:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //commitwrite:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commitwrite:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //commitwrite:commitwrite; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //commitwrite:commitwrite; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //commitwrite:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //commitwrite:commitwrite; 4s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //commitwrite:commitwrite
+[13 / 16] [Prepa] Checking the verdict of //commitwrite:candidate
+[13 / 16] Checking the verdict of //commitwrite:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish commitwrite/candidate
+INFO: Found 1 target...
+Target //commitwrite:candidate up-to-date:
+  bazel-bin/commitwrite/candidate
+INFO: Elapsed time: 18.182s, Critical Path: 16.03s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

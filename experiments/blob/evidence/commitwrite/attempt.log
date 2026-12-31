@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<temporary>/commitwrite/test.py", line 76, in <module>
+    assert call(git, "fsck", "--strict", "--no-reflogs", tip) == b""
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<temporary>/commitwrite/test.py", line 21, in call
+    assert proc.returncode == status, (args, proc.returncode, proc.stderr[:240])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('/git/git', 'fsck', '--strict', '--no-reflogs', b'4661d0b88d2f61cd74b4b7f9b115366ea235d425'), 8, b"git: 'refs' is not a git command. See 'git --help'.\n\nThe most similar commands are\n\trebase\n\treflog\n")

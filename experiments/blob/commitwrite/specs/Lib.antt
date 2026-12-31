@@ -1,0 +1,15 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length
+from std.List use List
+from std.Bool use Bool, true
+from std.Path use ◌≡◌
+pub from Rattle.loosepath.specs use valid, path
+pub from Rattle.frames.specs use frame
+from Rattle.commits.specs use unpack, profile, output
+
+abbrev pub canonical : List ℕ → Type 0
+canonical b = (length b < 10000) × profile (unpack b) × (output (unpack b) ≡ b)
+
+abbrev pub allowed : List ℕ → List ℕ → Bool → List ℕ → Type 0
+allowed id b present old =
+    valid id × canonical b × (present ≡ true → old ≡ frame 2 b)
