@@ -696,3 +696,7 @@ example with tighter parent and size limits.
 ## M199 · Read staged blobs from linked worktrees
 
 [Evidence and replay](evidence/linkedshow/README.md) compare the staged decoder across two linked indexes sharing a loose object store while a separate edit remains on disk.
+
+## M200 · Export a staged package from linked worktrees
+
+[Evidence and replay](evidence/linkedcheckout/README.md) compare the decoder package exported from two independent indexes while the working edit stays on disk.

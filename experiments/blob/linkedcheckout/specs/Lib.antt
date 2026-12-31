@@ -1,0 +1,8 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.linkedshow.specs use selected
+from Rattle.dircheckout.specs use valid as requested
+pub from Rattle.dircheckout.specs use destination
+
+abbrev pub valid : List ℕ → ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid request end p h row body = selected p h row × requested request end p body
