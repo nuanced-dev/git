@@ -656,3 +656,7 @@ example with tighter parent and size limits.
 ## M189 · Add a new source file to a Git index
 
 [Evidence and replay](evidence/statinsert/README.md) compare the insertion of M188’s Rattle source and subsequent edits with Git.
+
+## M190 · Stage new files and edits in one Git index update
+
+[Evidence and replay](evidence/statmixed/README.md) compare two new files and one tracked edit with Git across 2,351 index entries.

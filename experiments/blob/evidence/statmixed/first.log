@@ -1,0 +1,65 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 12 targets (1 packages loaded, 0 targets configured)
+Analyzing: 12 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 12 targets (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //statmixed:statmixed; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //statmixed:statmixed
+[11 / 16] Checking the theorem of //statmixed:statmixed; 1s processwrapper-sandbox
+ERROR: /rt/rattle/statmixed/BUILD.bazel:3:15: Checking the theorem of //statmixed:statmixed failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //statmixed:statmixed) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name statmixed --output bazel-out/k8-fastbuild/bin/statmixed/statmixed.theorem --threads 12 --logic-hashes ... (remaining 141 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> statmixed/src/lib.rt:9:1
+  |
+9 | pub fn verify(d: &[u8], observed: &[u8], old: &[u8], target: &[u8], out: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { d : slice-RefSlice-Value ℕ; observed : slice-RefSlice-Value ℕ; old : slice-RefSlice-Value ℕ; target : slice-RefSlice-Value ℕ; out : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { d-length : (2 * (length args.d.now)) < (address_space target); d-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.d.now; observed-length : (2 * (length args.observed.now)) < (address_space target); observed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.observed.now; old-length : (2 * (length args.old.now)) < (address_space target); old-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.old.now; target-length : (2 * (length args.target.now)) < (address_space target); target-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.target.now; out-length : (2 * (length args.out.now)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.now; }
+      parse-path : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now; specs.valid bs.now → result.0 ≡ true; result.0 ≡ true → result.1.now ≡ specs.oid bs.now; result.0 ≡ true → length result.1.now ≡ 20; result.0 ≡ true → result.2.now ≡ specs.name bs.now; result.0 ≡ true → result.3.now ≡ specs.tail bs.now; result.0 ≡ true → length result.3.now < length bs.now⟧ where bs = args.target, result = parse-path.result; range-field-1-length : (2 * (length parse-path.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-path.result.1.now; range-field-2-length : (2 * (length parse-path.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-path.result.2.now; range-field-3-length : (2 * (length parse-path.result.3.now)) < (address_space target); range-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-path.result.3.now; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.d, result = is_empty.result; }; }
+      if-not-is_empty : { is : is_empty.result ≡ false; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.d, y = parse-path.result.2, result = same.result; }; }
+      if-not-same : { is : same.result ≡ false; }
+      -- no longer known: if-not-is_empty, same, if-not-same
+      not-then-not-is_empty : { branch :
+      | inl way
+        if-not-is_empty : { is : is_empty.result ≡ true; }
+      | inr way
+        if-not-is_empty : { is : is_empty.result ≡ false; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.d, y = parse-path.result.2, result = same.result; }; }
+        if-not-same : { is : same.result ≡ true; }
+      }
+      is_empty-2 : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.old, result = is_empty-2.result; }; }
+      if-is_empty : { value : Bool; branch :
+      | inl way
+        if-is_empty : { is : is_empty-2.result ≡ true; }
+        verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.exact d.now observed.now old.now target.now out.now⟧ where d = args.d, observed = args.observed, old = args.old, target = args.target, out = args.out, result = verify.result; }; }
+        value-is : if-is_empty.value ≡ verify.result
+      | inr way
+        if-is_empty : { is : is_empty-2.result ≡ false; }
+        verify-else-is_empty : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.exact d.now observed.now old.now target.now out.now⟧ where d = args.d, observed = args.observed, old = args.old, target = args.target, out = args.out, result = verify-else-is_empty.result; }; }
+        value-is : if-is_empty.value ≡ verify-else-is_empty.result
+      }
+    goal returns, line 18 : ⟦(result ≡ true) ↔ specs.exact d.now observed.now old.now target.now out.now⟧ where d = args.d, observed = args.observed, old = args.old, target = args.target, out = args.out, result = if-is_empty.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.statmixed.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 11 of 12 top-level targets
+[16 / 16] no actions running
+INFO: Found 12 targets...
+INFO: Elapsed time: 9.550s, Critical Path: 7.87s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,108 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 12 targets (0 packages loaded, 0 targets configured)
+Analyzing: 12 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 12 targets (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //statmixed:statmixed; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //statmixed:statmixed; 1s processwrapper-sandbox
+ERROR: /rt/rattle/statmixed/BUILD.bazel:3:15: Checking the theorem of //statmixed:statmixed failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //statmixed:statmixed) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name statmixed --output bazel-out/k8-fastbuild/bin/statmixed/statmixed.theorem --threads 12 --logic-hashes ... (remaining 141 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `insert` has goals that its tactic doesn't prove
+  --> statmixed/src/lib.rt:19:1
+   |
+19 | pub fn insert(d: &[u8], observed: &[u8], old: &[u8], target: &[u8], out: &[u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { d : slice-RefSlice-Value ℕ; observed : slice-RefSlice-Value ℕ; old : slice-RefSlice-Value ℕ; target : slice-RefSlice-Value ℕ; out : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { d-length : (2 * (length args.d.now)) < (address_space target); d-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.d.now; observed-length : (2 * (length args.observed.now)) < (address_space target); observed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.observed.now; old-length : (2 * (length args.old.now)) < (address_space target); old-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.old.now; target-length : (2 * (length args.target.now)) < (address_space target); target-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.target.now; out-length : (2 * (length args.out.now)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.now; }
+      bound : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.bound d.now target.now⟧ where d = args.d, target = args.target, result = bound.result; }; }
+      after-if-bound : { value : Bool; branch :
+      | inl way
+        if-bound : { is : bound.result ≡ true; }
+        is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.old, result = is_empty.result; }; }
+        if-is_empty : { is : is_empty.result ≡ true; }
+        verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.exact d.now observed.now old.now target.now out.now⟧ where d = args.d, observed = args.observed, old = args.old, target = args.target, out = args.out, result = verify.result; }; }
+        if-verify : { is : verify.result ≡ true; }
+        value-is : after-if-bound.value ≡ true
+      | inr way
+        not-then-bound : { branch :
+        | inl way
+          if-bound : { is : bound.result ≡ false; }
+        | inr (inl way)
+          if-bound : { is : bound.result ≡ true; }
+          is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.old, result = is_empty.result; }; }
+          if-is_empty : { is : is_empty.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through is_empty
+          if-is_empty : { is : is_empty.result ≡ true; }
+          verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.exact d.now observed.now old.now target.now out.now⟧ where d = args.d, observed = args.observed, old = args.old, target = args.target, out = args.out, result = verify.result; }; }
+          if-verify : { is : verify.result ≡ false; }
+        }
+        value-is : after-if-bound.value ≡ false
+      }
+    goal returns, line 22 : ⟦(result ≡ true) ↔ specs.insert d.now observed.now old.now target.now out.now⟧ where d = args.d, observed = args.observed, old = args.old, target = args.target, out = args.out, result = after-if-bound.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.statmixed.crate.needs use insert-returns-goal
+      pub insert-returns {𝓁} : insert-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      insert-returns known = grind_qf
+
+error: `retain` has goals that its tactic doesn't prove
+  --> statmixed/src/lib.rt:26:1
+   |
+26 | pub fn retain(d: &[u8], observed: &[u8], old: &[u8], target: &[u8], out: &[u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { d : slice-RefSlice-Value ℕ; observed : slice-RefSlice-Value ℕ; old : slice-RefSlice-Value ℕ; target : slice-RefSlice-Value ℕ; out : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { d-length : (2 * (length args.d.now)) < (address_space target); d-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.d.now; observed-length : (2 * (length args.observed.now)) < (address_space target); observed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.observed.now; old-length : (2 * (length args.old.now)) < (address_space target); old-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.old.now; target-length : (2 * (length args.target.now)) < (address_space target); target-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.target.now; out-length : (2 * (length args.out.now)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.now; }
+      bound : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.bound d.now target.now⟧ where d = args.d, target = args.target, result = bound.result; }; }
+      after-if-bound : { value : Bool; branch :
+      | inl way
+        if-bound : { is : bound.result ≡ true; }
+        is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.old, result = is_empty.result; }; }
+        if-not-is_empty : { is : is_empty.result ≡ false; }
+        verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.exact d.now observed.now old.now target.now out.now⟧ where d = args.d, observed = args.observed, old = args.old, target = args.target, out = args.out, result = verify.result; }; }
+        if-verify : { is : verify.result ≡ true; }
+        value-is : after-if-bound.value ≡ true
+      | inr way
+        not-then-bound : { branch :
+        | inl way
+          if-bound : { is : bound.result ≡ false; }
+        | inr (inl way)
+          if-bound : { is : bound.result ≡ true; }
+          is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.old, result = is_empty.result; }; }
+          if-not-is_empty : { is : is_empty.result ≡ true; }
+        | inr (inr way)
+          -- as in the way before, through is_empty
+          if-not-is_empty : { is : is_empty.result ≡ false; }
+          verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.exact d.now observed.now old.now target.now out.now⟧ where d = args.d, observed = args.observed, old = args.old, target = args.target, out = args.out, result = verify.result; }; }
+          if-verify : { is : verify.result ≡ false; }
+        }
+        value-is : after-if-bound.value ≡ false
+      }
+    goal returns, line 29 : ⟦(result ≡ true) ↔ specs.retain d.now observed.now old.now target.now out.now⟧ where d = args.d, observed = args.observed, old = args.old, target = args.target, out = args.out, result = after-if-bound.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.statmixed.crate.needs use retain-returns-goal
+      pub retain-returns {𝓁} : retain-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      retain-returns known = grind_qf
+
+found 2 errors
+INFO: Build succeeded for only 11 of 12 top-level targets
+INFO: Found 12 targets...
+INFO: Elapsed time: 8.713s, Critical Path: 8.33s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
