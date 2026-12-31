@@ -1,0 +1,51 @@
+use rebuild::Entry;
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn named(x: &Entry<'_>, role: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.named x.now role.now }
+{
+    match x {
+        Entry::Item(p,b) => same(p,role) && !b.is_empty() && b.len() <= 1048576
+    }
+}
+
+#[total]
+fn roster(xs: &[Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.roster xs.now }
+{
+    let Some((a,t)) = xs.split_first() else { return false; };
+    let Some((b,t)) = t.split_first() else { return false; };
+    let Some((c,t)) = t.split_first() else { return false; };
+    let Some((d,t)) = t.split_first() else { return false; };
+    let Some((e,t)) = t.split_first() else { return false; };
+    let Some((f,t)) = t.split_first() else { return false; };
+    t.is_empty() && named(a,b"checkoutall") && named(b,b"branchinstall") &&
+        named(c,b"treeindexwrite") && named(d,b"checkoutfile") &&
+        named(e,b"indexsnapshot") && named(f,b"looseread")
+}
+
+#[total]
+fn equal(xs: &[Entry<'_>], ys: &[Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ (xs.now ≡ ys.now) }
+{
+    let Some((x,xt)) = xs.split_first() else { return ys.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        Entry::Item(p,b) => match y {
+            Entry::Item(q,c) => same(p,q) && same(b,c) && equal(xt,yt)
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[Entry<'_>], ys: &[Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid xs.now ys.now }
+{
+    roster(xs) && equal(xs,ys)
+}

@@ -440,3 +440,7 @@ example with tighter parent and size limits.
 ## M135 · Compare executable bytes with the saved verdict
 
 [Evidence and replay](evidence/verdictbuild/README.md) cover all six packages across two generations and test byte changes, truncation and executable substitution before use.
+
+## M136 · Check the complete set of six tools
+
+[Evidence and replay](evidence/toolset/README.md) cover fixed names, exact file bytes and coordinated omissions or reorderings in the candidate and verdict lists.

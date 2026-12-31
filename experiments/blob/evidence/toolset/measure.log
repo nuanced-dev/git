@@ -1,0 +1,35 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //toolset:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //toolset:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //toolset:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //toolset:toolset; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //toolset:candidate ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //toolset:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //toolset:toolset; 4s processwrapper-sandbox
+ERROR: /rt/rattle/toolset/BUILD.bazel:3:15: Checking the theorem of //toolset:toolset failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //toolset:toolset) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name toolset --output bazel-out/k8-fastbuild/bin/toolset/toolset.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 120 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `equal` is recursive and has to end, so it needs a size
+  --> toolset/src/lib.rt:34:1
+   |
+34 | fn equal(xs: &[Entry<'_>], ys: &[Entry<'_>]) -> bool
+   | ^
+    it may call itself
+    a size is a ℕ, from its generics and arguments, that falls at each such call
+    define it in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      use Rattle.toolset.crate.given as given
+      abbrev pub equal-size {𝓁} : given.equal-size-type {𝓁}
+      equal-size xs ys = ..
+
+found 1 error
+INFO: Found 1 target...
+Target //toolset:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.830s, Critical Path: 6.95s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,57 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //toolset:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //toolset:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //toolset:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //toolset:toolset; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //toolset:toolset; 1s processwrapper-sandbox
+ERROR: /rt/rattle/toolset/BUILD.bazel:3:15: Checking the theorem of //toolset:toolset failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //toolset:toolset) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name toolset --output bazel-out/k8-fastbuild/bin/toolset/toolset.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 122 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+  --> toolset/src/lib.rt:47:1
+   |
+47 | pub fn check(xs: &[Entry<'_>], ys: &[Entry<'_>]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      after-if : { value : Bool; branch :
+      | inl way
+        if : { is : true ≡ true; }
+        equal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (xs.now ≡ ys.now)⟧ where xs = args.xs, ys = args.ys, result = equal.result; }; }
+        if-equal : { is : equal.result ≡ true; }
+        value-is : after-if.value ≡ true
+      | inr way
+        not-then : { branch :
+        | inl way
+          if : { is : true ≡ false; }
+        | inr way
+          if : { is : true ≡ true; }
+          equal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (xs.now ≡ ys.now)⟧ where xs = args.xs, ys = args.ys, result = equal.result; }; }
+          if-equal : { is : equal.result ≡ false; }
+        }
+        value-is : after-if.value ≡ false
+      }
+    goal returns, line 50 : ⟦(result ≡ true) ↔ specs.valid xs.now ys.now⟧ where xs = args.xs, ys = args.ys, result = after-if.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.toolset.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //toolset:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.209s, Critical Path: 5.61s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the ordered roster

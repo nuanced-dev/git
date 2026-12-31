@@ -1,0 +1,25 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //toolset:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //toolset:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //toolset:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //toolset:toolset; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //toolset:toolset; 2s processwrapper-sandbox
+ERROR: /rt/rattle/toolset/BUILD.bazel:3:15: Checking the contracts of //toolset:toolset failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //toolset:toolset) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name toolset --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/toolset/toolset.contracts --threads 12 ... (remaining 120 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this line was read as a continuation of the declaration above, which cannot go on with `,` — a new declaration starts at the block's column; a continuation must fit where it joins
+  --> toolset/specs/Lib.antt:15:5
+   |
+15 |     named a [99,104,101,99,107,111,117,116,97,108,108] ×
+   |     ^^^^^
+
+found 1 error
+INFO: Found 1 target...
+Target //toolset:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.632s, Critical Path: 2.13s
+INFO: 9 processes: 5 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
