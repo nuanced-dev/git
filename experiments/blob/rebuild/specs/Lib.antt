@@ -1,0 +1,18 @@
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+from std.List use List, [], ◌∷◌
+from std.Bool use true
+from std.Path use ◌≡◌
+from native.List use length
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Less
+from Rattle.showfile.specs use path
+
+pub data Entry : Type 0 where
+  item : List ℕ → List ℕ → Entry
+
+abbrev pub ordered : List ℕ → List Entry → Type 0
+ordered _ [] = true ≡ true
+ordered prev (item p b ∷ xs) = path 16 p × (length b < 10000) ×
+    (list_cmp nat_cmp prev p ≡ Less) × ordered p xs
+
+abbrev pub match_all : List Entry → List Entry → Type 0
+match_all xs ys = (0 < length xs) × (length xs ≤ 128) × ordered [] xs × (xs ≡ ys)

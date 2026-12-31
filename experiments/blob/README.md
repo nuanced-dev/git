@@ -232,3 +232,5 @@ example with tighter parent and size limits.
 [Milestone 44](evidence/advance/README.md) advances an attached branch and recovers staged sources through HEAD.
 
 [Milestone 45](evidence/initrepo/README.md) creates a fresh private repository with a verified symbolic HEAD and fixed configuration.
+
+[Milestone 46](evidence/rebuild/README.md) rebuilds a checked verifier package from source recovered through HEAD.

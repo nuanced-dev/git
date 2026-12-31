@@ -1,0 +1,153 @@
+ok 1 - plain
+ok 2 - plain nested in bare
+ok 3 - plain through aliased command, outside any git repo
+ok 4 - plain nested through aliased command
+ok 5 - plain nested in bare through aliased command
+ok 6 - No extra GIT_* on alias scripts
+ok 7 - plain with GIT_WORK_TREE
+ok 8 - plain bare
+ok 9 - plain bare with GIT_WORK_TREE
+ok 10 - GIT_DIR bare
+ok 11 - init --bare
+ok 12 - GIT_DIR non-bare
+ok 13 - GIT_DIR & GIT_WORK_TREE (1)
+ok 14 - GIT_DIR & GIT_WORK_TREE (2)
+ok 15 - reinit
+ok 16 - init with --template
+ok 17 - init with --template (blank)
+ok 18 - init with init.templatedir set
+ok 19 - init with init.templatedir using ~ expansion
+ok 20 - init --bare/--shared overrides system/global config
+ok 21 - init honors global core.sharedRepository
+ok 22 - init allows insanely long --template
+ok 23 - init creates a new directory
+ok 24 - init creates a new bare directory
+ok 25 - init recreates a directory
+ok 26 - init recreates a new bare directory
+ok 27 - init creates a new deep directory
+ok 28 - init creates a new deep directory (umask vs. shared)
+ok 29 - init notices EEXIST (1)
+ok 30 - init notices EEXIST (2)
+ok 31 # skip init notices EPERM (missing SANITY of POSIXPERM,SANITY)
+ok 32 - init creates a new bare directory with global --bare
+ok 33 - init prefers command line to GIT_DIR
+ok 34 - init with separate gitdir
+ok 35 - explicit bare & --separate-git-dir incompatible
+ok 36 - implicit bare & --separate-git-dir incompatible
+ok 37 - bare & --separate-git-dir incompatible within worktree
+ok 38 - init in long base path
+ok 39 - init in long restricted base path
+ok 40 - re-init on .git file
+ok 41 - re-init to update git link
+ok 42 - re-init to move gitdir
+ok 43 - re-init to move gitdir symlink
+ok 44 - re-init to move gitdir with linked worktrees (absolute)
+ok 45 - re-init to move gitdir within linked worktree (absolute)
+ok 46 - re-init to move gitdir with linked worktrees (relative)
+ok 47 - re-init to move gitdir within linked worktree (relative)
+ok 48 # skip .git hidden (missing MINGW)
+ok 49 # skip bare git dir not hidden (missing MINGW)
+ok 50 - remote init from does not use config from cwd
+ok 51 - re-init from a linked worktree
+ok 52 - git init uses default object format
+ok 53 - init honors GIT_DEFAULT_HASH
+ok 54 - init honors --object-format
+ok 55 - init honors init.defaultObjectFormat
+ok 56 - init warns about invalid init.defaultObjectFormat
+ok 57 - --object-format overrides GIT_DEFAULT_HASH
+ok 58 - GIT_DEFAULT_HASH overrides init.defaultObjectFormat
+ok 59 - reinit repository with GIT_DEFAULT_HASH=sha1 does not change format
+ok 60 - reinit repository with GIT_DEFAULT_HASH=sha256 does not change format
+ok 61 - init refuses to reinitialize with different hash
+ok 62 - re-init does not modify hash from config
+ok 63 - extensions.objectFormat is not allowed with repo version 0
+ok 64 - init rejects attempts to initialize with different hash
+ok 65 - extensions.refStorage is not allowed with repo version 0
+ok 66 - extensions.refStorage with files backend
+ok 67 - extensions.refStorage with unknown backend
+ok 68 - init with GIT_DEFAULT_REF_STORAGE_FORMAT=garbage
+ok 69 - GIT_REF_STORAGE_FORMAT refuses to reinitialize with different storage format
+ok 70 - init warns about invalid init.defaultRefStorageFormat
+ok 71 - default ref format
+ok 72 - init with GIT_DEFAULT_REF_STORAGE_FORMAT=files
+ok 73 - init with --ref-storage-format=files
+ok 74 - init with init.defaultRefStorageFormat=files
+ok 75 - --ref-storage-format=files overrides GIT_DEFAULT_REF_STORAGE_FORMAT
+ok 76 - reinit repository with GIT_DEFAULT_REF_STORAGE_FORMAT=files does not change format
+ok 77 - init with GIT_DEFAULT_REF_STORAGE_FORMAT=reftable
+ok 78 - init with --ref-storage-format=reftable
+ok 79 - init with init.defaultRefStorageFormat=reftable
+ok 80 - --ref-storage-format=reftable overrides GIT_DEFAULT_REF_STORAGE_FORMAT
+ok 81 - reinit repository with GIT_DEFAULT_REF_STORAGE_FORMAT=reftable does not change format
+ok 82 - initializing repository with init.defaultRefStorageFormat and payload
+ok 83 - initializing repository with GIT_DEFAULT_REF_STORAGE_FORMAT and payload
+ok 84 - --ref-storage-format= overrides GIT_DEFAULT_REF_STORAGE_FOMAT
+ok 85 - GIT_DEFAULT_REF_STORAGE_FORMAT= overrides init.defaultRefStorageFormat
+ok 86 - init with feature.experimental=true
+ok 87 - init.defaultRefStorageFormat overrides feature.experimental=true
+ok 88 - GIT_DEFAULT_REF_STORAGE_FORMAT= overrides feature.experimental=true
+ok 89 - re-init with same format (files)
+ok 90 - re-init with different format fails (files -> reftable)
+ok 91 - re-init with same format (reftable)
+ok 92 - re-init with different format fails (reftable -> files)
+ok 93 - init with --ref-storage-format=garbage
+ok 94 - extensions.objectStorage is not allowed with repo version 0
+ok 95 - extensions.objectStorage with files backend
+ok 96 - extensions.objectStorage with unknown backend
+ok 97 - GIT_OBJECT_STORAGE_FORMAT overrides extensions.objectStorage
+ok 98 - init with --object-storage-format=files does not set extension
+ok 99 - init with --object-storage-format=files:// does not set extension
+ok 100 - init with --object-storage-format=files://<relative-path>
+ok 101 - init with --object-storage-format=files://<absolute-path>
+ok 102 - GIT_OBJECT_DIRECTORY takes precedence over extensions.objectStorage payload
+ok 103 - init with --object-storage-format=garbage
+ok 104 - init with GIT_DEFAULT_OBJECT_STORAGE_FORMAT=garbage
+ok 105 - init with GIT_OBJECT_STORAGE_FORMAT=garbage
+ok 106 - GIT_OBJECT_STORAGE_FORMAT takes precedence over default
+ok 107 - --object-storage-format= takes precedence over environment
+ok 108 - re-init refuses with different storage format
+ok 109 - re-init with same object storage format
+ok 110 - re-init with default object storage format drops extension
+ok 111 - init warns about invalid init.defaultObjectStorageFormat
+ok 112 - init with init.defaultObjectStorageFormat
+ok 113 - init with init.defaultObjectStorageFormat and payload
+ok 114 - init with GIT_DEFAULT_OBJECT_STORAGE_FORMAT and payload
+ok 115 # skip core.hidedotfiles = false (missing MINGW)
+ok 116 # skip redirect std handles (missing MINGW)
+ok 117 - --initial-branch
+ok 118 - overridden default initial branch name (config)
+ok 119 - advice on unconfigured init.defaultBranch
+ok 120 - advice on unconfigured init.defaultBranch disabled
+ok 121 - default branch name
+ok 122 - overridden default main branch name (env)
+ok 123 - invalid default branch name
+ok 124 - branch -m with the initial branch
+ok 125 - init with includeIf.onbranch condition
+ok 126 - init with includeIf.onbranch condition with existing directory
+ok 127 - re-init with includeIf.onbranch condition
+ok 128 - re-init skips non-matching includeIf.onbranch
+ok 129 - re-init reads matching includeIf.onbranch
+ok 130 - init honors GIT_OBJECT_DIRECTORY
+ok 131 - init shows absolute path to gitdir
+# passed all 131 test(s)
+1..131
+ok 1 - setup
+ok 2 - showing a tag that point at a missing object
+ok 3 - set up a bit of history
+ok 4 - showing two commits
+ok 5 - showing a tree
+ok 6 - showing two trees
+ok 7 - showing a trees is not recursive
+ok 8 - showing a range walks (linear)
+ok 9 - showing a range walks (Y shape, ^ first)
+ok 10 - showing a range walks (Y shape, ^ last)
+ok 11 - showing with -N walks
+ok 12 - showing annotated tag
+ok 13 - showing annotated tag plus commit
+ok 14 - showing range
+ok 15 - -s suppresses diff
+ok 16 - --quiet suppresses diff
+ok 17 - show --graph is forbidden
+ok 18 - show unmerged index
+# passed all 18 test(s)
+1..18

@@ -1,0 +1,41 @@
+use std::marker::Model;
+
+#[derive(Drop)]
+pub enum Entry<'a> {
+    Item(&'a [u8], &'a [u8]),
+}
+
+impl<'a> Model for Entry<'a> {
+    ghost Value = { specs.Entry };
+    ghost Item = { λ i p. specs.item i.now p.now };
+}
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn verify(prev: &[u8], xs: &[Entry<'_>], ys: &[Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ (specs.ordered prev.now xs.now × (xs.now ≡ ys.now)) }
+{
+    let Some((x,xt)) = xs.split_first() else { return ys.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        Entry::Item(p,b) => match y {
+            Entry::Item(q,c) => {
+                if !same(p,q) || !same(b,c) || b.len() >= 10000 { return false; }
+                if !showfile::valid(16,p) || prev.cmp(p) != std::cmp::Ordering::Less { return false; }
+                verify(p,xt,yt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[Entry<'_>], ys: &[Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.match_all xs.now ys.now }
+{
+    !xs.is_empty() && xs.len() <= 128 && verify(&[],xs,ys)
+}

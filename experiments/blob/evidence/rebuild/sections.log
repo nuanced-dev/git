@@ -1,0 +1,10 @@
+da39db60327af2bb6c7cb643dc3bb170efe33d1d2f90e8b1bfaa6ec12cffd7fa  bazel-bin/rebuild/candidate
+c2632608ec2c5450487751c020098a5c52fcef11d7e9e45b7a5fb61ffabf9635
+rebuild/main.rs
+a1bc41c972a3ae3f95f59b99b249d1084637c13c73ae226975d73987d253ca75  bazel-bin/recovered_3xbcg07r/candidate
+c2632608ec2c5450487751c020098a5c52fcef11d7e9e45b7a5fb61ffabf9635
+recovered_3xbcg07r/main.rs
+PASS identical .text sections
+Build ID 1eb34c4f0f7e488a source field b'\x0frebuild/main.rs\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+Build ID 4fca31a3a70493ac source field b'\x1arecovered_3xbcg07r/main.rs'
+PASS all other bytes identical
