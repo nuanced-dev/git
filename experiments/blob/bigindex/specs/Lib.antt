@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Bool use true
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Less
+from Rattle.indexpaths.specs use Entry, item, valid as batch
+pub from Rattle.indexpaths.specs use output
+
+abbrev pub follows : List ℕ → List Entry → Type 0
+follows _ [] = true ≡ true
+follows prev (item _ p ∷ _) = list_cmp nat_cmp prev p ≡ Less
+
+abbrev pub valid : List ℕ → List Entry → Type 0
+valid prev xs = follows prev xs × batch xs

@@ -1,0 +1,18 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 5 targets (1 packages loaded, 0 targets configured)
+Analyzing: 5 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 5 targets (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //bigindex:bigindex; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //bigindex:bigindex
+[11 / 16] Checking the theorem of //bigindex:bigindex; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //bigindex:bigindex
+[13 / 16] [Prepa] Checking the verdict of //bigindex:candidate
+[13 / 16] Checking the verdict of //bigindex:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish bigindex/candidate
+INFO: Found 5 targets...
+INFO: Elapsed time: 13.528s, Critical Path: 11.94s
+INFO: 10 processes: 6 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions

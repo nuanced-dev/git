@@ -1,0 +1,27 @@
+#[total]
+fn follows(prev: &[u8], xs: &[indexsequence::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.follows prev.now xs.now }
+{
+    let Some((first,_)) = xs.split_first() else { return true; };
+    match first {
+        indexsequence::Entry::Item(_,p) => indexrecords::order(prev,p) == std::cmp::Ordering::Less
+    }
+}
+
+#[total]
+pub fn encode(prev: &[u8], xs: &[indexsequence::Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize)
+    requires { length buf.old ≡ 4160 }
+    requires { 532480 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid prev.now xs.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.output xs.now) }
+{
+    if !follows(prev,xs) { return (false,0); }
+    indexpaths::encode(xs,buf,out)
+}
+
+pub fn checked(prev: &[u8], xs: &[indexsequence::Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize) {
+    if buf.len() != 4160 || out.len() < 532480 { panic!("capacity"); }
+    encode(prev,xs,buf,out)
+}

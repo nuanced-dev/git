@@ -520,3 +520,7 @@ example with tighter parent and size limits.
 ## M155 · Compare successive source snapshots
 
 [Evidence and replay](evidence/recursivediff/README.md) cover recursive name-status output across the public experiments trees before and after the recursive listing change.
+
+## M156 · Create a full experiments index
+
+[Evidence and replay](evidence/bigindex/README.md) compare fresh read-tree indexes from two experiments snapshots with Git, including 2,349 paths in 19 batches.

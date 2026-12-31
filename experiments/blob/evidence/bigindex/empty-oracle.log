@@ -1,0 +1,17 @@
+PASS five executables match their verdicts
+PASS competing lock, symlink and missing late subtree refused
+MATCH HEAD 2349 entries 228264 bytes 19 batches
+TREE d7e2f97d5415c4f43fcaa9e022a4cbfb16b4e983
+MATCH HEAD~1 2336 entries 226976 bytes 19 batches
+TREE a63b22ed16404665f01c5fb49c7b5c1249312f4c
+Traceback (most recent call last):
+  File "/tmp/tmp.q0Lv5LMOEx/bigindex/test.py", line 86, in <module>
+    assert index.read_bytes()==data
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1051, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp84g38rca/.git/index'
