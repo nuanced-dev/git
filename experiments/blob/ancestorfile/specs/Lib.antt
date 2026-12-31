@@ -1,0 +1,25 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌-◌, ◌<◌, ◌≤◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Bool use true, cond
+from std.Logic use ◌≢◌
+from native.Bool use eqb
+from native.List use take, drop
+from Rattle.showfile.specs use path
+
+abbrev pub distance : List ℕ → ℕ
+distance (a ∷ b ∷ _) = cond (eqb b 58) (a - 48) ((a - 48) * 10 + (b - 48))
+distance _ = 0
+
+abbrev pub file : List ℕ → List ℕ
+file (_ ∷ b ∷ xs) = cond (eqb b 58) xs (drop 1 xs)
+file _ = []
+
+abbrev pub valid : List ℕ → Type 0
+valid (a ∷ b ∷ xs) = (48 ≤ a) × (a ≤ 57) ×
+    (b ≢ 58 → (49 ≤ a) × (48 ≤ b) × (b ≤ 57) × (take 1 xs ≡ [ 58 ])) ×
+    (distance (a ∷ b ∷ xs) < 32) × path 16 (file (a ∷ b ∷ xs))
+valid _ = true ≢ true
+
+abbrev pub supported : List ℕ → Type 0
+supported b = (take 5 b ≡ [ 72,69,65,68,126 ]) × valid (drop 5 b)

@@ -1,0 +1,122 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //ancestorfile:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //ancestorfile:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //ancestorfile:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //ancestorfile:ancestorfile; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //ancestorfile:ancestorfile
+[11 / 16] Checking the theorem of //ancestorfile:ancestorfile; 1s processwrapper-sandbox
+ERROR: /rt/rattle/ancestorfile/BUILD.bazel:3:15: Checking the theorem of //ancestorfile:ancestorfile failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //ancestorfile:ancestorfile) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ancestorfile --output bazel-out/k8-fastbuild/bin/ancestorfile/ancestorfile.theorem --threads 12 --logic-hashes ... (remaining 117 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `suffix` has goals that its tactic doesn't prove
+ --> ancestorfile/src/lib.rt:9:1
+  |
+9 | fn suffix(s: &[u8]) -> (bool,u8,&[u8])
+  | ^
+      this-call : ThisCall
+      args : { s : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { s-length : (2 * (length args.s.now)) < (address_space target); s-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.s.now; }
+      split_first-a : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.s, result = split_first-a.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) → (split_first-a.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) this-field-0) → BothFacts (this-field-0.0.now < (2 ^ 8)) (BothFacts ((2 * (length this-field-0.1.now)) < (address_space target)) (EachItem ℕ (λ item. item < (2 ^ 8)) this-field-0.1.now)); }; }
+      in-None : { is : split_first-a.result ≡ option-Option-make-None (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); }
+      -- no longer known: in-None
+      in-Some : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first-a.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some.field-0; }
+      ranges-a : { a : in-Some.field-0.0.now < (2 ^ 8); }
+      ranges-rest : { rest-length : (2 * (length in-Some.field-0.1.now)) < (address_space target); rest-items : EachItem ℕ (λ item. item < (2 ^ 8)) in-Some.field-0.1.now; }
+      split_first-b : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = in-Some.field-0.1, result = split_first-b.result; }; range-variants; }
+      in-None-split_first : { is : split_first-b.result ≡ option-Option-make-None (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first-b.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some-split_first.field-0; }
+      ranges-b : { b : in-Some-split_first.field-0.0.now < (2 ^ 8); }
+      ranges-xs : { xs-length : (2 * (length in-Some-split_first.field-0.1.now)) < (address_space target); xs-items : EachItem ℕ (λ item. item < (2 ^ 8)) in-Some-split_first.field-0.1.now; }
+      after-if-a-lt48-2 : { branch :
+      | inl way
+        if-a-lt48 : { is : in-Some.field-0.0.now < 48; }
+      | inr way
+        if-a-lt48 : { is : 48 ≤ in-Some.field-0.0.now; }
+        if-a-gt57 : { is : 57 < in-Some.field-0.0.now; }
+      }
+      -- no longer known: after-if-a-lt48-2
+      if-a-lt48 : { is : 48 ≤ in-Some.field-0.0.now; }
+      if-a-gt57 : { is : in-Some.field-0.0.now ≤ 57; }
+      if-b-eq58 : { is : in-Some-split_first.field-0.0.now ≡ 58; }
+      valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = in-Some-split_first.field-0.1, result = valid.result; }; }
+      -- no longer known: if-b-eq58, valid
+      if-b-eq58 : { is : ¬ (in-Some-split_first.field-0.0.now ≡ 58); }
+      after-if-a-eq48-2 : { branch :
+      | inl way
+        after-if-a-eq48-3 : { branch :
+        | inl way
+          after-if-a-eq48-4 : { branch :
+          | inl way
+            if-a-eq48 : { is : in-Some.field-0.0.now ≡ 48; }
+          | inr way
+            if-a-eq48 : { is : ¬ (in-Some.field-0.0.now ≡ 48); }
+            if-b-lt48 : { is : in-Some-split_first.field-0.0.now < 48; }
+          }
+        | inr way
+          if-a-eq48 : { is : ¬ (in-Some.field-0.0.now ≡ 48); }
+          if-b-lt48 : { is : 48 ≤ in-Some-split_first.field-0.0.now; }
+          if-b-gt57 : { is : 57 < in-Some-split_first.field-0.0.now; }
+        }
+      | inr way
+        if-a-eq48 : { is : ¬ (in-Some.field-0.0.now ≡ 48); }
+        if-b-lt48 : { is : 48 ≤ in-Some-split_first.field-0.0.now; }
+        if-b-gt57 : { is : in-Some-split_first.field-0.0.now ≤ 57; }
+        is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = in-Some-split_first.field-0.1, result = is_empty.result; }; }
+        if-is_empty : { is : is_empty.result ≡ true; }
+      }
+      -- no longer known: after-if-a-eq48-2
+      if-a-eq48 : { is : ¬ (in-Some.field-0.0.now ≡ 48); }
+      if-b-lt48 : { is : 48 ≤ in-Some-split_first.field-0.0.now; }
+      if-b-gt57 : { is : in-Some-split_first.field-0.0.now ≤ 57; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = in-Some-split_first.field-0.1, result = is_empty.result; }; }
+      if-is_empty : { is : is_empty.result ≡ false; }
+      split_at-sep : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = in-Some-split_first.field-0.1, middle = 1, result = split_at-sep.result; range-field-0-length : (2 * (length split_at-sep.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-sep.result.0.now; range-field-1-length : (2 * (length split_at-sep.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-sep.result.1.now; }
+      n : { result : ℕ; is : n.result ≡ ((in-Some.field-0.0.now - 48) * 10) + (in-Some-split_first.field-0.0.now - 48); range : n.result < (2 ^ 8); }
+      after-if-n-lt33 : { value : Bool; branch :
+      | inl way
+        if-n-lt33 : { is : n.result < 33; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-sep.result.0, y = { now = (&suffix-string-0).now; }, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        valid-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = split_at-sep.result.1, result = valid-then-same.result; }; }
+        if-valid : { is : valid-then-same.result ≡ true; }
+        value-is : after-if-n-lt33.value ≡ true
+      | inr way
+        not-then-n-lt33 : { branch :
+        | inl way
+          if-n-lt33 : { is : 33 ≤ n.result; }
+        | inr (inl way)
+          if-n-lt33 : { is : n.result < 33; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-sep.result.0, y = { now = (&suffix-string-0).now; }, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through same
+          if-same : { is : same.result ≡ true; }
+          valid-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = split_at-sep.result.1, result = valid-then-same.result; }; }
+          if-valid : { is : valid-then-same.result ≡ false; }
+        }
+        value-is : after-if-n-lt33.value ≡ false
+      }
+    goal returns, line 21 : ⟦(result.0 ≡ true) ↔ specs.valid s.now⟧ where s = args.s, result = { 0 = after-if-n-lt33.value; 1 = n.result; 2 = split_at-sep.result.1; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ancestorfile.crate.needs use suffix-returns-goal
+      pub suffix-returns {𝓁} : suffix-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      suffix-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //ancestorfile:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.696s, Critical Path: 10.01s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects admitting distance 32

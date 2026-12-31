@@ -1,0 +1,34 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn suffix(s: &[u8]) -> (bool,u8,&[u8])
+    ensures { (result.0 ≡ true) ↔ specs.valid s.now }
+    ensures { result.0 ≡ true → result.1 ≡ specs.distance s.now }
+    ensures { result.0 ≡ true → result.2.now ≡ specs.file s.now }
+{
+    let Some((&a,rest)) = s.split_first() else { return (false,0,&[]); };
+    let Some((&b,xs)) = rest.split_first() else { return (false,0,&[]); };
+    if a < 48 || a > 57 { return (false,0,&[]); }
+    if b == 58 { return (showfile::valid(16,xs),a-48,xs); }
+    if a == 48 || b < 48 || b > 57 || xs.is_empty() { return (false,0,&[]); }
+    let (sep,path) = xs.split_at(1);
+    let n = (a-48)*10 + (b-48);
+    (n < 32 && same(sep,b":") && showfile::valid(16,path),n,path)
+}
+
+#[total]
+pub fn parse(b: &[u8]) -> (bool,u8,&[u8])
+    ensures { (result.0 ≡ true) ↔ specs.supported b.now }
+    ensures { result.0 ≡ true → result.1 ≡ specs.distance (drop 5 b.now) }
+    ensures { result.0 ≡ true → result.2.now ≡ specs.file (drop 5 b.now) }
+{
+    if b.len() < 5 { return (false,0,&[]); }
+    let (prefix,s) = b.split_at(5);
+    if !same(prefix,b"HEAD~") { return (false,0,&[]); }
+    suffix(s)
+}
