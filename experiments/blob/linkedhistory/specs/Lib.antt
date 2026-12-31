@@ -1,0 +1,13 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.rebuild.specs use Entry
+from Rattle.chaincheck.specs use Frame
+from Rattle.linkedancestor.specs use valid as history, selected
+from Rattle.linkedtree.specs use accepted
+pub from Rattle.linkedtree.specs use line, root
+
+abbrev pub valid : List ℕ → List ℕ → ℕ → List Entry → List Frame →
+                   List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid head tip n xs fs chosen name digest raw =
+    history head tip n xs fs × (selected xs ≡ chosen) × accepted chosen name digest raw

@@ -744,3 +744,7 @@ example with tighter parent and size limits.
 ## M211 · First-parent history in linked worktrees
 
 [Evidence and replay](evidence/linkedancestor/README.md) compare attached and detached `HEAD~N` lookups with Git, including requests beyond the root.
+
+## M212 · Read a historical file in a linked checkout
+
+[Evidence and replay](evidence/linkedhistory/README.md) compare `show HEAD~N:path` with Git across adjacent site revisions and a file added at the tip.

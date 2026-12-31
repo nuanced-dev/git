@@ -1,0 +1,24 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn select(head: &[u8], tip: &[u8], n: u8, xs: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>],
+              chosen: &[u8], name: &[u8], digest: &[u8], raw: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.valid head.now tip.now n xs.now fs.now chosen.now name.now digest.now raw.now }
+    ensures { result ≡ true → out.new ≡ specs.line (specs.root raw.now) }
+{
+    let mut actual = [0u8;41];
+    if !linkedancestor::select(head,tip,n,xs,fs,&mut actual) { return false; }
+    if !same(&actual,chosen) { return false; }
+    linkedtree::resolve(chosen,name,digest,raw,&mut [0;41],&mut [0;10009],&mut [0;10011],out)
+}
+
+pub fn checked(head: &[u8], tip: &[u8], n: u8, xs: &[rebuild::Entry<'_>], fs: &[chaincheck::Frame<'_>],
+               chosen: &[u8], name: &[u8], digest: &[u8], raw: &[u8], out: &mut [u8]) -> bool {
+    out.len()==41 && select(head,tip,n,xs,fs,chosen,name,digest,raw,out)
+}
