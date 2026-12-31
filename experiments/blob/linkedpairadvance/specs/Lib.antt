@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.directref.specs use canonical, oid
+from Rattle.linkedadvance.specs use ready as permitted
+
+-- The shared branch may advance only for the same independently read root.
+abbrev pub ready : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → ℕ → List ℕ → List ℕ → Type 0
+ready root resolved head branch parent current proposed tree kind intended body =
+    canonical tree × (oid tree ≡ root) ×
+    permitted resolved head branch parent current proposed tree kind intended body

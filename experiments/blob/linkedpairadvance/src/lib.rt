@@ -1,0 +1,27 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn decide(root: &[u8], resolved: &[u8], head: &[u8], branch: &[u8], parent: &[u8], current: &[u8],
+              proposed: &[u8], tree: &[u8], kind: u8, intended: &[u8], body: &[u8],
+              scratch: &mut [u8], line: &mut [u8]) -> bool
+    requires { 9999 ≤ length scratch.old }
+    requires { length line.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.ready root.now resolved.now head.now branch.now parent.now current.now proposed.now tree.now kind intended.now body.now }
+    ensures { result ≡ true → line.new ≡ proposed.now }
+{
+    let (ok,id) = directref::decode(tree);
+    if !ok || !same(id,root) { return false; }
+    linkedadvance::decide(resolved,head,branch,parent,current,proposed,tree,kind,intended,body,scratch,line)
+}
+
+pub fn checked(root: &[u8], resolved: &[u8], head: &[u8], branch: &[u8], parent: &[u8], current: &[u8],
+               proposed: &[u8], tree: &[u8], kind: u8, intended: &[u8], body: &[u8],
+               scratch: &mut [u8], line: &mut [u8]) -> bool {
+    if scratch.len() < 9999 || line.len() != 41 { panic!("capacity"); }
+    decide(root,resolved,head,branch,parent,current,proposed,tree,kind,intended,body,scratch,line)
+}

@@ -916,3 +916,7 @@ example with tighter parent and size limits.
 ## M254 · Create a child from the paired tree and linked parent
 
 [Evidence and replay](evidence/linkedpaircommit/README.md) compare the child with an independent Git commit and read back the staged sources without moving refs.
+
+## M255 · Advance the linked branch to the paired child
+
+[Evidence and replay](evidence/linkedpairadvance/README.md) compare the paired commit and branch update with Git while preserving both drafts and the primary checkout.
