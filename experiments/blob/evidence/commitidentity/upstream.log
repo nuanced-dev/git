@@ -1,0 +1,57 @@
+t1100-commit-tree-options.sh
+ok 1 - test preparation: write empty tree
+ok 2 - construct commit
+ok 3 - read commit
+ok 4 - compare commit
+ok 5 - flags and then non flags
+# passed all 5 test(s)
+1..5
+t6101-rev-parse-parents.sh
+ok 1 - setup
+ok 2 - start is valid
+ok 3 - start^0
+ok 4 - start^1 not valid
+ok 5 - second^1 = second^
+ok 6 - final^1^1^1
+ok 7 - final^1^1^1 = final^^^
+ok 8 - final^1^2
+ok 9 - final^1^2 != final^1^1
+ok 10 - final^1^3 not valid
+ok 11 - --verify start2^1
+ok 12 - --verify start2^0
+ok 13 - final^1^@ = final^1^1 final^1^2
+ok 14 - symbolic final^1^@ = final^1^1 final^1^2
+ok 15 - final^1^! = final^1 ^final^1^1 ^final^1^2
+ok 16 - symbolic final^1^! = final^1 ^final^1^1 ^final^1^2
+ok 17 - large graft octopus
+ok 18 - repack for next test
+ok 19 - short SHA-1 works
+ok 20 - setup for rev^- tests
+ok 21 - rev-list --count merge^- = merge^..merge
+ok 22 - rev-parse merge^- = merge^..merge
+ok 23 - rev-parse merge^-1 = merge^..merge
+ok 24 - rev-parse merge^-2 = merge^2..merge
+ok 25 - symbolic merge^-1 = merge^1..merge
+ok 26 - rev-parse merge^-0 (invalid parent)
+ok 27 - rev-parse merge^-3 (invalid parent)
+ok 28 - rev-parse merge^-^ (garbage after ^-)
+ok 29 - rev-parse merge^-1x (garbage after ^-1)
+ok 30 - rev-list merge^- = merge^..merge
+ok 31 - rev-list merge^-1 = merge^1..merge
+ok 32 - rev-list merge^-2 = merge^2..merge
+ok 33 - rev-list merge^-0 (invalid parent)
+ok 34 - rev-list merge^-3 (invalid parent)
+ok 35 - rev-list merge^-^ (garbage after ^-)
+ok 36 - rev-list merge^-1x (garbage after ^-1)
+ok 37 - rev-parse $garbage^@ does not segfault
+ok 38 - rev-parse $garbage...$garbage does not segfault
+# passed all 38 test(s)
+1..38
+t7518-ident-corner-cases.sh
+ok 1 - empty name and missing email
+ok 2 - commit rejects all-crud name
+ok 3 - commit does not strip trailing dot
+ok 4 - empty configured name does not auto-detect
+ok 5 - empty configured name does not auto-detect for committer
+# passed all 5 test(s)
+1..5

@@ -1,0 +1,60 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //commitidentity:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //commitidentity:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commitidentity:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //commitidentity:commitidentity; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //commitidentity:commitidentity
+[11 / 16] Checking the theorem of //commitidentity:commitidentity; 1s processwrapper-sandbox
+INFO: Found 1 target...
+Target //commitidentity:candidate up-to-date:
+  bazel-bin/commitidentity/candidate
+INFO: Elapsed time: 9.399s, Critical Path: 7.94s
+INFO: 6 processes: 10 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+28c046e4dfd551074e59eebf8601e2681ab7860d97ca2dcde4ce24ac3ded090a  loosepath/BUILD.bazel
+1dedefb3581d24eae5307b1908ecdff1c00008233418adf42e17db04ef337ac3  loosepath/src/lib.rt
+0f769384d69dac72b76943bfdc6c83db949c63a75c8172602f5ac3468dcbd797  loosepath/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  loosepath/proofs/Lib.antt
+234c919e3d05ecbd7a2f0279082aa1c181b7373441aa1d04fb0c4a29b22c8504  loosepath/specs/Lib.antt
+4d55a54f115b085f67343ee9d07903c9560bd30fde1de189e5fc7a6a0d1ba866  commits/BUILD.bazel
+4267a3c342fd8826a58aec5766ff2b670a80da777bb6d365410906e35d476530  commits/src/lib.rt
+67f2ded052f59ca23196700b3f4efcd5ade2b7cb06f02259461626e693eef00e  commits/proofs/Invariants.antt
+8bbfb410422999557a314cd71685ac5ea6604a35c81a1740f13f4050b9a15e24  commits/proofs/Lib.antt
+7b0e6c810cbf3e5a20e3981e90ba799e3ad743d7c4a5fb3a14423dbfc841d550  commits/specs/Lib.antt
+fadb7d5cefda1575ed170268b81ad6f7e239f6ecddc22a1e32f641ef80d47579  frames/BUILD.bazel
+aa67a2173218397bddc6305fb7796769fca7a38970ed34e8cae26d644fc54167  frames/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  frames/proofs/Lib.antt
+f9ecc22349524fd4ec1f1f0045dc69b93d222fc5e43ae18799d2c61cf6fdca09  frames/specs/Lib.antt
+154c53af30c998f6f0815c7d7e0fd40793eb2c1b3005c6b03b0c87147b660afb  unframe/BUILD.bazel
+53fc7962e4ede5e4dd95d50b457fde115b58fdf401200b2823451587ecb2db06  unframe/src/lib.rt
+5847e42c61e162b88f11a3f3232254323a157db9800d75eab918d04c5c9a2707  unframe/proofs/Lib.antt
+95171ad6775ee9e5e9ba3eb14f30f84e42d90ee1c6df87e387fa957b1bc1cc26  unframe/specs/Lib.antt
+f3e033996d4cef2872a38c30330b5104868ac8244cc0dbc0a223cb02e8500232  looseread/BUILD.bazel
+b28453994772ee3f666e440c7f9aee4366d6c83f1ddfe1529779c3632e34e6bb  looseread/src/lib.rt
+13eff532ac51f65d229e14dfee21a4ce23c935c9aa29d743ab459327400b34d5  looseread/proofs/Lib.antt
+fe8f77783d24850a03a410b52c20bf7da1f540187dac23e6c5c72af514aee1da  looseread/specs/Lib.antt
+059b808715d35645803f1c01a6200887053bb13f19cd5598479d427bef55c0c4  commitidentity/BUILD.bazel
+e4c3b0d413b65e290ddcb9d668f5e348983e0d8a9209b94e5e297c89aafd15da  commitidentity/src/lib.rt
+aca9013f5521ebd70da8d31024884453f0b87b519ae236d25b6eb17c4c5e2cd0  commitidentity/proofs/Lib.antt
+77b14225c1cf2bfaf61d51de9e0c45e91f09bf114a6915ffef3dd12d28ba5e09  commitidentity/specs/Lib.antt
+8b3e2e57658c6c29e43ac19e62099c73270337a1300d578c5e348dfe7d616820  commitidentity/test.py
+1a84946eb59ce987eeb9981dc1f923a9520f9a7a72c63c20cc23af4ddaf68380  commitidentity/check.sh
+85b6a8c572ccfc5fabbdd46a7820e672657eb296f79ad37571cea240b9b691ec  commitidentity/main.rs
+52e6deed3b7aae39820b54d13c2734be1c0d108de39235d496a28c8105f53e27  bazel-bin/commitidentity/candidate
+52e6deed3b7aae39820b54d13c2734be1c0d108de39235d496a28c8105f53e27  bazel-bin/commitidentity/candidate.verdict
+426e560e8734376cadf6e73f4e929ef28b3bd738af8d1755f9efd9660b0d98a0  bazel-bin/commitidentity/commitidentity.theorem
+PASS 1 tested executables match their verdicts
+PASS 10 Git commits share the same tree, parent and message
+PASS 10 exact pairs accepted and 90 mismatches refused
+PASS swapped roles and changes to names, emails, seconds and zones detected
+PASS opaque 1 and 255 byte values accepted, six invalid cases refused
+PASS wrong ID, tree, bad path, bad digest, truncation and suffix refused

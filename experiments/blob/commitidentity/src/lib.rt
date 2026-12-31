@@ -1,0 +1,38 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn direct(author: &[u8], committer: &[u8], body: &[u8], scratch: &mut [u8]) -> bool
+    requires { 9999 ≤ length scratch.old }
+    ensures { (result ≡ true) ↔ specs.direct author.now committer.now body.now }
+{
+    if body.len() >= 10000 { return false; }
+    let (exact,_) = scratch.split_at_mut(body.len());
+    let (valid,decoded) = commits::decode(body,exact);
+    if !valid { return false; }
+    match decoded {
+        commits::Commit::Fields(_,_,_,a,c,_) => same(a,author) && same(c,committer)
+    }
+}
+
+#[total]
+pub fn linked(author: &[u8], committer: &[u8], id: &[u8], name: &[u8], digest: &[u8], raw: &[u8],
+          expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> bool
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { (result ≡ true) ↔ specs.linked author.now committer.now id.now name.now digest.now raw.now }
+{
+    let (ok,kind,body) = looseread::verify(id,name,digest,raw,expected,scratch,out);
+    ok && kind == 2 && direct(author,committer,body,scratch)
+}
+
+pub fn checked(author: &[u8], committer: &[u8], id: &[u8], name: &[u8], digest: &[u8], raw: &[u8],
+               expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> bool {
+    if expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    linked(author,committer,id,name,digest,raw,expected,scratch,out)
+}

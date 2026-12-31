@@ -360,3 +360,5 @@ example with tighter parent and size limits.
 [Milestone 108](evidence/commitmessage/README.md) checks the exact expected message bytes in a loose commit, including final newlines.
 
 [Milestone 109](evidence/messagebuild/README.md) requires the full expected child message before rebuilding both reviewed revisions.
+
+[Milestone 110](evidence/commitidentity/README.md) compares the recorded author and committer values in order, including time zones.
