@@ -664,3 +664,7 @@ example with tighter parent and size limits.
 ## M191 · Update a tracked directory in a populated Git index
 
 [Evidence and replay](evidence/statupdate/README.md) compare directory-wide `add -u` with Git on the decoder package.
+
+## M192 · Stage additions, edits and deletions in one directory
+
+[Evidence and replay](evidence/statall/README.md) compare directory-wide `add -A` with Git on the decoder package.
