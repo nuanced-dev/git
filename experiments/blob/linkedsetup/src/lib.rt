@@ -1,0 +1,15 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn check(head: &[u8], branch: &[u8], tip: &[u8], detached: &[u8], prior: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid head.now branch.now tip.now detached.now prior.now }
+{
+    let (a,_) = linkedhead::resolve(true,head,branch,tip);
+    let (b,_) = linkedhead::resolve(false,detached,&[],prior);
+    a && b && !same(tip,prior)
+}

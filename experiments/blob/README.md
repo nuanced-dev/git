@@ -800,3 +800,7 @@ example with tighter parent and size limits.
 ## M225 · Attach an existing branch to a new worktree
 
 [Evidence and replay](evidence/linkedattach/README.md) compare two registrations with Git and check that the primary and sibling branches cannot be checked out twice.
+
+## M226 · Register two worktrees and stage and restore a decoder edit
+
+[Evidence and replay](evidence/linkedsetup/README.md) follow an attached checkout and its detached sibling from registration through two edits and an unstage, with Git comparisons at each step.

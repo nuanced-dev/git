@@ -1,0 +1,84 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedsetup:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedsetup:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedsetup:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedsetup:linkedsetup; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedsetup:linkedsetup; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //linkedsetup:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedsetup:linkedsetup; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkedsetup/BUILD.bazel:3:15: Checking the theorem of //linkedsetup:linkedsetup failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedsetup:linkedsetup) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedsetup --output bazel-out/k8-fastbuild/bin/linkedsetup/linkedsetup.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `same` has goals that its tactic doesn't prove
+ --> linkedsetup/src/lib.rt:2:1
+  |
+2 | fn same(x: &[u8], y: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { x : slice-RefSlice-Value ℕ; y : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { x-length : (2 * (length args.x.now)) < (address_space target); x-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.x.now; y-length : (2 * (length args.y.now)) < (address_space target); y-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.y.now; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = args.x; }, other = { now = args.y; }, result = eq.result; }; }
+    goal returns, line 5 : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.x, y = args.y, result = eq.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedsetup.crate.needs use same-returns-goal
+      pub same-returns {𝓁} : same-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      same-returns known = grind_qf
+
+error: `check` has goals that its tactic doesn't prove
+ --> linkedsetup/src/lib.rt:9:1
+  |
+9 | pub fn check(head: &[u8], branch: &[u8], tip: &[u8], detached: &[u8], prior: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; tip : slice-RefSlice-Value ℕ; detached : slice-RefSlice-Value ℕ; prior : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; tip-length : (2 * (length args.tip.now)) < (address_space target); tip-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tip.now; detached-length : (2 * (length args.detached.now)) < (address_space target); detached-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.detached.now; prior-length : (2 * (length args.prior.now)) < (address_space target); prior-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prior.now; }
+      resolve-a : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid attached head.now branch.now reference.now; result.0 ≡ true → result.1.now ≡ specs.line (specs.oid reference.now); result.0 ≡ false → result.1.now ≡ []⟧ where attached = true, head = args.head, branch = args.branch, reference = args.tip, result = resolve-a.result; range-field-1-length : (2 * (length resolve-a.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) resolve-a.result.1.now; }
+      resolve-b : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid attached head.now branch.now reference.now; result.0 ≡ true → result.1.now ≡ specs.line (specs.oid reference.now); result.0 ≡ false → result.1.now ≡ []⟧ where attached = false, head = args.detached, branch = { now = []; }, reference = args.prior, result = resolve-b.result; range-field-1-length; range-field-1-items; }
+      after-if-a : { value : Bool; branch :
+      | inl way
+        if-a : { is : resolve-a.result.0 ≡ true; }
+        if-b : { is : resolve-b.result.0 ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-a.value ≡ true
+      | inr way
+        not-then-a : { branch :
+        | inl way
+          if-a : { is : resolve-a.result.0 ≡ false; }
+        | inr (inl way)
+          if-a : { is : resolve-a.result.0 ≡ true; }
+          if-b : { is : resolve-b.result.0 ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through if-a
+          if-b : { is : resolve-b.result.0 ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-a.value ≡ false
+      }
+    goal returns, line 14 : ⟦(result ≡ true) ↔ specs.valid head.now branch.now tip.now detached.now prior.now⟧ where head = args.head, branch = args.branch, tip = args.tip, detached = args.detached, prior = args.prior, result = after-if-a.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedsetup.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 2 errors
+INFO: Found 1 target...
+Target //linkedsetup:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.215s, Critical Path: 6.97s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
