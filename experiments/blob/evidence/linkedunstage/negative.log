@@ -1,0 +1,70 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedunstage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedunstage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedunstage:candidate (1 packages loaded, 9 targets configured).
+[6 / 16] Checking the contracts of //linkedunstage:linkedunstage; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedunstage:linkedunstage; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedunstage:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedunstage:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedunstage:linkedunstage; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedunstage/BUILD.bazel:3:15: Checking the theorem of //linkedunstage:linkedunstage failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedunstage:linkedunstage) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedunstage --output bazel-out/k8-fastbuild/bin/linkedunstage/linkedunstage.theorem --threads 12 --logic-hashes ... (remaining 163 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+  --> linkedunstage/src/lib.rt:19:1
+   |
+19 | pub fn check(line: &[u8], path: &[u8], request: &[u8], id: &[u8], count: u8,
+   | ^
+      this-call : ThisCall
+      args : { line : slice-RefSlice-Value ℕ; path : slice-RefSlice-Value ℕ; request : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; count : ℕ; tree : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; path-length : (2 * (length args.path.now)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.now; request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; count : args.count < (2 ^ 8); tree-length : (length args.tree.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.path, b = args.request, result = selected.result; }; }
+      if-not-selected : { is : selected.result ≡ false; }
+      -- no longer known: if-not-selected
+      if-not-selected : { is : selected.result ≡ true; }
+      borrow-decode : { new : List ℕ; }
+      decode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid xs.now; result ≡ true → out.new ≡ specs.raw xs.now; result ≡ true → specs.text out.new ≡ xs.now⟧ where xs = args.id, out = { old = replicate 20 0; new = borrow-decode.new; }, result = decode.result; }
+      ranges-returned-raw : { raw-length : length borrow-decode.new ≡ 20; raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-decode.new; }
+      if-not-decode : { is : decode.result ≡ false; }
+      -- no longer known: if-not-decode
+      if-not-decode : { is : decode.result ≡ true; }
+      after-if : { value : Bool; branch :
+      | inl way
+        if : { is : true ≡ true; }
+        check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid p.now id.now count old.now new.now⟧ where p = args.path, id = { now = borrow-decode.new; }, count = args.count, old = args.xs, new = args.ys, result = check.result; }; }
+        if-check : { is : check.result ≡ true; }
+        value-is : after-if.value ≡ true
+      | inr way
+        not-then : { branch :
+        | inl way
+          if : { is : true ≡ false; }
+        | inr way
+          if : { is : true ≡ true; }
+          check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid p.now id.now count old.now new.now⟧ where p = args.path, id = { now = borrow-decode.new; }, count = args.count, old = args.xs, new = args.ys, result = check.result; }; }
+          if-check : { is : check.result ≡ false; }
+        }
+        value-is : after-if.value ≡ false
+      }
+    goal returns, line 26 : ⟦(result ≡ true) ↔ specs.restored line.now path.now request.now id.now count tree.now xs.now ys.now⟧ where line = args.line, path = args.path, request = args.request, id = args.id, count = args.count, tree = args.tree, xs = args.xs, ys = args.ys, result = after-if.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedunstage.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedunstage:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.516s, Critical Path: 8.55s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring HEAD membership

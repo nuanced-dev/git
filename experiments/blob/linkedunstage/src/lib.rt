@@ -1,0 +1,27 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn absent(path: &[u8], tree: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.absent path.now tree.now }
+{
+    let Some((x,xs)) = tree.split_first() else { return true; };
+    match x {
+        rebuild::Entry::Item(p,_) => !same(path,p) && absent(path,xs)
+    }
+}
+
+#[total]
+pub fn check(line: &[u8], path: &[u8], request: &[u8], id: &[u8], count: u8,
+             tree: &[rebuild::Entry<'_>], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.restored line.now path.now request.now id.now count tree.now xs.now ys.now }
+{
+    if !linkedpath::selected(line,path,request) { return false; }
+    let mut raw = [0u8;20];
+    if !oidcodec::decode(id,&mut raw) { return false; }
+    absent(path,tree) && bigremove::check(path,&raw,count,xs,ys)
+}

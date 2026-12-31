@@ -1,0 +1,9 @@
+{
+  "title": "GIT VERIFIED \u00a0 / \u00a0 M269 LINKED RESTORE \u00a0 \u00b7 \u00a0 01 / 04",
+  "browser": "Chrome/159.0.8154.113",
+  "verdict": "PASS 23 executables match their verdicts",
+  "scenario": "PASS untracked draft, sibling index and primary HEAD preserved",
+  "binary": "8e1cc826c52d61d9b77e0d74f3ba2086b1b02de37bcde691ee7f70c212ca41dc  bazel-bin/linkedunstage/candidate",
+  "sourceTree": "fa2a23b33bb5a97eda6454b50cdfce4ef7c53f2e",
+  "build": "bash linkedunstage/check.sh < \"$pack\""
+}

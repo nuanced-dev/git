@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Stage a new file in a linked worktree and verify its stored bytes.', latest, 'linkedinsert/README.md'],
+  ['Unstage a new linked file and keep the later working draft.', latest, 'linkedunstage/README.md'],
+  ['Stage a new file in a linked worktree and verify its stored bytes.', '95cca066120fa27b784e3e054e00ee2977057f2f', 'linkedinsert/README.md'],
   ['Report newly staged files alongside edits and deletions.', '48064fa39d8f640a1a4ff2dafe81724fd48c5d56', 'linkedaddedstatus/README.md'],
   ['Report staged deletions even when working copies remain.', '8cc01691d1671cf2793a2890c427783e8eb453f1', 'linkeddeletedstatus/README.md'],
   ['Report tracked changes inside a linked directory.', '121b738cd2afd6e7ef6e0b6159c878af2d3a90a9', 'linkeddirstatus/README.md'],

@@ -972,3 +972,7 @@ example with tighter parent and size limits.
 ## M268 · Stage a new file in a linked worktree and verify its stored bytes
 
 [Evidence and replay](evidence/linkedinsert/README.md) compare all stage records and follow a binary addition through a later edit and deletion.
+
+## M269 · Unstage a new linked file and keep the later working draft
+
+[Evidence and replay](evidence/linkedunstage/README.md) compare the original and restored stage listings with Git and check the untracked draft byte for byte.
