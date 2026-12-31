@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Check exported files and index together.', latest, 'exportreceipt/README.md'],
+  ['Check recovered sources before rebuilding.', latest, 'receiptbuild/README.md'],
+  ['Check exported files and index together.', 'b213b3e924fd2af6c32a6ec344fe6140b502e054', 'exportreceipt/README.md'],
   ['Verify the installed index byte for byte.', '74a604ad4a22b20bf84192b256219d44aa57dfdb', 'indexreceipt/README.md'],
   ['Check the branch before index installation.', 'be108856b25ae83fd6185c4c8212e5c66f11ce40', 'branchinstall/README.md'],
   ['Install an index from a checked commit.', 'ba5b4775049231e6b011797630644ca931ce6395', 'commitinstall/README.md'],
@@ -171,7 +172,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/exportreceipt/checked.log')}">test against Git</a>.</p>
+<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/receiptbuild/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

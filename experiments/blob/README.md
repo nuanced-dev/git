@@ -384,3 +384,7 @@ example with tighter parent and size limits.
 [Milestone 120](evidence/indexreceipt/README.md) verifies installed index bytes against a fresh branch snapshot.
 
 [Milestone 121](evidence/exportreceipt/README.md) checks the complete exported file list and installed index against one branch snapshot.
+
+## M122 · Check the recovered package before rebuilding
+
+[Evidence and replay](evidence/receiptbuild/README.md) cover the expected source manifest, installed branch index and exported files, followed by fresh builds of both revisions.
