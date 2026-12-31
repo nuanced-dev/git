@@ -1,0 +1,44 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //ancestorinstall:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //ancestorinstall:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //ancestorinstall:candidate (1 packages loaded, 8 targets configured).
+ERROR: /rt/rattle/ancestorinstall/BUILD.bazel:3:15: Running the bodies step of //ancestorinstall:ancestorinstall failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //ancestorinstall:ancestorinstall) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name ancestorinstall --threads 1 --output bazel-out/k8-fastbuild/bin/ancestorinstall/ancestorinstall.rtb --interface ... (remaining 166 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: nothing named `same` is in scope
+  --> ancestorinstall/src/lib.rt:22:45
+   |
+22 |     if !directref::encode(id,&mut line) || !same(&chosen,&line) { return (false,0); }
+   |                                             ^^^^
+
+found 1 error
+ERROR: /rt/rattle/ancestorinstall/BUILD.bazel:3:15: Checking the contracts of //ancestorinstall:ancestorinstall failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //ancestorinstall:ancestorinstall) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name ancestorinstall --library-crates core,os,access,global,alloc,heap,std --output ... (remaining 267 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: nothing named `same` is in scope
+  --> ancestorinstall/src/lib.rt:22:45
+   |
+22 |     if !directref::encode(id,&mut line) || !same(&chosen,&line) { return (false,0); }
+   |                                             ^^^^
+
+found 1 error
+ERROR: /rt/rattle/ancestorinstall/BUILD.bazel:3:15: Checking the theorem of //ancestorinstall:ancestorinstall.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //ancestorinstall:ancestorinstall.tests) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ancestorinstall --tests --output bazel-out/k8-fastbuild/bin/ancestorinstall/ancestorinstall.tests.theorem --threads 12 --logic-hashes ... (remaining 265 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: nothing named `same` is in scope
+  --> ancestorinstall/src/lib.rt:22:45
+   |
+22 |     if !directref::encode(id,&mut line) || !same(&chosen,&line) { return (false,0); }
+   |                                             ^^^^
+
+found 1 error
+[8 / 16] [Prepa] Running the bodies step of //ancestorinstall:candidate
+INFO: Found 1 target...
+Target //ancestorinstall:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.018s, Critical Path: 0.73s
+INFO: 9 processes: 7 internal, 2 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

@@ -388,3 +388,7 @@ example with tighter parent and size limits.
 ## M122 · Check the recovered package before rebuilding
 
 [Evidence and replay](evidence/receiptbuild/README.md) cover the expected source manifest, installed branch index and exported files, followed by fresh builds of both revisions.
+
+## M123 · Recover an index from a first-parent ancestor
+
+[Evidence and replay](evidence/ancestorinstall/README.md) cover the verified commit prefix, selected snapshot, fresh index and merge-parent challenge.
