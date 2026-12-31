@@ -1,0 +1,85 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //bigchanges:bigchanges; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //bigchanges:bigchanges; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //bigchanges:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //bigchanges:bigchanges; 4s processwrapper-sandbox
+ERROR: /rt/rattle/bigchanges/BUILD.bazel:3:15: Checking the theorem of //bigchanges:bigchanges failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //bigchanges:bigchanges) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bigchanges --output bazel-out/k8-fastbuild/bin/bigchanges/bigchanges.theorem --threads 12 --logic-hashes ... (remaining 163 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `render` has goals that its tactic doesn't prove
+ --> bigchanges/src/lib.rt:2:1
+  |
+2 | pub fn render(head: &[u8], index: &[u8], a: &[u8], present: bool, b: &[u8], p: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; index : slice-RefSlice-Value ℕ; a : slice-RefSlice-Value ℕ; present : Bool; b : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length p.now + 4⟧ where p = args.p, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; index-length : (2 * (length args.index.now)) < (address_space target); index-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.index.now; a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      classify-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ (specs.slot a.now × specs.slot b.now); result.0 ≡ true → specs.status a.now b.now result.1; result.0 ≡ false → result.1 ≡ 0⟧ where a = args.head, b = args.index, result = classify-ok.result; range-field-1 : classify-ok.result.1 < (2 ^ 8); }
+      classify-valid : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.allowed a.now present b.now; result.0 ≡ true → specs.status a.now present b.now result.1; result.0 ≡ false → result.1 ≡ 0⟧ where a = args.a, present = args.present, b = args.b, result = classify-valid.result; range-field-1 : classify-valid.result.1 < (2 ^ 8); }
+      after-if-not-ok-2 : { branch :
+      | inl way
+        if-not-ok : { is : classify-ok.result.0 ≡ false; }
+      | inr way
+        if-not-ok : { is : classify-ok.result.0 ≡ true; }
+        if-not-valid : { is : classify-valid.result.0 ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: after-if-not-ok-2, end-out
+      if-not-ok : { is : classify-ok.result.0 ≡ true; }
+      if-not-valid : { is : classify-valid.result.0 ≡ true; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.index, result = is_empty.result; }; }
+      if-is_empty : { is : is_empty.result ≡ true; }
+      is_empty-then-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.head, result = is_empty-then-is_empty.result; }; }
+      after-if-is_empty-then-is_empty : { branch :
+      | inl way
+        after-if-is_empty-then-is_empty-2 : { branch :
+        | inl way
+          if-is_empty-then-is_empty : { is : is_empty-then-is_empty.result ≡ true; }
+        | inr way
+          if-is_empty-then-is_empty : { is : is_empty-then-is_empty.result ≡ false; }
+          is_empty-else-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.a, result = is_empty-else-is_empty.result; }; }
+          if-not-is_empty : { is : is_empty-else-is_empty.result ≡ false; }
+        }
+      | inr way
+        if-is_empty-then-is_empty : { is : is_empty-then-is_empty.result ≡ false; }
+        is_empty-else-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.a, result = is_empty-else-is_empty.result; }; }
+        if-not-is_empty : { is : is_empty-else-is_empty.result ≡ true; }
+        if-present : { is : args.present ≡ true; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: after-if-is_empty-then-is_empty, end-out
+      if-is_empty-then-is_empty : { is : is_empty-then-is_empty.result ≡ false; }
+      is_empty-else-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.a, result = is_empty-else-is_empty.result; }; }
+      if-not-is_empty : { is : is_empty-else-is_empty.result ≡ true; }
+      if-present : { is : args.present ≡ false; }
+      borrow-render : { new : List ℕ; length : length borrow-render.new ≡ length args.out.old; }
+      render-accepted : { result : TupleOf (cons Bool (cons Bool nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid x y p.now; result.0 ≡ false → result.1 ≡ false; result.0 ≡ true → ((result.1 ≡ false) ↔ (x ≡ 32 × y ≡ 32)); result.1 ≡ true → out.new ≡ specs.row x y p.now⟧ where x = 77, y = 32, p = args.p, out = { old = args.out.old; new = borrow-render.new; }, result = render-accepted.result; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-render.new
+    goal returns-then-is_empty-clause-unnamed-4, line 16 : ⟦result.1 ≡ true → out.new ≡ specs.row result.2 result.3 p.now⟧ where p = args.p, out = args.out, result = { 0 = render-accepted.result.0; 1 = render-accepted.result.1; 2 = classify-ok.result.1; 3 = 32; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bigchanges.crate.needs use render-returns-then-is_empty-clause-unnamed-4-goal
+      pub render-returns-then-is_empty-clause-unnamed-4 {𝓁} : render-returns-then-is_empty-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      render-returns-then-is_empty-clause-unnamed-4 known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.388s, Critical Path: 6.83s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects reporting a staged deletion as modified

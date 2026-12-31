@@ -572,3 +572,7 @@ example with tighter parent and size limits.
 ## M168 · Report staged and working changes together
 
 [Evidence and replay](evidence/bigstatus/README.md) compare both porcelain v1 status columns for the tracked tree decoder in the full experiments index.
+
+## M169 · Report added and removed files in status
+
+[Evidence and replay](evidence/bigchanges/README.md) compare porcelain v1 output for multiple literal paths, including new staged sources and a staged deletion with working edits still on disk.

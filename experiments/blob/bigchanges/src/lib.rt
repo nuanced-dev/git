@@ -1,0 +1,28 @@
+#[total]
+pub fn render(head: &[u8], index: &[u8], a: &[u8], present: bool, b: &[u8], p: &[u8],
+              out: &mut [u8]) -> (bool,bool,u8,u8)
+    requires { length out.old ≡ length p.now + 4 }
+    ensures { (result.0 ≡ true) ↔ specs.valid head.now index.now a.now present b.now p.now }
+    ensures { result.0 ≡ true → specs.columns head.now index.now a.now present b.now result.2 result.3 }
+    ensures { result.0 ≡ true → ((result.1 ≡ false) ↔ (result.2 ≡ 32 × result.3 ≡ 32)) }
+    ensures { result.1 ≡ true → out.new ≡ specs.row result.2 result.3 p.now }
+{
+    let (ok,s) = stagediff::classify(head,index);
+    let (valid,w) = bigwork::classify(a,present,b);
+    if !ok || !valid { return (false,false,0,0); }
+    if index.is_empty() {
+        if head.is_empty() || !a.is_empty() || present { return (false,false,0,0); }
+        let (accepted,emit) = pathstatus::render(s,32,p,out);
+        return (accepted,emit,s,32);
+    }
+    let x = if s == 0 { 32 } else { s };
+    let y = if w == 0 { 32 } else { w };
+    let (accepted,emit) = pathstatus::render(x,y,p,out);
+    (accepted,emit,x,y)
+}
+
+pub fn checked(head: &[u8], index: &[u8], a: &[u8], present: bool, b: &[u8], p: &[u8],
+               out: &mut [u8]) -> (bool,bool,u8,u8) {
+    if out.len()!=p.len()+4 { panic!("capacity"); }
+    render(head,index,a,present,b,p,out)
+}

@@ -1,0 +1,27 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.List use List
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from std.Bool use Bool, true, false
+from native.List use length
+from Rattle.bigwork.specs use allowed
+from Rattle.showfile.specs use path
+pub from Rattle.pathstatus.specs use row
+from Rattle.stagediff.specs use slot
+
+-- Empty IDs denote missing slots. At least one side must track the path.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → Bool → List ℕ → List ℕ → Type 0
+valid head index a present b p =
+    slot head × slot index × allowed a present b ×
+    (length index ≡ 0 → (length head ≡ 40) × (length a ≡ 0) × (present ≡ false)) ×
+    (length p < 4095) × path 16 p
+
+abbrev pub columns : List ℕ → List ℕ → List ℕ → Bool → List ℕ → ℕ → ℕ → Type 0
+columns head index a present b x y =
+    (length index ≡ 0 → (x ≡ 68) × (y ≡ 32)) ×
+    (length head ≡ 0 → x ≡ 65) ×
+    (length head ≡ 40 → length index ≡ 40 → (head ≡ index → x ≡ 32) × (head ≢ index → x ≡ 77)) ×
+    (length index ≡ 40 →
+        (present ≡ false → y ≡ 68) ×
+        (present ≡ true → a ≡ b → y ≡ 32) ×
+        (present ≡ true → a ≢ b → y ≡ 77))
