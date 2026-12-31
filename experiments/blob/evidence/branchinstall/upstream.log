@@ -1,0 +1,174 @@
+t1009-read-tree-new-index.sh
+ok 1 - setup
+ok 2 - non-existent index file
+ok 3 - empty index file
+# passed all 3 test(s)
+1..3
+t1012-read-tree-df.sh
+ok 1 - setup
+ok 2 - 3-way (1)
+ok 3 - 3-way (2)
+ok 4 - 3-way (3)
+ok 5 - 2-way (1)
+# passed all 5 test(s)
+1..5
+t1014-read-tree-confusing.sh
+ok 1 - create base tree
+ok 2 - enable core.protectHFS for rejection tests
+ok 3 - enable core.protectNTFS for rejection tests
+ok 4 - reject . at end of path
+ok 5 - reject . as subtree
+ok 6 - reject .. at end of path
+ok 7 - reject .. as subtree
+ok 8 - reject .git at end of path
+ok 9 - reject .git as subtree
+ok 10 - reject .GIT at end of path
+ok 11 - reject .GIT as subtree
+ok 12 - reject {u200c}.Git at end of path
+ok 13 - reject {u200c}.Git as subtree
+ok 14 - reject .gI{u200c}T at end of path
+ok 15 - reject .gI{u200c}T as subtree
+ok 16 - reject .GiT{u200c} at end of path
+ok 17 - reject .GiT{u200c} as subtree
+ok 18 - reject git~1 at end of path
+ok 19 - reject git~1 as subtree
+ok 20 - reject .git.{space} at end of path
+ok 21 - reject .git.{space} as subtree
+ok 22 - reject backslashes at end of path
+ok 23 - reject backslashes as subtree
+ok 24 - reject backslashes2 at end of path
+ok 25 - reject backslashes2 as subtree
+ok 26 - reject .git...:alternate-stream at end of path
+ok 27 - reject .git...:alternate-stream as subtree
+ok 28 - utf-8 paths allowed with core.protectHFS off
+# passed all 28 test(s)
+1..28
+t1401-symbolic-ref.sh
+ok 1 - setup
+ok 2 - symbolic-ref read/write roundtrip
+ok 3 - symbolic-ref refuses non-ref for HEAD
+ok 4 - symbolic-ref refuses bare sha1
+ok 5 - symbolic-ref reports a non-symbolic ref
+ok 6 - symbolic-ref -q is silent on a non-symbolic ref
+ok 7 - HEAD cannot be removed
+ok 8 - symbolic-ref can be deleted
+ok 9 - symbolic-ref can delete dangling symref
+ok 10 - symbolic-ref fails to delete missing FOO
+ok 11 - symbolic-ref fails to delete real ref
+ok 12 - create large ref name
+ok 13 - symbolic-ref can point to large ref name
+ok 14 - we can parse long symbolic ref
+ok 15 - symbolic-ref reports failure in exit code
+ok 16 - symbolic-ref writes reflog entry
+ok 17 - symbolic-ref does not create ref d/f conflicts
+ok 18 - symbolic-ref can overwrite pointer to invalid name
+ok 19 - symbolic-ref can resolve d/f name (EISDIR)
+ok 20 - symbolic-ref can resolve d/f name (ENOTDIR)
+ok 21 - symbolic-ref refuses invalid target for non-HEAD
+ok 22 - symbolic-ref allows top-level target for non-HEAD
+ok 23 - symbolic-ref pointing at another
+ok 24 - symbolic-ref --short handles complex utf8 case
+ok 25 - symbolic-ref --short handles name with suffix
+ok 26 - symbolic-ref --short handles almost-matching name
+ok 27 - symbolic-ref --short handles name with percent
+# passed all 27 test(s)
+1..27
+t3103-ls-tree-misc.sh
+ok 1 - setup
+ok 2 - ls-tree fails with non-zero exit code on broken tree
+ok 3 - usage: incompatible options: --long --name-only
+ok 4 - usage: incompatible options: --long and --format
+ok 5 - usage: incompatible options: --name-only --name-status
+ok 6 - usage: incompatible options: --name-only and --format
+ok 7 - usage: incompatible options: --name-status --object-only
+ok 8 - usage: incompatible options: --name-status and --format
+ok 9 - usage: incompatible options: --object-only --long
+ok 10 - usage: incompatible options: --object-only and --format
+# passed all 10 test(s)
+1..10
+t3104-ls-tree-format.sh
+ok 1 - ls-tree --format usage
+ok 2 - setup
+ok 3 - ls-tree --format='%(path) %(path) %(path)' HEAD top-file
+ok 4 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options ' '
+ok 5 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 6 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname) %(objectsize:padded)%x09%(path)>' is like options '--long '
+ok 7 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname) %(objectsize:padded)%x09%(path)>' on optimized v.s. non-optimized path
+ok 8 - ls-tree '--format=<%(path)>' is like options '--name-only '
+ok 9 - ls-tree '--format=<%(path)>' on optimized v.s. non-optimized path
+ok 10 - ls-tree '--format=<%(objectname)>' is like options '--object-only '
+ok 11 - ls-tree '--format=<%(objectname)>' on optimized v.s. non-optimized path
+ok 12 - ls-tree '--format=<%(objectname)>' is like options '--object-only --abbrev --abbrev'
+ok 13 - ls-tree '--format=<%(objectname)>' on optimized v.s. non-optimized path
+ok 14 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '-t -t'
+ok 15 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 16 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '--full-name --full-name'
+ok 17 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 18 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '--full-tree --full-tree'
+ok 19 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 20 - ls-tree --format with -z does not quote paths
+# passed all 20 test(s)
+1..20
+t3105-ls-tree-output.sh
+ok 1 - ls-tree --format usage
+ok 2 - setup
+ok 3 - setup: HEAD_* variables
+ok 4 - 'ls-tree ' output
+ok 5 - 'ls-tree ' output (via subdir)
+ok 6 - 'ls-tree  -t' output
+ok 7 - 'ls-tree  -t' output (via subdir)
+ok 8 - 'ls-tree  -d' output
+ok 9 - 'ls-tree  -d' output (via subdir)
+ok 10 - 'ls-tree  -r' output
+ok 11 - 'ls-tree  -r' output (via subdir)
+ok 12 - 'ls-tree --long' output
+ok 13 - 'ls-tree --long' output (via subdir)
+ok 14 - 'ls-tree --long -t' output
+ok 15 - 'ls-tree --long -t' output (via subdir)
+ok 16 - 'ls-tree --long -d' output
+ok 17 - 'ls-tree --long -d' output (via subdir)
+ok 18 - 'ls-tree --long -r' output
+ok 19 - 'ls-tree --long -r' output (via subdir)
+ok 20 - 'ls-tree --name-only' output
+ok 21 - 'ls-tree --name-only' output (via subdir)
+ok 22 - 'ls-tree --name-only -t' output
+ok 23 - 'ls-tree --name-only -t' output (via subdir)
+ok 24 - 'ls-tree --name-only -d' output
+ok 25 - 'ls-tree --name-only -d' output (via subdir)
+ok 26 - 'ls-tree --name-only -r' output
+ok 27 - 'ls-tree --name-only -r' output (via subdir)
+ok 28 - 'ls-tree --object-only' output
+ok 29 - 'ls-tree --object-only' output (via subdir)
+ok 30 - 'ls-tree --object-only -t' output
+ok 31 - 'ls-tree --object-only -t' output (via subdir)
+ok 32 - 'ls-tree --object-only -d' output
+ok 33 - 'ls-tree --object-only -d' output (via subdir)
+ok 34 - 'ls-tree --object-only -r' output
+ok 35 - 'ls-tree --object-only -r' output (via subdir)
+ok 36 - setup: HEAD_short_* variables
+ok 37 - 'ls-tree --object-only --abbrev' output
+ok 38 - 'ls-tree --object-only --abbrev' output (via subdir)
+ok 39 - 'ls-tree --object-only --abbrev -t' output
+ok 40 - 'ls-tree --object-only --abbrev -t' output (via subdir)
+ok 41 - 'ls-tree --object-only --abbrev -d' output
+ok 42 - 'ls-tree --object-only --abbrev -d' output (via subdir)
+ok 43 - 'ls-tree --object-only --abbrev -r' output
+ok 44 - 'ls-tree --object-only --abbrev -r' output (via subdir)
+ok 45 - 'ls-tree --full-name' output
+ok 46 - 'ls-tree --full-name' output (via subdir)
+ok 47 - 'ls-tree --full-name -d' output
+ok 48 - 'ls-tree --full-name -d' output (via subdir)
+ok 49 - 'ls-tree --full-name -r' output
+ok 50 - 'ls-tree --full-name -r' output (via subdir)
+ok 51 - 'ls-tree --full-name -t' output
+ok 52 - 'ls-tree --full-name -t' output (via subdir)
+ok 53 - 'ls-tree --full-tree' output
+ok 54 - 'ls-tree --full-tree' output (via subdir, fails)
+ok 55 - 'ls-tree --full-tree -t' output
+ok 56 - 'ls-tree --full-tree -t' output (via subdir, fails)
+ok 57 - 'ls-tree --full-tree -d' output
+ok 58 - 'ls-tree --full-tree -d' output (via subdir, fails)
+ok 59 - 'ls-tree --full-tree -r' output
+ok 60 - 'ls-tree --full-tree -r' output (via subdir, fails)
+# passed all 60 test(s)
+1..60

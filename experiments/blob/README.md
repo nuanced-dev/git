@@ -378,3 +378,5 @@ example with tighter parent and size limits.
 [Milestone 117](evidence/sourceinstall/README.md) checks every loose blob before installing a fresh index.
 
 [Milestone 118](evidence/commitinstall/README.md) installs an index from the tree selected by an explicit commit.
+
+[Milestone 119](evidence/branchinstall/README.md) checks the attached branch and expected tip before installing a fresh index.
