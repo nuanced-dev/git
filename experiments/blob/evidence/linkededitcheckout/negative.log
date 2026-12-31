@@ -1,0 +1,72 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkededitcheckout:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkededitcheckout:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkededitcheckout:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //linkededitcheckout:linkededitcheckout; 0s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkededitcheckout:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //linkededitcheckout:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkededitcheckout:linkededitcheckout; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkededitcheckout/BUILD.bazel:3:15: Checking the theorem of //linkededitcheckout:linkededitcheckout failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkededitcheckout:linkededitcheckout) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkededitcheckout --output bazel-out/k8-fastbuild/bin/linkededitcheckout/linkededitcheckout.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkededitcheckout/src/lib.rt:9:1
+  |
+9 | pub fn check(child: &[u8], branch: &[u8], head: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { child : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; head : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; i : slice-RefSlice-Value ℕ; a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; s : slice-RefSlice-Value ℕ; c : slice-RefSlice-Value ℕ; d : slice-RefSlice-Value ℕ; w : slice-RefSlice-Value ℕ; q : slice-RefSlice-Value ℕ; j : slice-RefSlice-Value ℕ; e : slice-RefSlice-Value ℕ; f : slice-RefSlice-Value ℕ; t : slice-RefSlice-Value ℕ; u : slice-RefSlice-Value ℕ; v : slice-RefSlice-Value ℕ; x : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { child-length : (2 * (length args.child.now)) < (address_space target); child-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.child.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; i-length : (2 * (length args.i.now)) < (address_space target); i-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.i.now; a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; s-length : (2 * (length args.s.now)) < (address_space target); s-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.s.now; c-length : (2 * (length args.c.now)) < (address_space target); c-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.c.now; d-length : (2 * (length args.d.now)) < (address_space target); d-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.d.now; w-length : (2 * (length args.w.now)) < (address_space target); w-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.w.now; q-length : (2 * (length args.q.now)) < (address_space target); q-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.q.now; j-length : (2 * (length args.j.now)) < (address_space target); j-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.j.now; e-length : (2 * (length args.e.now)) < (address_space target); e-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.e.now; f-length : (2 * (length args.f.now)) < (address_space target); f-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.f.now; t-length : (2 * (length args.t.now)) < (address_space target); t-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.t.now; u-length : (2 * (length args.u.now)) < (address_space target); u-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.u.now; v-length : (2 * (length args.v.now)) < (address_space target); v-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.v.now; x-length : (2 * (length args.x.now)) < (address_space target); x-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.x.now; }
+      decode-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.branch, result = decode-ok.result; range-field-1-length : (2 * (length decode-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.1.now; }
+      after-if-ok : { value : Bool; branch :
+      | inl way
+        if-ok : { is : decode-ok.result.0 ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = decode-ok.result.1, y = args.child, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        if : { is : true ≡ true; }
+        check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.pair p.now i.now a.now b.now s.now c.now d.now w.now q.now j.now e.now f.now t.now u.now v.now x.now⟧ where p = args.p, i = args.i, a = args.a, b = args.b, s = args.s, c = args.c, d = args.d, w = args.w, q = args.q, j = args.j, e = args.e, f = args.f, t = args.t, u = args.u, v = args.v, x = args.x, result = check.result; }; }
+        if-check : { is : check.result ≡ true; }
+        value-is : after-if-ok.value ≡ true
+      | inr way
+        not-then-ok : { branch :
+        | inl way
+          if-ok : { is : decode-ok.result.0 ≡ false; }
+        | inr (inl way)
+          if-ok : { is : decode-ok.result.0 ≡ true; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = decode-ok.result.1, y = args.child, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through same
+          if-same : { is : same.result ≡ true; }
+          if : { is : true ≡ false; }
+        | inr (inr (inr way))
+          -- as in the way before, through if-same
+          if : { is : true ≡ true; }
+          check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.pair p.now i.now a.now b.now s.now c.now d.now w.now q.now j.now e.now f.now t.now u.now v.now x.now⟧ where p = args.p, i = args.i, a = args.a, b = args.b, s = args.s, c = args.c, d = args.d, w = args.w, q = args.q, j = args.j, e = args.e, f = args.f, t = args.t, u = args.u, v = args.v, x = args.x, result = check.result; }; }
+          if-check : { is : check.result ≡ false; }
+        }
+        value-is : after-if-ok.value ≡ false
+      }
+    goal returns, line 16 : ⟦(result ≡ true) ↔ specs.pair child.now branch.now head.now p.now i.now a.now b.now s.now c.now d.now w.now q.now j.now e.now f.now t.now u.now v.now x.now⟧ where child = args.child, branch = args.branch, head = args.head, p = args.p, i = args.i, a = args.a, b = args.b, s = args.s, c = args.c, d = args.d, w = args.w, q = args.q, j = args.j, e = args.e, f = args.f, t = args.t, u = args.u, v = args.v, x = args.x, result = after-if-ok.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkededitcheckout.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkededitcheckout:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.667s, Critical Path: 7.93s
+INFO: 8 processes: 4 action cache hit, 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring detached HEAD

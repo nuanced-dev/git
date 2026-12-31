@@ -948,3 +948,7 @@ example with tighter parent and size limits.
 ## M262 · Advance the linked branch while keeping two later drafts
 
 [Evidence and replay](evidence/linkededitadvance/README.md) compare the two-file child and branch update with Git and show both staged changes becoming working-only edits.
+
+## M263 · Check out both staged edits and compare the two worktrees
+
+[Evidence and replay](evidence/linkededitcheckout/README.md) compare the two recovered files with Git and check that both later drafts remain in the original worktree.

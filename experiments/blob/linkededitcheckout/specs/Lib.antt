@@ -1,0 +1,13 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.directref.specs use canonical, oid
+from Rattle.linkedpaircheckout.specs use pair as copies
+
+-- The shared branch and detached HEAD must identify the same expected child.
+abbrev pub pair : List ℕ → List ℕ → List ℕ →
+                  List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+                  List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+pair child branch head p i a b s c d w q j e f t u v x =
+    canonical branch × (oid branch ≡ child) × (branch ≡ head) ×
+    copies p i a b s c d w q j e f t u v x
