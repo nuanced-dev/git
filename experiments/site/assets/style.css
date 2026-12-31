@@ -34,13 +34,27 @@ summary::before {
   content: ""; position: absolute; left: 1px; top: 11px; width: 5px; height: 5px;
   border: 2px solid var(--ink); border-radius: 50%; background: #f8f8fa;
 }
-details:first-child summary::before, [open] summary::before { background: var(--ink); }
+[open] summary::before { background: var(--ink); }
 [open] summary { position: sticky; top: 0; z-index: 1; color: var(--ink); background: #f8f8fa; }
+/* Mask passing text below the sticky title without covering the timeline. */
+[open] summary::after {
+  content: ""; position: absolute; top: 100%; left: 24px; right: 0;
+  height: 10px; pointer-events: none; border-top: 1px solid #dedee3;
+  background: linear-gradient(#f8f8fa 3px, transparent);
+}
 ul { list-style: none; padding: 3px 0 10px; margin: 0 0 0 38px; }
-li { padding: 4px 0; scroll-margin-top: var(--offset, 5em); overflow-wrap: anywhere; }
+li {
+  display: flex; flex-wrap: wrap; gap: 4px 16px;
+  align-items: center; padding: 2px 0;
+  scroll-margin-top: var(--offset, 5em); overflow-wrap: anywhere;
+}
+li a:first-child { flex: 1 1 10em; }
 a { color: inherit; text-underline-offset: 3px; }
-li a { text-decoration-color: #bbb; }
-li a + a { display: inline-block; font-size: .9em; color: #595961; padding: 4px 0; }
+li a {
+  display: flex; align-items: center; min-height: 44px;
+  text-decoration-color: #bbb; scroll-margin-top: var(--offset, 5em);
+}
+li a + a { font-size: .9em; color: #595961; padding-inline: 4px; }
 @media (hover: hover) {
   a:hover, summary:hover { color: var(--ink); text-decoration-color: currentColor; }
 }
