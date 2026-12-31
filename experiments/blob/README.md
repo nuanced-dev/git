@@ -588,3 +588,7 @@ example with tighter parent and size limits.
 ## M172 · Export staged files from a list of names
 
 [Evidence and replay](evidence/dircheckout/README.md) compare the staged decoder package exported from NUL-delimited input against Git while keeping a local edit intact.
+
+## M173 · Rebuild the decoder from the staged directory
+
+[Evidence and replay](evidence/dirbuild/README.md) check the staged package against its export and build directory, then exercise the recovered tree reader and writer.

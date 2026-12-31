@@ -1,0 +1,114 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //dirbuild:dirbuild; 0s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //dirbuild:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //dirbuild:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //dirbuild:dirbuild; 3s processwrapper-sandbox
+ERROR: /rt/rattle/dirbuild/BUILD.bazel:3:15: Checking the theorem of //dirbuild:dirbuild failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //dirbuild:dirbuild) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name dirbuild --output bazel-out/k8-fastbuild/bin/dirbuild/dirbuild.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 140 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `relative` has goals that its tactic doesn't prove
+ --> dirbuild/src/lib.rt:9:1
+  |
+9 | fn relative(xs: &[rebuild::Entry<'_>], zs: &[rebuild::Entry<'_>]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; zs : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); zs-length : (length args.zs.now) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.zs, result = is_empty.result; }; }
+      -- no longer known: in-None, is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-xt : { xt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-z : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.zs, result = split_first-z.result; }; range-variants; }
+      in-None-split_first : { is : split_first-z.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-z.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-zt : { zt-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      fields_of-z : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-z.field-0 fields_of-z.field-1; }
+      ranges-fields_of-z : { z-field-0-length : (2 * (length fields_of-z.field-0.now)) < (address_space target); z-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-z.field-0.now; z-field-1-length : (2 * (length fields_of-z.field-1.now)) < (address_space target); z-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-z.field-1.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-0, result = len.result; }; range : len.result < (address_space target); }
+      if-len-lt11 : { is : len.result < 11; }
+      -- no longer known: if-len-lt11
+      if-len-lt11 : { is : 11 ≤ len.result; }
+      split_at-prefix : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = fields_of-x.field-0, middle = 11, result = split_at-prefix.result; range-field-0-length : (2 * (length split_at-prefix.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.0.now; range-field-1-length : (2 * (length split_at-prefix.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-prefix.result.0, y = { now = (&relative-string-0).now; }, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-prefix.result.1, y = fields_of-z.field-0, result = same-then-same.result; }; }
+      if-same-then-same : { is : same-then-same.result ≡ true; }
+      same-then-same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = fields_of-x.field-1, result = same-then-same-2.result; }; }
+      if-same-then-same-2 : { is : same-then-same-2.result ≡ true; }
+      -- no longer known: if-same, same-then-same, if-same-then-same, same-then-same-2, if-same-then-same-2
+      after-if-same : { value : Bool; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-prefix.result.1, y = fields_of-z.field-0, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        same-then-same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = fields_of-x.field-1, result = same-then-same-2.result; }; }
+        if-same-then-same-2 : { is : same-then-same-2.result ≡ true; }
+        relative : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.relative xs.now zs.now⟧ where xs = in-Some.field-0.1, zs = in-Some-split_first.field-0.1, result = relative.result; }; }
+        if-relative : { is : relative.result ≡ true; }
+        value-is : after-if-same.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+        | inr (inl way)
+          if-same : { is : same.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-prefix.result.1, y = fields_of-z.field-0, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through same-then-same
+          if-same-then-same : { is : same-then-same.result ≡ true; }
+          same-then-same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = fields_of-x.field-1, result = same-then-same-2.result; }; }
+          if-same-then-same-2 : { is : same-then-same-2.result ≡ false; }
+        | inr (inr (inr way))
+          -- as in the way before, through same-then-same-2
+          if-same-then-same-2 : { is : same-then-same-2.result ≡ true; }
+          relative : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.relative xs.now zs.now⟧ where xs = in-Some.field-0.1, zs = in-Some-split_first.field-0.1, result = relative.result; }; }
+          if-relative : { is : relative.result ≡ false; }
+        }
+        value-is : after-if-same.value ≡ false
+      }
+    goal returns, line 22 : ⟦(result ≡ true) ↔ specs.relative xs.now zs.now⟧ where xs = args.xs, zs = args.zs, result = after-if-same.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.dirbuild.crate.needs use relative-returns-goal
+      pub relative-returns {𝓁} : relative-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      relative-returns known = grind_qf
+
+error: `relative` is recursive and has to end, so it needs a size
+ --> dirbuild/src/lib.rt:9:1
+  |
+9 | fn relative(xs: &[rebuild::Entry<'_>], zs: &[rebuild::Entry<'_>]) -> bool
+  | ^
+    it may call itself
+    a size is a ℕ, from its generics and arguments, that falls at each such call
+    define it in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      use Rattle.dirbuild.crate.given as given
+      abbrev pub relative-size {𝓁} : given.relative-size-type {𝓁}
+      relative-size xs zs = ..
+
+found 2 errors
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.334s, Critical Path: 6.75s
+INFO: 8 processes: 4 action cache hit, 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring changed build contents

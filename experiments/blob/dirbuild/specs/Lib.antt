@@ -1,0 +1,17 @@
+from std.Bool use true
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.largeexport.specs use valid as exported
+
+-- Strip exactly "blob/trees/" from each staged name, preserving every byte.
+abbrev pub relative : List Entry → List Entry → Type 0
+relative [] [] = true ≡ true
+relative (item p b ∷ xs) (item q c ∷ zs) =
+    ([ 98,108,111,98,47,116,114,101,101,115,47 ] ++ q ≡ p) ×
+    (b ≡ c) × relative xs zs
+relative _ _ = true ≢ true
+
+abbrev pub valid : List Entry → List Entry → List Entry → Type 0
+valid xs ys zs = exported xs ys × relative xs zs

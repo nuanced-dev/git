@@ -1,0 +1,33 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 17 targets (1 packages loaded, 0 targets configured)
+Analyzing: 17 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 17 targets (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //dirbuild:dirbuild; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //dirbuild:dirbuild
+[11 / 16] Checking the theorem of //dirbuild:dirbuild; 1s processwrapper-sandbox
+ERROR: /rt/rattle/dirbuild/BUILD.bazel:3:15: Checking the theorem of //dirbuild:dirbuild failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //dirbuild:dirbuild) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name dirbuild --output bazel-out/k8-fastbuild/bin/dirbuild/dirbuild.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 140 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `relative` is recursive and has to end, so it needs a size
+ --> dirbuild/src/lib.rt:9:1
+  |
+9 | fn relative(xs: &[rebuild::Entry<'_>], zs: &[rebuild::Entry<'_>]) -> bool
+  | ^
+    it may call itself
+    a size is a ℕ, from its generics and arguments, that falls at each such call
+    define it in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      use Rattle.dirbuild.crate.given as given
+      abbrev pub relative-size {𝓁} : given.relative-size-type {𝓁}
+      relative-size xs zs = ..
+
+found 1 error
+INFO: Build succeeded for only 16 of 17 top-level targets
+INFO: Found 17 targets...
+INFO: Elapsed time: 6.844s, Critical Path: 5.31s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
