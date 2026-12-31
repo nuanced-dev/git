@@ -620,3 +620,7 @@ example with tighter parent and size limits.
 ## M180 · Unstage additions, edits and deletions together
 
 [Evidence and replay](evidence/restoreall/README.md) show a single staged restore across three change types while leaving an unselected decoder edit staged.
+
+## M181 · Unstage a directory while keeping outside edits staged
+
+[Evidence and replay](evidence/dirrestore/README.md) compare a literal directory restore with Git on the decoder package and check that an unrelated change stays staged.

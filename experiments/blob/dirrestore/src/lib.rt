@@ -1,0 +1,33 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn covered(d: &[u8], xs: &[rebuild::Entry<'_>], rs: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.covered d.now xs.now rs.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return rs.is_empty(); };
+    match x {
+        rebuild::Entry::Item(p,a) => {
+            if !dirstatus::matches(d,p,true) { return covered(d,xt,rs); }
+            let Some((r,rt)) = rs.split_first() else { return false; };
+            match r {
+                rebuild::Entry::Item(q,b) => same(p,q) && same(a,b) && covered(d,xt,rt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(d: &[u8], tree: &[rebuild::Entry<'_>], selected: &[rebuild::Entry<'_>],
+             drops: &[rebuild::Entry<'_>], adds: &[rebuild::Entry<'_>], requests: &[rebuild::Entry<'_>], head: &[rebuild::Entry<'_>],
+             old: &[rebuild::Entry<'_>], kept: &[rebuild::Entry<'_>], mid: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid d.now tree.now selected.now drops.now adds.now requests.now head.now old.now kept.now mid.now new.now }
+{
+    covered(d,tree,selected) && covered(d,new,selected) &&
+        covered(d,drops,drops) && covered(d,adds,adds) && covered(d,kept,requests) &&
+        restoreall::check(drops,adds,requests,head,old,kept,mid,new)
+}

@@ -1,0 +1,33 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 12 targets (1 packages loaded, 0 targets configured)
+Analyzing: 12 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 12 targets (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //dirrestore:dirrestore; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //dirrestore:dirrestore
+[11 / 16] Checking the theorem of //dirrestore:dirrestore; 1s processwrapper-sandbox
+ERROR: /rt/rattle/dirrestore/BUILD.bazel:3:15: Checking the theorem of //dirrestore:dirrestore failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //dirrestore:dirrestore) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name dirrestore --output bazel-out/k8-fastbuild/bin/dirrestore/dirrestore.theorem --threads 12 --logic-hashes ... (remaining 157 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `covered` is recursive and has to end, so it needs a size
+ --> dirrestore/src/lib.rt:9:1
+  |
+9 | fn covered(d: &[u8], xs: &[rebuild::Entry<'_>], rs: &[rebuild::Entry<'_>]) -> bool
+  | ^
+    it may call itself
+    a size is a ℕ, from its generics and arguments, that falls at each such call
+    define it in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      use Rattle.dirrestore.crate.given as given
+      abbrev pub covered-size {𝓁} : given.covered-size-type {𝓁}
+      covered-size d xs rs = ..
+
+found 1 error
+INFO: Build succeeded for only 11 of 12 top-level targets
+INFO: Found 12 targets...
+INFO: Elapsed time: 7.052s, Critical Path: 5.44s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
