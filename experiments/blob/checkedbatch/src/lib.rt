@@ -1,0 +1,36 @@
+use indexsequence::Entry;
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn aligned(ps: &[Entry<'_>], es: &[Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.aligned ps.now es.now }
+{
+    let Some((a,paths)) = ps.split_first() else { return es.len() == 0; };
+    let Some((b,edits)) = es.split_first() else { return false; };
+    match a {
+        Entry::Item(_,p) => match b {
+            Entry::Item(_,q) => same(p,q) && aligned(paths,edits),
+        }
+    }
+}
+
+#[total]
+pub fn valid(ps: &[Entry<'_>], xs: &[Entry<'_>], es: &[Entry<'_>], ys: &[Entry<'_>],
+             buf: &mut [u8], records: &mut [u8]) -> bool
+    requires { length buf.old ≡ 4160 }
+    requires { length records.old ≡ 532480 }
+    ensures { (result ≡ true) ↔ specs.valid ps.now xs.now es.now ys.now }
+{
+    aligned(ps,es) && batchcheck::valid(xs,es,ys,buf,records)
+}
+
+pub fn checked(ps: &[Entry<'_>], xs: &[Entry<'_>], es: &[Entry<'_>], ys: &[Entry<'_>],
+               buf: &mut [u8], records: &mut [u8]) -> bool {
+    if buf.len() != 4160 || records.len() != 532480 { panic!("capacity"); }
+    valid(ps,xs,es,ys,buf,records)
+}

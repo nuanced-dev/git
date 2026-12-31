@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //checkedbatch:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //checkedbatch:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //checkedbatch:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //checkedbatch:checkedbatch; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //checkedbatch:checkedbatch; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //checkedbatch:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[12 / 16] [Prepa] Checking the typing of //checkedbatch:checkedbatch
+[12 / 16] Checking the typing of //checkedbatch:checkedbatch; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //checkedbatch:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish checkedbatch/candidate
+INFO: Found 1 target...
+Target //checkedbatch:candidate up-to-date:
+  bazel-bin/checkedbatch/candidate
+INFO: Elapsed time: 15.688s, Critical Path: 13.54s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

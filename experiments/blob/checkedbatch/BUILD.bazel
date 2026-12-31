@@ -1,0 +1,17 @@
+load("//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "checkedbatch",
+    deps = ["//batchcheck", "//stagebatch", "//addfile", "//frames", "//indexlookup", "//indexpaths", "//indexsequence", "//indexencode", "//indexrecords", "//indexheader", "//indexentry", "//showfile", "//oidcodec", "//blob", "//library/std"],
+)
+
+rattle_binary(
+    name = "candidate",
+    root = "main.rs",
+    srcs = ["main.rs"],
+    proofs = [],
+    specs = [],
+    o3 = True,
+    fallback = False,
+    deps = [":checkedbatch", "//batchcheck", "//stagebatch", "//addfile", "//frames", "//indexlookup", "//indexpaths", "//indexsequence", "//indexencode", "//indexrecords", "//indexheader", "//indexentry", "//showfile", "//oidcodec", "//blob", "//library/std"],
+)

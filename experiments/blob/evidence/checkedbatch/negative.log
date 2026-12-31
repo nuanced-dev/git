@@ -1,0 +1,49 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //checkedbatch:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //checkedbatch:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //checkedbatch:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //checkedbatch:checkedbatch; 1s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //checkedbatch:checkedbatch
+[11 / 16] Checking the theorem of //checkedbatch:checkedbatch; 1s processwrapper-sandbox
+ERROR: /rt/rattle/checkedbatch/BUILD.bazel:3:15: Checking the theorem of //checkedbatch:checkedbatch failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //checkedbatch:checkedbatch) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name checkedbatch --output bazel-out/k8-fastbuild/bin/checkedbatch/checkedbatch.theorem --threads 12 --logic-hashes ... (remaining 167 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `valid` has goals that its tactic doesn't prove
+  --> checkedbatch/src/lib.rt:23:1
+   |
+23 | pub fn valid(ps: &[Entry<'_>], xs: &[Entry<'_>], es: &[Entry<'_>], ys: &[Entry<'_>],
+   | ^
+      this-call : ThisCall
+      args : { ps : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; es : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; records : slice-MutSlice-Value ℕ; }
+      requires : ⟦length buf.old ≡ 4160; length records.old ≡ 532480⟧ where buf = args.buf, records = args.records
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { ps-length : (length args.ps.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); es-length : (length args.es.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; records-last_length : length args.records.new ≡ length args.records.old; records-length : (2 * (length args.records.old)) < (address_space target); records-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.records.old; }
+      borrow-valid : { new : List ℕ; length : length borrow-valid.new ≡ length args.records.old; }
+      borrow-valid-2 : { new : List ℕ; length : length borrow-valid-2.new ≡ length args.buf.old; }
+      valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid xs.now es.now ys.now⟧ where xs = args.xs, es = args.es, ys = args.ys, result = valid.result; }; }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-records : { records-length; records-items; }
+      end-records : args.records.new ≡ borrow-valid.new
+      end-buf : args.buf.new ≡ borrow-valid-2.new
+    goal returns, line 29 : ⟦(result ≡ true) ↔ specs.valid ps.now xs.now es.now ys.now⟧ where ps = args.ps, xs = args.xs, es = args.es, ys = args.ys, result = valid.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.checkedbatch.crate.needs use valid-returns-goal
+      pub valid-returns {𝓁} : valid-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      valid-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //checkedbatch:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.191s, Critical Path: 5.87s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects omission of the original path check
