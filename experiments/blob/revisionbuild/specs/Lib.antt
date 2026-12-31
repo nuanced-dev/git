@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.rebuild.specs use Entry
+from Rattle.headbuild.specs use valid as complete
+
+abbrev pub valid : ℕ → List Entry → List Entry → List ℕ → Type 0
+valid tag expected files listing =
+    (tag ≡ 2) × complete expected files listing

@@ -288,3 +288,5 @@ example with tighter parent and size limits.
 [Milestone 72](evidence/headbuild/README.md) rebuilds a checked package from its committed sources after reconstructing a missing index from HEAD.
 
 [Milestone 73](evidence/readancestor/README.md) checks a first-parent ancestor against its loose commit frame and reconstructs a fresh index from its tree.
+
+[Milestone 74](evidence/revisionbuild/README.md) recovers two complete revisions and checks that each rebuilt executable accepts its own protocol byte.

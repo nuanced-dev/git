@@ -1,0 +1,59 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //revisionbuild:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //revisionbuild:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //revisionbuild:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //revisionbuild:revisionbuild; 0s processwrapper-sandbox
+[11 / 16] [Sched] Checking the theorem of //revisionbuild:revisionbuild
+[11 / 16] Checking the theorem of //revisionbuild:revisionbuild; 1s processwrapper-sandbox
+ERROR: /rt/rattle/revisionbuild/BUILD.bazel:3:15: Checking the theorem of //revisionbuild:revisionbuild failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //revisionbuild:revisionbuild) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name revisionbuild --output bazel-out/k8-fastbuild/bin/revisionbuild/revisionbuild.theorem --threads 12 --logic-hashes ... (remaining 151 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> revisionbuild/src/lib.rt:2:1
+  |
+2 | pub fn check(tag: u8, xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], raw: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { tag : ℕ; xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; raw : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { tag : args.tag < (2 ^ 8); xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; }
+      after-if : { value : Bool; branch :
+      | inl way
+        if : { is : true ≡ true; }
+        check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid xs.now ys.now raw.now⟧ where xs = args.xs, ys = args.ys, raw = args.raw, result = check.result; }; }
+        if-check : { is : check.result ≡ true; }
+        value-is : after-if.value ≡ true
+      | inr way
+        not-then : { branch :
+        | inl way
+          if : { is : true ≡ false; }
+        | inr way
+          if : { is : true ≡ true; }
+          check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid xs.now ys.now raw.now⟧ where xs = args.xs, ys = args.ys, raw = args.raw, result = check.result; }; }
+          if-check : { is : check.result ≡ false; }
+        }
+        value-is : after-if.value ≡ false
+      }
+    goal returns, line 5 : ⟦(result ≡ true) ↔ specs.valid tag xs.now ys.now raw.now⟧ where tag = args.tag, xs = args.xs, ys = args.ys, raw = args.raw, result = after-if.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.revisionbuild.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //revisionbuild:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+[16 / 16] no actions running
+INFO: Elapsed time: 6.518s, Critical Path: 4.93s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the protocol byte

@@ -1,0 +1,44 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //revisionbuild:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //revisionbuild:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //revisionbuild:candidate (1 packages loaded, 9 targets configured).
+ERROR: /rt/rattle/revisionbuild/BUILD.bazel:3:15: Running the bodies step of //revisionbuild:revisionbuild failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //revisionbuild:revisionbuild) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name revisionbuild --threads 1 --output bazel-out/k8-fastbuild/bin/revisionbuild/revisionbuild.rtb --interface ... (remaining 50 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `)`
+ --> revisionbuild/src/lib.rt:5:25
+  |
+5 |     selfstage::check(tag: u8, xs,xs,raw) && stagebuild::check(xs,ys)
+  |                         ^
+
+found 1 error
+ERROR: /rt/rattle/revisionbuild/BUILD.bazel:3:15: Checking the contracts of //revisionbuild:revisionbuild failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //revisionbuild:revisionbuild) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name revisionbuild --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/revisionbuild/revisionbuild.contracts ... (remaining 150 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `)`
+ --> revisionbuild/src/lib.rt:5:25
+  |
+5 |     selfstage::check(tag: u8, xs,xs,raw) && stagebuild::check(xs,ys)
+  |                         ^
+
+found 1 error
+ERROR: /rt/rattle/revisionbuild/BUILD.bazel:3:15: Checking the theorem of //revisionbuild:revisionbuild.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //revisionbuild:revisionbuild.tests) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name revisionbuild --tests --output bazel-out/k8-fastbuild/bin/revisionbuild/revisionbuild.tests.theorem --threads 12 --logic-hashes ... (remaining 151 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `)`
+ --> revisionbuild/src/lib.rt:5:25
+  |
+5 |     selfstage::check(tag: u8, xs,xs,raw) && stagebuild::check(xs,ys)
+  |                         ^
+
+found 1 error
+INFO: Found 1 target...
+[16 / 16] no actions running
+Target //revisionbuild:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.641s, Critical Path: 0.65s
+INFO: 9 processes: 7 internal, 2 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

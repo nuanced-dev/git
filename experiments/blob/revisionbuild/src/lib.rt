@@ -1,0 +1,6 @@
+#[total]
+pub fn check(tag: u8, xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], raw: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid tag xs.now ys.now raw.now }
+{
+    tag == 2 && headbuild::check(xs,ys,raw)
+}
