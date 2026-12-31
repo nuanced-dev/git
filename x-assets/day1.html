@@ -4,116 +4,162 @@
 Render from the repository root with Playwright Chromium at device scale 1:
 npx playwright screenshot --browser chromium --viewport-size "1600,900" --wait-for-selector "#ready" file://"$PWD"/x-assets/day1.html x-assets/day1.png
 
-Snapshot https://github.com/nuanced-dev/git/tree/ba8fe70484fe9d379e0402dcc09b3846f7f9e05c/experiments
-Match the rows to site/build.mjs log in chronological order. Each data-source
-is relative to blob/evidence/ at this revision. See blob/README.md and
-blob/SPEC.md for scope. Hashing, compression and filesystem operations are
-trusted. The two open examples come from explicit exclusions in the reports.
-To update, change the revision and rows. Add data-proved only for a checked
-result. The count covers just these rows. No complete roadmap total is known.
+Day 1 snapshot https://github.com/nuanced-dev/git/tree/ba8fe70484fe9d379e0402dcc09b3846f7f9e05c/experiments
+The grouped template below maps the compact summary to all 13 site/build.mjs
+log entries. Paths are relative to blob/evidence/ at that revision. See
+blob/README.md and blob/SPEC.md for limits. Hashing, compression, I/O and
+the host filesystem remain trusted. These are Rattle object kernels.
+
+Open capabilities are illustrative, not a schedule or a complete roadmap.
+looseread/README.md excludes packs, treewrite/README.md excludes checkout
+safety and loosewrite/README.md excludes index and ref updates. Encoding
+a commit body does not stage files, create history or move a branch.
+The summit is the self-hosting goal from the original Day 1 announcement.
+Update the evidence and visible summary together. Only the time bar is numeric.
 -->
 <meta charset="utf-8">
 <title>30 days of verifying git · Day 1 / 30</title>
 <style>
 @font-face { font-family: Plex; src: url(../experiments/site/assets/type.woff2); }
-* { box-sizing: border-box; }
-body {
-  margin: 0; width: 1600px; height: 900px; background: #0d1117;
-  color: #f0f4f8; font: 34px Arial, sans-serif;
-  --muted: #abb6c3; --proved: #56d981;
-}
-main { display: grid; grid-template-columns: 752px 1fr; padding: 56px 70px; height: 100%; }
-aside { position: relative; border-right: 2px solid #303842; }
-code, footer { font: 29px/1.2 Plex, monospace; color: var(--muted); }
-h1 { margin: 25px 0 0; font-size: 106px; line-height: .98; letter-spacing: -5px; }
-h2 { margin: 0; font-size: 41px; letter-spacing: -1.3px; line-height: 1.1; }
-figure { margin: 0; position: absolute; top: 344px; width: 680px; }
-figcaption { display: flex; gap: 22px; align-items: baseline; }
-figcaption span { color: var(--muted); font-size: 29px; }
-figure svg { width: 100%; margin-top: 20px; }
-svg text { fill: currentColor; font: 32px Plex, monospace; text-anchor: middle; }
-footer { position: absolute; bottom: 0; }
-section { padding-left: 68px; display: flex; flex-direction: column; }
-section p { margin: 9px 0 0; font-size: 29px; color: var(--muted); }
-ul { list-style: none; padding: 0; margin: 20px 0; flex: 1; display: grid; grid-auto-rows: 1fr; }
-li { display: flex; align-items: center; gap: 19px; letter-spacing: -.45px; white-space: nowrap; color: var(--muted); }
-li svg { width: 29px; height: 29px; }
-li[data-proved] { color: #e3e9f0; }
-li[data-proved] svg, strong { color: var(--proved); }
-.track { height: 8px; background: #36404d; border-radius: 4px; overflow: hidden; }
-.track div { background: var(--proved); height: 100%; }
-.count { margin-top: 14px; font-size: 29px; color: var(--muted); }
+@font-face { font-family: Plex; font-weight: 600; src: url(../experiments/site/assets/bold.woff2); }
+body { margin: 0; background: #0d1117; }
+svg { display: block; color: #f4f6f8; --green: #57df90; }
+text { fill: currentColor; font: 36px Arial, sans-serif; }
+.title { font-weight: 700; font-size: 102px; letter-spacing: -5px; }
+.mono { font: 30px Plex, monospace; fill: #bec8d2; }
+.goal { font-weight: 700; font-size: 46px; letter-spacing: -1.4px; }
+.day { font: 600 39px Plex, monospace; fill: var(--green); }
+.stop { font-weight: 700; font-size: 36px; letter-spacing: -0.7px;
+  stroke: #19232e; stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
+.proof { font-size: 34px; letter-spacing: -0.35px; }
 </style>
-<main>
-  <aside>
-    <code>Day 1 / 30</code>
-    <h1>30 days of<br> verifying git</h1>
-    <figure>
-      <figcaption><h2>the goal</h2><span>A Rattle-verified fork commits to itself.</span></figcaption>
-      <svg viewBox="0 0 680 294" role="img" aria-label="Verified git makes a commit to its own repository">
-        <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <!-- The solid commit arrow enters the repo on the right. -->
-          <path d="M133 87 Q133 32 202 32 H222 M458 32 H478 Q547 32 547 87 M531 70 L547 87 563 70"/>
-          <path stroke="#8795a5" stroke-width="4" d="M547 222 Q547 273 482 273 H198 Q133 273 133 222 M118 238 L133 222 148 238"/>
-          <g transform="translate(133 133)">
-            <path d="M-22 -13 V-5 Q-22 4 0 4 Q22 4 22 -5 V-13 M0 4 V17"/>
-            <circle cx="-22" cy="-22" r="9"/><circle cx="22" cy="-22" r="9"/><circle cy="26" r="9"/>
-          </g>
-          <g transform="translate(547 136)">
-            <path d="M-27 22 V-22 Q-27 -31 -18 -31 H26 V31 H-18 Q-27 31 -27 22 T-18 13 H26"/>
-            <path d="M-10 -31 V-6 L-2 -12 6 -6 V-31"/>
-          </g>
-        </g>
-        <text x="340" y="42">git commit</text>
-        <text x="133" y="204">verified git</text>
-        <text x="547" y="204">its own repo</text>
-      </svg>
-    </figure>
-    <footer>gitverified.dev</footer>
-  </aside>
-  <section>
-    <h2>proved so far</h2>
-    <p>Limited formats · 9,999-byte body limit</p>
-    <ul>
-      <li data-proved data-source="checked.log">Write blobs with exact sizes</li>
-      <li data-proved data-source="decode.log">Read blobs back byte for byte</li>
-      <li data-proved data-source="tree-body.log">Write Git tree entries</li>
-      <li data-proved data-source="commits.log">Write commits with 0–2 parents</li>
-      <li data-proved data-source="ordering/README.md">Check tree order and duplicates</li>
-      <li data-proved data-source="tree-codec/README.md">Recover every tree entry</li>
-      <li data-proved data-source="commit-codec/README.md">Read commits with 0–2 parents</li>
-      <li data-proved data-source="frames/README.md">Frame blobs, trees and commits</li>
-      <li data-proved data-source="unframe/README.md">Recover type and payload bytes</li>
-      <li data-proved data-source="loosepath/README.md">Map IDs to loose paths and back</li>
-      <li data-proved data-source="looseread/README.md">Check loose reads against given IDs</li>
-      <li data-proved data-source="loosewrite/README.md">Compare bytes before blob reuse</li>
-      <li data-proved data-source="treewrite/README.md">Check entries before storing trees</li>
-      <li data-source="frames/README.md">Handle bodies over 9,999 bytes</li>
-      <li data-source="commit-codec/README.md">Support commits with 3+ parents</li>
-    </ul>
-    <div class="track"><div></div></div>
-    <div class="count"><strong></strong> proved on this checklist</div>
-  </section>
-</main>
+<template id="evidence">
+  <ul aria-label="Bounded object formats">
+    <li data-source="checked.log">Write blobs with exact sizes</li>
+    <li data-source="decode.log">Read blobs back byte for byte</li>
+    <li data-source="tree-body.log">Write Git tree entries</li>
+    <li data-source="ordering/README.md">Check tree order and duplicate names</li>
+    <li data-source="tree-codec/README.md">Recover every tree entry</li>
+    <li data-source="frames/README.md">Frame blobs, trees and commits</li>
+    <li data-source="unframe/README.md">Recover type and payload bytes</li>
+  </ul>
+  <ul aria-label="Commit bodies">
+    <li data-source="commits.log">Write commits with 0–2 parents</li>
+    <li data-source="commit-codec/README.md">Read commits with 0–2 parents</li>
+  </ul>
+  <ul aria-label="Loose object checks">
+    <li data-source="loosepath/README.md">Map IDs to loose paths and back</li>
+    <li data-source="looseread/README.md">Check loose reads against supplied IDs</li>
+    <li data-source="loosewrite/README.md">Compare bytes before blob reuse</li>
+    <li data-source="treewrite/README.md">Check entries before storing trees</li>
+  </ul>
+</template>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+<title id="title">30 days of verifying git</title>
+<desc id="description">Day one at the foot of a mountain. The open trail leads past packed history, checkout and staging to a Git fork verified with Rattle committing to its own repository.</desc>
+<defs>
+  <linearGradient id="rock" x2="0" y2="1">
+    <stop stop-color="#495663"/><stop offset=".43" stop-color="#263340"/>
+    <stop offset="1" stop-color="#10161e"/>
+  </linearGradient>
+  <linearGradient id="fade" x2="0" y2="1">
+    <stop stop-color="#0d1117" stop-opacity="0"/><stop offset="1" stop-color="#0d1117"/>
+  </linearGradient>
+  <path id="peak" d="M0 622L153 569 256 562 384 504 470 486 586 411 635 419 726 356 763 368 831 340 932 260 974 281 1010 273 1086 305 1197 242 1236 247 1300 215 1331 219 1410 158 1458 205 1479 211 1540 289 1600 316V794H0Z"/>
+  <clipPath id="face"><use href="#peak"/></clipPath>
+  <path id="fir" d="M0 0L-5 16 -2 15 -8 26 -4 25 -11 36 -6 34 -14 46 -2 43 -2 50 2 50 2 43 14 46 6 34 11 36 4 25 8 26 2 15 5 16Z"/>
+  <g id="open" fill="#101720" stroke="#f2f5f9" stroke-width="5">
+    <circle r="14"/>
+  </g>
+  <path id="tick" d="M0 0L9 9 27 -11" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</defs>
+<rect width="1600" height="900" fill="#0d1117"/>
+<!-- Distant ridges and folded rock beneath the summit. -->
+<path fill="#151d27" d="M0 439L93 399 151 417 259 360 328 375 411 342 471 355 567 293 597 300 669 260 725 313 801 282 854 311 933 269 1056 326 1280 307 1442 325 1557 235 1600 260V740H0Z"/>
+<path fill="#1d2834" d="M0 497L84 456 126 476 239 425 327 448 421 384 472 400 541 366 603 386 702 318 760 368 851 316 960 368 1600 400V730H0Z"/>
+<use href="#peak" fill="url(#rock)"/>
+<g clip-path="url(#face)">
+  <path fill="#1a2531" d="M1410 158L1384 268 1318 359 1300 426 1210 539 1396 397 1470 293 1600 432V200Z"/>
+  <path fill="#647280" d="M1410 158L1367 245 1356 239 1286 305 1326 244 1282 264 1154 321 1210 225Z"/>
+  <path fill="#aebac5" d="M1410 158L1350 229 1342 221 1316 242 1321 227 1262 249 1315 195Z"/>
+  <path fill="#71808f" d="M1410 158L1439 235 1443 208 1496 259 1478 228 1557 330 1522 213Z"/>
+  <path fill="#17222e" d="M932 260L913 327 838 423 1001 359 1086 305 978 238Z"/>
+  <path fill="#657584" d="M932 260L880 338 891 307 824 356 839 321Z"/>
+  <path fill="#364554" d="M1197 242L1150 330 1061 385 1006 464 1157 399 1252 293Z"/>
+  <path fill="#1b2632" d="M726 356L695 428 558 532 816 455 911 370 787 396Z"/>
+  <path fill="#1c2630" d="M1600 336L1515 356 1436 438 1391 457 1326 531 1128 655 1600 622Z"/>
+  <g id="contours" fill="none" stroke="#a5b6c6" stroke-width="1.6" opacity=".17"></g>
+</g>
+<path fill="#151e28" d="M1600 422L1490 493 1330 534 1190 603 947 660 648 733H1600Z"/>
+<g id="forest" fill="#101720"></g>
+<path fill="#101720" d="M875 701Q1005 683 1106 639T1328 577Q1492 535 1600 491V773H875Z"/>
+<rect y="475" width="1600" height="297" fill="url(#fade)"/>
+<rect y="772" width="1600" height="128" fill="#0d1117"/>
+<!-- From the first few commits to a still-open summit. -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M219 555C320 555 343 484 514 484S745 401 811 401C961 401 953 337 1100 337S1264 316 1318 273Q1384 220 1410 158"
+    stroke="#f0f4f8" stroke-width="5" stroke-dasharray="13 14"/>
+  <path d="M73 595C130 595 138 555 219 555" stroke="var(--green)" stroke-width="7"/>
+  <g fill="#0d1117" stroke="var(--green)" stroke-width="5">
+    <circle cx="73" cy="595" r="8"/><circle cx="145" cy="572" r="8"/>
+    <circle cx="219" cy="555" r="21"/><circle cx="219" cy="555" r="9" fill="var(--green)"/>
+  </g>
+  <use href="#open" x="514" y="484"/><use href="#open" x="811" y="401"/>
+  <use href="#open" x="1100" y="337"/>
+  <path d="M1410 158V61" stroke="currentColor" stroke-width="6"/>
+  <path d="M1410 61Q1434 50 1463 65T1525 64V119Q1493 134 1463 119T1410 115Z" fill="currentColor"/>
+  <use href="#open" x="1410" y="158"/>
+  <path d="M946 79A15 15 0 1 0 930 94H947M938 85L947 94 938 103" stroke="#bec8d2" stroke-width="4"/>
+</g>
+<text class="title" x="68" y="143">30 days of</text>
+<text class="title" x="68" y="244">verifying git</text>
+<text class="mono" x="967" y="91">the goal with Rattle</text>
+<text class="goal" x="915" y="152">Verified Git commits</text>
+<text class="goal" x="915" y="202">to its own repo</text>
+<text class="stop" x="1058" y="400">Stage a change</text>
+<text class="stop" x="770" y="463">Check out files</text>
+<text class="stop" x="473" y="546">Read packed history</text>
+<text class="day" x="70" y="499" id="position"></text>
+<g class="summary">
+  <use href="#tick" x="73" y="647"/><text class="proof" x="120" y="658">Blob and tree round trips up to 9,999 bytes</text>
+  <use href="#tick" x="73" y="694"/><text class="proof" x="120" y="705">Commit encoding and decoding (0–2 parents)</text>
+  <use href="#tick" x="73" y="741"/><text class="proof" x="120" y="752">Loose object ID and reuse checks</text>
+</g>
+<text class="mono" x="70" y="836">gitverified.dev</text>
+<text class="mono" id="elapsed" x="940" y="811"></text>
+<rect x="940" y="830" width="586" height="7" rx="3.5" fill="#35404c"/>
+<rect id="time" x="940" y="830" height="7" rx="3.5" fill="#e5edf5"/>
+</svg>
 <script>
-const items = [...document.querySelectorAll('li')];
-const done = items.filter(item => item.hasAttribute('data-proved'));
-for (const item of items) {
-  const mark = done.includes(item)
-    ? '<path d="M4 15L11 22 26 6" stroke-width="4"/>'
-    : '<circle cx="15" cy="15" r="10" stroke-width="2.5"/>';
-  item.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' + mark + '</svg>');
+const day = 1, days = 30;
+document.querySelector('#position').textContent = 'Day ' + day + ' / ' + days;
+document.querySelector('#elapsed').textContent = 'Days elapsed   ' + day + ' / ' + days;
+document.querySelector('#time').setAttribute('width', 586 * day / days);
+
+function draw(group, type, attrs) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', type);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  document.querySelector(group).append(node);
 }
-document.querySelector('.track div').style.width = (100 * done.length / items.length) + '%';
-document.querySelector('strong').textContent = done.length + ' of ' + items.length;
-// Wait for the local code font and fail visibly on a crowded future edit.
-document.fonts.load('29px Plex').then(() => document.fonts.ready).then(() => {
-  for (const element of document.querySelectorAll('main > *, h1, figure, li, .count')) {
-    const box = element.getBoundingClientRect();
-    if (box.left < 50 || box.right > 1550 || box.top < 50 || box.bottom > 850 ||
-        element.scrollWidth > element.clientWidth) {
-      throw new Error('Check layout: ' + element.tagName);
-    }
+// Nested contour lines follow the slopes, with the upper ridges farther apart.
+for (let i = 0; i < 16; i++) {
+  const y = i * 22;
+  draw('#contours', 'path', {
+    d: 'M-20 645Q250 601 398 512T628 451Q709 425 765 391T935 333C1002 316 1011 364 1112 317S1234 271 1284 255S1395 176 1421 205S1504 314 1620 350',
+    transform: 'translate(' + (-i * 9) + ' ' + y + ') skewX(' + i * 1.5 + ')'
+  });
+}
+for (let i = 0; i < 92; i++) {
+  const x = 890 + i * 8;
+  const y = 706 - (x - 890) * .278 + Math.sin(i / 5) * 9;
+  const size = (.42 + .65 * Math.sin(i * 23.7) ** 4 + .22 * Math.cos(i * .76)) * (1 + i / 92);
+  draw('#forest', 'use', {href:'#fir',transform:'translate('+x+' '+(y - 48 * size)+') scale('+size+')'});
+}
+Promise.all([document.fonts.load('30px Plex'), document.fonts.load('600 39px Plex')]).then(() => {
+  for (const label of document.querySelectorAll('text')) {
+    const r = label.getBoundingClientRect();
+    if (r.left < 50 || r.top < 50 || r.right > 1550 || r.bottom > 850)
+      throw new Error('Outside safe area: ' + label.textContent);
   }
   document.body.id = 'ready';
 });
