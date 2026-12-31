@@ -380,3 +380,5 @@ example with tighter parent and size limits.
 [Milestone 118](evidence/commitinstall/README.md) installs an index from the tree selected by an explicit commit.
 
 [Milestone 119](evidence/branchinstall/README.md) checks the attached branch and expected tip before installing a fresh index.
+
+[Milestone 120](evidence/indexreceipt/README.md) verifies installed index bytes against a fresh branch snapshot.
