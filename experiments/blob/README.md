@@ -156,3 +156,5 @@ example with tighter parent and size limits.
 [Milestone 11](evidence/looseread/README.md) reads bounded loose objects and checks the requested ID against the supplied digest.
 
 [Milestone 12](evidence/loosewrite/README.md) prepares bounded loose blobs and requires exact inflated bytes before reuse.
+
+[Milestone 13](evidence/treewrite/README.md) checks canonical tree bodies and prepares them for loose storage.

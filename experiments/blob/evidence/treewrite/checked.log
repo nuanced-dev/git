@@ -1,0 +1,75 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 3 targets (1 packages loaded, 0 targets configured)
+Analyzing: 3 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 3 targets (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //treewrite:treewrite; 1s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //treewrite:treewrite
+[11 / 16] Checking the theorem of //treewrite:treewrite; 1s processwrapper-sandbox
+INFO: Found 3 targets...
+INFO: Elapsed time: 7.107s, Critical Path: 5.63s
+INFO: 6 processes: 10 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fadb7d5cefda1575ed170268b81ad6f7e239f6ecddc22a1e32f641ef80d47579  frames/BUILD.bazel
+aa67a2173218397bddc6305fb7796769fca7a38970ed34e8cae26d644fc54167  frames/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  frames/proofs/Lib.antt
+f9ecc22349524fd4ec1f1f0045dc69b93d222fc5e43ae18799d2c61cf6fdca09  frames/specs/Lib.antt
+154c53af30c998f6f0815c7d7e0fd40793eb2c1b3005c6b03b0c87147b660afb  unframe/BUILD.bazel
+53fc7962e4ede5e4dd95d50b457fde115b58fdf401200b2823451587ecb2db06  unframe/src/lib.rt
+5847e42c61e162b88f11a3f3232254323a157db9800d75eab918d04c5c9a2707  unframe/proofs/Lib.antt
+95171ad6775ee9e5e9ba3eb14f30f84e42d90ee1c6df87e387fa957b1bc1cc26  unframe/specs/Lib.antt
+28c046e4dfd551074e59eebf8601e2681ab7860d97ca2dcde4ce24ac3ded090a  loosepath/BUILD.bazel
+1dedefb3581d24eae5307b1908ecdff1c00008233418adf42e17db04ef337ac3  loosepath/src/lib.rt
+0f769384d69dac72b76943bfdc6c83db949c63a75c8172602f5ac3468dcbd797  loosepath/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  loosepath/proofs/Lib.antt
+234c919e3d05ecbd7a2f0279082aa1c181b7373441aa1d04fb0c4a29b22c8504  loosepath/specs/Lib.antt
+f3e033996d4cef2872a38c30330b5104868ac8244cc0dbc0a223cb02e8500232  looseread/BUILD.bazel
+b28453994772ee3f666e440c7f9aee4366d6c83f1ddfe1529779c3632e34e6bb  looseread/src/lib.rt
+13eff532ac51f65d229e14dfee21a4ce23c935c9aa29d743ab459327400b34d5  looseread/proofs/Lib.antt
+fe8f77783d24850a03a410b52c20bf7da1f540187dac23e6c5c72af514aee1da  looseread/specs/Lib.antt
+ebdb2ba6ea66090a4529d097234a82b799c2f6d24226618ac76f935b792a01ad  loosewrite/BUILD.bazel
+c451b4fc3aee69441e42ac627bb56ba421e99c86068503b4cf64a6cf5e3779ff  loosewrite/src/lib.rt
+6aedc2ef6f4e8f57e27b1140a758f95df76f1212e39c602a4392ad7a0034db1e  loosewrite/proofs/Lib.antt
+faec04353c60dff724f70c0f7b5c5198e4e57acd8049561a37dabd2d3884e1d0  loosewrite/specs/Lib.antt
+07db2057ce8e681b3c61755f4a93f1497bf1663f5f18551a19afde72ee686dca  trees/BUILD.bazel
+8b1634d03bc76151dffe86dfa59edf16362494b646b0af6473da6ce877179d44  trees/src/lib.rt
+1428c1bd6338dbb631fb0f1b7ecf344db499bbcf3722174a4052cd1a9dd29915  trees/proofs/Invariants.antt
+a86e26d55dec57a290f65fc2f4496c6aa6a2df1261702fa289071092251279b6  trees/proofs/Lib.antt
+4933ca6d9bb35962c324df3175e92a4c4c082e52f98b5054028987127d8b3240  trees/specs/Lib.antt
+652a836dbbd7dacd0c072b4be9acb95df346c5e49edab236d2b5f543cc5466cf  treewrite/BUILD.bazel
+c5652b14bf845cfe58140c02132a13e9aa53eb0b42da1979e5352c21e8355461  treewrite/src/lib.rt
+99000cc6aa38f1539c15735d4a36eb94978361a88e434962562e9a0afd57d95c  treewrite/proofs/Lib.antt
+cd6d64d562338352f3818290e119054b2f76a066701cfc921063b7c0e7fecb07  treewrite/specs/Lib.antt
+0a1858c6085522cd6c02c4c27045cdfce0f1d097a665937f6ac423a27328c496  looseread/main.rs
+903811df9709775f2148f36c46e7cae1f68e8b4f8d6d81b3c750f05fa6ed12cd  looseread/read.py
+aa635852cd77222131bcadb59cb689e88b39b6f3405318280735c438e32f2e02  loosewrite/main.rs
+e5934a44429494f8e871a6dddc796b1526c6612686acc4604e8705acd8395fbc  loosewrite/write.py
+fc3233addcb27662406ec5fe58cdb679b4b8eeb26398bf731d01c15842b56f0e  treewrite/main.rs
+46d873b7aa2f461c233e46d1986b95eadf4df736e3e3473f3e1af0eab5d34971  treewrite/test.py
+a2ee4d06e2d9c8f7a0e94aeff3d29f8f301dbf5dcc107026a696f9e0eee0573d  treewrite/check.sh
+f1cb3d175ea7ec38ae6cae46ada7cf9ca78b32eb4098a5ed23a167a82ec679d1  bazel-bin/treewrite/candidate
+f1cb3d175ea7ec38ae6cae46ada7cf9ca78b32eb4098a5ed23a167a82ec679d1  bazel-bin/treewrite/candidate.verdict
+c1f95ff455ce274911022a78aa2c56e2c815763d1efa365064bf95d6099a710c  bazel-bin/loosewrite/candidate
+c1f95ff455ce274911022a78aa2c56e2c815763d1efa365064bf95d6099a710c  bazel-bin/loosewrite/candidate.verdict
+4d4af5806479e7cdba4df559db646b3ae3f2016a52c859c4dab587889523b258  bazel-bin/looseread/candidate
+4d4af5806479e7cdba4df559db646b3ae3f2016a52c859c4dab587889523b258  bazel-bin/looseread/candidate.verdict
+054030bc788df739ecfe1aa2669a0db5a1fa53d406bd4199b1e90344f5724265  bazel-bin/treewrite/treewrite.theorem
+PASS treewrite executable matches its verdict
+PASS loosewrite executable matches its verdict
+PASS looseread executable matches its verdict
+  5626abf0f72e  a.c
+  52a10903eaeb  a/file
+  5626abf0f72e  z
+PASS five trees match Git IDs, listings and raw bodies through 9999 bytes
+PASS Git-created tree reused in place
+PASS 11 rejected bodies including distant duplicate and directory inversion
+PASS Git accepts executable mode outside this profile
+PASS conflicting same-length tree preserved, no temp files left

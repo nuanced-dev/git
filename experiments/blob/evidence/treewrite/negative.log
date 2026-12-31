@@ -1,0 +1,81 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treewrite:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //treewrite:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treewrite:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //treewrite:treewrite; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //treewrite:treewrite; 0s processwrapper-sandbox
+ERROR: /rt/rattle/treewrite/BUILD.bazel:3:15: Checking the theorem of //treewrite:treewrite failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //treewrite:treewrite) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name treewrite --output bazel-out/k8-fastbuild/bin/treewrite/treewrite.theorem --threads 12 --logic-hashes ... (remaining 133 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> treewrite/src/lib.rt:9:1
+  |
+9 | pub fn prepare<'a,'b>(id: &[u8], b: &'b [u8], ops: &mut [trees::Entry<'b>], present: bool, old: &[u8], name: &mut [u8],
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; ops : slice-MutSlice-Value Entry-Value; present : Bool; old : slice-RefSlice-Value ℕ; name : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; buf : slice-MutSlice-Value ℕ; }
+      requires : ⟦length name.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length buf.old⟧ where old = args.old, name = args.name, scratch = args.scratch, buf = args.buf
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); old-length : (2 * (length args.old.now)) < (address_space target); old-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.old.now; name-last_length : length args.name.new ≡ length args.name.old; name-length : (2 * (length args.name.old)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; }
+      borrow-decode : { new : List ℕ; length : length borrow-decode.new ≡ length args.scratch.old; }
+      borrow-decode-2 : { new : List Entry-Value; length : length borrow-decode-2.new ≡ length args.ops.old; }
+      decode-valid : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : result.1 ≤ length ops.old; result.0 ≡ true → length body.now < 10000; result.0 ≡ true → specs.profile (take result.1 ops.new); result.0 ≡ true → specs.ordered (take result.1 ops.new); result.0 ≡ true → specs.output (take result.1 ops.new) ≡ body.now; result.0 ≡ true → take (length body.now) scratch.new ≡ body.now; result.0 ≡ true → take result.1 ops.new ≡ specs.unpack (length ops.old) body.now; length body.now < 10000 → length body.now ≤ length scratch.old → specs.profile (specs.unpack (length ops.old) body.now) → specs.ordered (specs.unpack (length ops.old) body.now) → specs.output (specs.unpack (length ops.old) body.now) ≡ body.now → result.0 ≡ true⟧ where body = args.b, ops = { old = args.ops.old; new = borrow-decode-2.new; }, scratch = { old = args.scratch.old; new = borrow-decode.new; }, result = decode-valid.result; range-field-1 : decode-valid.result.1 < (address_space target); }
+      ranges-returned-ops : { ops-length : (length borrow-decode-2.new) < (address_space target); }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.name.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.path x.now; result ≡ true → specs.canonical out.new⟧ where x = args.id, out = { old = args.name.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-name : { name-length; name-items; }
+      if-not-encode : { is : encode.result ≡ false; }
+      end-buf : args.buf.new ≡ args.buf.old
+      end-scratch : args.scratch.new ≡ borrow-decode.new
+      end-name : args.name.new ≡ borrow-encode.new
+      end-ops : args.ops.new ≡ borrow-decode-2.new
+      -- no longer known: if-not-encode, end-buf, end-scratch, end-name, end-ops
+      if-not-encode : { is : encode.result ≡ true; }
+      borrow-frame : { new : List ℕ; length : length borrow-frame.new ≡ length args.buf.old; }
+      borrow-frame-2 : { new : List ℕ; length : length borrow-frame-2.new ≡ length borrow-decode.new; }
+      frame-raw : { result : slice-RefSlice-Value ℕ; ensures : ⟦value : k < 3 → length b.now < 10000 → result.now ≡ specs.frame k b.now; (0 < length result.now) ↔ ((k < 3) × (length b.now < 10000))⟧ where k = 1, b = args.b, result = frame-raw.result; range-length : (2 * (length frame-raw.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) frame-raw.result.now; }
+      ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+      if-present : { is : args.present ≡ true; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.old, y = frame-raw.result, result = same.result; }; }
+      if-not-same : { is : same.result ≡ false; }
+      end-buf : args.buf.new ≡ borrow-frame.new
+      end-scratch : args.scratch.new ≡ borrow-frame-2.new
+      end-name : args.name.new ≡ borrow-encode.new
+      end-ops : args.ops.new ≡ borrow-decode-2.new
+      -- no longer known: if-present, same, if-not-same, end-buf, end-scratch, end-name, end-ops
+      not-then-present : { branch :
+      | inl way
+        if-present : { is : args.present ≡ false; }
+      | inr way
+        if-present : { is : args.present ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.old, y = frame-raw.result, result = same.result; }; }
+        if-not-same : { is : same.result ≡ true; }
+      }
+      end-buf : args.buf.new ≡ borrow-frame.new
+      end-scratch : args.scratch.new ≡ borrow-frame-2.new
+      end-name : args.name.new ≡ borrow-encode.new
+      end-ops : args.ops.new ≡ borrow-decode-2.new
+    goal returns, line 22 : ⟦(result.0 ≡ true) ↔ specs.allowed (length ops.old) id.now b.now present old.now⟧ where id = args.id, b = args.b, ops = args.ops, present = args.present, old = args.old, result = (true, frame-raw.result)
+    goal returns-clause-unnamed-3, line 22 : ⟦result.0 ≡ true → result.1.now ≡ specs.frame 1 b.now⟧ where b = args.b, result = (true, frame-raw.result)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.treewrite.crate.needs use prepare-returns-goal
+      pub prepare-returns {𝓁} : prepare-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //treewrite:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.759s, Critical Path: 5.91s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the tree decoder result
