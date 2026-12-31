@@ -1,0 +1,19 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌/◌, ◌%◌, ◌<◌
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use ◌≡◌
+from native.List use length, take
+pub from Rattle.indexentry.specs use ordinary, pad
+from Rattle.showfile.specs use path
+
+abbrev pub supported : List ℕ → List ℕ → Type 0
+supported id p = (length id ≡ 20) × (length p < 4095) × path 16 p × ordinary 16 p
+
+abbrev pub stat : List ℕ
+stat = [ 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+         0,0,129,164,0,0,0,0,0,0,0,0,0,0,0,0 ]
+
+abbrev pub padding : ℕ → List ℕ
+padding n = take (pad n) [ 0,0,0,0,0,0,0,0 ]
+
+abbrev pub entry : List ℕ → List ℕ → List ℕ
+entry id p = stat ++ (id ++ ([ length p / 256, length p % 256 ] ++ (p ++ padding (length p))))

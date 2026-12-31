@@ -1,0 +1,60 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn ordinary(k: usize, p: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.ordinary k p.now }
+{
+    if k == 0 { return true; }
+    let (first,rest) = showfile::split(p);
+    if same(first,b".git") { return false; }
+    let Some((_,tail)) = rest.split_first() else { return true; };
+    ordinary(k-1,tail)
+}
+
+#[total]
+fn write(id: &[u8], p: &[u8], out: &mut [u8])
+    requires { specs.supported id.now p.now }
+    requires { length out.old ≡ 62 + length p.now + specs.pad (length p.now) }
+    ensures { out.new ≡ specs.entry id.now p.now }
+{
+    let n = p.len();
+    let (stat,rest) = out.split_at_mut(40);
+    let (oid,rest) = rest.split_at_mut(20);
+    let (flags,rest) = rest.split_at_mut(2);
+    let (path,pad) = rest.split_at_mut(n);
+    stat.copy_from_slice(&[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                           0,0,129,164,0,0,0,0,0,0,0,0,0,0,0,0]);
+    oid.copy_from_slice(id);
+    flags.copy_from_slice(&[(n/256) as u8,(n%256) as u8]);
+    path.copy_from_slice(p);
+    let zeros: &[u8] = &[0,0,0,0,0,0,0,0];
+    let (padding,_) = zeros.split_at(8-((62+n)%8));
+    pad.copy_from_slice(padding);
+}
+
+#[total]
+pub fn encode(id: &[u8], p: &[u8], out: &mut [u8]) -> (bool,usize)
+    requires { 4160 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.supported id.now p.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.entry id.now p.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.entry id.now p.now) }
+{
+    if id.len() != 20 || p.len() >= 4095 { return (false,0); }
+    if !showfile::valid(16,p) || !ordinary(16,p) { return (false,0); }
+    let n = 62+p.len();
+    let size = n+(8-n%8);
+    let (used,_) = out.split_at_mut(size);
+    write(id,p,used);
+    (true,size)
+}
+
+pub fn checked(id: &[u8], p: &[u8], out: &mut [u8]) -> (bool,usize) {
+    if out.len() < 4160 { panic!("capacity"); }
+    encode(id,p,out)
+}

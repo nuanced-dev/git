@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.indexencode.crate.needs use encode-returns-clause-unnamed-3-goal, same-returns-goal
+from native.List use lengths, take_left
+from Rattle.core.specs.Lemmas.Text.Pattern use same_bytes
+
+pub encode-returns-clause-unnamed-3 {𝓁} : encode-returns-clause-unnamed-3-goal {𝓁}
+encode-returns-clause-unnamed-3 known =
+    grind (lengths, take_left known.split_at_mut-used.result.0.new known.split_at_mut-used.result.1.new)
+pub same-returns {𝓁} : same-returns-goal {𝓁}
+same-returns known = grind (same_bytes known.args.x.now known.args.y.now)

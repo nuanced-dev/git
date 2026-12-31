@@ -198,3 +198,5 @@ example with tighter parent and size limits.
 [Milestone 27](evidence/listfiles/README.md) prints the staged paths of a supported index with exact NUL separators.
 
 [Milestone 28](evidence/liststage/README.md) includes the mode, full object ID and stage in each NUL-terminated index listing row.
+
+[Milestone 29](evidence/indexencode/README.md) writes one stage-zero entry with the exact length flags and padding used by Git.

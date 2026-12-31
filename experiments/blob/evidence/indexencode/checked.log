@@ -1,0 +1,55 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //indexencode:indexencode; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexencode:indexencode; 0s processwrapper-sandbox
+INFO: Found 2 targets...
+INFO: Elapsed time: 9.323s, Critical Path: 8.37s
+INFO: 6 processes: 7 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fac878de29e109e269746f52526593b69b64c538a6cf5e59f686515c20163b8a  showfile/BUILD.bazel
+ae228898fc199d34b6030b2c26368eaeebd75f6a59bbb3debe36d3ae42686b2d  showfile/src/lib.rt
+04ee81eaebfe95d8f2cc6c374dd8044d94b2bde940d7ed86a524e7a6c7d8c97c  showfile/proofs/Invariants.antt
+35be487d36c9a3d8ba78eb11046c56b67009484e656c7af1a7c3448eddb0060b  showfile/proofs/Lib.antt
+622f61692f5117b4fc8f5011334cb76ce2a46cc8c53a318be567c8c246484550  showfile/specs/Lib.antt
+ecf2a021a0796cbae32bcb02d57237471626047b17412da57ff3b7c04e8ce28b  indexentry/BUILD.bazel
+e687b07a2e69df9400b4a19fff5caa8ad4672df383f197125616635cf80fa1ad  indexentry/src/lib.rt
+1dd971d657c2f2db3bdb3ba00b1ffc834287389cd86e35de4aae38c7f710ba3b  indexentry/proofs/Invariants.antt
+07df7eceaee64261d1e42e99da11327a5e0fdaeddaa7ff2330000bcf219d050f  indexentry/proofs/Lib.antt
+fd80646ed6a00abdc0ab957db2c5d64344e8592caa65f4a370852af1ba2498fe  indexentry/specs/Lib.antt
+5a5def212da406c936f1c5d6ca9d3c058ddd6e52936388c5cbf26745aa5bc435  indexencode/BUILD.bazel
+886fb256dc2fb01c556c2aaa25d23c8fcc25b8f828481dbe556987219d5d4921  indexencode/src/lib.rt
+17385e4889c1dea6e2d68d428dfa7f560ac50e70ff5dde429e7b66e86abb84ed  indexencode/proofs/Invariants.antt
+660205ed78e195a578be3b151bea63d6d90f64c0508083afdd15cce51bd2aa74  indexencode/proofs/Lib.antt
+95057b4475ca0c1a5e7b2aa86138b777ccac8b877e996d2f247cabf23ebe6b70  indexencode/specs/Lib.antt
+441b86830b1ad00004703645d9140fb3c1a36ecae0721831e15ad8e07d6c99b1  indexentry/main.rs
+a90e83102cdb0da01a1ed5d158da0db1b221d57e14eaabf4b4ff305ddd48dad4  bazel-bin/indexentry/candidate
+a90e83102cdb0da01a1ed5d158da0db1b221d57e14eaabf4b4ff305ddd48dad4  bazel-bin/indexentry/candidate.verdict
+e8d3f212ef73aabf375ca649015ddb6c3803b4ce44ee8263364090425628bb10  bazel-bin/indexentry/indexentry.theorem
+6e95483712b022b2a227df7e0b1c055d088fd08b7f43e658b7960b6cad69b2c8  indexencode/main.rs
+f80ff9e960c3bac627f6c4272ac41781cb3f722afd2ad8028eb9b4bfb30f8396  indexencode/test.py
+344fdab4ba34d8ff73cc4da357dabec9884a880af74a6d67d90daec93aa821f8  indexencode/check.sh
+d725da60cc0d7cb4ab0a302fbf5cfb2489385b60f112a3c743de61c364548518  bazel-bin/indexencode/candidate
+d725da60cc0d7cb4ab0a302fbf5cfb2489385b60f112a3c743de61c364548518  bazel-bin/indexencode/candidate.verdict
+b28c92b900b1fcaed9e6caa278661bb647f5ccf4e2fc26481dd4a8a10409b0b2  bazel-bin/indexencode/indexencode.theorem
+PASS both tested executables match their verdicts
+   1 path bytes   1 zero bytes     64 entry bytes
+   2 path bytes   8 zero bytes     72 entry bytes
+   3 path bytes   7 zero bytes     72 entry bytes
+ 255 path bytes   3 zero bytes    320 entry bytes
+ 256 path bytes   2 zero bytes    320 entry bytes
+4094 path bytes   4 zero bytes   4160 entry bytes
+PASS 13 Git records across all eight alignments
+PASS reader recovered each ID, name and 256-byte suffix
+PASS Git uses the excluded 4095-byte length sentinel
+PASS 5 ID widths and 12 invalid or unsupported paths rejected
