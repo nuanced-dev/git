@@ -484,3 +484,7 @@ example with tighter parent and size limits.
 ## M146 · Create commits from the staged package
 
 [Evidence and replay](evidence/stagedcommit/README.md) compare the original decoder, a one-file edit and its restoration with Git. Commit creation leaves the index and refs alone.
+
+## M147 · Advance a branch from staged decoder edits
+
+[Evidence and replay](evidence/stagedbranch/README.md) show a disposable main branch created and advanced twice from the decoder package. Git confirmed all three tips and read the staged source through HEAD.

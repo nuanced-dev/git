@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Bool use Bool
+from Rattle.advance.specs use ready as advance
+from Rattle.directref.specs use canonical, oid
+
+abbrev pub ready : List ℕ → List ℕ → List ℕ → Bool → List ℕ → List ℕ → List ℕ → ℕ → List ℕ → Type 0
+ready head branch parent present current proposed tree kind body =
+    canonical proposed × canonical tree ×
+    advance head branch parent present current (oid proposed) (oid tree) kind body

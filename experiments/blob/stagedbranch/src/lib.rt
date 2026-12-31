@@ -1,0 +1,22 @@
+#[total]
+pub fn decide(head: &[u8], branch: &[u8], parent: &[u8], present: bool, current: &[u8],
+              proposed: &[u8], tree: &[u8], kind: u8, body: &[u8],
+              scratch: &mut [u8], line: &mut [u8]) -> bool
+    requires { 9999 ≤ length scratch.old }
+    requires { length line.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.ready head.now branch.now parent.now present current.now proposed.now tree.now kind body.now }
+    ensures { result ≡ true → line.new ≡ proposed.now }
+{
+    let (ok,id) = directref::decode(proposed);
+    if !ok { return false; }
+    let (valid,root) = directref::decode(tree);
+    if !valid { return false; }
+    advance::decide(head,branch,parent,present,current,id,root,kind,body,scratch,line)
+}
+
+pub fn checked(head: &[u8], branch: &[u8], parent: &[u8], present: bool, current: &[u8],
+               proposed: &[u8], tree: &[u8], kind: u8, body: &[u8],
+               scratch: &mut [u8], line: &mut [u8]) -> bool {
+    if scratch.len() < 9999 || line.len() != 41 { panic!("capacity"); }
+    decide(head,branch,parent,present,current,proposed,tree,kind,body,scratch,line)
+}
