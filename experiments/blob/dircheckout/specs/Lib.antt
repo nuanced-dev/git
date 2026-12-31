@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.largecheckout.specs use allowed
+pub from Rattle.largecheckout.specs use destination
+
+-- One stdin name and its actual delimiter, paired with one staged path and blob.
+abbrev pub valid : List ℕ → ℕ → List ℕ → List ℕ → Type 0
+valid request end p body = (request ≡ p) × (end ≡ 0) × allowed p body

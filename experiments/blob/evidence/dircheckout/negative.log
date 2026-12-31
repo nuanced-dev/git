@@ -1,0 +1,93 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //dircheckout:dircheckout; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //dircheckout:dircheckout; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //dircheckout:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //dircheckout:dircheckout; 4s processwrapper-sandbox
+ERROR: /rt/rattle/dircheckout/BUILD.bazel:3:15: Checking the theorem of //dircheckout:dircheckout failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //dircheckout:dircheckout) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name dircheckout --output bazel-out/k8-fastbuild/bin/dircheckout/dircheckout.theorem --threads 12 --logic-hashes ... (remaining 133 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> dircheckout/src/lib.rt:9:1
+  |
+9 | pub fn prepare(request: &[u8], end: u8, p: &[u8], body: &[u8], dst: &mut [u8], data: &mut [u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { request : slice-RefSlice-Value ℕ; end : ℕ; p : slice-RefSlice-Value ℕ; body : slice-RefSlice-Value ℕ; dst : slice-MutSlice-Value ℕ; data : slice-MutSlice-Value ℕ; }
+      requires : ⟦length dst.old ≡ 4 + length p.now; length data.old ≡ length body.now⟧ where p = args.p, body = args.body, dst = args.dst, data = args.data
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; end : args.end < (2 ^ 8); p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; dst-last_length : length args.dst.new ≡ length args.dst.old; dst-length : (2 * (length args.dst.old)) < (address_space target); dst-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dst.old; data-last_length : length args.data.new ≡ length args.data.old; data-length : (2 * (length args.data.old)) < (address_space target); data-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.data.old; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.p, y = args.p, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      if-end-eq0 : { is : args.end ≡ 0; }
+      borrow-prepare : { new : List ℕ; length : length borrow-prepare.new ≡ length args.data.old; }
+      borrow-prepare-then-end-eq0 : { new : List ℕ; length : length borrow-prepare-then-end-eq0.new ≡ length args.dst.old; }
+      -- no longer known: if-same, if-end-eq0, borrow-prepare, borrow-prepare-then-end-eq0
+      after-if-same : { dst : List ℕ; data : List ℕ; value : Bool; dst-keeps_length : length after-if-same.dst ≡ length args.dst.old; data-keeps_length : length after-if-same.data ≡ length args.data.old; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        if-end-eq0 : { is : args.end ≡ 0; }
+        borrow-prepare : { new : List ℕ; length : length borrow-prepare.new ≡ length args.data.old; }
+        borrow-prepare-then-end-eq0 : { new : List ℕ; length : length borrow-prepare-then-end-eq0.new ≡ length args.dst.old; }
+        prepare : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.allowed p.now body.now; result ≡ true → dst.new ≡ specs.destination p.now; result ≡ true → data.new ≡ body.now⟧ where p = args.p, body = args.body, dst = { old = args.dst.old; new = borrow-prepare-then-end-eq0.new; }, data = { old = args.data.old; new = borrow-prepare.new; }, result = prepare.result; }
+        ranges-returned-dst : { dst-length; dst-items; }
+        ranges-returned-data : { data-length; data-items; }
+        if-prepare : { is : prepare.result ≡ true; }
+        dst-is : after-if-same.dst ≡ borrow-prepare-then-end-eq0.new
+        data-is : after-if-same.data ≡ borrow-prepare.new
+        value-is : after-if-same.value ≡ true
+      | inr way
+        not-then-same : { dst : List ℕ; data : List ℕ; dst-keeps_length : length not-then-same.dst ≡ length args.dst.old; data-keeps_length : length not-then-same.data ≡ length args.data.old; branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+          dst-is : not-then-same.dst ≡ args.dst.old
+          data-is : not-then-same.data ≡ args.data.old
+        | inr (inl way)
+          if-same : { is : same.result ≡ true; }
+          if-end-eq0 : { is : ¬ (args.end ≡ 0); }
+          dst-is : not-then-same.dst ≡ args.dst.old
+          data-is : not-then-same.data ≡ args.data.old
+        | inr (inr way)
+          -- as in the way before, through if-same
+          if-end-eq0 : { is : args.end ≡ 0; }
+          borrow-prepare : { new : List ℕ; length : length borrow-prepare.new ≡ length args.data.old; }
+          borrow-prepare-then-end-eq0 : { new : List ℕ; length : length borrow-prepare-then-end-eq0.new ≡ length args.dst.old; }
+          prepare : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.allowed p.now body.now; result ≡ true → dst.new ≡ specs.destination p.now; result ≡ true → data.new ≡ body.now⟧ where p = args.p, body = args.body, dst = { old = args.dst.old; new = borrow-prepare-then-end-eq0.new; }, data = { old = args.data.old; new = borrow-prepare.new; }, result = prepare.result; }
+          ranges-returned-dst : { dst-length; dst-items; }
+          ranges-returned-data : { data-length; data-items; }
+          if-prepare : { is : prepare.result ≡ false; }
+          dst-is : not-then-same.dst ≡ borrow-prepare-then-end-eq0.new
+          data-is : not-then-same.data ≡ borrow-prepare.new
+        }
+        ranges-not-then-same : { dst-length; dst-items; data-length; data-items; }
+        dst-is : after-if-same.dst ≡ not-then-same.dst
+        data-is : after-if-same.data ≡ not-then-same.data
+        value-is : after-if-same.value ≡ false
+      }
+      ranges-after-if-same : { dst-length; dst-items; data-length; data-items; }
+      end-data : args.data.new ≡ after-if-same.data
+      end-dst : args.dst.new ≡ after-if-same.dst
+    goal returns, line 16 : ⟦(result ≡ true) ↔ specs.valid request.now end p.now body.now⟧ where request = args.request, end = args.end, p = args.p, body = args.body, result = after-if-same.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.dircheckout.crate.needs use prepare-returns-goal
+      pub prepare-returns {𝓁} : prepare-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.650s, Critical Path: 6.49s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the requested path

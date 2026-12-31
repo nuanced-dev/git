@@ -584,3 +584,7 @@ example with tighter parent and size limits.
 ## M171 · List tracked files in selected directories
 
 [Evidence and replay](evidence/dirfiles/README.md) compare NUL-delimited names and stage records for literal paths in the experiments index.
+
+## M172 · Export staged files from a list of names
+
+[Evidence and replay](evidence/dircheckout/README.md) compare the staged decoder package exported from NUL-delimited input against Git while keeping a local edit intact.
