@@ -1,0 +1,172 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //statadd:statadd; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //statadd:statadd; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //statadd:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //statadd:statadd; 5s processwrapper-sandbox
+ERROR: /rt/rattle/statadd/BUILD.bazel:3:15: Checking the theorem of //statadd:statadd failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //statadd:statadd) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name statadd --output bazel-out/k8-fastbuild/bin/statadd/statadd.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 132 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> statadd/src/lib.rt:9:1
+  |
+9 | pub fn verify(d: &[u8], observed: &[u8], old: &[u8], target: &[u8], out: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { d : slice-RefSlice-Value ℕ; observed : slice-RefSlice-Value ℕ; old : slice-RefSlice-Value ℕ; target : slice-RefSlice-Value ℕ; out : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { d-length : (2 * (length args.d.now)) < (address_space target); d-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.d.now; observed-length : (2 * (length args.observed.now)) < (address_space target); observed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.observed.now; old-length : (2 * (length args.old.now)) < (address_space target); old-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.old.now; target-length : (2 * (length args.target.now)) < (address_space target); target-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.target.now; out-length : (2 * (length args.out.now)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.now; }
+      parse-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now; specs.valid bs.now → result.0 ≡ true; result.0 ≡ true → result.1.now ≡ specs.oid bs.now; result.0 ≡ true → length result.1.now ≡ 20; result.0 ≡ true → result.2.now ≡ specs.name bs.now; result.0 ≡ true → result.3.now ≡ specs.tail bs.now; result.0 ≡ true → length result.3.now < length bs.now⟧ where bs = args.target, result = parse-ok.result; range-field-1-length : (2 * (length parse-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.1.now; range-field-2-length : (2 * (length parse-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.2.now; range-field-3-length : (2 * (length parse-ok.result.3.now)) < (address_space target); range-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.3.now; }
+      after-if-not-ok-2 : { branch :
+      | inl way
+        after-if-not-ok-3 : { branch :
+        | inl way
+          if-not-ok : { is : parse-ok.result.0 ≡ false; }
+        | inr way
+          if-not-ok : { is : parse-ok.result.0 ≡ true; }
+          is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = parse-ok.result.3, result = is_empty.result; }; }
+          if-not-is_empty : { is : is_empty.result ≡ false; }
+        }
+      | inr way
+        if-not-ok : { is : parse-ok.result.0 ≡ true; }
+        is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = parse-ok.result.3, result = is_empty.result; }; }
+        if-not-is_empty : { is : is_empty.result ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.target, result = len.result; }; range : len.result < (address_space target); }
+        if-len-lt40 : { is : len.result < 40; }
+      }
+      -- no longer known: after-if-not-ok-2
+      if-not-ok : { is : parse-ok.result.0 ≡ true; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = parse-ok.result.3, result = is_empty.result; }; }
+      if-not-is_empty : { is : is_empty.result ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.target, result = len.result; }; range : len.result < (address_space target); }
+      if-len-lt40 : { is : 40 ≤ len.result; }
+      split_at-first : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.target, middle = 24, result = split_at-first.result; range-field-0-length : (2 * (length split_at-first.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-first.result.0.now; range-field-1-length; range-field-1-items; }
+      split_at-rest : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.target, middle = 28, result = split_at-rest.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-last : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-rest.result.1, middle = 12, result = split_at-last.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-first.result.0, y = { now = 0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ []))))))))))))))))))))))); }, result = same.result; }; }
+      after-if-not-same-2 : { branch :
+      | inl way
+        if-not-same : { is : same.result ≡ false; }
+      | inr way
+        if-not-same : { is : same.result ≡ true; }
+        same-else-not-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-last.result.0, y = { now = 0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ []))))))))))); }, result = same-else-not-same.result; }; }
+        if-not-same-else-not-same : { is : same-else-not-same.result ≡ false; }
+      }
+      -- no longer known: after-if-not-same-2
+      if-not-same : { is : same.result ≡ true; }
+      same-else-not-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-last.result.0, y = { now = 0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ (0 ∷ []))))))))))); }, result = same-else-not-same.result; }; }
+      if-not-same-else-not-same : { is : same-else-not-same.result ≡ true; }
+      parse-valid : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now; specs.valid bs.now → result.0 ≡ true; result.0 ≡ true → result.1.now ≡ specs.oid bs.now; result.0 ≡ true → length result.1.now ≡ 20; result.0 ≡ true → result.2.now ≡ specs.name bs.now; result.0 ≡ true → result.3.now ≡ specs.tail bs.now; result.0 ≡ true → length result.3.now < length bs.now⟧ where bs = args.old, result = parse-valid.result; range-field-1-length; range-field-1-items; range-field-2-length; range-field-2-items; range-field-3-length; range-field-3-items; }
+      after-if-not-valid-2 : { branch :
+      | inl way
+        after-if-not-valid-3 : { branch :
+        | inl way
+          if-not-valid : { is : parse-valid.result.0 ≡ false; }
+        | inr way
+          if-not-valid : { is : parse-valid.result.0 ≡ true; }
+          is_empty-else-not-valid : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = parse-valid.result.3, result = is_empty-else-not-valid.result; }; }
+          if-not-is_empty-else-not-valid : { is : is_empty-else-not-valid.result ≡ false; }
+        }
+      | inr way
+        if-not-valid : { is : parse-valid.result.0 ≡ true; }
+        is_empty-else-not-valid : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = parse-valid.result.3, result = is_empty-else-not-valid.result; }; }
+        if-not-is_empty-else-not-valid : { is : is_empty-else-not-valid.result ≡ true; }
+        same-else-not-is_empty : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = parse-valid.result.2, y = parse-ok.result.2, result = same-else-not-is_empty.result; }; }
+        if-not-same-else-not-is_empty : { is : same-else-not-is_empty.result ≡ false; }
+      }
+      -- no longer known: after-if-not-valid-2
+      if-not-valid : { is : parse-valid.result.0 ≡ true; }
+      is_empty-else-not-valid : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = parse-valid.result.3, result = is_empty-else-not-valid.result; }; }
+      if-not-is_empty-else-not-valid : { is : is_empty-else-not-valid.result ≡ true; }
+      same-else-not-is_empty : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = parse-valid.result.2, y = parse-ok.result.2, result = same-else-not-is_empty.result; }; }
+      if-not-same-else-not-is_empty : { is : same-else-not-is_empty.result ≡ true; }
+      same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = parse-ok.result.2, y = args.d, result = same-2.result; }; }
+      if-not-same-2 : { is : same-2.result ≡ false; }
+      same-then-not-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = parse-valid.result.1, y = parse-ok.result.1, result = same-then-not-same.result; }; }
+      after-if-same : { value : Bool; branch :
+      | inl way
+        if-same : { is : same-then-not-same.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.out, y = args.old, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        value-is : after-if-same.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same-then-not-same.result ≡ false; }
+        | inr way
+          if-same : { is : same-then-not-same.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.out, y = args.old, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        }
+        value-is : after-if-same.value ≡ false
+      }
+      -- no longer known: if-not-same-2, same-then-not-same, after-if-same
+      if-not-same-2 : { is : same-2.result ≡ true; }
+      parse-good : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now; specs.valid bs.now → result.0 ≡ true; result.0 ≡ true → result.1.now ≡ specs.oid bs.now; result.0 ≡ true → length result.1.now ≡ 20; result.0 ≡ true → result.2.now ≡ specs.name bs.now; result.0 ≡ true → result.3.now ≡ specs.tail bs.now; result.0 ≡ true → length result.3.now < length bs.now⟧ where bs = args.out, result = parse-good.result; range-field-1-length; range-field-1-items; range-field-2-length; range-field-2-items; range-field-3-length; range-field-3-items; }
+      after-if-not-good-2 : { branch :
+      | inl way
+        after-if-not-good-3 : { branch :
+        | inl way
+          if-not-good : { is : parse-good.result.0 ≡ false; }
+        | inr way
+          if-not-good : { is : parse-good.result.0 ≡ true; }
+          is_empty-else-not-good : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = parse-good.result.3, result = is_empty-else-not-good.result; }; }
+          if-not-is_empty-else-not-good : { is : is_empty-else-not-good.result ≡ false; }
+        }
+      | inr way
+        if-not-good : { is : parse-good.result.0 ≡ true; }
+        is_empty-else-not-good : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = parse-good.result.3, result = is_empty-else-not-good.result; }; }
+        if-not-is_empty-else-not-good : { is : is_empty-else-not-good.result ≡ true; }
+        len-else-not-is_empty : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.out, result = len-else-not-is_empty.result; }; range : len-else-not-is_empty.result < (address_space target); }
+        if-len-lt40-else-not-is_empty : { is : len-else-not-is_empty.result < 40; }
+      }
+      -- no longer known: after-if-not-good-2
+      if-not-good : { is : parse-good.result.0 ≡ true; }
+      is_empty-else-not-good : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = parse-good.result.3, result = is_empty-else-not-good.result; }; }
+      if-not-is_empty-else-not-good : { is : is_empty-else-not-good.result ≡ true; }
+      len-else-not-is_empty : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.out, result = len-else-not-is_empty.result; }; range : len-else-not-is_empty.result < (address_space target); }
+      if-len-lt40-else-not-is_empty : { is : 40 ≤ len-else-not-is_empty.result; }
+      split_at-stats : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.out, middle = 40, result = split_at-stats.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-expected : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.target, middle = 40, result = split_at-expected.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      after-if : { value : Bool; branch :
+      | inl way
+        if : { is : true ≡ true; }
+        same-then : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-stats.result.1, y = split_at-expected.result.1, result = same-then.result; }; }
+        if-same-then : { is : same-then.result ≡ true; }
+        value-is : after-if.value ≡ true
+      | inr way
+        not-then : { branch :
+        | inl way
+          if : { is : true ≡ false; }
+        | inr way
+          if : { is : true ≡ true; }
+          same-then : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-stats.result.1, y = split_at-expected.result.1, result = same-then.result; }; }
+          if-same-then : { is : same-then.result ≡ false; }
+        }
+        value-is : after-if.value ≡ false
+      }
+    goal returns, line 25 : ⟦(result ≡ true) ↔ specs.exact d.now observed.now old.now target.now out.now⟧ where d = args.d, observed = args.observed, old = args.old, target = args.target, out = args.out, result = after-if.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.statadd.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+[16 / 16] no actions running
+INFO: Elapsed time: 12.559s, Critical Path: 10.11s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring observed stat fields

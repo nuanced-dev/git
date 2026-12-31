@@ -648,3 +648,7 @@ example with tighter parent and size limits.
 ## M187 · Replace one staged object ID in a Git index
 
 [Evidence and replay](evidence/statreplace/README.md) compare complete index records with Git after same-ID and changed-ID cacheinfo updates.
+
+## M188 · Stage a tracked edit with observed file metadata
+
+[Evidence and replay](evidence/statadd/README.md) compare the staged decoder and every version 2 index record with Git.

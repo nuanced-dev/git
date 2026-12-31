@@ -1,0 +1,21 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.List use length, take, drop
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.indexentry.specs use valid, name, oid, tail
+
+abbrev pub single : List ℕ → Type 0
+single bs = valid bs × (length (tail bs) ≡ 0)
+
+abbrev pub fresh : List ℕ → Type 0
+fresh bs = single bs ×
+    (take 24 bs ≡ [ 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 ]) ×
+    (take 12 (drop 28 bs) ≡ [ 0,0,0,0,0,0,0,0,0,0,0,0 ])
+
+-- The selected record carries the observed stat prefix and canonical suffix.
+abbrev pub exact : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+exact d observed old target out = fresh target × single old × (name old ≡ name target) ×
+    (name target ≡ d → single out × (40 ≤ length out) ×
+        (take 40 out ≡ observed) × (drop 40 out ≡ drop 40 target)) ×
+    (name target ≢ d → (oid old ≡ oid target) × (out ≡ old))
