@@ -370,3 +370,5 @@ example with tighter parent and size limits.
 [Milestone 113](evidence/treebuild/README.md) checks for empty directories in both revisions before rebuilding the exported files.
 
 [Milestone 114](evidence/treeindex/README.md) checks staged paths and raw object IDs against a two-level tree.
+
+[Milestone 115](evidence/treeindexwrite/README.md) serializes a complete version 2 index from checked two-level tree entries.

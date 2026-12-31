@@ -1,0 +1,121 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treeindexwrite:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //treeindexwrite:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treeindexwrite:candidate (0 packages loaded, 0 targets configured).
+[6 / 16] Checking the contracts of //treeindexwrite:treeindexwrite; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //treeindexwrite:treeindexwrite; 2s processwrapper-sandbox
+[11 / 16] Checking the theorem of //treeindexwrite:treeindexwrite; 0s processwrapper-sandbox
+ERROR: /rt/rattle/treeindexwrite/BUILD.bazel:3:15: Checking the theorem of //treeindexwrite:treeindexwrite failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //treeindexwrite:treeindexwrite) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name treeindexwrite --output bazel-out/k8-fastbuild/bin/treeindexwrite/treeindexwrite.theorem --threads 12 --logic-hashes ... (remaining 209 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+ --> treeindexwrite/src/lib.rt:2:1
+  |
+2 | pub fn encode<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; rows : slice-RefSlice-Value Entry-Value; ds : slice-RefSlice-Value Entry-Value; cs : slice-RefSlice-Value Child-Value; files : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; records : slice-MutSlice-Value ℕ; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; checksum : slice-RefSlice-Value ℕ; dst : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old; length buf.old ≡ 4160; length records.old ≡ 532480; 532512 ≤ length dst.old⟧ where buf = args.buf, records = args.records, ops = args.ops, expected = args.expected, scratch = args.scratch, out = args.out, dst = args.dst
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; rows-length : (length args.rows.now) < (address_space target); ds-length : (length args.ds.now) < (address_space target); cs-length : (length args.cs.now) < (address_space target); files-length : (length args.files.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; records-last_length : length args.records.new ≡ length args.records.old; records-length : (2 * (length args.records.old)) < (address_space target); records-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.records.old; ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; checksum-length : (2 * (length args.checksum.now)) < (address_space target); checksum-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.checksum.now; dst-last_length : length args.dst.new ≡ length args.dst.old; dst-length : (2 * (length args.dst.old)) < (address_space target); dst-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dst.old; }
+      if : { is : false ≡ true; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.out.old; }
+      borrow-verify-then : { new : List ℕ; length : length borrow-verify-then.new ≡ length args.buf.old; }
+      borrow-verify-then-2 : { new : List ℕ; length : length borrow-verify-then-2.new ≡ length args.records.old; }
+      borrow-verify-then-3 : { new : List Entry-Value; length : length borrow-verify-then-3.new ≡ length args.ops.old; }
+      borrow-verify-then-4 : { new : List ℕ; length : length borrow-verify-then-4.new ≡ length args.expected.old; }
+      borrow-verify-then-5 : { new : List ℕ; length : length borrow-verify-then-5.new ≡ length args.scratch.old; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, xs = args.xs, result = verify.result; }; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-ops : { ops-length : (length borrow-verify-then-3.new) < (address_space target); }
+      ranges-returned-records : { records-length; records-items; }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-out : { out-length; out-items; }
+      if-not-verify : { is : verify.result ≡ false; }
+      end-dst : args.dst.new ≡ args.dst.old
+      end-out : args.out.new ≡ borrow-verify.new
+      end-scratch : args.scratch.new ≡ borrow-verify-then-5.new
+      end-expected : args.expected.new ≡ borrow-verify-then-4.new
+      end-ops : args.ops.new ≡ borrow-verify-then-3.new
+      end-records : args.records.new ≡ borrow-verify-then-2.new
+      end-buf : args.buf.new ≡ borrow-verify-then.new
+      -- no longer known: if, borrow-verify, borrow-verify-then, borrow-verify-then-2, borrow-verify-then-3, borrow-verify-then-4, borrow-verify-then-5, verify, ranges-returned-scratch, ranges-returned-expected, ranges-returned-ops, ranges-returned-records, ranges-returned-buf, ranges-returned-out, if-not-verify, end-dst, end-out, end-scratch, end-expected, end-ops, end-records, end-buf
+      not-then : { buf : List ℕ; records : List ℕ; ops : List Entry-Value; expected : List ℕ; scratch : List ℕ; out : List ℕ; buf-keeps_length : length not-then.buf ≡ length args.buf.old; records-keeps_length : length not-then.records ≡ length args.records.old; ops-keeps_length : length not-then.ops ≡ length args.ops.old; expected-keeps_length : length not-then.expected ≡ length args.expected.old; scratch-keeps_length : length not-then.scratch ≡ length args.scratch.old; out-keeps_length : length not-then.out ≡ length args.out.old; branch :
+      | inl way
+        if : { is : false ≡ false; }
+        buf-is : not-then.buf ≡ args.buf.old
+        records-is : not-then.records ≡ args.records.old
+        ops-is : not-then.ops ≡ args.ops.old
+        expected-is : not-then.expected ≡ args.expected.old
+        scratch-is : not-then.scratch ≡ args.scratch.old
+        out-is : not-then.out ≡ args.out.old
+      | inr way
+        if : { is : false ≡ true; }
+        borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.out.old; }
+        borrow-verify-then : { new : List ℕ; length : length borrow-verify-then.new ≡ length args.buf.old; }
+        borrow-verify-then-2 : { new : List ℕ; length : length borrow-verify-then-2.new ≡ length args.records.old; }
+        borrow-verify-then-3 : { new : List Entry-Value; length : length borrow-verify-then-3.new ≡ length args.ops.old; }
+        borrow-verify-then-4 : { new : List ℕ; length : length borrow-verify-then-4.new ≡ length args.expected.old; }
+        borrow-verify-then-5 : { new : List ℕ; length : length borrow-verify-then-5.new ≡ length args.scratch.old; }
+        verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, xs = args.xs, result = verify.result; }; }
+        ranges-returned-scratch : { scratch-length; scratch-items; }
+        ranges-returned-expected : { expected-length; expected-items; }
+        ranges-returned-ops : { ops-length : (length borrow-verify-then-3.new) < (address_space target); }
+        ranges-returned-records : { records-length; records-items; }
+        ranges-returned-buf : { buf-length; buf-items; }
+        ranges-returned-out : { out-length; out-items; }
+        if-not-verify : { is : verify.result ≡ true; }
+        buf-is : not-then.buf ≡ borrow-verify-then.new
+        records-is : not-then.records ≡ borrow-verify-then-2.new
+        ops-is : not-then.ops ≡ borrow-verify-then-3.new
+        expected-is : not-then.expected ≡ borrow-verify-then-4.new
+        scratch-is : not-then.scratch ≡ borrow-verify-then-5.new
+        out-is : not-then.out ≡ borrow-verify.new
+      }
+      ranges-not-then : { buf-length; buf-items; records-length; records-items; ops-length; expected-length; expected-items; scratch-length; scratch-items; out-length; out-items; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.dst.old; }
+      borrow-encode-2 : { new : List ℕ; length : length borrow-encode-2.new ≡ length not-then.buf; }
+      borrow-encode-3 : { new : List ℕ; length : length borrow-encode-3.new ≡ length not-then.records; }
+      encode-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid xs.now digest.now; result.1 ≤ length out.old; result.0 ≡ true → take result.1 out.new ≡ specs.file xs.now digest.now; result.0 ≡ true → result.1 ≡ length (specs.file xs.now digest.now)⟧ where xs = args.xs, digest = args.checksum, out = { old = args.dst.old; new = borrow-encode.new; }, result = encode-ok.result; range-field-1 : encode-ok.result.1 < (address_space target); }
+      ranges-returned-records : { records-length; records-items; }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-dst : { dst-length; dst-items; }
+      if-ok : { value : TupleOf (cons Bool (cons ℕ nil)); branch :
+      | inl way
+        if-ok : { is : encode-ok.result.0 ≡ true; }
+        value-is : if-ok.value ≡ (true, encode-ok.result.1)
+      | inr way
+        if-ok : { is : encode-ok.result.0 ≡ false; }
+        value-is : if-ok.value ≡ (false, 0)
+      }
+      ranges-if-ok : { value-field-1 : if-ok.value.1 < (address_space target); }
+      end-dst : args.dst.new ≡ borrow-encode.new
+      end-out : args.out.new ≡ not-then.out
+      end-scratch : args.scratch.new ≡ not-then.scratch
+      end-expected : args.expected.new ≡ not-then.expected
+      end-ops : args.ops.new ≡ not-then.ops
+      end-records : args.records.new ≡ borrow-encode-3.new
+      end-buf : args.buf.new ≡ borrow-encode-2.new
+    goal returns, line 23 : ⟦(result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now checksum.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, xs = args.xs, checksum = args.checksum, result = if-ok.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.treeindexwrite.crate.needs use encode-returns-goal
+      pub encode-returns {𝓁} : encode-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //treeindexwrite:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.478s, Critical Path: 6.94s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping tree validation
