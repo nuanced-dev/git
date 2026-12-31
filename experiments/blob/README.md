@@ -376,3 +376,5 @@ example with tighter parent and size limits.
 [Milestone 116](evidence/treeinstall/README.md) checks a fresh index under lock and installs it without overwriting an existing file.
 
 [Milestone 117](evidence/sourceinstall/README.md) checks every loose blob before installing a fresh index.
+
+[Milestone 118](evidence/commitinstall/README.md) installs an index from the tree selected by an explicit commit.

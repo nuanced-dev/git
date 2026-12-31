@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //commitinstall:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //commitinstall:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commitinstall:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //commitinstall:commitinstall; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //commitinstall:commitinstall; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //commitinstall:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //commitinstall:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //commitinstall:candidate; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //commitinstall:commitinstall; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //commitinstall:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish commitinstall/candidate
+INFO: Found 1 target...
+Target //commitinstall:candidate up-to-date:
+  bazel-bin/commitinstall/candidate
+INFO: Elapsed time: 16.731s, Critical Path: 14.05s
+INFO: 12 processes: 4 action cache hit, 2 internal, 10 processwrapper-sandbox.
+INFO: Build completed successfully, 12 total actions

@@ -1,0 +1,44 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //commitinstall:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //commitinstall:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commitinstall:candidate (1 packages loaded, 8 targets configured).
+ERROR: /rt/rattle/commitinstall/BUILD.bazel:3:15: Running the bodies step of //commitinstall:commitinstall failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //commitinstall:commitinstall) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name commitinstall --threads 1 --output bazel-out/k8-fastbuild/bin/commitinstall/commitinstall.rtb --interface ... (remaining 150 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this call takes 22 arguments, but has 20
+  --> commitinstall/src/lib.rt:21:5
+   |
+21 |     sourceinstall::encode(tree,name,digest,raw,rows,ds,cs,files,xs,buf,records,ops,expected,scratch,out,checksum,present,current,computed,dst)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 1 error
+ERROR: /rt/rattle/commitinstall/BUILD.bazel:3:15: Checking the contracts of //commitinstall:commitinstall failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //commitinstall:commitinstall) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name commitinstall --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/commitinstall/commitinstall.contracts ... (remaining 250 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this call takes 22 arguments, but has 20
+  --> commitinstall/src/lib.rt:21:5
+   |
+21 |     sourceinstall::encode(tree,name,digest,raw,rows,ds,cs,files,xs,buf,records,ops,expected,scratch,out,checksum,present,current,computed,dst)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 1 error
+ERROR: /rt/rattle/commitinstall/BUILD.bazel:3:15: Checking the theorem of //commitinstall:commitinstall.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //commitinstall:commitinstall.tests) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name commitinstall --tests --output bazel-out/k8-fastbuild/bin/commitinstall/commitinstall.tests.theorem --threads 12 --logic-hashes ... (remaining 249 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this call takes 22 arguments, but has 20
+  --> commitinstall/src/lib.rt:21:5
+   |
+21 |     sourceinstall::encode(tree,name,digest,raw,rows,ds,cs,files,xs,buf,records,ops,expected,scratch,out,checksum,present,current,computed,dst)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 1 error
+[8 / 16] [Prepa] Running the bodies step of //commitinstall:candidate
+INFO: Found 1 target...
+Target //commitinstall:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.648s, Critical Path: 0.61s
+INFO: 9 processes: 7 internal, 2 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

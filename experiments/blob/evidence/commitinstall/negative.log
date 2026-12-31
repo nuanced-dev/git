@@ -1,0 +1,81 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //commitinstall:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //commitinstall:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commitinstall:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //commitinstall:commitinstall; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //commitinstall:commitinstall; 0s processwrapper-sandbox
+ERROR: /rt/rattle/commitinstall/BUILD.bazel:3:15: Checking the theorem of //commitinstall:commitinstall failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //commitinstall:commitinstall) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name commitinstall --output bazel-out/k8-fastbuild/bin/commitinstall/commitinstall.theorem --threads 12 --logic-hashes ... (remaining 249 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+ --> commitinstall/src/lib.rt:2:1
+  |
+2 | pub fn encode<'a>(id: &[u8], path: &[u8], hash: &[u8], frame: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; path : slice-RefSlice-Value ℕ; hash : slice-RefSlice-Value ℕ; frame : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; rows : slice-RefSlice-Value Entry-Value; ds : slice-RefSlice-Value Entry-Value; cs : slice-RefSlice-Value Child-Value; files : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; records : slice-MutSlice-Value ℕ; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; checksum : slice-RefSlice-Value ℕ; present : Bool; current : slice-RefSlice-Value ℕ; computed : slice-RefSlice-Value ℕ; sources : slice-RefSlice-Value Entry-Value; frames : slice-RefSlice-Value Frame-Value; dst : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old; length buf.old ≡ 4160; length records.old ≡ 532480; 532512 ≤ length dst.old⟧ where buf = args.buf, records = args.records, ops = args.ops, expected = args.expected, scratch = args.scratch, out = args.out, dst = args.dst
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; path-length : (2 * (length args.path.now)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.now; hash-length : (2 * (length args.hash.now)) < (address_space target); hash-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.hash.now; frame-length : (2 * (length args.frame.now)) < (address_space target); frame-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.frame.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; rows-length : (length args.rows.now) < (address_space target); ds-length : (length args.ds.now) < (address_space target); cs-length : (length args.cs.now) < (address_space target); files-length : (length args.files.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; records-last_length : length args.records.new ≡ length args.records.old; records-length : (2 * (length args.records.old)) < (address_space target); records-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.records.old; ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; checksum-length : (2 * (length args.checksum.now)) < (address_space target); checksum-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.checksum.now; current-length : (2 * (length args.current.now)) < (address_space target); current-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.current.now; computed-length : (2 * (length args.computed.now)) < (address_space target); computed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.computed.now; sources-length : (length args.sources.now) < (address_space target); frames-length : (length args.frames.now) < (address_space target); dst-last_length : length args.dst.new ≡ length args.dst.old; dst-length : (2 * (length args.dst.old)) < (address_space target); dst-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dst.old; }
+      borrow-select : { new : List ℕ; length : length borrow-select.new ≡ length args.out.old; }
+      borrow-select-2 : { new : List ℕ; length : length borrow-select-2.new ≡ length args.expected.old; }
+      borrow-select-3 : { new : List ℕ; length : length borrow-select-3.new ≡ length args.scratch.old; }
+      select-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now; result.0 ≡ true → result.1.now ≡ specs.tree raw.now; result.0 ≡ true → specs.oid result.1.now⟧ where id = args.id, name = args.path, digest = args.hash, raw = args.frame, result = select-ok.result; range-field-1-length : (2 * (length select-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) select-ok.result.1.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-out : { out-length; out-items; }
+      if-not-ok : { is : select-ok.result.0 ≡ false; }
+      end-dst : args.dst.new ≡ args.dst.old
+      end-out : args.out.new ≡ borrow-select.new
+      end-scratch : args.scratch.new ≡ borrow-select-3.new
+      end-expected : args.expected.new ≡ borrow-select-2.new
+      end-ops : args.ops.new ≡ args.ops.old
+      end-records : args.records.new ≡ args.records.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-not-ok, end-dst, end-out, end-scratch, end-expected, end-ops, end-records, end-buf
+      if-not-ok : { is : select-ok.result.0 ≡ true; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.dst.old; }
+      borrow-encode-2 : { new : List ℕ; length : length borrow-encode-2.new ≡ length args.buf.old; }
+      borrow-encode-3 : { new : List ℕ; length : length borrow-encode-3.new ≡ length args.records.old; }
+      borrow-encode-4 : { new : List Entry-Value; length : length borrow-encode-4.new ≡ length args.ops.old; }
+      borrow-encode-5 : { new : List ℕ; length : length borrow-encode-5.new ≡ length borrow-select-2.new; }
+      borrow-encode-6 : { new : List ℕ; length : length borrow-encode-6.new ≡ length borrow-select-3.new; }
+      borrow-encode-7 : { new : List ℕ; length : length borrow-encode-7.new ≡ length borrow-select.new; }
+      encode : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now checksum.now present current.now computed.now sources.now frames.now; result.1 ≤ length dst.old; result.0 ≡ true → take result.1 dst.new ≡ specs.file xs.now checksum.now; result.0 ≡ true → result.1 ≡ length (specs.file xs.now checksum.now); result.0 ≡ false → result.1 ≡ 0⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, xs = args.xs, checksum = args.checksum, present = args.present, current = args.current, computed = args.computed, sources = args.sources, frames = args.frames, dst = { old = args.dst.old; new = borrow-encode.new; }, result = encode.result; range-field-1 : encode.result.1 < (address_space target); }
+      ranges-returned-out-2 : { out-length; out-items; }
+      ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+      ranges-returned-expected-2 : { expected-length; expected-items; }
+      ranges-returned-ops : { ops-length : (length borrow-encode-4.new) < (address_space target); }
+      ranges-returned-records : { records-length; records-items; }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-dst : { dst-length; dst-items; }
+      end-dst : args.dst.new ≡ borrow-encode.new
+      end-out : args.out.new ≡ borrow-encode-7.new
+      end-scratch : args.scratch.new ≡ borrow-encode-6.new
+      end-expected : args.expected.new ≡ borrow-encode-5.new
+      end-ops : args.ops.new ≡ borrow-encode-4.new
+      end-records : args.records.new ≡ borrow-encode-3.new
+      end-buf : args.buf.new ≡ borrow-encode-2.new
+    goal returns, line 21 : ⟦(result.0 ≡ true) ↔ specs.valid id.now path.now hash.now frame.now name.now digest.now raw.now rows.now ds.now cs.now files.now xs.now checksum.now present current.now computed.now sources.now frames.now⟧ where id = args.id, path = args.path, hash = args.hash, frame = args.frame, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, xs = args.xs, checksum = args.checksum, present = args.present, current = args.current, computed = args.computed, sources = args.sources, frames = args.frames, result = encode.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.commitinstall.crate.needs use encode-returns-goal
+      pub encode-returns {𝓁} : encode-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns known = grind_qf
+
+found 1 error
+[16 / 16] no actions running
+INFO: Found 1 target...
+Target //commitinstall:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.231s, Critical Path: 8.79s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects using the commit ID as the tree ID
