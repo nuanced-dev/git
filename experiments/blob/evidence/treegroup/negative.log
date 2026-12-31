@@ -1,0 +1,54 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treegroup:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //treegroup:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treegroup:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //treegroup:treegroup; 1s processwrapper-sandbox
+[9 / 16] checking cached actions
+[11 / 16] Checking the theorem of //treegroup:treegroup; 1s processwrapper-sandbox
+ERROR: /rt/rattle/treegroup/BUILD.bazel:3:15: Checking the theorem of //treegroup:treegroup failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //treegroup:treegroup) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name treegroup --output bazel-out/k8-fastbuild/bin/treegroup/treegroup.theorem --threads 12 --logic-hashes ... (remaining 143 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `count` has goals that its tactic doesn't prove
+  --> treegroup/src/lib.rt:11:1
+   |
+11 | fn count(name: &[u8], xs: &[Entry<'_>]) -> usize
+   | ^
+      this-call : ThisCall
+      args : { name : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; xs-length : (length args.xs.now) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-tail : { tail-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      split-n : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : result.0.now ≡ specs.head p.now; result.1.now ≡ specs.rest p.now; p.now ≡ result.0.now ++ result.1.now⟧ where p = fields_of-x.field-1, result = split-n.result; range-field-0-length : (2 * (length split-n.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split-n.result.0.now; range-field-1-length : (2 * (length split-n.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split-n.result.1.now; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = split-n.result.1, result = is_empty.result; }; }
+      if-is_empty : { is : is_empty.result ≡ true; }
+      -- no longer known: if-is_empty
+      if-is_empty : { is : is_empty.result ≡ false; }
+      count : { result : ℕ; ensures : ⟦value : result ≤ length xs.now; specs.run name.now xs.now result⟧ where name = args.name, xs = in-Some.field-0.1, result = count.result; range : count.result < (address_space target); }
+    goal returns-clause-unnamed-2, line 22 : ⟦specs.run name.now xs.now result⟧ where name = args.name, xs = args.xs, result = 1 + count.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.treegroup.crate.needs use count-returns-clause-unnamed-2-goal
+      pub count-returns-clause-unnamed-2 {𝓁} : count-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      count-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //treegroup:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.349s, Critical Path: 5.78s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects merging distinct directory names

@@ -218,3 +218,5 @@ example with tighter parent and size limits.
 [Milestone 37](evidence/addfile/README.md) stages one bounded regular worktree file by literal path.
 
 [Milestone 38](evidence/flattree/README.md) writes a flat tree from staged regular files.
+
+[Milestone 39](evidence/treegroup/README.md) finds the exact run of staged paths belonging to a directory.

@@ -1,0 +1,15 @@
+from Prim.Native.Nat use ℕ, ◌<◌, zero, suc
+from std.Bool use true, false
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from native.List use length
+pub from Rattle.indexsequence.specs use Entry, item
+pub from Rattle.showfile.specs use head, rest
+
+abbrev pub inside : List ℕ → List ℕ → Type 0
+inside name p = (head p ≡ name) × (0 < length (rest p))
+
+abbrev pub run : List ℕ → List Entry → ℕ → Type 0
+run _ [] k = k ≡ 0
+run name (item _ p ∷ _) zero = inside name p → true ≡ false
+run name (item _ p ∷ xs) (suc k) = inside name p × run name xs k

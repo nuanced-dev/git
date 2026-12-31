@@ -1,0 +1,18 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treegroup:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //treegroup:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treegroup:candidate (1 packages loaded, 9 targets configured).
+[11 / 16] Checking the theorem of //treegroup:treegroup; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //treegroup:treegroup
+[13 / 16] [Prepa] Checking the verdict of //treegroup:candidate
+[13 / 16] Checking the verdict of //treegroup:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish treegroup/candidate
+INFO: Found 1 target...
+Target //treegroup:candidate up-to-date:
+  bazel-bin/treegroup/candidate
+INFO: Elapsed time: 12.370s, Critical Path: 11.83s
+INFO: 7 processes: 9 action cache hit, 2 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions

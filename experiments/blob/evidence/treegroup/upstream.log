@@ -1,0 +1,97 @@
+ok 1 - verify that the running shell supports "local"
+ok 2 - .git/objects should be empty after git init in an empty repo
+ok 3 - .git/objects should have 3 subdirectories
+ok 4 - success is reported like this
+ok 5 - subtest: 3 passing tests
+ok 6 - subtest: 2/3 tests passing
+ok 7 - subtest: --immediate
+ok 8 - subtest: a failing TODO test
+ok 9 - subtest: a passing TODO test
+ok 10 - subtest: 2 TODO tests, one passin
+ok 11 - subtest: mixed results: pass, failure and a TODO test
+ok 12 - subtest: mixed results: a mixture of all possible results
+ok 13 - subtest: --verbose option
+ok 14 - subtest: --verbose-only option
+ok 15 - subtest: skip one with GIT_SKIP_TESTS
+ok 16 - subtest: skip several with GIT_SKIP_TESTS
+ok 17 - subtest: sh pattern skipping with GIT_SKIP_TESTS
+ok 18 - subtest: skip entire test suite with GIT_SKIP_TESTS
+ok 19 - subtest: GIT_SKIP_TESTS does not skip unmatched suite
+ok 20 - subtest: --run basic
+ok 21 - subtest: --run with a range
+ok 22 - subtest: --run with two ranges
+ok 23 - subtest: --run with a left open range
+ok 24 - subtest: --run with a right open range
+ok 25 - subtest: --run with basic negation
+ok 26 - subtest: --run with two negations
+ok 27 - subtest: --run a range and negation
+ok 28 - subtest: --run range negation
+ok 29 - subtest: --run include, exclude and include
+ok 30 - subtest: --run include, exclude and include, comma separated
+ok 31 - subtest: --run exclude and include
+ok 32 - subtest: --run empty selectors
+ok 33 - subtest: --run substring selector
+ok 34 - subtest: --run keyword selection
+ok 35 - subtest: --run invalid range end
+ok 36 - subtest: --invert-exit-code without --immediate
+ok 37 - subtest: --invert-exit-code with --immediate: all passed
+ok 38 - subtest: --invert-exit-code without --immediate: partial pass
+ok 39 - subtest: --invert-exit-code with --immediate: partial pass
+ok 40 - subtest: --invert-exit-code --immediate: got a failure
+ok 41 - subtest: tests respect prerequisites
+ok 42 - subtest: tests respect lazy prerequisites
+ok 43 - subtest: nested lazy prerequisites
+ok 44 - subtest: lazy prereqs do not turn off tracing
+ok 45 - subtest: EXPENSIVE lock of a dead holder is taken over
+ok 46 - subtest: EXPENSIVE lock carrying our own PID is taken over
+ok 47 - subtest: EXPENSIVE lock is released when exiting mid-test
+ok 48 - subtest: tests clean up after themselves
+ok 49 - subtest: tests clean up even on failures
+ok 50 - subtest: test_atexit is run
+ok 51 - test_oid provides sane info by default
+ok 52 - test_oid can look up data for SHA-1
+ok 53 - test_oid can look up data for SHA-256
+ok 54 - test_oid can look up data for a specified algorithm
+ok 55 - test_bool_env
+ok 56 - git update-index without --add should fail adding
+ok 57 - git update-index with --add should succeed
+ok 58 - writing tree out with git write-tree
+ok 59 - validate object ID of a known tree
+ok 60 - git update-index without --remove should fail removing
+ok 61 - git update-index with --remove should be able to remove
+ok 62 - git write-tree should be able to write an empty tree
+ok 63 - validate object ID of a known tree
+ok 64 - adding various types of objects with git update-index --add
+ok 65 - showing stage with git ls-files --stage
+ok 66 - validate git ls-files output for a known tree
+ok 67 - writing tree out with git write-tree
+ok 68 - validate object ID for a known tree
+ok 69 - showing tree with git ls-tree
+ok 70 - git ls-tree output for a known tree
+ok 71 - showing tree with git ls-tree -r
+ok 72 - git ls-tree -r output for a known tree
+ok 73 - showing tree with git ls-tree -r -t
+ok 74 - git ls-tree -r output for a known tree
+ok 75 - writing partial tree out with git write-tree --prefix
+ok 76 - validate object ID for a known tree
+ok 77 - writing partial tree out with git write-tree --prefix
+ok 78 - validate object ID for a known tree
+ok 79 - put invalid objects into the index
+ok 80 - writing this tree without --missing-ok
+ok 81 - writing this tree with --missing-ok
+ok 82 - git read-tree followed by write-tree should be idempotent
+ok 83 - validate git diff-files output for a know cache/work tree state
+ok 84 - git update-index --refresh should succeed
+ok 85 - no diff after checkout and git update-index --refresh
+ok 86 - git commit-tree records the correct tree in a commit
+ok 87 - git commit-tree records the correct parent in a commit
+ok 88 - git commit-tree omits duplicated parent in a commit
+ok 89 - update-index D/F conflict
+ok 90 - very long name in the index handled sanely
+ok 91 - more update-index D/F conflicts
+ok 92 - test_must_fail on a failing git command
+ok 93 - test_must_fail on a failing git command with env
+ok 94 - test_must_fail rejects a non-git command
+ok 95 - test_must_fail rejects a non-git command with env
+# passed all 95 test(s)
+1..95

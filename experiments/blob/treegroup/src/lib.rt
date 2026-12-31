@@ -1,0 +1,38 @@
+use indexsequence::Entry;
+
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn count(name: &[u8], xs: &[Entry<'_>]) -> usize
+    ensures { result ≤ length xs.now }
+    ensures { specs.run name.now xs.now result }
+{
+    let Some((x,tail)) = xs.split_first() else { return 0; };
+    match x {
+        Entry::Item(_,p) => {
+            let (n,rest) = showfile::split(p);
+            if rest.is_empty() || !same(n,name) { return 0; }
+            1+count(name,tail)
+        }
+    }
+}
+
+#[total]
+pub fn group<'a,'b>(p: &'a [u8], tail: &'b [Entry<'a>]) -> (&'a [u8],bool,usize,&'b [Entry<'a>])
+    ensures { result.0.now ≡ specs.head p.now }
+    ensures { (result.1 ≡ true) ↔ (0 < length (specs.rest p.now)) }
+    ensures { result.1 ≡ true → specs.run result.0.now tail.now result.2 }
+    ensures { result.1 ≡ false → result.2 ≡ 0 }
+    ensures { result.2 ≤ length tail.now }
+    ensures { result.3.now ≡ drop result.2 tail.now }
+{
+    let (name,rest) = showfile::split(p);
+    if rest.is_empty() { return (name,false,0,tail); }
+    let n = count(name,tail);
+    (name,true,n,&tail[n..])
+}
