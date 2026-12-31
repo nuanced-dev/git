@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<!--
+Render from the repository root with Playwright Chromium at device scale 1:
+npx playwright screenshot --browser chromium --viewport-size "1600,900" --wait-for-selector "#ready" file://"$PWD"/x-assets/day1.html x-assets/day1.png
+
+Snapshot https://github.com/nuanced-dev/git/tree/ba8fe70484fe9d379e0402dcc09b3846f7f9e05c/experiments
+Match the rows to site/build.mjs log in chronological order. Each data-source
+is relative to blob/evidence/ at this revision. See blob/README.md and
+blob/SPEC.md for scope. Hashing, compression and filesystem operations are
+trusted. The two open examples come from explicit exclusions in the reports.
+To update, change the revision and rows. Add data-proved only for a checked
+result. The count covers just these rows. No complete roadmap total is known.
+-->
+<meta charset="utf-8">
+<title>30 days of verifying git · Day 1 / 30</title>
+<style>
+@font-face { font-family: Plex; src: url(../experiments/site/assets/type.woff2); }
+* { box-sizing: border-box; }
+body {
+  margin: 0; width: 1600px; height: 900px; background: #0d1117;
+  color: #f0f4f8; font: 34px Arial, sans-serif;
+  --muted: #abb6c3; --proved: #56d981;
+}
+main { display: grid; grid-template-columns: 752px 1fr; padding: 56px 70px; height: 100%; }
+aside { position: relative; border-right: 2px solid #303842; }
+code, footer { font: 29px/1.2 Plex, monospace; color: var(--muted); }
+h1 { margin: 25px 0 0; font-size: 106px; line-height: .98; letter-spacing: -5px; }
+h2 { margin: 0; font-size: 41px; letter-spacing: -1.3px; line-height: 1.1; }
+figure { margin: 0; position: absolute; top: 344px; width: 680px; }
+figcaption { display: flex; gap: 22px; align-items: baseline; }
+figcaption span { color: var(--muted); font-size: 29px; }
+figure svg { width: 100%; margin-top: 20px; }
+svg text { fill: currentColor; font: 32px Plex, monospace; text-anchor: middle; }
+footer { position: absolute; bottom: 0; }
+section { padding-left: 68px; display: flex; flex-direction: column; }
+section p { margin: 9px 0 0; font-size: 29px; color: var(--muted); }
+ul { list-style: none; padding: 0; margin: 20px 0; flex: 1; display: grid; grid-auto-rows: 1fr; }
+li { display: flex; align-items: center; gap: 19px; letter-spacing: -.45px; white-space: nowrap; color: var(--muted); }
+li svg { width: 29px; height: 29px; }
+li[data-proved] { color: #e3e9f0; }
+li[data-proved] svg, strong { color: var(--proved); }
+.track { height: 8px; background: #36404d; border-radius: 4px; overflow: hidden; }
+.track div { background: var(--proved); height: 100%; }
+.count { margin-top: 14px; font-size: 29px; color: var(--muted); }
+</style>
+<main>
+  <aside>
+    <code>Day 1 / 30</code>
+    <h1>30 days of<br> verifying git</h1>
+    <figure>
+      <figcaption><h2>the goal</h2><span>A Rattle-verified fork commits to itself.</span></figcaption>
+      <svg viewBox="0 0 680 294" role="img" aria-label="Verified git makes a commit to its own repository">
+        <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- The solid commit arrow enters the repo on the right. -->
+          <path d="M133 87 Q133 32 202 32 H222 M458 32 H478 Q547 32 547 87 M531 70 L547 87 563 70"/>
+          <path stroke="#8795a5" stroke-width="4" d="M547 222 Q547 273 482 273 H198 Q133 273 133 222 M118 238 L133 222 148 238"/>
+          <g transform="translate(133 133)">
+            <path d="M-22 -13 V-5 Q-22 4 0 4 Q22 4 22 -5 V-13 M0 4 V17"/>
+            <circle cx="-22" cy="-22" r="9"/><circle cx="22" cy="-22" r="9"/><circle cy="26" r="9"/>
+          </g>
+          <g transform="translate(547 136)">
+            <path d="M-27 22 V-22 Q-27 -31 -18 -31 H26 V31 H-18 Q-27 31 -27 22 T-18 13 H26"/>
+            <path d="M-10 -31 V-6 L-2 -12 6 -6 V-31"/>
+          </g>
+        </g>
+        <text x="340" y="42">git commit</text>
+        <text x="133" y="204">verified git</text>
+        <text x="547" y="204">its own repo</text>
+      </svg>
+    </figure>
+    <footer>gitverified.dev</footer>
+  </aside>
+  <section>
+    <h2>proved so far</h2>
+    <p>Limited formats · 9,999-byte body limit</p>
+    <ul>
+      <li data-proved data-source="checked.log">Write blobs with exact sizes</li>
+      <li data-proved data-source="decode.log">Read blobs back byte for byte</li>
+      <li data-proved data-source="tree-body.log">Write Git tree entries</li>
+      <li data-proved data-source="commits.log">Write commits with 0–2 parents</li>
+      <li data-proved data-source="ordering/README.md">Check tree order and duplicates</li>
+      <li data-proved data-source="tree-codec/README.md">Recover every tree entry</li>
+      <li data-proved data-source="commit-codec/README.md">Read commits with 0–2 parents</li>
+      <li data-proved data-source="frames/README.md">Frame blobs, trees and commits</li>
+      <li data-proved data-source="unframe/README.md">Recover type and payload bytes</li>
+      <li data-proved data-source="loosepath/README.md">Map IDs to loose paths and back</li>
+      <li data-proved data-source="looseread/README.md">Check loose reads against given IDs</li>
+      <li data-proved data-source="loosewrite/README.md">Compare bytes before blob reuse</li>
+      <li data-proved data-source="treewrite/README.md">Check entries before storing trees</li>
+      <li data-source="frames/README.md">Handle bodies over 9,999 bytes</li>
+      <li data-source="commit-codec/README.md">Support commits with 3+ parents</li>
+    </ul>
+    <div class="track"><div></div></div>
+    <div class="count"><strong></strong> proved on this checklist</div>
+  </section>
+</main>
+<script>
+const items = [...document.querySelectorAll('li')];
+const done = items.filter(item => item.hasAttribute('data-proved'));
+for (const item of items) {
+  const mark = done.includes(item)
+    ? '<path d="M4 15L11 22 26 6" stroke-width="4"/>'
+    : '<circle cx="15" cy="15" r="10" stroke-width="2.5"/>';
+  item.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' + mark + '</svg>');
+}
+document.querySelector('.track div').style.width = (100 * done.length / items.length) + '%';
+document.querySelector('strong').textContent = done.length + ' of ' + items.length;
+// Wait for the local code font and fail visibly on a crowded future edit.
+document.fonts.load('29px Plex').then(() => document.fonts.ready).then(() => {
+  for (const element of document.querySelectorAll('main > *, h1, figure, li, .count')) {
+    const box = element.getBoundingClientRect();
+    if (box.left < 50 || box.right > 1550 || box.top < 50 || box.bottom > 850 ||
+        element.scrollWidth > element.clientWidth) {
+      throw new Error('Check layout: ' + element.tagName);
+    }
+  }
+  document.body.id = 'ready';
+});
+</script>
+</html>
