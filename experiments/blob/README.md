@@ -952,3 +952,7 @@ example with tighter parent and size limits.
 ## M263 · Check out both staged edits and compare the two worktrees
 
 [Evidence and replay](evidence/linkededitcheckout/README.md) compare the two recovered files with Git and check that both later drafts remain in the original worktree.
+
+## M264 · Report status for a variable selection of tracked paths
+
+[Evidence and replay](evidence/linkedmultistatus/README.md) compare ordered porcelain status with Git across clean, staged, modified and deleted files.

@@ -1,0 +1,31 @@
+#[total]
+pub fn ordered(line: &[u8], prev: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.ordered line.now prev.now xs.now ys.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return ys.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        rebuild::Entry::Item(p,r) => match y {
+            rebuild::Entry::Item(i,a) =>
+                indexrecords::order(prev,p) == std::cmp::Ordering::Less &&
+                linkedstatus::bound(line,p,r,i,a) && ordered(line,p,xt,yt)
+        }
+    }
+}
+
+#[total]
+pub fn render(head: &[u8], index: &[u8], a: &[u8], present: bool, b: &[u8], p: &[u8],
+              out: &mut [u8]) -> (bool,bool,u8,u8)
+    requires { length out.old ≡ length p.now + 4 }
+    ensures { (result.0 ≡ true) ↔ specs.valid head.now index.now a.now present b.now p.now }
+    ensures { result.0 ≡ true → specs.columns head.now index.now a.now present b.now result.2 result.3 }
+    ensures { result.0 ≡ true → ((result.1 ≡ false) ↔ (result.2 ≡ 32 × result.3 ≡ 32)) }
+    ensures { result.1 ≡ true → out.new ≡ specs.row result.2 result.3 p.now }
+{
+    bigstatus::render(head,index,a,present,b,p,out)
+}
+pub fn checked(head: &[u8], index: &[u8], a: &[u8], present: bool, b: &[u8], p: &[u8],
+               out: &mut [u8]) -> (bool,bool,u8,u8) {
+    if out.len()!=p.len()+4 { panic!("capacity"); }
+    render(head,index,a,present,b,p,out)
+}
