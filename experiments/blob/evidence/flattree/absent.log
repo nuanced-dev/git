@@ -1,0 +1,18 @@
+PASS four tested executables match their verdicts
+Traceback (most recent call last):
+  File "<test>/flattree/test.py", line 61, in <module>
+    empty = compare("empty",[])
+            ^^^^^^^^^^^^^^^^^^^
+  File "<test>/flattree/test.py", line 45, in compare
+    result = invoke(0)
+             ^^^^^^^^^
+  File "<test>/flattree/test.py", line 29, in invoke
+    old = index.read_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1051, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<test>/candidate/.git/index'

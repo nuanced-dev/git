@@ -1,0 +1,56 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //flattree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //flattree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //flattree:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //flattree:flattree; 1s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //flattree:flattree
+[11 / 16] Checking the theorem of //flattree:flattree; 1s processwrapper-sandbox
+ERROR: /rt/rattle/flattree/BUILD.bazel:3:15: Checking the theorem of //flattree:flattree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //flattree:flattree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name flattree --output bazel-out/k8-fastbuild/bin/flattree/flattree.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 118 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+  --> flattree/src/lib.rt:30:1
+   |
+30 | pub fn encode(xs: &[trees::Entry<'_>], out: &mut [u8]) -> (bool,usize)
+   | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦9999 ≤ length out.old⟧ where out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.xs, result = len.result; }; range : len.result < (address_space target); }
+      if-len-gt128 : { is : 128 < len.result; }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: if-len-gt128, end-out
+      if-len-gt128 : { is : len.result ≤ 128; }
+      size-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.flat prev.now xs.now; result.1 ≤ 283 * length xs.now; result.0 ≡ true → result.1 ≡ length (specs.output xs.now)⟧ where prev = { now = []; }, xs = args.xs, result = size-ok.result; range-field-1 : size-ok.result.1 < (address_space target); }
+      after-if-not-ok-2 : { branch :
+      | inl way
+        if-not-ok : { is : size-ok.result.0 ≡ false; }
+      | inr way
+        if-not-ok : { is : size-ok.result.0 ≡ true; }
+        if-n-ge9999 : { is : 9999 ≤ size-ok.result.1; }
+      }
+      end-out : args.out.new ≡ args.out.old
+    goal returns-then-n-ge9999, line 39 : ⟦(result.0 ≡ true) ↔ specs.allowed xs.now⟧ where xs = args.xs, result = (false, 0)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.flattree.crate.needs use encode-returns-then-n-ge9999-goal
+      pub encode-returns-then-n-ge9999 {𝓁} : encode-returns-then-n-ge9999-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns-then-n-ge9999 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //flattree:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.041s, Critical Path: 5.61s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects excluding a 9999-byte tree

@@ -216,3 +216,5 @@ example with tighter parent and size limits.
 [Milestone 36](evidence/indexupdate/README.md) inserts or replaces one staged ID and path while preserving unrelated entries.
 
 [Milestone 37](evidence/addfile/README.md) stages one bounded regular worktree file by literal path.
+
+[Milestone 38](evidence/flattree/README.md) writes a flat tree from staged regular files.
