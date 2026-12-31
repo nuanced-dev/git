@@ -1,0 +1,13 @@
+ok 1 - ls-files in empty repository
+ok 2 - ls-files with nonexistent path
+ok 3 - ls-files with nonsense option
+ok 4 - ls-files -h in corrupt repository
+ok 5 - ls-files does not crash with -h
+ok 6 - ls-files with absolute paths to symlinks
+# passed all 6 test(s)
+1..6
+ok 1 - setup
+ok 2 - overly-long path by itself is not a problem
+ok 3 - overly-long path does not replace another by mistake
+# passed all 3 test(s)
+1..3

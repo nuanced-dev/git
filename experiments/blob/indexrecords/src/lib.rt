@@ -1,0 +1,39 @@
+
+#[total]
+pub fn order(a: &[u8], b: &[u8]) -> std::cmp::Ordering
+    ensures { result ≡ specs.list_cmp specs.nat_cmp a.now b.now }
+{
+    a.cmp(&b)
+}
+
+#[total]
+fn walk<'a>(k: u32, prev: &[u8], bs: &'a [u8]) -> (bool,&'a [u8])
+    requires { k ≤ 128 }
+    ensures { result.0 ≡ true → specs.ordered k prev.now bs.now }
+    ensures { specs.ordered k prev.now bs.now → result.0 ≡ true }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.after k bs.now }
+    ensures { length result.1.now ≤ length bs.now }
+{
+    if k == 0 { return (true,bs); }
+    let (ok,_,name,rest) = indexentry::parse(bs);
+    if !ok { return (false,&[]); }
+    if order(prev,name) != std::cmp::Ordering::Less { return (false,&[]); }
+    walk(k-1,name,rest)
+}
+
+#[total]
+pub fn parse(bs: &[u8]) -> (bool,u32,&[u8])
+    ensures { result.0 ≡ true → specs.supported bs.now }
+    ensures { specs.supported bs.now → result.0 ≡ true }
+    ensures { result.0 ≡ true → result.1 ≡ specs.entries bs.now }
+    ensures { result.0 ≡ true → result.1 ≤ 128 }
+    ensures { result.0 ≡ true → result.2.now ≡ specs.suffix bs.now }
+    ensures { result.0 ≡ true → length result.2.now < length bs.now }
+{
+    if bs.len() < 12 { return (false,0,&[]); }
+    let (header,body) = bs.split_at(12);
+    let (ok,n) = indexheader::decode(header);
+    if !ok || n > 128 { return (false,0,&[]); }
+    let (sorted,tail) = walk(n,&[],body);
+    (sorted,n,tail)
+}

@@ -1,0 +1,27 @@
+from Prim.Native.Nat use ℕ, suc, zero, ◌≤◌
+from std.Bool use true
+from std.List use List, []
+from std.Path use ◌≡◌
+from native.List use length, take, drop
+pub from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Less
+from Rattle.indexentry.specs use valid, name, tail
+from Rattle.indexheader.specs use count, valid as header
+
+abbrev pub ordered : ℕ → List ℕ → List ℕ → Type 0
+ordered zero _ _ = true ≡ true
+ordered (suc k) prev bs = valid bs ×
+    (list_cmp nat_cmp prev (name bs) ≡ Less) × ordered k (name bs) (tail bs)
+
+abbrev pub after : ℕ → List ℕ → List ℕ
+after zero bs = bs
+after (suc k) bs = after k (tail bs)
+
+abbrev pub entries : List ℕ → ℕ
+entries bs = count (take 12 bs)
+
+abbrev pub supported : List ℕ → Type 0
+supported bs = (12 ≤ length bs) × header (take 12 bs) ×
+    (entries bs ≤ 128) × ordered (entries bs) [] (drop 12 bs)
+
+abbrev pub suffix : List ℕ → List ℕ
+suffix bs = after (entries bs) (drop 12 bs)
