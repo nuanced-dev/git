@@ -1,0 +1,58 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedrefundo:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedrefundo:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedrefundo:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedrefundo:linkedrefundo; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedrefundo:linkedrefundo; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedrefundo:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedrefundo:candidate; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/linkedrefundo/BUILD.bazel:3:15: Checking the theorem of //linkedrefundo:linkedrefundo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedrefundo:linkedrefundo) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedrefundo --output bazel-out/k8-fastbuild/bin/linkedrefundo/linkedrefundo.theorem --threads 12 --logic-hashes ... (remaining 165 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkedrefundo/src/lib.rt:2:1
+  |
+2 | pub fn check(branch: &[u8], line: &[u8], a: &[u8], p: &[u8], r: &[u8], h: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { branch : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; a : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; r : slice-RefSlice-Value ℕ; h : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; q : slice-RefSlice-Value ℕ; s : slice-RefSlice-Value ℕ; k : slice-RefSlice-Value ℕ; count : ℕ; tree : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; mid : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; r-length : (2 * (length args.r.now)) < (address_space target); r-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.r.now; h-length : (2 * (length args.h.now)) < (address_space target); h-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.h.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; q-length : (2 * (length args.q.now)) < (address_space target); q-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.q.now; s-length : (2 * (length args.s.now)) < (address_space target); s-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.s.now; k-length : (2 * (length args.k.now)) < (address_space target); k-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.k.now; count : args.count < (2 ^ 8); tree-length : (length args.tree.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); mid-length : (length args.mid.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.restored arg.now branch.now line.now path.now request.now id.now xs.now ys.now⟧ where arg = args.a, branch = args.branch, line = args.line, path = args.p, request = args.r, id = args.h, xs = args.xs, ys = args.mid, result = check.result; }; }
+      after-if-check : { value : Bool; branch :
+      | inl way
+        if-check : { is : check.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-check.value ≡ true
+      | inr way
+        not-then-check : { branch :
+        | inl way
+          if-check : { is : check.result ≡ false; }
+        | inr way
+          if-check : { is : check.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-check.value ≡ false
+      }
+    goal returns, line 8 : ⟦(result ≡ true) ↔ specs.restored branch.now line.now a.now p.now r.now h.now b.now q.now s.now k.now count tree.now xs.now mid.now ys.now⟧ where branch = args.branch, line = args.line, a = args.a, p = args.p, r = args.r, h = args.h, b = args.b, q = args.q, s = args.s, k = args.k, count = args.count, tree = args.tree, xs = args.xs, mid = args.mid, ys = args.ys, result = after-if-check.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedrefundo.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedrefundo:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.963s, Critical Path: 6.84s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the removal step

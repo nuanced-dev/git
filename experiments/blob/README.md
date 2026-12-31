@@ -904,3 +904,7 @@ example with tighter parent and size limits.
 ## M251 · Stage a replacement and addition under one index lock
 
 [Evidence and replay](evidence/linkedrefpair/README.md) compare both staged files with Git and show that a missing second path leaves the original index unchanged.
+
+## M252 · Unstage a replacement and addition under one index lock
+
+[Evidence and replay](evidence/linkedrefundo/README.md) show a two-file staged round trip that recovers the original listing and keeps both drafts.
