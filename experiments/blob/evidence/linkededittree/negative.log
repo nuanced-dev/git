@@ -1,0 +1,80 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkededittree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkededittree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkededittree:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkededittree:linkededittree; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkededittree:linkededittree; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkededittree:candidate.tests
+[10 / 16] Checking the theorem of //linkededittree:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkededittree:linkededittree; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkededittree/BUILD.bazel:3:15: Checking the theorem of //linkededittree:linkededittree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkededittree:linkededittree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkededittree --output bazel-out/k8-fastbuild/bin/linkededittree/linkededittree.theorem --threads 12 --logic-hashes ... (remaining 129 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkededittree/src/lib.rt:9:1
+  |
+9 | pub fn check(line: &[u8], p: &[u8], r: &[u8], h: &[u8], x: &[u8], q: &[u8], s: &[u8], k: &[u8], y: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { line : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; r : slice-RefSlice-Value ℕ; h : slice-RefSlice-Value ℕ; x : slice-RefSlice-Value ℕ; q : slice-RefSlice-Value ℕ; s : slice-RefSlice-Value ℕ; k : slice-RefSlice-Value ℕ; y : slice-RefSlice-Value ℕ; a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; c : slice-RefSlice-Value ℕ; d : slice-RefSlice-Value ℕ; e : slice-RefSlice-Value ℕ; f : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; r-length : (2 * (length args.r.now)) < (address_space target); r-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.r.now; h-length : (2 * (length args.h.now)) < (address_space target); h-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.h.now; x-length : (2 * (length args.x.now)) < (address_space target); x-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.x.now; q-length : (2 * (length args.q.now)) < (address_space target); q-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.q.now; s-length : (2 * (length args.s.now)) < (address_space target); s-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.s.now; k-length : (2 * (length args.k.now)) < (address_space target); k-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.k.now; y-length : (2 * (length args.y.now)) < (address_space target); y-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.y.now; a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; c-length : (2 * (length args.c.now)) < (address_space target); c-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.c.now; d-length : (2 * (length args.d.now)) < (address_space target); d-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.d.now; e-length : (2 * (length args.e.now)) < (address_space target); e-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.e.now; f-length : (2 * (length args.f.now)) < (address_space target); f-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.f.now; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid line.now p.now r.now h.now x.now q.now s.now k.now y.now⟧ where line = args.line, p = args.p, r = args.r, h = args.h, x = args.x, q = args.q, s = args.s, k = args.k, y = args.y, result = check.result; }; }
+      after-if-check : { value : Bool; branch :
+      | inl way
+        if-check : { is : check.result ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.a, y = args.b, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.b, y = args.c, result = same-then-same.result; }; }
+        if-not-same : { is : same-then-same.result ≡ false; }
+        if : { is : true ≡ true; }
+        same-then : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.e, y = args.f, result = same-then.result; }; }
+        if-not-same-then : { is : same-then.result ≡ false; }
+        value-is : after-if-check.value ≡ true
+      | inr way
+        not-then-check : { branch :
+        | inl way
+          if-check : { is : check.result ≡ false; }
+        | inr (inl way)
+          if-check : { is : check.result ≡ true; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.a, y = args.b, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through same
+          if-same : { is : same.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.b, y = args.c, result = same-then-same.result; }; }
+          if-not-same : { is : same-then-same.result ≡ true; }
+        | inr (inr (inr (inl way)))
+          -- as in the way before, through same-then-same
+          if-not-same : { is : same-then-same.result ≡ false; }
+          if : { is : true ≡ false; }
+        | inr (inr (inr (inr way)))
+          -- as in the way before, through if-not-same
+          if : { is : true ≡ true; }
+          same-then : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.e, y = args.f, result = same-then.result; }; }
+          if-not-same-then : { is : same-then.result ≡ true; }
+        }
+        value-is : after-if-check.value ≡ false
+      }
+    goal returns, line 14 : ⟦(result ≡ true) ↔ specs.valid line.now p.now r.now h.now x.now q.now s.now k.now y.now a.now b.now c.now d.now e.now f.now⟧ where line = args.line, p = args.p, r = args.r, h = args.h, x = args.x, q = args.q, s = args.s, k = args.k, y = args.y, a = args.a, b = args.b, c = args.c, d = args.d, e = args.e, f = args.f, result = after-if-check.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkededittree.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkededittree:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.515s, Critical Path: 8.25s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the second staged body

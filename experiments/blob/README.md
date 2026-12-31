@@ -936,3 +936,7 @@ example with tighter parent and size limits.
 ## M259 · Unstage two tracked edits and keep both working drafts
 
 [Evidence and replay](evidence/linkedpairrestore/README.md) compare both index replacements with Git while keeping the later working versions of the site and Rust files.
+
+## M260 · Write a tree from two staged edits and exclude later drafts
+
+[Evidence and replay](evidence/linkededittree/README.md) compare the complete tree with Git and check that both stored files match the staged edits while later drafts remain on disk.

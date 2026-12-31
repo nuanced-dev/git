@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.linkedpairtree.specs use valid as paired
+
+-- The staged and stored observations agree for each distinct path.
+-- Both later working drafts differ from their respective tree contents.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ →
+                   List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid line p r h x q s k y a b c d e f =
+    paired line p r h x q s k y × (a ≡ b) × (b ≢ c) × (d ≡ e) × (e ≢ f)

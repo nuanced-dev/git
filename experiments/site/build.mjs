@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Unstage two tracked edits and keep both working drafts.', latest, 'linkedpairrestore/README.md'],
+  ['Write a tree from two staged edits and exclude later drafts.', latest, 'linkededittree/README.md'],
+  ['Unstage two tracked edits and keep both working drafts.', '5e2021482e1d439e8cd9b10c0ee4565fe14d427f', 'linkedpairrestore/README.md'],
   ['Stage two tracked edits under one linked index lock.', 'fbce6fa34f29cc840169ed6c09d97cb11829e8cd', 'linkedpairadd/README.md'],
   ['Report two tracked files in path order.', '45d5fd68f3c48a8902da91b2582105bfaa1bcb92', 'linkedpairstatus/README.md'],
   ['Recover both committed files in a detached worktree.', '809586e22b8b1e3d5ca7133566ef4054c397a651', 'linkedpaircheckout/README.md'],
