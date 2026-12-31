@@ -174,3 +174,5 @@ example with tighter parent and size limits.
 [Milestone 18](evidence/directref/README.md) checks direct loose branch names and reads their commit IDs.
 
 [Milestone 19](evidence/headref/README.md) distinguishes symbolic and detached HEAD and resolves the current loose commit.
+
+[Milestone 20](evidence/headfile/README.md) reads committed file bytes with `show HEAD:path --` in a bounded loose repository.

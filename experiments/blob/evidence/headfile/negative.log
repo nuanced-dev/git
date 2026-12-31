@@ -1,0 +1,52 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //headfile:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //headfile:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //headfile:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //headfile:headfile; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //headfile:headfile; 0s processwrapper-sandbox
+ERROR: /rt/rattle/headfile/BUILD.bazel:3:15: Checking the theorem of //headfile:headfile failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //headfile:headfile) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name headfile --output bazel-out/k8-fastbuild/bin/headfile/headfile.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 116 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `parse` has goals that its tactic doesn't prove
+ --> headfile/src/lib.rt:9:1
+  |
+9 | pub fn parse(b: &[u8]) -> (bool,&[u8])
+  | ^
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+      if-len-lt5 : { is : len.result < 5; }
+      -- no longer known: if-len-lt5
+      if-len-lt5 : { is : 5 ≤ len.result; }
+      split_at-prefix : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = 5, result = split_at-prefix.result; range-field-0-length : (2 * (length split_at-prefix.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.0.now; range-field-1-length : (2 * (length split_at-prefix.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-prefix.result.0, y = { now = (&parse-string-0).now; }, result = same.result; }; }
+      if-not-same : { is : same.result ≡ false; }
+    goal returns-then-not-same-clause-unnamed-2, line 18 : ⟦specs.supported b.now → result.0 ≡ true⟧ where b = args.b, result = (false, { now = []; })
+      -- no longer known: if-not-same
+      if-not-same : { is : same.result ≡ true; }
+      valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = split_at-prefix.result.1, result = valid.result; }; }
+    goal returns, line 19 : ⟦result.0 ≡ true → specs.supported b.now⟧ where b = args.b, result = (valid.result, split_at-prefix.result.1)
+    goal returns-clause-unnamed-4, line 19 : ⟦result.0 ≡ true → specs.request result.1.now ≡ b.now⟧ where b = args.b, result = (valid.result, split_at-prefix.result.1)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.headfile.crate.needs use parse-returns-then-not-same-clause-unnamed-2-goal
+      pub parse-returns-then-not-same-clause-unnamed-2 {𝓁} : parse-returns-then-not-same-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      parse-returns-then-not-same-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //headfile:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.279s, Critical Path: 10.30s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects changing the HEAD separator

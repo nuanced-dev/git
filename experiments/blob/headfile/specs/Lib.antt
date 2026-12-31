@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from native.List use take, drop
+pub from Rattle.showfile.specs use path
+
+abbrev pub prefix : List ℕ
+prefix = [ 72,69,65,68,58 ]
+
+abbrev pub request : List ℕ → List ℕ
+request p = prefix ++ p
+
+abbrev pub supported : List ℕ → Type 0
+supported b = (take 5 b ≡ prefix) × path 16 (drop 5 b)

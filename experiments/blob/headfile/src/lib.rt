@@ -1,0 +1,30 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn parse(b: &[u8]) -> (bool,&[u8])
+    ensures { result.0 ≡ true → specs.supported b.now }
+    ensures { specs.supported b.now → result.0 ≡ true }
+    ensures { result.0 ≡ true → result.1.now ≡ drop 5 b.now }
+    ensures { result.0 ≡ true → specs.request result.1.now ≡ b.now }
+    ensures { result.0 ≡ true → specs.path 16 result.1.now }
+{
+    if b.len() < 5 { return (false,&[]); }
+    let (prefix,path) = b.split_at(5);
+    if !same(prefix,b"HEAD:") { return (false,&[]); }
+    (showfile::valid(16,path),path)
+}
+
+#[total]
+pub fn recover<'a>(b: &'a [u8], path: &[u8]) -> (bool,&'a [u8])
+    requires { b.now ≡ specs.request path.now }
+    requires { specs.path 16 path.now }
+    ensures { result.0 ≡ true }
+    ensures { result.1.now ≡ path.now }
+{
+    parse(b)
+}
