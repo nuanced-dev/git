@@ -1,0 +1,89 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedpath:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedpath:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedpath:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //linkedpath:linkedpath; 0s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkedpath:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //linkedpath:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedpath:linkedpath; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkedpath/BUILD.bazel:3:15: Checking the theorem of //linkedpath:linkedpath failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedpath:linkedpath) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedpath --output bazel-out/k8-fastbuild/bin/linkedpath/linkedpath.theorem --threads 12 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `selected` has goals that its tactic doesn't prove
+ --> linkedpath/src/lib.rt:9:1
+  |
+9 | pub fn selected(line: &[u8], p: &[u8], b: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { line : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      decode-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.line, result = decode-ok.result; range-field-1-length : (2 * (length decode-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.1.now; }
+      if-not-ok : { is : decode-ok.result.0 ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+      len-else-not-ok : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len-else-not-ok.result; }; range : len-else-not-ok.result < (address_space target); }
+      -- no longer known: if-not-ok, len, len-else-not-ok
+      after-if-not-ok-2 : { branch :
+      | inl way
+        if-not-ok : { is : decode-ok.result.0 ≡ false; }
+      | inr way
+        if-not-ok : { is : decode-ok.result.0 ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+        len-else-not-ok : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len-else-not-ok.result; }; range : len-else-not-ok.result < (address_space target); }
+        if-len-len : { is : ¬ (len.result ≡ 41 + len-else-not-ok.result); }
+      }
+      -- no longer known: after-if-not-ok-2
+      if-not-ok : { is : decode-ok.result.0 ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+      len-else-not-ok : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len-else-not-ok.result; }; range : len-else-not-ok.result < (address_space target); }
+      if-len-len : { is : len.result ≡ 41 + len-else-not-ok.result; }
+      split_at-root : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = 40, result = split_at-root.result; range-field-0-length : (2 * (length split_at-root.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-root.result.0.now; range-field-1-length; range-field-1-items; }
+      split_at-sep : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-root.result.1, middle = 1, result = split_at-sep.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      split_at-path : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = 41, result = split_at-path.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      after-if : { value : Bool; branch :
+      | inl way
+        if : { is : true ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-sep.result.0, y = { now = 58 ∷ []; }, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-path.result.1, y = args.p, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        value-is : after-if.value ≡ true
+      | inr way
+        not-then : { branch :
+        | inl way
+          if : { is : true ≡ false; }
+        | inr (inl way)
+          if : { is : true ≡ true; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-sep.result.0, y = { now = 58 ∷ []; }, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through same
+          if-same : { is : same.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-path.result.1, y = args.p, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        }
+        value-is : after-if.value ≡ false
+      }
+    goal returns, line 17 : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.p, b = args.b, result = after-if.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedpath.crate.needs use selected-returns-goal
+      pub selected-returns {𝓁} : selected-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      selected-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedpath:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+[16 / 16] no actions running
+INFO: Elapsed time: 9.541s, Critical Path: 7.43s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the root ID

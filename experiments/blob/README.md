@@ -712,3 +712,7 @@ example with tighter parent and size limits.
 ## M203 · Resolve a linked worktree’s root tree
 
 [Evidence and replay](evidence/linkedtree/README.md) cover attached and detached HEAD, a shared branch move, an unborn branch and refusals for missing or damaged objects.
+
+## M204 · Read committed files in a linked worktree
+
+[Evidence and replay](evidence/linkedpath/README.md) compare `git show HEAD:path` with the checked reader across a shared branch move and divergent staged and working copies of the decoder.
