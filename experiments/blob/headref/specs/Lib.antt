@@ -1,0 +1,18 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from native.List use length, take, drop
+pub from Rattle.directref.specs use canonical, oid, line, branch
+
+-- ASCII "ref: refs/heads/"
+abbrev pub prefix : List ℕ
+prefix = [ 114,101,102,58,32,114,101,102,115,47,104,101,97,100,115,47 ]
+
+abbrev pub attached : List ℕ → List ℕ
+attached n = prefix ++ (n ++ [ 10 ])
+
+abbrev pub name : List ℕ → List ℕ
+name b = take (length (drop 17 b)) (drop 16 b)
+
+abbrev pub symbolic : List ℕ → Type 0
+symbolic b = (16 < length b) × branch (name b) × (attached (name b) ≡ b)

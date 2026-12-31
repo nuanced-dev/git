@@ -1,0 +1,18 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //headref:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //headref:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //headref:candidate (1 packages loaded, 8 targets configured).
+[11 / 16] Checking the theorem of //headref:headref; 0s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //headref:headref
+[12 / 16] Checking the typing of //headref:headref; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //headref:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish headref/candidate
+INFO: Found 1 target...
+Target //headref:candidate up-to-date:
+  bazel-bin/headref/candidate
+INFO: Elapsed time: 11.456s, Critical Path: 9.86s
+INFO: 7 processes: 9 action cache hit, 2 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions

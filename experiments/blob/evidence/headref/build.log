@@ -1,0 +1,65 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //headref:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //headref:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //headref:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //headref:headref; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[9 / 16] checking cached actions
+[10 / 16] Checking the theorem of //headref:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //headref:headref; 3s processwrapper-sandbox
+ERROR: /rt/rattle/headref/BUILD.bazel:3:15: Checking the theorem of //headref:headref failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //headref:headref) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name headref --output bazel-out/k8-fastbuild/bin/headref/headref.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 120 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `symbolic` has goals that its tactic doesn't prove
+ --> headref/src/lib.rt:9:1
+  |
+9 | pub fn symbolic(b: &[u8]) -> (bool,&[u8])
+  | ^
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+      if-len-le16 : { is : len.result ≤ 16; }
+      -- no longer known: if-len-le16
+      if-len-le16 : { is : 16 < len.result; }
+      split_at-prefix : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = 16, result = split_at-prefix.result; range-field-0-length : (2 * (length split_at-prefix.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.0.now; range-field-1-length : (2 * (length split_at-prefix.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.1.now; }
+      split_at-rest : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = 17, result = split_at-rest.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = split_at-rest.result.1, result = len-2.result; }; range : len-2.result < (address_space target); }
+      split_at-name : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = split_at-prefix.result.1, middle = len-2.result, result = split_at-name.result; range-field-0-length; range-field-0-items; range-field-1-length; range-field-1-items; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-prefix.result.0, y = { now = (&symbolic-string-0).now; }, result = same.result; }; }
+      after-if-not-same-2 : { branch :
+      | inl way
+        if-not-same : { is : same.result ≡ false; }
+      | inr way
+        if-not-same : { is : same.result ≡ true; }
+        same-else-not-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-name.result.1, y = { now = 10 ∷ []; }, result = same-else-not-same.result; }; }
+        if-not-same-else-not-same : { is : same-else-not-same.result ≡ false; }
+      }
+    goal returns-then-not-same, line 18 : ⟦(result.0 ≡ true) ↔ specs.symbolic b.now⟧ where b = args.b, result = (false, { now = []; })
+      -- no longer known: after-if-not-same-2
+      if-not-same : { is : same.result ≡ true; }
+      same-else-not-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-name.result.1, y = { now = 10 ∷ []; }, result = same-else-not-same.result; }; }
+      if-not-same-else-not-same : { is : same-else-not-same.result ≡ true; }
+      branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = split_at-name.result.0, result = branch.result; }; }
+    goal returns, line 19 : ⟦(result.0 ≡ true) ↔ specs.symbolic b.now⟧ where b = args.b, result = (branch.result, split_at-name.result.0)
+    goal returns-clause-unnamed-3, line 19 : ⟦result.0 ≡ true → specs.attached result.1.now ≡ b.now⟧ where b = args.b, result = (branch.result, split_at-name.result.0)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.headref.crate.needs use symbolic-returns-then-not-same-goal
+      pub symbolic-returns-then-not-same {𝓁} : symbolic-returns-then-not-same-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      symbolic-returns-then-not-same known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //headref:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.679s, Critical Path: 6.86s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

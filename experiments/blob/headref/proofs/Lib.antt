@@ -1,0 +1,28 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.headref.crate.needs use same-returns-goal
+from Rattle.core.specs.Lemmas.Text.Pattern use same_bytes
+from Rattle.headref.crate.needs use symbolic-returns-goal, symbolic-returns-clause-unnamed-3-goal, symbolic-returns-then-not-same-goal
+from Rattle.headref.specs use prefix, name
+from native.List use take-append-drop, lengths, take_left, drop_left
+from std.List use [], ◌∷◌, ◌++◌
+
+pub same-returns {𝓁} : same-returns-goal {𝓁}
+same-returns known = grind (same_bytes known.args.x.now known.args.y.now)
+
+pub symbolic-returns-then-not-same {𝓁} : symbolic-returns-then-not-same-goal {𝓁}
+symbolic-returns-then-not-same known =
+    grind (lengths, take_left prefix (name known.args.b.now ++ [ 10 ]),
+        drop_left prefix (name known.args.b.now ++ [ 10 ]),
+        drop_left (name known.args.b.now) [ 10 ])
+
+pub symbolic-returns {𝓁} : symbolic-returns-goal {𝓁}
+symbolic-returns known =
+    grind (take-append-drop 16 known.args.b.now,
+        take-append-drop known.len-2.result known.split_at-prefix.result.1.now)
+
+pub symbolic-returns-clause-unnamed-3 {𝓁} : symbolic-returns-clause-unnamed-3-goal {𝓁}
+symbolic-returns-clause-unnamed-3 known =
+    grind (take-append-drop 16 known.args.b.now,
+        take-append-drop known.len-2.result known.split_at-prefix.result.1.now)

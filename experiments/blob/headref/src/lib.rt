@@ -1,0 +1,35 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn symbolic(b: &[u8]) -> (bool,&[u8])
+    ensures { (result.0 ≡ true) ↔ specs.symbolic b.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.name b.now }
+    ensures { result.0 ≡ true → specs.attached result.1.now ≡ b.now }
+{
+    if b.len() <= 16 { return (false,&[]); }
+    let (prefix,tail) = b.split_at(16);
+    let (_,rest) = b.split_at(17);
+    let (name,end) = tail.split_at(rest.len());
+    if !same(prefix,b"ref: refs/heads/") || !same(end,&[10]) { return (false,&[]); }
+    (directref::branch(name),name)
+}
+
+#[total]
+pub fn decode(b: &[u8]) -> (bool,bool,&[u8])
+    ensures { specs.canonical b.now → result.0 ≡ true }
+    ensures { specs.canonical b.now → result.1 ≡ false }
+    ensures { specs.symbolic b.now → result.1 ≡ true }
+    ensures { specs.symbolic b.now → result.0 ≡ true }
+    ensures { result.0 ≡ true → result.1 ≡ false → specs.canonical b.now × (result.2.now ≡ specs.oid b.now) × (specs.line result.2.now ≡ b.now) }
+    ensures { result.0 ≡ true → result.1 ≡ true → specs.symbolic b.now × (result.2.now ≡ specs.name b.now) × (specs.attached result.2.now ≡ b.now) }
+{
+    let (ok,id) = directref::decode(b);
+    if ok { return (true,false,id); }
+    let (found,name) = symbolic(b);
+    (found,true,name)
+}

@@ -1,0 +1,47 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //headref:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //headref:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //headref:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //headref:headref; 1s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //headref:headref
+[11 / 16] Checking the theorem of //headref:headref; 1s processwrapper-sandbox
+ERROR: /rt/rattle/headref/BUILD.bazel:3:15: Checking the theorem of //headref:headref failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //headref:headref) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name headref --output bazel-out/k8-fastbuild/bin/headref/headref.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 120 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decode` has goals that its tactic doesn't prove
+  --> headref/src/lib.rt:23:1
+   |
+23 | pub fn decode(b: &[u8]) -> (bool,bool,&[u8])
+   | ^
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      decode-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.b, result = decode-ok.result; range-field-1-length : (2 * (length decode-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.1.now; }
+      if-ok : { is : decode-ok.result.0 ≡ true; }
+      -- no longer known: if-ok
+      if-ok : { is : decode-ok.result.0 ≡ false; }
+      symbolic-found : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.symbolic b.now; result.0 ≡ true → result.1.now ≡ specs.name b.now; result.0 ≡ true → specs.attached result.1.now ≡ b.now⟧ where b = args.b, result = symbolic-found.result; range-field-1-length; range-field-1-items; }
+    goal returns-clause-unnamed-3, line 34 : ⟦specs.symbolic b.now → result.1 ≡ true⟧ where b = args.b, result = { 0 = symbolic-found.result.0; 1 = false; 2 = symbolic-found.result.1; }
+    goal returns-clause-unnamed-5, line 34 : ⟦result.0 ≡ true → result.1 ≡ false → specs.canonical b.now × (result.2.now ≡ specs.oid b.now) × (specs.line result.2.now ≡ b.now)⟧ where b = args.b, result = { 0 = symbolic-found.result.0; 1 = false; 2 = symbolic-found.result.1; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.headref.crate.needs use decode-returns-clause-unnamed-3-goal
+      pub decode-returns-clause-unnamed-3 {𝓁} : decode-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decode-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //headref:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.309s, Critical Path: 6.74s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects tagging the branch as a detached ID

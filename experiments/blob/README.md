@@ -172,3 +172,5 @@ example with tighter parent and size limits.
 ## References
 
 [Milestone 18](evidence/directref/README.md) checks direct loose branch names and reads their commit IDs.
+
+[Milestone 19](evidence/headref/README.md) distinguishes symbolic and detached HEAD and resolves the current loose commit.

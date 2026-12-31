@@ -1,0 +1,19 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //headref:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //headref:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //headref:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //headref:headref; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //headref:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //headref:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[12 / 16] [Prepa] Checking the typing of //headref:headref
+[12 / 16] Checking the typing of //headref:headref; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //headref:candidate; 0s processwrapper-sandbox
+INFO: Found 1 target...
+Target //headref:candidate up-to-date:
+  bazel-bin/headref/candidate
+INFO: Elapsed time: 13.513s, Critical Path: 11.98s
+INFO: 10 processes: 6 action cache hit, 1 internal, 9 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions
