@@ -632,3 +632,7 @@ example with tighter parent and size limits.
 ## M183 · Restore the whole index from an earlier commit
 
 [Evidence and replay](evidence/rootrestore/README.md) compare full-index restores from a parent snapshot, an empty ancestor and the current tip with a local edit on disk.
+
+## M184 · Keep unchanged file metadata during a staged restore
+
+[Evidence and replay](evidence/statrestore/README.md) compare complete version 2 index records with Git after restoring the parent and returning to the current tip.

@@ -1,0 +1,22 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn verify(old: &[u8], target: &[u8], out: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.exact old.now target.now out.now }
+{
+    let (ok,id,path,tail) = indexentry::parse(target);
+    if !ok || !tail.is_empty() || target.len() < 40 { return false; }
+    let (first,_) = target.split_at(24);
+    let (_,rest) = target.split_at(28);
+    let (last,_) = rest.split_at(12);
+    if !same(first,&[0u8;24]) || !same(last,&[0u8;12]) { return false; }
+    if old.is_empty() { return same(out,target); }
+    let (valid,prior,name,end) = indexentry::parse(old);
+    if !valid || !end.is_empty() || !same(name,path) { return false; }
+    if same(prior,id) { same(out,old) } else { same(out,target) }
+}
