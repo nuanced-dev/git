@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.indexsequence.specs use Entry
+from Rattle.restorefrom.specs use valid as restore
+from Rattle.largelevel.specs use valid as blob
+
+-- The same raw object ID must satisfy both the index transition and blob check.
+abbrev pub valid : List ℕ → ℕ → List ℕ → List ℕ → List Entry → List Entry → List ℕ → List ℕ → List ℕ → Type 0
+valid request n p id xs ys name digest raw =
+    restore request n p id xs ys × blob id name digest raw

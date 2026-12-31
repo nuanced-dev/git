@@ -496,3 +496,7 @@ example with tighter parent and size limits.
 ## M149 · Read earlier versions by path
 
 [Evidence and replay](evidence/ancestorpath/README.md) cover first-parent ID and content lookup after restoring the original tree decoder. The previous commit still exposes the edit.
+
+## M150 · Stage an earlier decoder without losing working edits
+
+[Evidence and replay](evidence/largerestore/README.md) show a literal staged restore from HEAD~1 and HEAD~2 in an isolated copy of the decoder package.
