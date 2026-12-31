@@ -1,0 +1,97 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (2 packages loaded, 15 targets configured).
+[9 / 22] Checking the contracts of //pathstatus:pathstatus; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[10 / 22] Checking the contracts of //pathstatus:pathstatus; 1s processwrapper-sandbox
+[12 / 22] Checking the contracts of //bigstatus:bigstatus; 0s processwrapper-sandbox ... (2 actions running)
+[13 / 22] Checking the theorem of //pathstatus:pathstatus; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[14 / 22] Checking the theorem of //pathstatus:pathstatus; 3s processwrapper-sandbox ... (2 actions running)
+[15 / 22] Checking the theorem of //bigstatus:bigstatus; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[15 / 22] Checking the theorem of //bigstatus:bigstatus; 3s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/bigstatus/BUILD.bazel:3:15: Checking the theorem of //bigstatus:bigstatus failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //bigstatus:bigstatus) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bigstatus --output bazel-out/k8-fastbuild/bin/bigstatus/bigstatus.theorem --threads 12 --logic-hashes ... (remaining 163 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `render` has goals that its tactic doesn't prove
+ --> bigstatus/src/lib.rt:2:1
+  |
+2 | pub fn render(head: &[u8], index: &[u8], a: &[u8], present: bool, b: &[u8], p: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; index : slice-RefSlice-Value ℕ; a : slice-RefSlice-Value ℕ; present : Bool; b : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length p.now + 4⟧ where p = args.p, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; index-length : (2 * (length args.index.now)) < (address_space target); index-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.index.now; a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.head, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-ne40-2 : { branch :
+      | inl way
+        if-len-ne40 : { is : ¬ (len.result ≡ 40); }
+      | inr way
+        if-len-ne40 : { is : len.result ≡ 40; }
+        len-else-len-ne40 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.index, result = len-else-len-ne40.result; }; range : len-else-len-ne40.result < (address_space target); }
+        if-len-ne40-else-len-ne40 : { is : ¬ (len-else-len-ne40.result ≡ 40); }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: after-if-len-ne40-2, end-out
+      if-len-ne40 : { is : len.result ≡ 40; }
+      len-else-len-ne40 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.index, result = len-else-len-ne40.result; }; range : len-else-len-ne40.result < (address_space target); }
+      if-len-ne40-else-len-ne40 : { is : len-else-len-ne40.result ≡ 40; }
+      classify-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ (specs.slot a.now × specs.slot b.now); result.0 ≡ true → specs.status a.now b.now result.1; result.0 ≡ false → result.1 ≡ 0⟧ where a = args.head, b = args.index, result = classify-ok.result; range-field-1 : classify-ok.result.1 < (2 ^ 8); }
+      classify-valid : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.allowed a.now present b.now; result.0 ≡ true → specs.status a.now present b.now result.1; result.0 ≡ false → result.1 ≡ 0⟧ where a = args.a, present = args.present, b = args.b, result = classify-valid.result; range-field-1 : classify-valid.result.1 < (2 ^ 8); }
+      after-if-not-ok-2 : { branch :
+      | inl way
+        if-not-ok : { is : classify-ok.result.0 ≡ false; }
+      | inr way
+        if-not-ok : { is : classify-ok.result.0 ≡ true; }
+        if-not-valid : { is : classify-valid.result.0 ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: after-if-not-ok-2, end-out
+      if-not-ok : { is : classify-ok.result.0 ≡ true; }
+      if-not-valid : { is : classify-valid.result.0 ≡ true; }
+      if-s-eq0 : { x : ℕ; branch :
+      | inl way
+        if-s-eq0 : { is : classify-ok.result.1 ≡ 0; }
+        x-is : if-s-eq0.x ≡ 32
+      | inr way
+        if-s-eq0 : { is : ¬ (classify-ok.result.1 ≡ 0); }
+        x-is : if-s-eq0.x ≡ classify-ok.result.1
+      }
+      ranges-if-s-eq0 : { x : if-s-eq0.x < (2 ^ 8); }
+      if-w-eq0 : { y : ℕ; branch :
+      | inl way
+        if-w-eq0 : { is : classify-valid.result.1 ≡ 0; }
+        y-is : if-w-eq0.y ≡ 32
+      | inr way
+        if-w-eq0 : { is : ¬ (classify-valid.result.1 ≡ 0); }
+        y-is : if-w-eq0.y ≡ classify-valid.result.1
+      }
+      ranges-if-w-eq0 : { y : if-w-eq0.y < (2 ^ 8); }
+      borrow-render : { new : List ℕ; length : length borrow-render.new ≡ length args.out.old; }
+      render-accepted : { result : TupleOf (cons Bool (cons Bool nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid x y p.now; result.0 ≡ false → result.1 ≡ false; result.0 ≡ true → ((result.1 ≡ false) ↔ (x ≡ 32 × y ≡ 32)); result.1 ≡ true → out.new ≡ specs.row x y p.now⟧ where x = if-w-eq0.y, y = if-s-eq0.x, p = args.p, out = { old = args.out.old; new = borrow-render.new; }, result = render-accepted.result; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-render.new
+    goal returns, line 17 : ⟦(result.0 ≡ true) ↔ specs.valid head.now index.now a.now present b.now p.now⟧ where head = args.head, index = args.index, a = args.a, present = args.present, b = args.b, p = args.p, result = { 0 = render-accepted.result.0; 1 = render-accepted.result.1; 2 = if-s-eq0.x; 3 = if-w-eq0.y; }
+    goal returns-clause-unnamed-4, line 17 : ⟦result.1 ≡ true → out.new ≡ specs.row result.2 result.3 p.now⟧ where p = args.p, out = args.out, result = { 0 = render-accepted.result.0; 1 = render-accepted.result.1; 2 = if-s-eq0.x; 3 = if-w-eq0.y; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bigstatus.crate.needs use render-returns-goal
+      pub render-returns {𝓁} : render-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      render-returns known = grind_qf
+
+found 1 error
+[18 / 22] Checking the theorem of //bigstatus:candidate; 1s processwrapper-sandbox
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 15.049s, Critical Path: 9.29s
+INFO: 18 processes: 5 internal, 13 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects swapping the two porcelain columns
