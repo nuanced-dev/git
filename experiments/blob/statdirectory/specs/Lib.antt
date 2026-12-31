@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Bool use true, false
+from std.Path use ◌≡◌
+from Rattle.indexentry.specs use name
+from Rattle.dirstatus.specs use selects
+from Rattle.statrestore.specs use exact as metadata
+
+-- A surviving entry outside the literal directory must be byte-identical.
+abbrev pub exact : List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+exact d old target out = metadata old target out ×
+    ((selects d (name target) true → true ≡ false) → out ≡ old)

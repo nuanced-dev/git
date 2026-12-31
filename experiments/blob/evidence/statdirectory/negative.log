@@ -1,0 +1,71 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //statdirectory:statdirectory; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //statdirectory:statdirectory; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //statdirectory:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //statdirectory:statdirectory; 4s processwrapper-sandbox
+ERROR: /rt/rattle/statdirectory/BUILD.bazel:3:15: Checking the theorem of //statdirectory:statdirectory failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //statdirectory:statdirectory) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name statdirectory --output bazel-out/k8-fastbuild/bin/statdirectory/statdirectory.theorem --threads 12 --logic-hashes ... (remaining 141 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> statdirectory/src/lib.rt:9:1
+  |
+9 | pub fn verify(d: &[u8], old: &[u8], target: &[u8], out: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { d : slice-RefSlice-Value ℕ; old : slice-RefSlice-Value ℕ; target : slice-RefSlice-Value ℕ; out : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { d-length : (2 * (length args.d.now)) < (address_space target); d-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.d.now; old-length : (2 * (length args.old.now)) < (address_space target); old-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.old.now; target-length : (2 * (length args.target.now)) < (address_space target); target-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.target.now; out-length : (2 * (length args.out.now)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.now; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.exact old.now target.now out.now⟧ where old = args.old, target = args.target, out = args.out, result = verify.result; }; }
+      if-not-verify : { is : verify.result ≡ false; }
+      -- no longer known: if-not-verify
+      if-not-verify : { is : verify.result ≡ true; }
+      parse-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now; specs.valid bs.now → result.0 ≡ true; result.0 ≡ true → result.1.now ≡ specs.oid bs.now; result.0 ≡ true → length result.1.now ≡ 20; result.0 ≡ true → result.2.now ≡ specs.name bs.now; result.0 ≡ true → result.3.now ≡ specs.tail bs.now; result.0 ≡ true → length result.3.now < length bs.now⟧ where bs = args.target, result = parse-ok.result; range-field-1-length : (2 * (length parse-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.1.now; range-field-2-length : (2 * (length parse-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.2.now; range-field-3-length : (2 * (length parse-ok.result.3.now)) < (address_space target); range-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.3.now; }
+      after-if-ok : { value : Bool; branch :
+      | inl way
+        if-ok : { is : parse-ok.result.0 ≡ true; }
+        matches : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selects prefix.now path.now directory⟧ where prefix = args.d, path = parse-ok.result.2, directory = true, result = matches.result; }; }
+        after-if-matches : { branch :
+        | inl way
+          if-matches : { is : matches.result ≡ true; }
+        | inr way
+          if-matches : { is : matches.result ≡ false; }
+          if : { is : true ≡ true; }
+        }
+        value-is : after-if-ok.value ≡ true
+      | inr way
+        not-then-ok : { branch :
+        | inl way
+          if-ok : { is : parse-ok.result.0 ≡ false; }
+        | inr way
+          if-ok : { is : parse-ok.result.0 ≡ true; }
+          matches : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selects prefix.now path.now directory⟧ where prefix = args.d, path = parse-ok.result.2, directory = true, result = matches.result; }; }
+          if-matches : { is : matches.result ≡ false; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-ok.value ≡ false
+      }
+    goal returns, line 14 : ⟦(result ≡ true) ↔ specs.exact d.now old.now target.now out.now⟧ where d = args.d, old = args.old, target = args.target, out = args.out, result = after-if-ok.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.statdirectory.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.582s, Critical Path: 8.07s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects changing unselected records

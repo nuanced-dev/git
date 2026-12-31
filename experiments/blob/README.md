@@ -636,3 +636,7 @@ example with tighter parent and size limits.
 ## M184 · Keep unchanged file metadata during a staged restore
 
 [Evidence and replay](evidence/statrestore/README.md) compare complete version 2 index records with Git after restoring the parent and returning to the current tip.
+
+## M185 · Preserve outside index records during directory restores
+
+[Evidence and replay](evidence/statdirectory/README.md) compare complete version 2 index records with Git while restoring two directories in turn.
