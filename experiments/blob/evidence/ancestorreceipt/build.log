@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //ancestorreceipt:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //ancestorreceipt:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //ancestorreceipt:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //ancestorreceipt:ancestorreceipt; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //ancestorreceipt:ancestorreceipt; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //ancestorreceipt:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //ancestorreceipt:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //ancestorreceipt:candidate; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //ancestorreceipt:ancestorreceipt; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //ancestorreceipt:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish ancestorreceipt/candidate
+INFO: Found 1 target...
+Target //ancestorreceipt:candidate up-to-date:
+  bazel-bin/ancestorreceipt/candidate
+INFO: Elapsed time: 18.693s, Critical Path: 16.17s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

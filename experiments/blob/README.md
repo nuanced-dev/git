@@ -392,3 +392,7 @@ example with tighter parent and size limits.
 ## M123 · Recover an index from a first-parent ancestor
 
 [Evidence and replay](evidence/ancestorinstall/README.md) cover the verified commit prefix, selected snapshot, fresh index and merge-parent challenge.
+
+## M124 · Check files recovered from an ancestor
+
+[Evidence and replay](evidence/ancestorreceipt/README.md) cover the attached branch, first-parent history, installed index, expected sources and observed export.
