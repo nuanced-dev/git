@@ -396,3 +396,7 @@ example with tighter parent and size limits.
 ## M124 · Check files recovered from an ancestor
 
 [Evidence and replay](evidence/ancestorreceipt/README.md) cover the attached branch, first-parent history, installed index, expected sources and observed export.
+
+## M125 · Pin both revisions before rebuilding
+
+[Evidence and replay](evidence/ancestorbuild/README.md) cover exact commit IDs, ancestor recovery and fresh builds of both recovered checker versions.
