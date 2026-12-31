@@ -1,0 +1,18 @@
+from Prim.Native.Nat use ℕ
+from std.Bool use Bool, true, false
+from std.List use List
+from std.Path use ◌≡◌
+from native.List use length
+from Rattle.headref.specs use symbolic, canonical
+
+abbrev pub absent : Bool → List ℕ → Type 0
+absent exists line = (exists ≡ false) × (length line ≡ 0)
+
+abbrev pub unborn : List ℕ → Bool → List ℕ → Type 0
+unborn h exists line = symbolic h × absent exists line
+
+abbrev pub attached : List ℕ → Bool → List ℕ → Type 0
+attached h exists line = symbolic h × (exists ≡ true) × canonical line
+
+abbrev pub detached : List ℕ → Bool → List ℕ → Type 0
+detached h exists line = canonical h × absent exists line

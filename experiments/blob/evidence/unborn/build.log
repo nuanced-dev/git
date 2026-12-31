@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //unborn:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //unborn:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //unborn:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //unborn:unborn; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //unborn:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //unborn:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[12 / 16] [Prepa] Checking the typing of //unborn:unborn
+[13 / 16] [Prepa] Checking the verdict of //unborn:candidate
+[13 / 16] Checking the verdict of //unborn:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish unborn/candidate
+INFO: Found 1 target...
+Target //unborn:candidate up-to-date:
+  bazel-bin/unborn/candidate
+INFO: Elapsed time: 14.755s, Critical Path: 12.79s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

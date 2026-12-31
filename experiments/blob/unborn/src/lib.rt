@@ -1,0 +1,19 @@
+#[total]
+pub fn classify(h: &[u8], present: bool, line: &[u8]) -> u8
+    ensures { result ≤ 3 }
+    ensures { (result ≡ 1) ↔ specs.unborn h.now present line.now }
+    ensures { (result ≡ 2) ↔ specs.attached h.now present line.now }
+    ensures { (result ≡ 3) ↔ specs.detached h.now present line.now }
+{
+    let (ok,symbolic,_) = headref::decode(h);
+    if !ok { return 0; }
+    if present {
+        if !symbolic { return 0; }
+        let (valid,_) = directref::decode(line);
+        if !valid { return 0; }
+        return 2;
+    }
+    if !line.is_empty() { return 0; }
+    if symbolic { return 1; }
+    3
+}

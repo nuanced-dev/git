@@ -1,0 +1,51 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //unborn:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //unborn:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //unborn:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //unborn:unborn; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //unborn:unborn
+[11 / 16] Checking the theorem of //unborn:unborn; 1s processwrapper-sandbox
+ERROR: /rt/rattle/unborn/BUILD.bazel:3:15: Checking the theorem of //unborn:unborn failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //unborn:unborn) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name unborn --output bazel-out/k8-fastbuild/bin/unborn/unborn.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `classify` has goals that its tactic doesn't prove
+ --> unborn/src/lib.rt:2:1
+  |
+2 | pub fn classify(h: &[u8], present: bool, line: &[u8]) -> u8
+  | ^
+      this-call : ThisCall
+      args : { h : slice-RefSlice-Value ℕ; present : Bool; line : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { h-length : (2 * (length args.h.now)) < (address_space target); h-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.h.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; }
+      decode-ok : { result : TupleOf (cons Bool (cons Bool (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : specs.canonical b.now → result.0 ≡ true; specs.canonical b.now → result.1 ≡ false; specs.symbolic b.now → result.1 ≡ true; specs.symbolic b.now → result.0 ≡ true; result.0 ≡ true → result.1 ≡ false → specs.canonical b.now × (result.2.now ≡ specs.oid b.now) × (specs.line result.2.now ≡ b.now); result.0 ≡ true → result.1 ≡ true → specs.symbolic b.now × (result.2.now ≡ specs.name b.now) × (specs.attached result.2.now ≡ b.now)⟧ where b = args.h, result = decode-ok.result; range-field-2-length : (2 * (length decode-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.2.now; }
+      if-not-ok : { is : decode-ok.result.0 ≡ false; }
+      -- no longer known: if-not-ok
+      if-not-ok : { is : decode-ok.result.0 ≡ true; }
+      if-present : { is : args.present ≡ true; }
+      if-not-symbolic : { is : decode-ok.result.1 ≡ false; }
+      -- no longer known: if-not-symbolic
+      if-not-symbolic : { is : decode-ok.result.1 ≡ true; }
+      decode-valid : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.line, result = decode-valid.result; range-field-1-length : (2 * (length decode-valid.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-valid.result.1.now; }
+      if-not-valid : { is : decode-valid.result.0 ≡ false; }
+    goal returns-then-not-valid-clause-unnamed-2, line 13 : ⟦(result ≡ 1) ↔ specs.unborn h.now present line.now⟧ where h = args.h, present = args.present, line = args.line, result = 1
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.unborn.crate.needs use classify-returns-then-not-valid-clause-unnamed-2-goal
+      pub classify-returns-then-not-valid-clause-unnamed-2 {𝓁} : classify-returns-then-not-valid-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      classify-returns-then-not-valid-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //unborn:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.040s, Critical Path: 6.17s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects treating a malformed branch as unborn
