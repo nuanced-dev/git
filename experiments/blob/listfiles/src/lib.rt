@@ -1,0 +1,49 @@
+#[total]
+fn size(k: u32, prev: &[u8], bs: &[u8]) -> usize
+    requires { k ≤ 128 }
+    requires { specs.ordered k prev.now bs.now }
+    ensures { result ≡ specs.size k bs.now }
+    ensures { result ≤ 4095 * k }
+{
+    if k == 0 { return 0; }
+    let (_,_,name,tail) = indexentry::parse(bs);
+    name.len()+1+size(k-1,name,tail)
+}
+
+#[total]
+fn write(k: u32, prev: &[u8], bs: &[u8], out: &mut [u8])
+    requires { k ≤ 128 }
+    requires { specs.ordered k prev.now bs.now }
+    requires { length out.old ≡ specs.size k bs.now }
+    ensures { out.new ≡ specs.paths k bs.now }
+{
+    if k == 0 { return; }
+    let (_,_,name,tail) = indexentry::parse(bs);
+    let (raw,rest) = out.split_at_mut(name.len());
+    let (nul,rest) = rest.split_at_mut(1);
+    raw.copy_from_slice(name);
+    nul.copy_from_slice(&[0]);
+    write(k-1,name,tail,rest);
+}
+
+#[total]
+pub fn list(bs: &[u8], digest: &[u8], out: &mut [u8]) -> (bool,usize)
+    requires { 524160 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid bs.now digest.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.listing bs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.listing bs.now) }
+{
+    let (ok,count,content) = indexfile::parse(bs,digest);
+    if !ok { return (false,0); }
+    let (_,body) = content.split_at(12);
+    let n = size(count,&[],body);
+    let (used,_) = out.split_at_mut(n);
+    write(count,&[],body,used);
+    (true,n)
+}
+
+pub fn checked(bs: &[u8], digest: &[u8], out: &mut [u8]) -> (bool,usize) {
+    if out.len() < 524160 { panic!("capacity"); }
+    list(bs,digest,out)
+}
