@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Bool use true
+from Rattle.linkedhead.specs use valid
+from Rattle.linkedpaircommit.specs use accepts as paired
+pub from Rattle.linkedpaircommit.specs use child
+
+-- The same loose revision line must resolve the named attached HEAD
+-- and provide the parent of the child for the audited tree.
+abbrev pub accepts : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+accepts sym branch head line root p who m =
+    valid true sym branch head × paired head line root p who m

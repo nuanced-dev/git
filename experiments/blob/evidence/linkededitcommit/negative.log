@@ -1,0 +1,52 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkededitcommit:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkededitcommit:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkededitcommit:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkededitcommit:linkededitcommit; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkededitcommit:linkededitcommit; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkededitcommit:candidate.tests
+[10 / 16] Checking the theorem of //linkededitcommit:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkededitcommit:linkededitcommit; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkededitcommit/BUILD.bazel:3:15: Checking the theorem of //linkededitcommit:linkededitcommit failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkededitcommit:linkededitcommit) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkededitcommit --output bazel-out/k8-fastbuild/bin/linkededitcommit/linkededitcommit.theorem --threads 12 --logic-hashes ... (remaining 145 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> linkededitcommit/src/lib.rt:2:1
+  |
+2 | pub fn prepare<'a>(sym: &[u8], branch: &[u8], head: &[u8], line: &[u8], root: &[u8], p: &[u8], who: &[u8], m: &[u8], out: &'a mut [u8]) -> (bool,&'a [u8])
+  | ^
+      this-call : ThisCall
+      args : { sym : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; head : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; root : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; who : slice-RefSlice-Value ℕ; m : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length p.now ≤ 40; length who.now ≤ 255; length m.now ≤ 10000; 9999 ≤ length out.old⟧ where p = args.p, who = args.who, m = args.m, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { sym-length : (2 * (length args.sym.now)) < (address_space target); sym-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.sym.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; root-length : (2 * (length args.root.now)) < (address_space target); root-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.root.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; who-length : (2 * (length args.who.now)) < (address_space target); who-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.who.now; m-length : (2 * (length args.m.now)) < (address_space target); m-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.m.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      resolve-attached : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid attached head.now branch.now reference.now; result.0 ≡ true → result.1.now ≡ specs.line (specs.oid reference.now); result.0 ≡ false → result.1.now ≡ []⟧ where attached = true, head = args.sym, branch = args.branch, reference = args.head, result = resolve-attached.result; range-field-1-length : (2 * (length resolve-attached.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) resolve-attached.result.1.now; }
+      if : { is : false ≡ true; }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: if, end-out
+      if : { is : false ≡ false; }
+      borrow-prepare : { new : List ℕ; length : length borrow-prepare.new ≡ length args.out.old; }
+      prepare : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.accepts head.now line.now root.now p.now who.now m.now; result.0 ≡ true → result.1.now ≡ specs.child line.now p.now who.now m.now⟧ where head = args.head, line = args.line, root = args.root, p = args.p, who = args.who, m = args.m, result = prepare.result; range-field-1-length; range-field-1-items; }
+      end-out : args.out.new ≡ borrow-prepare.new
+    goal returns, line 12 : ⟦(result.0 ≡ true) ↔ specs.accepts sym.now branch.now head.now line.now root.now p.now who.now m.now⟧ where sym = args.sym, branch = args.branch, head = args.head, line = args.line, root = args.root, p = args.p, who = args.who, m = args.m, result = prepare.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkededitcommit.crate.needs use prepare-returns-goal
+      pub prepare-returns {𝓁} : prepare-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkededitcommit:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.386s, Critical Path: 8.02s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the attached HEAD

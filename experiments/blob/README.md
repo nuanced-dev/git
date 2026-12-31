@@ -940,3 +940,7 @@ example with tighter parent and size limits.
 ## M260 · Write a tree from two staged edits and exclude later drafts
 
 [Evidence and replay](evidence/linkededittree/README.md) compare the complete tree with Git and check that both stored files match the staged edits while later drafts remain on disk.
+
+## M261 · Create a child of the attached branch from two staged edits
+
+[Evidence and replay](evidence/linkededitcommit/README.md) compare the child with an independent Git commit and check that both working drafts and all refs remain unchanged.
