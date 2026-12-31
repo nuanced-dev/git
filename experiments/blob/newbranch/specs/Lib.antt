@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Bool use true
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.linkedhead.specs use valid as resolved
+from Rattle.directref.specs use branch
+
+-- The host must install only at an absent destination under refs/heads.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid head source reference target proposed =
+    resolved true head source reference × branch target × (source ≢ target) × (proposed ≡ reference)

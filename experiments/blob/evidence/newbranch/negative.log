@@ -1,0 +1,73 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //newbranch:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //newbranch:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //newbranch:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //newbranch:newbranch; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //newbranch:newbranch; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //newbranch:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //newbranch:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //newbranch:newbranch; 3s processwrapper-sandbox
+ERROR: /rt/rattle/newbranch/BUILD.bazel:3:15: Checking the theorem of //newbranch:newbranch failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //newbranch:newbranch) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name newbranch --output bazel-out/k8-fastbuild/bin/newbranch/newbranch.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> newbranch/src/lib.rt:9:1
+  |
+9 | pub fn check(head: &[u8], source: &[u8], reference: &[u8], dest: &[u8], proposed: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; source : slice-RefSlice-Value ℕ; reference : slice-RefSlice-Value ℕ; dest : slice-RefSlice-Value ℕ; proposed : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; source-length : (2 * (length args.source.now)) < (address_space target); source-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.source.now; reference-length : (2 * (length args.reference.now)) < (address_space target); reference-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.reference.now; dest-length : (2 * (length args.dest.now)) < (address_space target); dest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dest.now; proposed-length : (2 * (length args.proposed.now)) < (address_space target); proposed-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.proposed.now; }
+      resolve-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid attached head.now branch.now reference.now; result.0 ≡ true → result.1.now ≡ specs.line (specs.oid reference.now); result.0 ≡ false → result.1.now ≡ []⟧ where attached = true, head = args.head, branch = args.source, reference = args.reference, result = resolve-ok.result; range-field-1-length : (2 * (length resolve-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) resolve-ok.result.1.now; }
+      after-if-ok : { value : Bool; branch :
+      | inl way
+        if-ok : { is : resolve-ok.result.0 ≡ true; }
+        branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = args.dest, result = branch.result; }; }
+        if-branch : { is : branch.result ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.source, y = args.dest, result = same.result; }; }
+        if-not-same : { is : same.result ≡ false; }
+        if : { is : true ≡ true; }
+        value-is : after-if-ok.value ≡ true
+      | inr way
+        not-then-ok : { branch :
+        | inl way
+          if-ok : { is : resolve-ok.result.0 ≡ false; }
+        | inr (inl way)
+          if-ok : { is : resolve-ok.result.0 ≡ true; }
+          branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = args.dest, result = branch.result; }; }
+          if-branch : { is : branch.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through branch
+          if-branch : { is : branch.result ≡ true; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.source, y = args.dest, result = same.result; }; }
+          if-not-same : { is : same.result ≡ true; }
+        | inr (inr (inr way))
+          -- as in the way before, through same
+          if-not-same : { is : same.result ≡ false; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-ok.value ≡ false
+      }
+    goal returns, line 13 : ⟦(result ≡ true) ↔ specs.valid head.now source.now reference.now dest.now proposed.now⟧ where head = args.head, source = args.source, reference = args.reference, dest = args.dest, proposed = args.proposed, result = after-if-ok.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.newbranch.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //newbranch:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.889s, Critical Path: 7.27s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the proposed ref bytes

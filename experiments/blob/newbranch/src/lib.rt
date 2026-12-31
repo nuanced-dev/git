@@ -1,0 +1,14 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn check(head: &[u8], source: &[u8], reference: &[u8], dest: &[u8], proposed: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid head.now source.now reference.now dest.now proposed.now }
+{
+    let (ok,_) = linkedhead::resolve(true,head,source,reference);
+    ok && directref::branch(dest) && !same(source,dest) && same(proposed,reference)
+}

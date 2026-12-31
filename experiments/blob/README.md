@@ -804,3 +804,7 @@ example with tighter parent and size limits.
 ## M226 · Register two worktrees and stage and restore a decoder edit
 
 [Evidence and replay](evidence/linkedsetup/README.md) follow an attached checkout and its detached sibling from registration through two edits and an unstage, with Git comparisons at each step.
+
+## M227 · Create a local branch at HEAD and attach it in a new worktree
+
+[Evidence and replay](evidence/newbranch/README.md) compare the new loose ref, branch listing and attached worktree with an independent Git copy of the experiments repository.
