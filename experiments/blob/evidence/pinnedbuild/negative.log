@@ -1,0 +1,70 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //pinnedbuild:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //pinnedbuild:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //pinnedbuild:candidate (0 packages loaded, 0 targets configured).
+[6 / 16] Checking the contracts of //pinnedbuild:pinnedbuild; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[9 / 16] [Prepa] Checking the theorem of //pinnedbuild:pinnedbuild
+[11 / 16] Checking the theorem of //pinnedbuild:pinnedbuild; 1s processwrapper-sandbox
+ERROR: /rt/rattle/pinnedbuild/BUILD.bazel:3:15: Checking the theorem of //pinnedbuild:pinnedbuild failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //pinnedbuild:pinnedbuild) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name pinnedbuild --output bazel-out/k8-fastbuild/bin/pinnedbuild/pinnedbuild.theorem --threads 12 --logic-hashes ... (remaining 259 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> pinnedbuild/src/lib.rt:9:1
+  |
+9 | pub fn verify<'a>(
+  | ^
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; ap : slice-RefSlice-Value ℕ; ah : slice-RefSlice-Value ℕ; af : slice-RefSlice-Value ℕ; an : slice-RefSlice-Value ℕ; ad : slice-RefSlice-Value ℕ; ar : slice-RefSlice-Value ℕ; ax : slice-RefSlice-Value Entry-Value; asrc : slice-RefSlice-Value Entry-Value; ac : slice-RefSlice-Value Child-Value; ai : slice-RefSlice-Value Entry-Value; old : slice-RefSlice-Value Entry-Value; aw : slice-RefSlice-Value Frame-Value; b : slice-RefSlice-Value ℕ; bp : slice-RefSlice-Value ℕ; bh : slice-RefSlice-Value ℕ; bf : slice-RefSlice-Value ℕ; bn : slice-RefSlice-Value ℕ; bd : slice-RefSlice-Value ℕ; br : slice-RefSlice-Value ℕ; bx : slice-RefSlice-Value Entry-Value; bsrc : slice-RefSlice-Value Entry-Value; bc : slice-RefSlice-Value Child-Value; bi : slice-RefSlice-Value Entry-Value; new : slice-RefSlice-Value Entry-Value; bw : slice-RefSlice-Value Frame-Value; left : slice-RefSlice-Value Entry-Value; right : slice-RefSlice-Value Entry-Value; baseline : slice-RefSlice-Value Entry-Value; head : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; pin : slice-RefSlice-Value ℕ; report : slice-RefSlice-Value ℕ; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where old = args.old, ops = args.ops, expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; ap-length : (2 * (length args.ap.now)) < (address_space target); ap-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ap.now; ah-length : (2 * (length args.ah.now)) < (address_space target); ah-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ah.now; af-length : (2 * (length args.af.now)) < (address_space target); af-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.af.now; an-length : (2 * (length args.an.now)) < (address_space target); an-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.an.now; ad-length : (2 * (length args.ad.now)) < (address_space target); ad-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ad.now; ar-length : (2 * (length args.ar.now)) < (address_space target); ar-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.ar.now; ax-length : (length args.ax.now) < (address_space target); asrc-length : (length args.asrc.now) < (address_space target); ac-length : (length args.ac.now) < (address_space target); ai-length : (length args.ai.now) < (address_space target); old-length : (length args.old.now) < (address_space target); aw-length : (length args.aw.now) < (address_space target); b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; bp-length : (2 * (length args.bp.now)) < (address_space target); bp-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bp.now; bh-length : (2 * (length args.bh.now)) < (address_space target); bh-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bh.now; bf-length : (2 * (length args.bf.now)) < (address_space target); bf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bf.now; bn-length : (2 * (length args.bn.now)) < (address_space target); bn-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bn.now; bd-length : (2 * (length args.bd.now)) < (address_space target); bd-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bd.now; br-length : (2 * (length args.br.now)) < (address_space target); br-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.br.now; bx-length : (length args.bx.now) < (address_space target); bsrc-length : (length args.bsrc.now) < (address_space target); bc-length : (length args.bc.now) < (address_space target); bi-length : (length args.bi.now) < (address_space target); new-length : (length args.new.now) < (address_space target); bw-length : (length args.bw.now) < (address_space target); left-length : (length args.left.now) < (address_space target); right-length : (length args.right.now) < (address_space target); baseline-length : (length args.baseline.now) < (address_space target); head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; pin-length : (2 * (length args.pin.now)) < (address_space target); pin-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.pin.now; report-length : (2 * (length args.report.now)) < (address_space target); report-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.report.now; ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.out.old; }
+      borrow-verify-2 : { new : List Entry-Value; length : length borrow-verify-2.new ≡ length args.ops.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.expected.old; }
+      borrow-verify-4 : { new : List ℕ; length : length borrow-verify-4.new ≡ length args.scratch.old; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid a.now ap.now ah.now af.now an.now ad.now ar.now ax.now asrc.now ac.now ai.now old.now aw.now b.now bp.now bh.now bf.now bn.now bd.now br.now bx.now bsrc.now bc.now bi.now new.now bw.now left.now right.now baseline.now report.now head.now line.now branch.now⟧ where a = args.a, ap = args.ap, ah = args.ah, af = args.af, an = args.an, ad = args.ad, ar = args.ar, ax = args.ax, asrc = args.asrc, ac = args.ac, ai = args.ai, old = args.old, aw = args.aw, b = args.b, bp = args.bp, bh = args.bh, bf = args.bf, bn = args.bn, bd = args.bd, br = args.br, bx = args.bx, bsrc = args.bsrc, bc = args.bc, bi = args.bi, new = args.new, bw = args.bw, left = args.left, right = args.right, baseline = args.baseline, head = args.head, line = args.line, branch = args.branch, report = args.report, result = verify.result; }; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-ops : { ops-length : (length borrow-verify-2.new) < (address_space target); }
+      ranges-returned-out : { out-length; out-items; }
+      after-if-verify : { value : Bool; branch :
+      | inl way
+        if-verify : { is : verify.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-verify.value ≡ true
+      | inr way
+        not-then-verify : { branch :
+        | inl way
+          if-verify : { is : verify.result ≡ false; }
+        | inr way
+          if-verify : { is : verify.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-verify.value ≡ false
+      }
+      end-out : args.out.new ≡ borrow-verify.new
+      end-scratch : args.scratch.new ≡ borrow-verify-4.new
+      end-expected : args.expected.new ≡ borrow-verify-3.new
+      end-ops : args.ops.new ≡ borrow-verify-2.new
+    goal returns, line 29 : ⟦(result ≡ true) ↔ specs.valid a.now ap.now ah.now af.now an.now ad.now ar.now ax.now asrc.now ac.now ai.now old.now aw.now b.now bp.now bh.now bf.now bn.now bd.now br.now bx.now bsrc.now bc.now bi.now new.now bw.now left.now right.now baseline.now report.now head.now line.now branch.now pin.now⟧ where a = args.a, ap = args.ap, ah = args.ah, af = args.af, an = args.an, ad = args.ad, ar = args.ar, ax = args.ax, asrc = args.asrc, ac = args.ac, ai = args.ai, old = args.old, aw = args.aw, b = args.b, bp = args.bp, bh = args.bh, bf = args.bf, bn = args.bn, bd = args.bd, br = args.br, bx = args.bx, bsrc = args.bsrc, bc = args.bc, bi = args.bi, new = args.new, bw = args.bw, left = args.left, right = args.right, baseline = args.baseline, head = args.head, line = args.line, branch = args.branch, pin = args.pin, report = args.report, result = after-if-verify.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.pinnedbuild.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //pinnedbuild:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.267s, Critical Path: 9.98s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the expected parent ID

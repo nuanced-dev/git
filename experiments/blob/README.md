@@ -354,3 +354,5 @@ example with tighter parent and size limits.
 [Milestone 105](evidence/branchtip/README.md) checks the expected branch and tip together even when two branches share a commit.
 
 [Milestone 106](evidence/branchbuild/README.md) requires the reviewed child on the expected branch before rebuilding both exports.
+
+[Milestone 107](evidence/pinnedbuild/README.md) checks the expected parent commit ID even when both source trees match.

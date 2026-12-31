@@ -1,0 +1,159 @@
+t1401-symbolic-ref.sh
+ok 1 - setup
+ok 2 - symbolic-ref read/write roundtrip
+ok 3 - symbolic-ref refuses non-ref for HEAD
+ok 4 - symbolic-ref refuses bare sha1
+ok 5 - symbolic-ref reports a non-symbolic ref
+ok 6 - symbolic-ref -q is silent on a non-symbolic ref
+ok 7 - HEAD cannot be removed
+ok 8 - symbolic-ref can be deleted
+ok 9 - symbolic-ref can delete dangling symref
+ok 10 - symbolic-ref fails to delete missing FOO
+ok 11 - symbolic-ref fails to delete real ref
+ok 12 - create large ref name
+ok 13 - symbolic-ref can point to large ref name
+ok 14 - we can parse long symbolic ref
+ok 15 - symbolic-ref reports failure in exit code
+ok 16 - symbolic-ref writes reflog entry
+ok 17 - symbolic-ref does not create ref d/f conflicts
+ok 18 - symbolic-ref can overwrite pointer to invalid name
+ok 19 - symbolic-ref can resolve d/f name (EISDIR)
+ok 20 - symbolic-ref can resolve d/f name (ENOTDIR)
+ok 21 - symbolic-ref refuses invalid target for non-HEAD
+ok 22 - symbolic-ref allows top-level target for non-HEAD
+ok 23 - symbolic-ref pointing at another
+ok 24 - symbolic-ref --short handles complex utf8 case
+ok 25 - symbolic-ref --short handles name with suffix
+ok 26 - symbolic-ref --short handles almost-matching name
+ok 27 - symbolic-ref --short handles name with percent
+# passed all 27 test(s)
+1..27
+t4000-diff-format.sh
+ok 1 - update-index --add two files with and without +x.
+ok 2 - git diff-files -p after editing work tree.
+ok 3 - validate git diff-files -p output.
+ok 4 - git diff-files -s after editing work tree
+ok 5 - git diff-files --no-patch as synonym for -s
+ok 6 - git diff-files --no-patch --patch shows the patch
+ok 7 - git diff-files --no-patch --patch-with-raw shows the patch and raw data
+ok 8 - git diff-files --patch --no-patch does not show the patch
+ok 9 - --no-patch in 'git diff-files --no-patch --stat' is a no-op
+ok 10 - --no-patch clears all previous ones
+ok 11 - --no-patch in 'git diff --no-patch --stat' is a no-op
+ok 12 - --no-patch in 'git diff-files --no-patch --raw' is a no-op
+ok 13 - --no-patch clears all previous ones
+ok 14 - --no-patch in 'git diff --no-patch --raw' is a no-op
+ok 15 - --no-patch in 'git diff-files --no-patch --numstat' is a no-op
+ok 16 - --no-patch clears all previous ones
+ok 17 - --no-patch in 'git diff --no-patch --numstat' is a no-op
+ok 18 - --no-patch in 'git diff-files --no-patch --shortstat' is a no-op
+ok 19 - --no-patch clears all previous ones
+ok 20 - --no-patch in 'git diff --no-patch --shortstat' is a no-op
+ok 21 - --no-patch in 'git diff-files --no-patch --summary' is a no-op
+ok 22 - --no-patch clears all previous ones
+ok 23 - --no-patch in 'git diff --no-patch --summary' is a no-op
+ok 24 - --no-patch in 'git diff-files --no-patch --dirstat' is a no-op
+ok 25 - --no-patch clears all previous ones
+ok 26 - --no-patch in 'git diff --no-patch --dirstat' is a no-op
+ok 27 - --no-patch in 'git diff-files --no-patch --cumulative' is a no-op
+ok 28 - --no-patch clears all previous ones
+ok 29 - --no-patch in 'git diff --no-patch --cumulative' is a no-op
+ok 30 - --no-patch in 'git diff-files --no-patch --dirstat-by-file' is a no-op
+ok 31 - --no-patch clears all previous ones
+ok 32 - --no-patch in 'git diff --no-patch --dirstat-by-file' is a no-op
+ok 33 - --no-patch in 'git diff-files --no-patch --patch-with-raw' is a no-op
+ok 34 - --no-patch clears all previous ones
+ok 35 - --no-patch in 'git diff --no-patch --patch-with-raw' is a no-op
+ok 36 - --no-patch in 'git diff-files --no-patch --patch-with-stat' is a no-op
+ok 37 - --no-patch clears all previous ones
+ok 38 - --no-patch in 'git diff --no-patch --patch-with-stat' is a no-op
+ok 39 - --no-patch in 'git diff-files --no-patch --compact-summary' is a no-op
+ok 40 - --no-patch clears all previous ones
+ok 41 - --no-patch in 'git diff --no-patch --compact-summary' is a no-op
+# passed all 41 test(s)
+1..41
+t4035-diff-quiet.sh
+ok 1 - setup
+ok 2 - git diff-tree HEAD^ HEAD
+ok 3 - git diff-tree HEAD^ HEAD -- a
+ok 4 - git diff-tree HEAD^ HEAD -- b
+ok 5 - echo HEAD | git diff-tree --stdin
+ok 6 - git diff-tree HEAD HEAD
+ok 7 - git diff-tree -w HEAD^ HEAD
+ok 8 - git diff-files
+ok 9 - git diff-index --cached HEAD
+ok 10 - git diff-index --cached HEAD^
+ok 11 - git diff-index --cached HEAD^
+ok 12 - git diff-tree -Stext HEAD^ HEAD -- b
+ok 13 - git diff-tree -Snot-found HEAD^ HEAD -- b
+ok 14 - git diff-files
+ok 15 - git diff-index --cached HEAD
+ok 16 - git diff, one file outside repo
+ok 17 - git diff, both files outside repo
+ok 18 - git diff --ignore-space-at-eol, one file outside repo
+ok 19 - git diff --ignore-space-at-eol, both files outside repo
+ok 20 - git diff --ignore-all-space, one file outside repo
+ok 21 - git diff --ignore-all-space, both files outside repo
+ok 22 - git diff --quiet ignores stat-change only entries
+ok 23 - git diff --quiet on a path that need conversion
+# passed all 23 test(s)
+1..23
+t6101-rev-parse-parents.sh
+ok 1 - setup
+ok 2 - start is valid
+ok 3 - start^0
+ok 4 - start^1 not valid
+ok 5 - second^1 = second^
+ok 6 - final^1^1^1
+ok 7 - final^1^1^1 = final^^^
+ok 8 - final^1^2
+ok 9 - final^1^2 != final^1^1
+ok 10 - final^1^3 not valid
+ok 11 - --verify start2^1
+ok 12 - --verify start2^0
+ok 13 - final^1^@ = final^1^1 final^1^2
+ok 14 - symbolic final^1^@ = final^1^1 final^1^2
+ok 15 - final^1^! = final^1 ^final^1^1 ^final^1^2
+ok 16 - symbolic final^1^! = final^1 ^final^1^1 ^final^1^2
+ok 17 - large graft octopus
+ok 18 - repack for next test
+ok 19 - short SHA-1 works
+ok 20 - setup for rev^- tests
+ok 21 - rev-list --count merge^- = merge^..merge
+ok 22 - rev-parse merge^- = merge^..merge
+ok 23 - rev-parse merge^-1 = merge^..merge
+ok 24 - rev-parse merge^-2 = merge^2..merge
+ok 25 - symbolic merge^-1 = merge^1..merge
+ok 26 - rev-parse merge^-0 (invalid parent)
+ok 27 - rev-parse merge^-3 (invalid parent)
+ok 28 - rev-parse merge^-^ (garbage after ^-)
+ok 29 - rev-parse merge^-1x (garbage after ^-1)
+ok 30 - rev-list merge^- = merge^..merge
+ok 31 - rev-list merge^-1 = merge^1..merge
+ok 32 - rev-list merge^-2 = merge^2..merge
+ok 33 - rev-list merge^-0 (invalid parent)
+ok 34 - rev-list merge^-3 (invalid parent)
+ok 35 - rev-list merge^-^ (garbage after ^-)
+ok 36 - rev-list merge^-1x (garbage after ^-1)
+ok 37 - rev-parse $garbage^@ does not segfault
+ok 38 - rev-parse $garbage...$garbage does not segfault
+# passed all 38 test(s)
+1..38
+t2005-checkout-index-symlinks.sh
+ok 1 - preparation
+ok 2 - the checked-out symlink must be a file
+ok 3 - the file must be the blob we added during the setup
+# passed all 3 test(s)
+1..3
+t2006-checkout-index-basic.sh
+ok 1 - checkout-index --gobbledegook
+ok 2 - checkout-index -h in broken repository
+ok 3 - checkout-index does not crash with -h
+ok 4 - checkout-index reports errors (cmdline)
+ok 5 - checkout-index reports errors (stdin)
+ok 6 # skip checkout-index with case-collision don't write to the wrong place (missing CASE_INSENSITIVE_FS of SYMLINKS,CASE_INSENSITIVE_FS)
+ok 7 # skip checkout-index with utf-8-collision don't write to the wrong place (missing UTF8_NFD_TO_NFC of SYMLINKS,UTF8_NFD_TO_NFC)
+ok 8 - checkout-index --temp correctly reports error on missing blobs
+ok 9 - checkout-index --temp correctly reports error for submodules
+# passed all 9 test(s)
+1..9
