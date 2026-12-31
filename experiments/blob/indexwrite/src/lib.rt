@@ -1,0 +1,28 @@
+#[total]
+pub fn encode(xs: &[indexsequence::Entry<'_>], digest: &[u8], buf: &mut [u8],
+              records: &mut [u8], out: &mut [u8]) -> (bool,usize)
+    requires { length buf.old ≡ 4160 }
+    requires { length records.old ≡ 532480 }
+    requires { 532512 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid xs.now digest.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.file xs.now digest.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.file xs.now digest.now) }
+{
+    if digest.len() != 20 || xs.len() > 128 { return (false,0); }
+    let (ok,n) = indexpaths::encode(xs,buf,records);
+    if !ok { return (false,0); }
+    let (used,_) = out.split_at_mut(n+32);
+    let (header,rest) = used.split_at_mut(12);
+    let (body,trailer) = rest.split_at_mut(n);
+    indexheader::encode(xs.len() as u32,header);
+    body.copy_from_slice(&records[..n]);
+    trailer.copy_from_slice(digest);
+    (true,n+32)
+}
+
+pub fn checked(xs: &[indexsequence::Entry<'_>], digest: &[u8], buf: &mut [u8],
+               records: &mut [u8], out: &mut [u8]) -> (bool,usize) {
+    if buf.len() != 4160 || records.len() != 532480 || out.len() < 532512 { panic!("capacity"); }
+    encode(xs,digest,buf,records,out)
+}

@@ -1,0 +1,13 @@
+from Prim.Native.Nat use ℕ
+from native.List use length
+from std.List use List, ◌++◌
+from std.Path use ◌≡◌
+from Rattle.indexsequence.specs use Entry, output
+from Rattle.indexpaths.specs use valid as snapshot
+from Rattle.indexheader.specs use header
+
+abbrev pub valid : List Entry → List ℕ → Type 0
+valid xs digest = snapshot xs × (length digest ≡ 20)
+
+abbrev pub file : List Entry → List ℕ → List ℕ
+file xs digest = header (length xs) ++ (output xs ++ digest)
