@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from Rattle.linkedbranch.specs use linked
+
+-- Both absolute worktree links and the exact shared directory record.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid file back admin marker common =
+    linked file back admin marker × (common ≡ [ 46,46,47,46,46,10 ])

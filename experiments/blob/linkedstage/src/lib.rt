@@ -1,0 +1,13 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn check(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now }
+{
+    linkedbranch::linked(file,back,admin,marker) && same(common,b"../..\n")
+}

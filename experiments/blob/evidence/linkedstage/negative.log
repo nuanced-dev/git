@@ -1,0 +1,57 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedstage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedstage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedstage:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedstage:linkedstage; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedstage:linkedstage; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //linkedstage:candidate; 0s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/linkedstage/BUILD.bazel:3:15: Checking the theorem of //linkedstage:linkedstage failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedstage:linkedstage) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedstage --output bazel-out/k8-fastbuild/bin/linkedstage/linkedstage.theorem --threads 12 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkedstage/src/lib.rt:9:1
+  |
+9 | pub fn check(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { file : slice-RefSlice-Value ℕ; back : slice-RefSlice-Value ℕ; admin : slice-RefSlice-Value ℕ; marker : slice-RefSlice-Value ℕ; common : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { file-length : (2 * (length args.file.now)) < (address_space target); file-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.file.now; back-length : (2 * (length args.back.now)) < (address_space target); back-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.back.now; admin-length : (2 * (length args.admin.now)) < (address_space target); admin-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.admin.now; marker-length : (2 * (length args.marker.now)) < (address_space target); marker-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.marker.now; common-length : (2 * (length args.common.now)) < (address_space target); common-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.common.now; }
+      linked : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.linked file.now back.now admin.now marker.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, result = linked.result; }; }
+      after-if-linked : { value : Bool; branch :
+      | inl way
+        if-linked : { is : linked.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-linked.value ≡ true
+      | inr way
+        not-then-linked : { branch :
+        | inl way
+          if-linked : { is : linked.result ≡ false; }
+        | inr way
+          if-linked : { is : linked.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-linked.value ≡ false
+      }
+    goal returns, line 12 : ⟦(result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, result = after-if-linked.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedstage.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedstage:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.985s, Critical Path: 5.93s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring commondir

@@ -688,3 +688,7 @@ example with tighter parent and size limits.
 ## M197 · Read a linked worktree’s branch
 
 [Evidence and replay](evidence/linkedbranch/README.md) compare attached, detached and unborn branch output in two disposable linked worktrees while the primary checkout stays on main.
+
+## M198 · List a linked worktree’s staged files
+
+[Evidence and replay](evidence/linkedstage/README.md) compare independent staged listings at adjacent snapshots before and after a removal in one worktree.
