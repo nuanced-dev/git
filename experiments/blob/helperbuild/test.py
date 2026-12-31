@@ -1,0 +1,238 @@
+"""Recover four tools twice and run the second generation against Git."""
+from pathlib import Path
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+for k in list(os.environ):
+    if k.startswith("GIT_"):
+        del os.environ[k]
+os.environ.update(GIT_EXEC_PATH="/git",GIT_CONFIG_GLOBAL="/dev/null",
+                  GIT_CONFIG_NOSYSTEM="1",GIT_INDEX_VERSION="2")
+for role in ("AUTHOR","COMMITTER"):
+    for key,value in (("NAME","Test"),("EMAIL","test@example.org"),("DATE","1117148400 +0000")):
+        os.environ[f"GIT_{role}_{key}"] = value
+here = Path.cwd()
+files = ["src/lib.rt","specs/Lib.antt","proofs/Lib.antt","proofs/Invariants.antt","export.py",
+         "main.rs","BUILD.bazel","check.sh","test.py"]
+isolated = {**os.environ,"PATH":"/nonexistent"}
+isolated.pop("GIT_EXEC_PATH")
+
+
+def git(root,*args):
+    return subprocess.run(["/git/git",*args],cwd=root,capture_output=True,check=True).stdout
+
+
+def candidate(script,*args):
+    return subprocess.run([sys.executable,here.parent/script,*args],cwd=repo,
+                          capture_output=True,check=True,env=isolated,timeout=120).stdout
+
+
+def stage(items):
+    for name,body in items.items():
+        for root in (repo,oracle):
+            file = root/name
+            if body is None:
+                file.unlink()
+                continue
+            file.parent.mkdir(exist_ok=True,parents=True)
+            file.write_bytes(body)
+            file.chmod(0o644)
+    candidate("blobguard/batch.py","add","--",*items)
+    git(oracle,"--literal-pathspecs","add","--",*items)
+
+
+def graph(root,oid):
+    result = {}
+    for row in git(root,"rev-list","--objects",oid).splitlines():
+        obj = row.split()[0]
+        kind = git(root,"cat-file","-t",obj).strip()
+        result[obj] = (kind,git(root,"cat-file",kind,obj))
+    return result
+
+
+def check(parent,label,expected):
+    output = candidate("advance/publish.py","main",parent,label)
+    tree = git(oracle,"write-tree").strip()
+    args = ["-p",parent] if parent else []
+    assert output == git(oracle,"commit-tree",tree,*args,"-m",label)
+    oid = output.strip()
+    git(oracle,"update-ref","refs/heads/main",oid,parent or b"0"*40)
+    for root in (repo,oracle):
+        assert git(root,"rev-parse","HEAD") == output
+        assert (root/".git/HEAD").read_bytes() == b"ref: refs/heads/main\n"
+    assert git(repo,"ls-files","--stage","-z") == git(oracle,"ls-files","--stage","-z")
+    objects = graph(repo,b"HEAD")
+    assert objects == graph(oracle,b"HEAD")
+    print(f"{label:6}  {len(expected)} files  {len(objects):2} objects  HEAD {oid[:12].decode()}")
+
+
+def manifest(root):
+    result = []
+    for file in sorted((root/"out").rglob("*")):
+        assert not file.is_symlink()
+        if not file.is_dir():
+            assert file.is_file()
+            result.append((os.fsencode(file.relative_to(root)),file.read_bytes()))
+    return sorted(result)
+
+
+from helperbuild.files import capture, verify, observe, manifest as scan
+
+
+def inputs(package):
+    return [(p[4:],body) for p,body in scan(package)]
+
+
+def compile_copy(package, generation):
+    workspace = Path("/rt/rattle")
+    subprocess.run(["bash","/tmp/build.sh",f"//{package.name}:candidate"],cwd=workspace,check=True)
+    out = workspace/"bazel-bin"/package.name
+    binary = out/"candidate"
+    verdict = out/"candidate.verdict"
+    subprocess.run(["sha256sum",binary,verdict,out/(name+".theorem")],check=True)
+    replay = here.parent/(generation+"_"+name)
+    shutil.copytree(package,replay)
+    rows = inputs(replay)
+    assert rows == baseline
+    if generation=="first":
+        replays[name] = rows
+    shutil.copy2(binary,replay/"candidate")
+    assert binary.read_bytes()==verdict.read_bytes()==(replay/"candidate").read_bytes()
+    code = replay/"code"
+    subprocess.run(["objcopy","-O","binary","--only-section=.text",binary,code],check=True)
+    assert code.stat().st_size>0
+    return replay
+
+
+def recover(prefix):
+    (repo/".git/index").unlink()
+    if prefix:
+        helper = here.parent/"treeindexwrite/candidate"
+        rebuilt = here.parent/"first_treeindexwrite/candidate"
+        if not (helper.parent/"original").exists():
+            helper.rename(helper.parent/"original")
+        else:
+            assert helper.samefile(rebuilt)
+            helper.unlink()
+        try:
+            candidate(prefix+"branchinstall/files.py",".git","main",pin)
+        except subprocess.CalledProcessError as error:
+            assert error.returncode==2
+        else:
+            raise AssertionError("installer bypassed the missing encoder")
+        assert not (repo/".git/index").exists() and not (repo/".git/index.lock").exists()
+        os.link(rebuilt,helper)
+        assert helper.samefile(rebuilt)
+        print(f"PASS {name} missing encoder refused with no index or lock")
+    assert candidate(prefix+"branchinstall/files.py",".git","main",pin)==b""
+    assert git(repo,"ls-files","--stage","-z")==git(oracle,"ls-files","--stage","-z")
+    if prefix:
+        helper = here.parent/"checkoutfile/candidate"
+        rebuilt = here.parent/"first_checkoutfile/candidate"
+        if not (helper.parent/"original").exists():
+            helper.rename(helper.parent/"original")
+        else:
+            assert helper.samefile(rebuilt)
+            helper.unlink()
+        try:
+            candidate(prefix+"checkoutall/export.py",*flags)
+        except subprocess.CalledProcessError as error:
+            assert error.returncode==1
+        else:
+            raise AssertionError("checkout bypassed the missing file helper")
+        assert not (repo/"out").exists()
+        os.link(rebuilt,helper)
+        assert helper.samefile(rebuilt)
+        print(f"PASS {name} missing file helper refused before output")
+    assert candidate(prefix+"checkoutall/export.py",*flags)==b""
+    assert manifest(repo)==manifest(oracle)==[(b"out/"+p,b) for p,b in baseline]
+    assert (repo/"src/lib.rt").read_bytes()==b"broken"
+    return (repo/".git/index").read_bytes()
+
+
+flags = ["checkout-index","--prefix=out/","--all"]
+packages = {"checkoutall":files,"branchinstall":[f for f in files if f not in
+            ("proofs/Invariants.antt","export.py")]+["files.py"]}
+packages["treeindexwrite"] = packages["branchinstall"]
+packages["checkoutfile"] = files
+replays = {}
+states = {}
+with tempfile.TemporaryDirectory() as tmp:
+    for name,paths in packages.items():
+        sources = {f:(here.parent/name/f).read_bytes() for f in paths}
+        repo,oracle = Path(tmp)/name,Path(tmp)/(name+"_git")
+        subprocess.run([sys.executable,here.parent/"initrepo/init.py","init","-b","main",repo.name],
+                       cwd=tmp,check=True,env=isolated)
+        git(tmp,"init","-q","--template=","-b","main","--object-format=sha1",oracle.name)
+        git(oracle,"config","core.logAllRefUpdates","false")
+        stage(sources)
+        check(b"","root",sources)
+        git(repo,"fsck","--strict","--no-dangling")
+        pin = git(oracle,"rev-parse","HEAD").strip()
+        for root in (repo,oracle):
+            (root/"src/lib.rt").write_bytes(b"broken")
+        (oracle/".git/index").unlink()
+        git(oracle,"read-tree","HEAD")
+        git(oracle,*flags)
+        baseline = sorted((p.encode(),b) for p,b in sources.items())
+        first = recover("")
+        with tempfile.TemporaryDirectory(prefix="gen_",dir="/rt/rattle") as fresh:
+            package = Path(fresh)
+            shutil.copytree(repo/"out",package,dirs_exist_ok=True)
+            args = (repo/".git",b"main",pin,0,pin,baseline,package)
+            before = capture(*args)
+            replay = compile_copy(package,"first")
+            assert before==capture(*args)
+            states[name] = repo,oracle,pin,baseline,first,before,replay
+            print(f"PASS first {name} recovered {len(paths)} files and matched verdict")
+
+    for name,(repo,oracle,pin,baseline,first,before,replay) in states.items():
+        (repo/"out").rename(repo/"first-export")
+        second = recover("first_")
+        assert first==second
+        print(f"PASS four tools recovered {name} with identical {len(second)} byte index and Git export")
+        with tempfile.TemporaryDirectory(prefix="gen_",dir="/rt/rattle") as fresh:
+            package = Path(fresh)
+            shutil.copytree(repo/"out",package,dirs_exist_ok=True)
+
+            def validate(rows,accept,reference=None,source_copy=None):
+                try:
+                    verify(before,observe(repo/".git",b"main"),(repo/".git/index").read_bytes(),
+                           manifest(repo),rows,manifest(oracle) if reference is None else reference,
+                           replays[name] if source_copy is None else source_copy)
+                except subprocess.CalledProcessError as exc:
+                    assert exc.returncode==2 and not accept
+                else:
+                    assert accept
+
+            validate(inputs(package),True)
+            reference = manifest(oracle)
+            validate(inputs(package),False,reference[:-1])
+            validate(inputs(package),False,reference[::-1])
+            path, data = reference[-1]
+            validate(inputs(package),False,reference[:-1]+[(path,data+b"!")])
+            print(f"PASS {name} refused incomplete, reversed and altered Git exports")
+            other = next(k for k in states if k!=name)
+            validate(states[other][3],False)
+            validate(inputs(package),False,source_copy=replays[other])
+            validate(inputs(package),False,source_copy=replays[name][1:])
+            p, b = replays[name][-1]
+            validate(inputs(package),False,source_copy=replays[name][:-1]+[(p,b+b"!")])
+            print(f"PASS {name} rejected swapped, incomplete and edited replay sources")
+            file = package/"src/lib.rt"
+            body = file.read_bytes()
+            file.write_bytes(body+b"!")
+            validate(inputs(package),False)
+            file.write_bytes(body)
+            validate(inputs(package),True)
+            print(f"PASS {name} rejected crossed package and changed source")
+            final = compile_copy(package,"second")
+            validate(inputs(package),True)
+            for part in ("code","candidate"):
+                equal = (replay/part).read_bytes()==(final/part).read_bytes()
+                print(f"COMPARE {name} {part} identical={equal}")
+            subprocess.run([sys.executable,"-u","test.py"],cwd=final,check=True)
+            print(f"PASS second {name} matched verdict and ran recovered suite")

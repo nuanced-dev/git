@@ -424,3 +424,7 @@ example with tighter parent and size limits.
 ## M131 · Rebuild the index encoder alongside the installer and checkout tool
 
 [Evidence and replay](evidence/encoderbuild/README.md) cover two generations of three packages, the missing encoder control and comparison with independent Git exports.
+
+## M132 · Rebuild the single-file checkout helper
+
+[Evidence and replay](evidence/helperbuild/README.md) cover two generations of four tools, checkout with a missing helper and comparison of the copied replay sources with the pinned package.

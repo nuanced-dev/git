@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //helperbuild:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //helperbuild:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //helperbuild:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //helperbuild:helperbuild; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //helperbuild:helperbuild; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //helperbuild:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //helperbuild:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //helperbuild:candidate; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //helperbuild:helperbuild; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //helperbuild:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish helperbuild/candidate
+INFO: Found 1 target...
+Target //helperbuild:candidate up-to-date:
+  bazel-bin/helperbuild/candidate
+INFO: Elapsed time: 19.172s, Critical Path: 16.40s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions
