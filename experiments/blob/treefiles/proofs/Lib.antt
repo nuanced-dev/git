@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.treefiles.crate.needs use allowed-returns-goal
+from Rattle.treefiles.specs use eligible
+from std.Path use subst, ◌≡◌
+from std.Bool use true
+from std.Logic use ◌↔◌
+
+pub allowed-returns {𝓁} : allowed-returns-goal {𝓁}
+allowed-returns known = subst (λ q. (known.validate.result ≡ true) ↔ eligible known.args.n.now q)
+    known.requires known.validate.ensures.value

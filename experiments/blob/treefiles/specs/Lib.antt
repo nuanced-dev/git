@@ -1,0 +1,18 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from native.List use length
+pub from Rattle.showfile.specs use path
+
+abbrev pub joined : List ℕ → List ℕ → List ℕ
+joined [] n = n
+joined (x ∷ xs) n = (x ∷ xs) ++ (47 ∷ n)
+
+abbrev pub eligible : List ℕ → List ℕ → Type 0
+eligible n q = path 1 n × (length q < 4095) × path 16 q
+
+abbrev pub valid : List ℕ → List ℕ → Type 0
+valid p n = eligible n (joined p n)
+
+abbrev pub row : List ℕ → List ℕ → List ℕ
+row p n = joined p n ++ [ 0 ]

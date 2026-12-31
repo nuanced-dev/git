@@ -1,0 +1,54 @@
+#[total]
+fn join(p: &[u8], n: &[u8], out: &mut [u8])
+    requires { length p.now ≡ 0 → length out.old ≡ length n.now }
+    requires { 0 < length p.now → length out.old ≡ length p.now + 1 + length n.now }
+    ensures { out.new ≡ specs.joined p.now n.now }
+{
+    let Some(_) = p.split_first() else {
+        out.copy_from_slice(n);
+        return;
+    };
+    let (parent,tail) = out.split_at_mut(p.len());
+    let (sep,name) = tail.split_at_mut(1);
+    parent.copy_from_slice(p);
+    sep.copy_from_slice(&[47]);
+    name.copy_from_slice(n);
+}
+
+#[total]
+fn validate(n: &[u8], path: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.eligible n.now path.now }
+{
+    if path.len() >= 4095 { return false; }
+    if !showfile::valid(1,n) { return false; }
+    showfile::valid(16,path)
+}
+
+#[total]
+fn allowed(p: &[u8], n: &[u8], path: &[u8]) -> bool
+    requires { path.now ≡ specs.joined p.now n.now }
+    ensures { (result ≡ true) ↔ specs.valid p.now n.now }
+{
+    validate(n,path)
+}
+
+#[total]
+pub fn render(p: &[u8], n: &[u8], out: &mut [u8]) -> bool
+    requires { length p.now ≡ 0 → length out.old ≡ length n.now + 1 }
+    requires { 0 < length p.now → length out.old ≡ length p.now + 2 + length n.now }
+    ensures { (result ≡ true) ↔ specs.valid p.now n.now }
+    ensures { result ≡ true → out.new ≡ specs.row p.now n.now }
+{
+    let k = out.len()-1;
+    let (path,end) = out.split_at_mut(k);
+    join(p,n,path);
+    end.copy_from_slice(&[0]);
+    allowed(p,n,path)
+}
+
+pub fn checked(p: &[u8], n: &[u8], out: &mut [u8]) -> bool {
+    if p.len() > 4094 || n.len() > 255 { return false; }
+    let extra = if p.is_empty() { 1 } else { 2 };
+    if out.len() != p.len()+n.len()+extra { panic!("capacity"); }
+    render(p,n,out)
+}

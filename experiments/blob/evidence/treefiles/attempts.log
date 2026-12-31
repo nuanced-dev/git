@@ -1,0 +1,38 @@
+overflow
+error: `render` has goals that its tactic doesn't prove
+  --> treefiles/src/lib.rt:19:1
+    goal returns, line 29 : ⟦(result ≡ true) ↔ specs.valid p.now n.now⟧ where p = args.p, n = args.n, result = after-if-k-lt4095.value
+error: `checked` has goals that its tactic doesn't prove
+  --> treefiles/src/lib.rt:32:1
+    goal overflow_add-len-2, line 34 : ((len-2.result + len-3.result) + if-is_empty.extra) < (address_space target)
+ERROR: Build did NOT complete successfully
+branches
+error: `render` has goals that its tactic doesn't prove
+  --> treefiles/src/lib.rt:19:1
+    goal returns, line 29 : ⟦(result ≡ true) ↔ specs.valid p.now n.now⟧ where p = args.p, n = args.n, result = after-if-len-lt4095.value
+ERROR: Build did NOT complete successfully
+early
+error: `render` has goals that its tactic doesn't prove
+  --> treefiles/src/lib.rt:19:1
+    goal returns, line 31 : ⟦(result ≡ true) ↔ specs.valid p.now n.now⟧ where p = args.p, n = args.n, result = valid-2.result
+ERROR: Build did NOT complete successfully
+helper
+error: `render` has goals that its tactic doesn't prove
+  --> treefiles/src/lib.rt:28:1
+    goal returns, line 38 : ⟦(result ≡ true) ↔ specs.valid p.now n.now⟧ where p = args.p, n = args.n, result = allowed.result
+ERROR: Build did NOT complete successfully
+syntax
+error: expected `{`
+  --> treefiles/src/lib.rt:20:54
+error: expected `{`
+  --> treefiles/src/lib.rt:20:54
+error: expected `{`
+  --> treefiles/src/lib.rt:20:54
+error: expected `{`
+  --> treefiles/src/lib.rt:20:54
+ERROR: Build did NOT complete successfully
+equality
+error: `allowed` has goals that its tactic doesn't prove
+  --> treefiles/src/lib.rt:19:1
+    goal returns, line 25 : ⟦(result ≡ true) ↔ specs.valid p.now n.now⟧ where p = args.p, n = args.n, result = valid-2.result
+ERROR: Build did NOT complete successfully
