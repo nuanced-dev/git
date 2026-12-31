@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexsnapshot:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexsnapshot:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexsnapshot:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //indexsnapshot:indexsnapshot; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //indexsnapshot:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //indexsnapshot:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //indexsnapshot:indexsnapshot; 3s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //indexsnapshot:indexsnapshot
+[13 / 16] [Prepa] Checking the verdict of //indexsnapshot:candidate
+[13 / 16] Checking the verdict of //indexsnapshot:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish indexsnapshot/candidate
+INFO: Found 1 target...
+Target //indexsnapshot:candidate up-to-date:
+  bazel-bin/indexsnapshot/candidate
+INFO: Elapsed time: 17.370s, Critical Path: 15.32s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

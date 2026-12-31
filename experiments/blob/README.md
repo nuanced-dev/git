@@ -210,3 +210,5 @@ example with tighter parent and size limits.
 [Milestone 33](evidence/indexwrite/README.md) emits a complete version 2 index with a host-computed SHA-1 trailer.
 
 [Milestone 34](evidence/indexinstall/README.md) checks an expected snapshot before replacing an index under lock.
+
+[Milestone 35](evidence/indexsnapshot/README.md) recovers ordered stage-zero IDs and paths as input to the index writer.

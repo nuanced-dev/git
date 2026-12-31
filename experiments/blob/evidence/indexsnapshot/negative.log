@@ -1,0 +1,62 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexsnapshot:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexsnapshot:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexsnapshot:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //indexsnapshot:indexsnapshot; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexsnapshot:indexsnapshot; 0s processwrapper-sandbox
+ERROR: /rt/rattle/indexsnapshot/BUILD.bazel:3:15: Checking the theorem of //indexsnapshot:indexsnapshot failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexsnapshot:indexsnapshot) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexsnapshot --output bazel-out/k8-fastbuild/bin/indexsnapshot/indexsnapshot.theorem --threads 12 --logic-hashes ... (remaining 135 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `row` has goals that its tactic doesn't prove
+  --> indexsnapshot/src/lib.rt:14:1
+   |
+14 | fn row(oid: &[u8], name: &[u8], out: &mut [u8])
+   | ^
+      this-call : ThisCall
+      args : { oid : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length oid.now ≡ 20; length name.now < 4095; length out.old ≡ 22 + length name.now⟧ where oid = args.oid, name = args.name, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { oid-length : (2 * (length args.oid.now)) < (address_space target); oid-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.oid.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      len-n : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.name, result = len-n.result; }; range : len-n.result < (address_space target); }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-id : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = 20, result = split_at_mut-id.result; range-field-0-last_length : length split_at_mut-id.result.0.new ≡ length split_at_mut-id.result.0.old; range-field-0-length : (2 * (length split_at_mut-id.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-id.result.0.old; range-field-1-last_length : length split_at_mut-id.result.1.new ≡ length split_at_mut-id.result.1.old; range-field-1-length : (2 * (length split_at_mut-id.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-id.result.1.old; }
+      borrow-split_at_mut-2 : { new : List ℕ; length : length borrow-split_at_mut-2.new ≡ length split_at_mut-id.result.1.old; }
+      split_at_mut-width : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-id.result.1.old; new = borrow-split_at_mut-2.new; }, middle = 2, result = split_at_mut-width.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-id.result.0.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-id.result.0.old; new = borrow-copy_from_slice.new; }, source = args.oid; }; }
+      ranges-returned-id : { id-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length split_at_mut-width.result.0.old; }
+      copy_from_slice-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-width.result.0.old; new = borrow-copy_from_slice-2.new; }, source = { now = (len-n.result % 256) ∷ ((len-n.result / 256) ∷ []); }; }; }
+      ranges-returned-width : { width-length : (2 * (length borrow-copy_from_slice-2.new)) < (address_space target); width-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-2.new; }
+      borrow-copy_from_slice-3 : { new : List ℕ; length : length borrow-copy_from_slice-3.new ≡ length split_at_mut-width.result.1.old; }
+      copy_from_slice-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-width.result.1.old; new = borrow-copy_from_slice-3.new; }, source = args.name; }; }
+      ranges-returned-path : { path-length : (2 * (length borrow-copy_from_slice-3.new)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-3.new; }
+      end-path : split_at_mut-width.result.1.new ≡ borrow-copy_from_slice-3.new
+      end-width : split_at_mut-width.result.0.new ≡ borrow-copy_from_slice-2.new
+      ranges-returned-rest : { rest-length : (2 * (length borrow-split_at_mut-2.new)) < (address_space target); rest-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-split_at_mut-2.new; }
+      end-rest : split_at_mut-id.result.1.new ≡ borrow-split_at_mut-2.new
+      end-id : split_at_mut-id.result.0.new ≡ borrow-copy_from_slice.new
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+    goal returns, line 25 : ⟦out.new ≡ specs.row oid.now name.now⟧ where oid = args.oid, name = args.name, out = args.out
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexsnapshot.crate.needs use row-returns-goal
+      pub row-returns {𝓁} : row-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      row-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexsnapshot:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.959s, Critical Path: 8.46s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects reversing the path length bytes
