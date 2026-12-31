@@ -640,3 +640,7 @@ example with tighter parent and size limits.
 ## M185 · Preserve outside index records during directory restores
 
 [Evidence and replay](evidence/statdirectory/README.md) compare complete version 2 index records with Git while restoring two directories in turn.
+
+## M186 · Restore one staged file while preserving sibling records
+
+[Evidence and replay](evidence/statfile/README.md) compare Git version 2 index records during single-file restores from two commits.

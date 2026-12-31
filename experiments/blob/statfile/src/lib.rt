@@ -1,0 +1,15 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn verify(d: &[u8], old: &[u8], target: &[u8], out: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.exact d.now old.now target.now out.now }
+{
+    if !statrestore::verify(old,target,out) { return false; }
+    let (ok,_,path,_) = indexentry::parse(target);
+    ok && (same(d,path) || same(out,old))
+}
