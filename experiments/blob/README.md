@@ -246,3 +246,5 @@ example with tighter parent and size limits.
 [Milestone 51](evidence/treefiles/README.md) lists file paths recursively under one bounded loose tree.
 
 [Milestone 52](evidence/trackedpaths/README.md) merges file names from a loose tree and the index, including staged additions and deletions.
+
+[Milestone 53](evidence/repostatus/README.md) emits repository-wide tracked porcelain v1 status for bounded snapshots.

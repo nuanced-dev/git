@@ -1,0 +1,67 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //repostatus:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //repostatus:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //repostatus:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //repostatus:repostatus; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //repostatus:repostatus; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //repostatus:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //repostatus:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //repostatus:repostatus; 3s processwrapper-sandbox
+ERROR: /rt/rattle/repostatus/BUILD.bazel:3:15: Checking the theorem of //repostatus:repostatus failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //repostatus:repostatus) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name repostatus --output bazel-out/k8-fastbuild/bin/repostatus/repostatus.theorem --threads 12 --logic-hashes ... (remaining 135 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `line` has goals that its tactic doesn't prove
+  --> repostatus/src/lib.rt:14:1
+   |
+14 | fn line(x: u8, y: u8, p: &[u8], buf: &mut [u8]) -> (bool,usize)
+   | ^
+      this-call : ThisCall
+      args : { x : ℕ; y : ℕ; p : slice-RefSlice-Value ℕ; buf : slice-MutSlice-Value ℕ; }
+      requires : ⟦length buf.old ≡ 4098⟧ where buf = args.buf
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { x : args.x < (2 ^ 8); y : args.y < (2 ^ 8); p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge4095 : { is : 4095 ≤ len.result; }
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: if-len-ge4095, end-buf
+      if-len-ge4095 : { is : len.result < 4095; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len-2.result; }; range : len-2.result < (address_space target); }
+      n : { result : ℕ; is : n.result ≡ len-2.result + 4; range : n.result < (address_space target); }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.buf.old; }
+      split_at_mut-used : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.buf.old; new = borrow-split_at_mut.new; }, middle = n.result, result = split_at_mut-used.result; range-field-0-last_length : length split_at_mut-used.result.0.new ≡ length split_at_mut-used.result.0.old; range-field-0-length : (2 * (length split_at_mut-used.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-used.result.0.old; range-field-1-last_length : length split_at_mut-used.result.1.new ≡ length split_at_mut-used.result.1.old; range-field-1-length : (2 * (length split_at_mut-used.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-used.result.1.old; }
+      end-value-field-1 : split_at_mut-used.result.1.new ≡ split_at_mut-used.result.1.old
+      borrow-render : { new : List ℕ; length : length borrow-render.new ≡ length split_at_mut-used.result.0.old; }
+      render-ok : { result : TupleOf (cons Bool (cons Bool nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid x y p.now; result.0 ≡ false → result.1 ≡ false; result.0 ≡ true → ((result.1 ≡ false) ↔ (x ≡ 32 × y ≡ 32)); result.1 ≡ true → out.new ≡ specs.row x y p.now⟧ where x = args.x, y = args.y, p = args.p, out = { old = split_at_mut-used.result.0.old; new = borrow-render.new; }, result = render-ok.result; }
+      ranges-returned-used : { used-length : (2 * (length borrow-render.new)) < (address_space target); used-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-render.new; }
+      end-used : split_at_mut-used.result.0.new ≡ borrow-render.new
+      ranges-returned-buf : { buf-length; buf-items; }
+      if-not-ok : { is : render-ok.result.0 ≡ false; }
+      end-buf : args.buf.new ≡ borrow-split_at_mut.new
+      -- no longer known: if-not-ok, end-buf
+      if-not-ok : { is : render-ok.result.0 ≡ true; }
+      if-not-emit : { is : render-ok.result.1 ≡ false; }
+      end-buf : args.buf.new ≡ borrow-split_at_mut.new
+      -- no longer known: if-not-emit, end-buf
+      if-not-emit : { is : render-ok.result.1 ≡ true; }
+      end-buf : args.buf.new ≡ borrow-split_at_mut.new
+    goal returns-clause-unnamed-4, line 27 : ⟦result.0 ≡ true → take result.1 buf.new ≡ specs.line x y p.now⟧ where x = args.x, y = args.y, p = args.p, buf = args.buf, result = (true, n.result)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.repostatus.crate.needs use line-returns-clause-unnamed-4-goal
+      pub line-returns-clause-unnamed-4 {𝓁} : line-returns-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      line-returns-clause-unnamed-4 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //repostatus:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 14.925s, Critical Path: 12.63s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
