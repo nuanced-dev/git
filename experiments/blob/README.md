@@ -460,3 +460,7 @@ example with tighter parent and size limits.
 ## M140 · Fix all six fixture commits
 
 [Evidence and replay](evidence/fixedroles/README.md) cover coordinated policy swaps and edits to unselected pins. The checker requires all six fixture IDs on every call.
+
+## M141 · Resolve paths in the real experiments tree
+
+[Evidence and replay](evidence/treepath/README.md) show literal tree-relative ID lookup and loose blob recovery from Git Verified's own committed files, including the complete checkoutall package.

@@ -1,0 +1,756 @@
+t1006-cat-file.sh
+ok 1 - usage: cmdmode -e -p
+ok 2 - usage: cmdmode -p -t
+ok 3 - usage: cmdmode -t -s
+ok 4 - usage: cmdmode -s --textconv
+ok 5 - usage: cmdmode --textconv --filters
+ok 6 - usage: cmdmode --batch-all-objects -e
+ok 7 - usage: incompatible options: --path with --batch
+ok 8 - usage: incompatible options: --path with --batch-check
+ok 9 - usage: --textconv requires another option
+ok 10 - usage: --filters requires another option
+ok 11 - usage: -e requires another option
+ok 12 - usage: incompatible options: -e and --batch
+ok 13 - usage: incompatible options: -e and --batch-check
+ok 14 - usage: incompatible options: -e and --follow-symlinks
+ok 15 - usage: incompatible options: -e and --path=foo HEAD:some-path.txt
+ok 16 - usage: -p requires another option
+ok 17 - usage: incompatible options: -p and --batch
+ok 18 - usage: incompatible options: -p and --batch-check
+ok 19 - usage: incompatible options: -p and --follow-symlinks
+ok 20 - usage: incompatible options: -p and --path=foo HEAD:some-path.txt
+ok 21 - usage: -t requires another option
+ok 22 - usage: incompatible options: -t and --batch
+ok 23 - usage: incompatible options: -t and --batch-check
+ok 24 - usage: incompatible options: -t and --follow-symlinks
+ok 25 - usage: incompatible options: -t and --path=foo HEAD:some-path.txt
+ok 26 - usage: -s requires another option
+ok 27 - usage: incompatible options: -s and --batch
+ok 28 - usage: incompatible options: -s and --batch-check
+ok 29 - usage: incompatible options: -s and --follow-symlinks
+ok 30 - usage: incompatible options: -s and --path=foo HEAD:some-path.txt
+ok 31 - usage: too many arguments: -e one two three
+ok 32 - usage: incompatible arguments: -e with batch option --buffer
+ok 33 - usage: incompatible arguments: -e with batch option --follow-symlinks
+ok 34 - usage: too many arguments: -p one two three
+ok 35 - usage: incompatible arguments: -p with batch option --buffer
+ok 36 - usage: incompatible arguments: -p with batch option --follow-symlinks
+ok 37 - usage: too many arguments: -t one two three
+ok 38 - usage: incompatible arguments: -t with batch option --buffer
+ok 39 - usage: incompatible arguments: -t with batch option --follow-symlinks
+ok 40 - usage: too many arguments: -s one two three
+ok 41 - usage: incompatible arguments: -s with batch option --buffer
+ok 42 - usage: incompatible arguments: -s with batch option --follow-symlinks
+ok 43 - usage: too many arguments: --textconv one two three
+ok 44 - usage: incompatible arguments: --textconv with batch option --buffer
+ok 45 - usage: incompatible arguments: --textconv with batch option --follow-symlinks
+ok 46 - usage: too many arguments: --filters one two three
+ok 47 - usage: incompatible arguments: --filters with batch option --buffer
+ok 48 - usage: incompatible arguments: --filters with batch option --follow-symlinks
+ok 49 - usage: bad option combination: --buffer without batch mode
+ok 50 - usage: bad option combination: --follow-symlinks without batch mode
+ok 51 - usage: bad option combination: --batch-all-objects without batch mode
+ok 52 - usage: bad option combination: -z without batch mode
+ok 53 - usage: bad option combination: -Z without batch mode
+ok 54 - setup part 1
+ok 55 - compat setup
+ok 56 - setup part 2
+ok 57 - blob exists
+ok 58 - Type of blob is correct
+ok 59 - Size of blob is correct
+ok 60 - Content of blob is correct
+ok 61 - Pretty content of blob is correct
+ok 62 - --batch output of blob is correct
+ok 63 - --batch-check output of blob is correct
+ok 64 - --batch-command --buffer output of blob content is correct
+ok 65 - --batch-command --buffer output of blob info is correct
+ok 66 - --batch-command --no-buffer output of blob content is correct
+ok 67 - --batch-command --no-buffer output of blob info is correct
+ok 68 - custom --batch-check format
+ok 69 - custom --batch-command format
+ok 70 - --batch-check with %(rest)
+ok 71 - --batch-check with %(objectmode)
+ok 72 - --batch without type (blob)
+ok 73 - --batch without size (blob)
+ok 74 - --batch-command --buffer with flush for blob info
+ok 75 - --batch-command --buffer without flush for blob info
+ok 76 - blob exists
+ok 77 - Type of blob is correct
+ok 78 - Size of blob is correct
+ok 79 - Content of blob is correct
+ok 80 - Pretty content of blob is correct
+ok 81 - --batch output of blob is correct
+ok 82 - --batch-check output of blob is correct
+ok 83 - --batch-command --buffer output of blob content is correct
+ok 84 - --batch-command --buffer output of blob info is correct
+ok 85 - --batch-command --no-buffer output of blob content is correct
+ok 86 - --batch-command --no-buffer output of blob info is correct
+ok 87 - custom --batch-check format
+ok 88 - custom --batch-command format
+ok 89 - --batch-check with %(rest)
+ok 90 - --batch-check with %(objectmode)
+ok 91 - --batch without type (blob)
+ok 92 - --batch without size (blob)
+ok 93 - --batch-command --buffer with flush for blob info
+ok 94 - --batch-command --buffer without flush for blob info
+ok 95 - --batch-check without %(rest) considers whole line
+ok 96 - tree exists
+ok 97 - Type of tree is correct
+ok 98 - Size of tree is correct
+ok 99 - Pretty content of tree is correct
+ok 100 - --batch-check output of tree is correct
+ok 101 - --batch-command --buffer output of tree info is correct
+ok 102 - --batch-command --no-buffer output of tree info is correct
+ok 103 - custom --batch-check format
+ok 104 - custom --batch-command format
+ok 105 - --batch-check with %(rest)
+ok 106 - --batch-check with %(objectmode)
+ok 107 - blob exists
+ok 108 - Type of blob is correct
+ok 109 - Size of blob is correct
+ok 110 - Pretty content of blob is correct
+ok 111 - --batch-check output of blob is correct
+ok 112 - --batch-command --buffer output of blob info is correct
+ok 113 - --batch-command --no-buffer output of blob info is correct
+ok 114 - custom --batch-check format
+ok 115 - custom --batch-command format
+ok 116 - --batch-check with %(rest)
+ok 117 - --batch-check with %(objectmode)
+ok 118 - blob exists
+ok 119 - Type of blob is correct
+ok 120 - Size of blob is correct
+ok 121 - Pretty content of blob is correct
+ok 122 - --batch-check output of blob is correct
+ok 123 - --batch-command --buffer output of blob info is correct
+ok 124 - --batch-command --no-buffer output of blob info is correct
+ok 125 - custom --batch-check format
+ok 126 - custom --batch-command format
+not ok 127 - --batch-check with %(rest) # TODO known breakage
+ok 128 - --batch-check with %(objectmode)
+ok 129 - tree exists
+ok 130 - Type of tree is correct
+ok 131 - Size of tree is correct
+ok 132 - Pretty content of tree is correct
+ok 133 - --batch-check output of tree is correct
+ok 134 - --batch-command --buffer output of tree info is correct
+ok 135 - --batch-command --no-buffer output of tree info is correct
+ok 136 - custom --batch-check format
+ok 137 - custom --batch-command format
+ok 138 - --batch-check with %(rest)
+ok 139 - --batch-check with %(objectmode)
+ok 140 - blob exists
+ok 141 - Type of blob is correct
+ok 142 - Size of blob is correct
+ok 143 - Pretty content of blob is correct
+ok 144 - --batch-check output of blob is correct
+ok 145 - --batch-command --buffer output of blob info is correct
+ok 146 - --batch-command --no-buffer output of blob info is correct
+ok 147 - custom --batch-check format
+ok 148 - custom --batch-command format
+ok 149 - --batch-check with %(rest)
+ok 150 - --batch-check with %(objectmode)
+ok 151 - blob exists
+ok 152 - Type of blob is correct
+ok 153 - Size of blob is correct
+ok 154 - Pretty content of blob is correct
+ok 155 - --batch-check output of blob is correct
+ok 156 - --batch-command --buffer output of blob info is correct
+ok 157 - --batch-command --no-buffer output of blob info is correct
+ok 158 - custom --batch-check format
+ok 159 - custom --batch-command format
+not ok 160 - --batch-check with %(rest) # TODO known breakage
+ok 161 - --batch-check with %(objectmode)
+ok 162 - commit exists
+ok 163 - Type of commit is correct
+ok 164 - Size of commit is correct
+ok 165 - Content of commit is correct
+ok 166 - Pretty content of commit is correct
+ok 167 - --batch output of commit is correct
+ok 168 - --batch-check output of commit is correct
+ok 169 - --batch-command --buffer output of commit content is correct
+ok 170 - --batch-command --buffer output of commit info is correct
+ok 171 - --batch-command --no-buffer output of commit content is correct
+ok 172 - --batch-command --no-buffer output of commit info is correct
+ok 173 - custom --batch-check format
+ok 174 - custom --batch-command format
+ok 175 - --batch-check with %(rest)
+ok 176 - --batch-check with %(objectmode)
+ok 177 - --batch without type (commit)
+ok 178 - --batch without size (commit)
+ok 179 - commit exists
+ok 180 - Type of commit is correct
+ok 181 - Size of commit is correct
+ok 182 - Content of commit is correct
+ok 183 - Pretty content of commit is correct
+ok 184 - --batch output of commit is correct
+ok 185 - --batch-check output of commit is correct
+ok 186 - --batch-command --buffer output of commit content is correct
+ok 187 - --batch-command --buffer output of commit info is correct
+ok 188 - --batch-command --no-buffer output of commit content is correct
+ok 189 - --batch-command --no-buffer output of commit info is correct
+ok 190 - custom --batch-check format
+ok 191 - custom --batch-command format
+ok 192 - --batch-check with %(rest)
+ok 193 - --batch-check with %(objectmode)
+ok 194 - --batch without type (commit)
+ok 195 - --batch without size (commit)
+ok 196 - tag exists
+ok 197 - Type of tag is correct
+ok 198 - Size of tag is correct
+ok 199 - Content of tag is correct
+ok 200 - Pretty content of tag is correct
+ok 201 - --batch output of tag is correct
+ok 202 - --batch-check output of tag is correct
+ok 203 - --batch-command --buffer output of tag content is correct
+ok 204 - --batch-command --buffer output of tag info is correct
+ok 205 - --batch-command --no-buffer output of tag content is correct
+ok 206 - --batch-command --no-buffer output of tag info is correct
+ok 207 - custom --batch-check format
+ok 208 - custom --batch-command format
+ok 209 - --batch-check with %(rest)
+ok 210 - --batch-check with %(objectmode)
+ok 211 - --batch without type (tag)
+ok 212 - --batch without size (tag)
+ok 213 - tag exists
+ok 214 - Type of tag is correct
+ok 215 - Size of tag is correct
+ok 216 - Content of tag is correct
+ok 217 - Pretty content of tag is correct
+ok 218 - --batch output of tag is correct
+ok 219 - --batch-check output of tag is correct
+ok 220 - --batch-command --buffer output of tag content is correct
+ok 221 - --batch-command --buffer output of tag info is correct
+ok 222 - --batch-command --no-buffer output of tag content is correct
+ok 223 - --batch-command --no-buffer output of tag info is correct
+ok 224 - custom --batch-check format
+ok 225 - custom --batch-command format
+ok 226 - --batch-check with %(rest)
+ok 227 - --batch-check with %(objectmode)
+ok 228 - --batch without type (tag)
+ok 229 - --batch without size (tag)
+ok 230 - Reach a blob from a tag pointing to it
+ok 231 - Passing -t with --batch fails
+ok 232 - Passing --batch with -t fails
+ok 233 - Passing -s with --batch fails
+ok 234 - Passing --batch with -s fails
+ok 235 - Passing -e with --batch fails
+ok 236 - Passing --batch with -e fails
+ok 237 - Passing -p with --batch fails
+ok 238 - Passing --batch with -p fails
+ok 239 - Passing <type> with --batch fails
+ok 240 - Passing --batch with <type> fails
+ok 241 - Passing oid with --batch fails
+ok 242 - Passing -t with --batch-check fails
+ok 243 - Passing --batch-check with -t fails
+ok 244 - Passing -s with --batch-check fails
+ok 245 - Passing --batch-check with -s fails
+ok 246 - Passing -e with --batch-check fails
+ok 247 - Passing --batch-check with -e fails
+ok 248 - Passing -p with --batch-check fails
+ok 249 - Passing --batch-check with -p fails
+ok 250 - Passing <type> with --batch-check fails
+ok 251 - Passing --batch-check with <type> fails
+ok 252 - Passing oid with --batch-check fails
+ok 253 - Passing -t with --batch-command fails
+ok 254 - Passing --batch-command with -t fails
+ok 255 - Passing -s with --batch-command fails
+ok 256 - Passing --batch-command with -s fails
+ok 257 - Passing -e with --batch-command fails
+ok 258 - Passing --batch-command with -e fails
+ok 259 - Passing -p with --batch-command fails
+ok 260 - Passing --batch-command with -p fails
+ok 261 - Passing <type> with --batch-command fails
+ok 262 - Passing --batch-command with <type> fails
+ok 263 - Passing oid with --batch-command fails
+ok 264 - Passing -t with --batch fails
+ok 265 - Passing --batch with -t fails
+ok 266 - Passing -s with --batch fails
+ok 267 - Passing --batch with -s fails
+ok 268 - Passing -e with --batch fails
+ok 269 - Passing --batch with -e fails
+ok 270 - Passing -p with --batch fails
+ok 271 - Passing --batch with -p fails
+ok 272 - Passing <type> with --batch fails
+ok 273 - Passing --batch with <type> fails
+ok 274 - Passing oid with --batch fails
+ok 275 - Passing -t with --batch-check fails
+ok 276 - Passing --batch-check with -t fails
+ok 277 - Passing -s with --batch-check fails
+ok 278 - Passing --batch-check with -s fails
+ok 279 - Passing -e with --batch-check fails
+ok 280 - Passing --batch-check with -e fails
+ok 281 - Passing -p with --batch-check fails
+ok 282 - Passing --batch-check with -p fails
+ok 283 - Passing <type> with --batch-check fails
+ok 284 - Passing --batch-check with <type> fails
+ok 285 - Passing oid with --batch-check fails
+ok 286 - Passing -t with --batch-command fails
+ok 287 - Passing --batch-command with -t fails
+ok 288 - Passing -s with --batch-command fails
+ok 289 - Passing --batch-command with -s fails
+ok 290 - Passing -e with --batch-command fails
+ok 291 - Passing --batch-command with -e fails
+ok 292 - Passing -p with --batch-command fails
+ok 293 - Passing --batch-command with -p fails
+ok 294 - Passing <type> with --batch-command fails
+ok 295 - Passing --batch-command with <type> fails
+ok 296 - Passing oid with --batch-command fails
+ok 297 - Passing -t with --follow-symlinks fails
+ok 298 - Passing -s with --follow-symlinks fails
+ok 299 - Passing -e with --follow-symlinks fails
+ok 300 - Passing -p with --follow-symlinks fails
+ok 301 - Passing -t with --follow-symlinks fails
+ok 302 - Passing -s with --follow-symlinks fails
+ok 303 - Passing -e with --follow-symlinks fails
+ok 304 - Passing -p with --follow-symlinks fails
+ok 305 - --batch-check for a non-existent named object
+ok 306 - --batch-check for a non-existent hash
+ok 307 - --batch for an existent and a non-existent hash
+ok 308 - --batch-check for an empty line
+ok 309 - empty --batch-check notices missing object
+ok 310 - --batch with multiple oids gives correct format
+ok 311 - --batch, -z with multiple oids gives correct format
+ok 312 - --batch, -Z with multiple oids gives correct format
+ok 313 - --batch-check with multiple oids gives correct format
+ok 314 - --batch-check, -z with multiple oids gives correct format
+ok 315 - --batch-check, -Z with multiple oids gives correct format
+ok 316 - --batch-command with multiple info calls gives correct format
+ok 317 - --batch-command with multiple command calls gives correct format
+ok 318 - --batch with multiple oids gives correct format
+ok 319 - --batch, -z with multiple oids gives correct format
+ok 320 - --batch, -Z with multiple oids gives correct format
+ok 321 - --batch-check with multiple oids gives correct format
+ok 322 - --batch-check, -z with multiple oids gives correct format
+ok 323 - --batch-check, -Z with multiple oids gives correct format
+ok 324 - --batch-command with multiple info calls gives correct format
+ok 325 - --batch-command with multiple command calls gives correct format
+ok 326 - setup with newline in input
+ok 327 - --batch-check, -z with newline in input
+ok 328 - --batch-check, -Z with newline in input
+ok 329 - setup with curly braches in input
+ok 330 - object reference with curly brace
+ok 331 - object reference with at-sign
+ok 332 - setup with commit with colon
+ok 333 - object reference via commit text search
+ok 334 - setup blobs which are likely to delta
+ok 335 - confirm that neither loose blob is a delta
+ok 336 - %(deltabase) reports packed delta bases
+ok 337 - setup bogus data
+ok 338 - cat-file -s error on bogus short OID
+ok 339 - cat-file -s error on bogus full OID
+ok 340 - cat-file -s error on missing short OID
+ok 341 - cat-file -s error on missing full OID
+ok 342 - cat-file -t error on bogus short OID
+ok 343 - cat-file -t error on bogus full OID
+ok 344 - cat-file -t error on missing short OID
+ok 345 - cat-file -t error on missing full OID
+ok 346 - cat-file -p error on bogus short OID
+ok 347 - cat-file -p error on bogus full OID
+ok 348 - cat-file -p error on missing short OID
+ok 349 - cat-file -p error on missing full OID
+ok 350 - -e is OK with a broken object
+ok 351 - <type> <hash> does not work with objects of broken types
+ok 352 - broken types combined with --batch and --batch-check
+ok 353 - clean up broken objects
+ok 354 - cat-file -t and -s on corrupt loose object
+ok 355 - object reading handles zlib dictionary
+ok 356 - prep for symlink tests
+ok 357 - git cat-file --batch-check --follow-symlinks works for non-links
+ok 358 - git cat-file --batch-check --follow-symlinks works for in-repo, same-dir links
+ok 359 - git cat-file --batch-check --follow-symlinks works for in-repo, links to dirs
+ok 360 - git cat-file --batch-check --follow-symlinks works for broken in-repo, same-dir links
+ok 361 - git cat-file --batch-check --follow-symlinks -Z works for broken in-repo, same-dir links
+ok 362 - git cat-file --batch-check --follow-symlinks works for same-dir links-to-links
+ok 363 - git cat-file --batch-check --follow-symlinks works for parent-dir links
+ok 364 - git cat-file --batch-check --follow-symlinks -Z works for parent-dir links
+ok 365 - git cat-file --batch-check --follow-symlinks works for .. links
+ok 366 - git cat-file --batch-check --follow-symlinks works for ../.. links
+ok 367 - git cat-file --batch-check --follow-symlinks works for dir/ links
+ok 368 - git cat-file --batch-check --follow-symlinks works for dir/subdir links
+ok 369 - git cat-file --batch-check --follow-symlinks works for dir ->subdir links
+ok 370 - git cat-file --batch-check --follow-symlinks works for out-of-repo symlinks
+ok 371 - git cat-file --batch-check --follow-symlinks works for out-of-repo symlinks in dirs
+ok 372 - git cat-file --batch-check --follow-symlinks works for out-of-repo symlinks in subdirs
+ok 373 - git cat-file --batch-check --follow-symlinks works for symlinks with internal ..
+ok 374 - git cat-file --batch-check --follow-symlink breaks loops
+ok 375 - git cat-file --batch-check --follow-symlink -Z breaks loops
+ok 376 - git cat-file --batch --follow-symlink returns correct sha and mode
+ok 377 - cat-file --batch-all-objects shows all objects
+ok 378 - cat-file --unordered works
+ok 379 - set up object list for --batch-all-objects tests
+ok 380 - cat-file --batch="%(objectname)" with --batch-all-objects will work
+ok 381 - cat-file --batch="%(rest)" with --batch-all-objects will work
+ok 382 - cat-file --batch="batman" with --batch-all-objects will work
+ok 383 - cat-file %(objectsize:disk) with --batch-all-objects
+ok 384 - set up replacement object
+ok 385 - cat-file --batch respects replace objects
+ok 386 - cat-file --batch-check respects replace objects
+ok 387 - batch-check with a submodule
+ok 388 - batch-check with a submodule, object exists
+ok 389 - cat-file --batch-all-objects --batch ignores replace
+ok 390 - cat-file --batch-all-objects --batch-check ignores replace
+ok 391 - batch-command empty command
+ok 392 - batch-command whitespace before command
+ok 393 - batch-command unknown command
+ok 394 - batch-command missing arguments
+ok 395 - batch-command flush with arguments
+ok 396 - batch-command flush without --buffer
+ok 397 - batch-command contents auto-handles type
+ok 398 - --batch-check is unbuffered by default
+ok 399 - --batch-command info is unbuffered by default
+ok 400 - setup for objects filter
+ok 401 - objects filter with unknown option
+ok 402 - objects filter with unsupported option sparse:oid=1234
+ok 403 - objects filter with unsupported option tree:1
+ok 404 - objects filter with unsupported option sparse:path=x
+ok 405 - objects filter: disabled
+ok 406 - objects filter: blob:none
+ok 407 - objects filter prints excluded objects: blob:none
+ok 408 - objects filter: blob:limit=1
+ok 409 - objects filter prints excluded objects: blob:limit=1
+ok 410 - objects filter: blob:limit=500
+ok 411 - objects filter prints excluded objects: blob:limit=500
+ok 412 - objects filter: blob:limit=1000
+ok 413 - objects filter prints excluded objects: blob:limit=1000
+ok 414 - objects filter: blob:limit=1k
+ok 415 - objects filter prints excluded objects: blob:limit=1k
+ok 416 - objects filter: object:type=blob
+ok 417 - objects filter prints excluded objects: object:type=blob
+ok 418 - objects filter: object:type=commit
+ok 419 - objects filter prints excluded objects: object:type=commit
+ok 420 - objects filter: object:type=tag
+ok 421 - objects filter prints excluded objects: object:type=tag
+ok 422 - objects filter: object:type=tree
+ok 423 - objects filter prints excluded objects: object:type=tree
+ok 424 - concurrently written alternates are loaded
+# still have 2 known breakage(s)
+# passed all remaining 422 test(s)
+1..424
+t1007-hash-object.sh
+ok 1 - setup
+ok 2 - multiple '--stdin's are rejected
+ok 3 - Can't use --stdin and --stdin-paths together
+ok 4 - Can't pass filenames as arguments with --stdin-paths
+ok 5 - Can't use --path with --stdin-paths
+ok 6 - Can't use --path with --no-filters
+ok 7 - hash a file
+ok 8 - blob does not exist in database
+ok 9 - hash from stdin
+ok 10 - blob does not exist in database
+ok 11 - hash a file and write to database
+ok 12 - blob exists in database
+ok 13 - git hash-object --stdin file1 <file0 first operates on file0, then file1
+ok 14 - set up crlf tests
+ok 15 - check that appropriate filter is invoke when --path is used
+ok 16 - gitattributes also work in a subdirectory
+ok 17 - --path works in a subdirectory
+ok 18 - check that --no-filters option works
+ok 19 - check that --no-filters option works with --stdin-paths
+ok 20 - hash from stdin and write to database (-w --stdin)
+ok 21 - blob exists in database
+ok 22 - hash from stdin and write to database (--stdin -w)
+ok 23 - blob exists in database
+ok 24 - hash two files with names on stdin
+ok 25 - hash two files with names on stdin and write to database (-w --stdin-paths)
+ok 26 - blob exists in database
+ok 27 - blob exists in database
+ok 28 - hash two files with names on stdin and write to database (--stdin-paths -w)
+ok 29 - blob exists in database
+ok 30 - blob exists in database
+ok 31 - too-short tree
+ok 32 - malformed mode in tree
+ok 33 - empty filename in tree
+ok 34 - duplicate filename in tree
+ok 35 - corrupt commit
+ok 36 - corrupt tag
+ok 37 - hash-object complains about bogus type name
+ok 38 - hash-object complains about truncated type name
+ok 39 - --literally complains about non-standard types
+ok 40 - --stdin outside of repository (uses default hash)
+ok 41 # skip files over 4GB hash literally (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT)
+ok 42 # skip files over 4GB hash correctly via --stdin (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT)
+ok 43 # skip files over 4GB hash correctly (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT)
+ok 44 # skip hash filtered files over 4GB correctly (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT)
+# passed all 44 test(s)
+1..44
+t1500-rev-parse.sh
+ok 1 - setup
+ok 2 - toplevel: --is-bare-repository
+ok 3 - toplevel: --is-inside-git-dir
+ok 4 - toplevel: --is-inside-work-tree
+ok 5 - toplevel: --show-prefix
+ok 6 - toplevel: --git-dir
+ok 7 - toplevel: --absolute-git-dir
+ok 8 - .git/: --is-bare-repository
+ok 9 - .git/: --is-inside-git-dir
+ok 10 - .git/: --is-inside-work-tree
+ok 11 - .git/: --show-prefix
+ok 12 - .git/: --git-dir
+ok 13 - .git/: --absolute-git-dir
+ok 14 - .git/objects/: --is-bare-repository
+ok 15 - .git/objects/: --is-inside-git-dir
+ok 16 - .git/objects/: --is-inside-work-tree
+ok 17 - .git/objects/: --show-prefix
+ok 18 - .git/objects/: --git-dir
+ok 19 - .git/objects/: --absolute-git-dir
+ok 20 - subdirectory: --is-bare-repository
+ok 21 - subdirectory: --is-inside-git-dir
+ok 22 - subdirectory: --is-inside-work-tree
+ok 23 - subdirectory: --show-prefix
+ok 24 - subdirectory: --git-dir
+ok 25 - subdirectory: --absolute-git-dir
+ok 26 - core.bare = true: --is-bare-repository
+ok 27 - core.bare = true: --is-inside-git-dir
+ok 28 - core.bare = true: --is-inside-work-tree
+ok 29 - core.bare undefined: --is-bare-repository
+ok 30 - core.bare undefined: --is-inside-git-dir
+ok 31 - core.bare undefined: --is-inside-work-tree
+ok 32 - GIT_DIR=../.git, core.bare = false: --is-bare-repository
+ok 33 - GIT_DIR=../.git, core.bare = false: --is-inside-git-dir
+ok 34 - GIT_DIR=../.git, core.bare = false: --is-inside-work-tree
+ok 35 - GIT_DIR=../.git, core.bare = false: --show-prefix
+ok 36 - GIT_DIR=../.git, core.bare = false: --git-dir
+ok 37 - GIT_DIR=../.git, core.bare = false: --absolute-git-dir
+ok 38 - GIT_DIR=../.git, core.bare = true: --is-bare-repository
+ok 39 - GIT_DIR=../.git, core.bare = true: --is-inside-git-dir
+ok 40 - GIT_DIR=../.git, core.bare = true: --is-inside-work-tree
+ok 41 - GIT_DIR=../.git, core.bare = true: --show-prefix
+ok 42 - GIT_DIR=../.git, core.bare undefined: --is-bare-repository
+ok 43 - GIT_DIR=../.git, core.bare undefined: --is-inside-git-dir
+ok 44 - GIT_DIR=../.git, core.bare undefined: --is-inside-work-tree
+ok 45 - GIT_DIR=../.git, core.bare undefined: --show-prefix
+ok 46 - GIT_DIR=../repo.git, core.bare = false: --is-bare-repository
+ok 47 - GIT_DIR=../repo.git, core.bare = false: --is-inside-git-dir
+ok 48 - GIT_DIR=../repo.git, core.bare = false: --is-inside-work-tree
+ok 49 - GIT_DIR=../repo.git, core.bare = false: --show-prefix
+ok 50 - GIT_DIR=../repo.git, core.bare = false: --git-dir
+ok 51 - GIT_DIR=../repo.git, core.bare = false: --absolute-git-dir
+ok 52 - GIT_DIR=../repo.git, core.bare = true: --is-bare-repository
+ok 53 - GIT_DIR=../repo.git, core.bare = true: --is-inside-git-dir
+ok 54 - GIT_DIR=../repo.git, core.bare = true: --is-inside-work-tree
+ok 55 - GIT_DIR=../repo.git, core.bare = true: --show-prefix
+ok 56 - GIT_DIR=../repo.git, core.bare undefined: --is-bare-repository
+ok 57 - GIT_DIR=../repo.git, core.bare undefined: --is-inside-git-dir
+ok 58 - GIT_DIR=../repo.git, core.bare undefined: --is-inside-work-tree
+ok 59 - GIT_DIR=../repo.git, core.bare undefined: --show-prefix
+ok 60 - rev-parse --path-format=absolute
+ok 61 - rev-parse --path-format=relative
+ok 62 - --path-format=relative does not affect --absolute-git-dir
+ok 63 - --path-format can change in the middle of the command line
+ok 64 - --path-format does not segfault without an argument
+ok 65 - git-common-dir from worktree root
+ok 66 - git-common-dir inside sub-dir
+ok 67 - git-path from worktree root
+ok 68 - git-path inside sub-dir
+ok 69 - rev-parse --is-shallow-repository in shallow repo
+ok 70 - rev-parse --is-shallow-repository in non-shallow repo
+ok 71 - rev-parse --show-object-format in repo
+ok 72 - rev-parse --show-object-format in repo with compat mode
+ok 73 - rev-parse --show-ref-storage-format
+ok 74 - rev-parse --show-ref-storage-format with payload
+ok 75 - rev-parse --show-ref-storage-format with invalid storage
+ok 76 - --show-toplevel from subdir of working tree
+ok 77 - --show-toplevel from inside .git
+ok 78 - showing the superproject correctly
+ok 79 - rev-parse --since= unsqueezed ordering
+ok 80 - rev-parse --bisect includes bad, excludes good
+ok 81 - rev-parse --bisect works with alternate terms
+ok 82 - --short= truncates to the actual hash length
+ok 83 - :/ and HEAD^{/} favor more recent matching commits
+ok 84 - --show-superproject-working-tree works with --git-dir
+# passed all 84 test(s)
+1..84
+t1503-rev-parse-verify.sh
+ok 1 - set up basic repo with 1 file (hello) and 4 commits
+ok 2 - works with one good rev
+ok 3 - fails with any bad rev or many good revs
+ok 4 - fails silently when using -q
+ok 5 - fails silently when using -q with deleted reflogs
+ok 6 - fails silently when using -q with not enough reflogs
+ok 7 - succeeds silently with -q and reflogs that do not go far back enough in time
+ok 8 - no stdout output on error
+ok 9 - use --default
+ok 10 - main@{n} for various n
+ok 11 - options can appear after --verify
+ok 12 - verify respects --end-of-options
+# passed all 12 test(s)
+1..12
+t1506-rev-parse-diagnosis.sh
+ok 1 - set up basic repo
+ok 2 - correct file objects
+ok 3 - correct relative file objects (0)
+ok 4 - correct relative file objects (1)
+ok 5 - correct relative file objects (2)
+ok 6 - correct relative file objects (3)
+ok 7 - correct relative file objects (4)
+ok 8 - correct relative file objects (5)
+ok 9 - correct relative file objects (6)
+ok 10 - incorrect revision id
+ok 11 - incorrect file in sha1:path
+ok 12 - incorrect file in :path and :N:path
+ok 13 - invalid @{n} reference
+ok 14 - relative path not found
+ok 15 - relative path outside worktree
+ok 16 - relative path when cwd is outside worktree
+ok 17 - <commit>:file correctly diagnosed after a pathname
+ok 18 - dotdot is not an empty set
+ok 19 - dotdot does not peel endpoints
+ok 20 - arg before dashdash must be a revision (missing)
+ok 21 - arg before dashdash must be a revision (file)
+ok 22 - arg before dashdash must be a revision (ambiguous)
+ok 23 - reject Nth parent if N is too high
+ok 24 - reject Nth ancestor if N is too high
+ok 25 - pathspecs with wildcards are not ambiguous
+ok 26 - backslash does not trigger wildcard rule
+ok 27 - escaped char does not trigger wildcard rule
+ok 28 - arg after dashdash not interpreted as option
+ok 29 - arg after end-of-options not interpreted as option
+ok 30 - end-of-options still allows --
+# passed all 30 test(s)
+1..30
+t3100-ls-tree-restrict.sh
+ok 1 - setup
+ok 2 - ls-tree plain
+ok 3 - ls-tree recursive
+ok 4 - ls-tree recursive with -t
+ok 5 - ls-tree recursive with -d
+ok 6 - ls-tree filtered with path
+ok 7 - ls-tree filtered with path1 path0
+ok 8 - ls-tree filtered with path0/
+ok 9 - ls-tree filtered with path2
+ok 10 - ls-tree filtered with path2/
+ok 11 - ls-tree filtered with path2/baz
+ok 12 - ls-tree filtered with path2/bak
+ok 13 - ls-tree -t filtered with path2/bak
+ok 14 - ls-tree with one path a prefix of the other
+# passed all 14 test(s)
+1..14
+t3101-ls-tree-dirname.sh
+ok 1 - setup
+ok 2 - ls-tree plain
+ok 3 - ls-tree recursive
+ok 4 - ls-tree filter 1.txt
+ok 5 - ls-tree filter path1/b/c/1.txt
+ok 6 - ls-tree filter all 1.txt files
+ok 7 - ls-tree filter directories
+ok 8 - ls-tree filter odd names
+ok 9 - ls-tree filter missing files and extra slashes
+ok 10 - ls-tree filter is leading path match
+ok 11 - ls-tree --full-name
+ok 12 - ls-tree --no-full-name
+ok 13 - ls-tree --full-tree
+ok 14 - ls-tree --full-tree -r
+ok 15 - ls-tree --abbrev=5
+ok 16 - ls-tree --name-only
+ok 17 - ls-tree --name-only -r
+ok 18 - ls-tree --name-status
+ok 19 - ls-tree --name-status -r
+# passed all 19 test(s)
+1..19
+t3102-ls-tree-wildcards.sh
+ok 1 - setup
+ok 2 - ls-tree a[a] matches literally
+ok 3 - ls-tree outside prefix
+not ok 4 - ls-tree does not yet support negated pathspec # TODO known breakage
+# still have 1 known breakage(s)
+# passed all remaining 3 test(s)
+1..4
+t3103-ls-tree-misc.sh
+ok 1 - setup
+ok 2 - ls-tree fails with non-zero exit code on broken tree
+ok 3 - usage: incompatible options: --long --name-only
+ok 4 - usage: incompatible options: --long and --format
+ok 5 - usage: incompatible options: --name-only --name-status
+ok 6 - usage: incompatible options: --name-only and --format
+ok 7 - usage: incompatible options: --name-status --object-only
+ok 8 - usage: incompatible options: --name-status and --format
+ok 9 - usage: incompatible options: --object-only --long
+ok 10 - usage: incompatible options: --object-only and --format
+# passed all 10 test(s)
+1..10
+t3104-ls-tree-format.sh
+ok 1 - ls-tree --format usage
+ok 2 - setup
+ok 3 - ls-tree --format='%(path) %(path) %(path)' HEAD top-file
+ok 4 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options ' '
+ok 5 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 6 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname) %(objectsize:padded)%x09%(path)>' is like options '--long '
+ok 7 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname) %(objectsize:padded)%x09%(path)>' on optimized v.s. non-optimized path
+ok 8 - ls-tree '--format=<%(path)>' is like options '--name-only '
+ok 9 - ls-tree '--format=<%(path)>' on optimized v.s. non-optimized path
+ok 10 - ls-tree '--format=<%(objectname)>' is like options '--object-only '
+ok 11 - ls-tree '--format=<%(objectname)>' on optimized v.s. non-optimized path
+ok 12 - ls-tree '--format=<%(objectname)>' is like options '--object-only --abbrev --abbrev'
+ok 13 - ls-tree '--format=<%(objectname)>' on optimized v.s. non-optimized path
+ok 14 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '-t -t'
+ok 15 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 16 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '--full-name --full-name'
+ok 17 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 18 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' is like options '--full-tree --full-tree'
+ok 19 - ls-tree '--format=<%(objectmode) %(objecttype) %(objectname)%x09%(path)>' on optimized v.s. non-optimized path
+ok 20 - ls-tree --format with -z does not quote paths
+# passed all 20 test(s)
+1..20
+t3105-ls-tree-output.sh
+ok 1 - ls-tree --format usage
+ok 2 - setup
+ok 3 - setup: HEAD_* variables
+ok 4 - 'ls-tree ' output
+ok 5 - 'ls-tree ' output (via subdir)
+ok 6 - 'ls-tree  -t' output
+ok 7 - 'ls-tree  -t' output (via subdir)
+ok 8 - 'ls-tree  -d' output
+ok 9 - 'ls-tree  -d' output (via subdir)
+ok 10 - 'ls-tree  -r' output
+ok 11 - 'ls-tree  -r' output (via subdir)
+ok 12 - 'ls-tree --long' output
+ok 13 - 'ls-tree --long' output (via subdir)
+ok 14 - 'ls-tree --long -t' output
+ok 15 - 'ls-tree --long -t' output (via subdir)
+ok 16 - 'ls-tree --long -d' output
+ok 17 - 'ls-tree --long -d' output (via subdir)
+ok 18 - 'ls-tree --long -r' output
+ok 19 - 'ls-tree --long -r' output (via subdir)
+ok 20 - 'ls-tree --name-only' output
+ok 21 - 'ls-tree --name-only' output (via subdir)
+ok 22 - 'ls-tree --name-only -t' output
+ok 23 - 'ls-tree --name-only -t' output (via subdir)
+ok 24 - 'ls-tree --name-only -d' output
+ok 25 - 'ls-tree --name-only -d' output (via subdir)
+ok 26 - 'ls-tree --name-only -r' output
+ok 27 - 'ls-tree --name-only -r' output (via subdir)
+ok 28 - 'ls-tree --object-only' output
+ok 29 - 'ls-tree --object-only' output (via subdir)
+ok 30 - 'ls-tree --object-only -t' output
+ok 31 - 'ls-tree --object-only -t' output (via subdir)
+ok 32 - 'ls-tree --object-only -d' output
+ok 33 - 'ls-tree --object-only -d' output (via subdir)
+ok 34 - 'ls-tree --object-only -r' output
+ok 35 - 'ls-tree --object-only -r' output (via subdir)
+ok 36 - setup: HEAD_short_* variables
+ok 37 - 'ls-tree --object-only --abbrev' output
+ok 38 - 'ls-tree --object-only --abbrev' output (via subdir)
+ok 39 - 'ls-tree --object-only --abbrev -t' output
+ok 40 - 'ls-tree --object-only --abbrev -t' output (via subdir)
+ok 41 - 'ls-tree --object-only --abbrev -d' output
+ok 42 - 'ls-tree --object-only --abbrev -d' output (via subdir)
+ok 43 - 'ls-tree --object-only --abbrev -r' output
+ok 44 - 'ls-tree --object-only --abbrev -r' output (via subdir)
+ok 45 - 'ls-tree --full-name' output
+ok 46 - 'ls-tree --full-name' output (via subdir)
+ok 47 - 'ls-tree --full-name -d' output
+ok 48 - 'ls-tree --full-name -d' output (via subdir)
+ok 49 - 'ls-tree --full-name -r' output
+ok 50 - 'ls-tree --full-name -r' output (via subdir)
+ok 51 - 'ls-tree --full-name -t' output
+ok 52 - 'ls-tree --full-name -t' output (via subdir)
+ok 53 - 'ls-tree --full-tree' output
+ok 54 - 'ls-tree --full-tree' output (via subdir, fails)
+ok 55 - 'ls-tree --full-tree -t' output
+ok 56 - 'ls-tree --full-tree -t' output (via subdir, fails)
+ok 57 - 'ls-tree --full-tree -d' output
+ok 58 - 'ls-tree --full-tree -d' output (via subdir, fails)
+ok 59 - 'ls-tree --full-tree -r' output
+ok 60 - 'ls-tree --full-tree -r' output (via subdir, fails)
+# passed all 60 test(s)
+1..60

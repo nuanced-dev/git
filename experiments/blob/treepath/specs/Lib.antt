@@ -1,0 +1,20 @@
+from Prim.Native.Nat use ℕ
+from std.Bool use Bool, true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+pub from Rattle.listtree.specs use Entry, item, canonical, unpack, profile
+from Rattle.oidcodec.specs use text
+
+abbrev pub absent : List ℕ → List Entry → Type 0
+absent _ [] = true ≡ true
+absent key (item _ n _ ∷ xs) = (key ≢ n) × absent key xs
+
+abbrev pub exact : List ℕ → List Entry → Bool → List ℕ → Type 0
+exact _ [] _ _ = true ≢ true
+exact key (item d n o ∷ xs) dir oid =
+    (key ≡ n → (dir ≡ d) × (oid ≡ text o)) ×
+    (key ≢ n → exact key xs dir oid)
+
+abbrev pub found : List ℕ → List ℕ → Type 0
+found body key = canonical 357 body × (absent key (unpack 357 body) → true ≢ true)

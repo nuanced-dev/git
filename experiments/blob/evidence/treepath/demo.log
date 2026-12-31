@@ -1,0 +1,12 @@
+tree=411c67b884274da4d2c5e27aa34fe3b852918eab
+path=blob/checkoutall/src/lib.rt
+candidate rev-parse --verify "$tree:$path"
+9a71213ba373bae01780b04b3432aa3cb5293214
+candidate cat-file blob "$tree:$path" >recovered.rt
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+PASS 1402 bytes match Git
