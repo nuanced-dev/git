@@ -1,0 +1,48 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedattach:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedattach:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedattach:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedattach:linkedattach; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedattach:linkedattach; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedattach:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedattach:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedattach:linkedattach; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkedattach/BUILD.bazel:3:15: Checking the theorem of //linkedattach:linkedattach failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedattach:linkedattach) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedattach --output bazel-out/k8-fastbuild/bin/linkedattach/linkedattach.theorem --threads 12 --logic-hashes ... (remaining 125 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkedattach/src/lib.rt:2:1
+  |
+2 | pub fn check(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { file : slice-RefSlice-Value ℕ; back : slice-RefSlice-Value ℕ; admin : slice-RefSlice-Value ℕ; marker : slice-RefSlice-Value ℕ; common : slice-RefSlice-Value ℕ; head : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; reference : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { file-length : (2 * (length args.file.now)) < (address_space target); file-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.file.now; back-length : (2 * (length args.back.now)) < (address_space target); back-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.back.now; admin-length : (2 * (length args.admin.now)) < (address_space target); admin-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.admin.now; marker-length : (2 * (length args.marker.now)) < (address_space target); marker-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.marker.now; common-length : (2 * (length args.common.now)) < (address_space target); common-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.common.now; head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; reference-length : (2 * (length args.reference.now)) < (address_space target); reference-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.reference.now; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, result = check.result; }; }
+      if-not-check : { is : check.result ≡ false; }
+      -- no longer known: if-not-check
+      if-not-check : { is : check.result ≡ true; }
+      resolve-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid attached head.now branch.now reference.now; result.0 ≡ true → result.1.now ≡ specs.line (specs.oid reference.now); result.0 ≡ false → result.1.now ≡ []⟧ where attached = true, head = args.head, branch = args.branch, reference = args.reference, result = resolve-ok.result; range-field-1-length : (2 * (length resolve-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) resolve-ok.result.1.now; }
+    goal returns, line 8 : ⟦(result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now head.now branch.now reference.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, head = args.head, branch = args.branch, reference = args.reference, result = true
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedattach.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedattach:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.954s, Critical Path: 6.38s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the attached HEAD and branch

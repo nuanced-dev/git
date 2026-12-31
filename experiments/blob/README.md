@@ -796,3 +796,7 @@ example with tighter parent and size limits.
 ## M224 · Create an empty detached worktree with checked metadata
 
 [Evidence and replay](evidence/linkedcreate/README.md) compare two new worktrees with Git, including the absolute links, detached HEAD, shared directory record and worktree listing.
+
+## M225 · Attach an existing branch to a new worktree
+
+[Evidence and replay](evidence/linkedattach/README.md) compare two registrations with Git and check that the primary and sibling branches cannot be checked out twice.
