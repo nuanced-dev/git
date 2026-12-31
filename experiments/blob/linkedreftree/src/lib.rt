@@ -1,0 +1,20 @@
+#[total]
+pub fn resolve(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8], request: &[u8], branch: &[u8], reference: &[u8], name: &[u8], digest: &[u8], raw: &[u8],
+               expected: &mut [u8], scratch: &mut [u8], out: &mut [u8], line: &mut [u8]) -> bool
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    requires { length line.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now request.now branch.now reference.now name.now digest.now raw.now }
+    ensures { result ≡ true → line.new ≡ specs.line (specs.root raw.now) }
+{
+    let (ok,_) = linkedref::resolve(file,back,admin,marker,common,request,branch,reference);
+    if !ok { return false; }
+    linkedtree::resolve(reference,name,digest,raw,expected,scratch,out,line)
+}
+
+pub fn checked(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8], request: &[u8], branch: &[u8], reference: &[u8], name: &[u8], digest: &[u8], raw: &[u8]) -> (bool,[u8;41]) {
+    let mut line = [0u8;41];
+    let ok = resolve(file,back,admin,marker,common,request,branch,reference,name,digest,raw,&mut [0;41],&mut [0;10009],&mut [0;10011],&mut line);
+    (ok,line)
+}

@@ -1,0 +1,17 @@
+load("//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "linkedreftree",
+    deps = ["//linkedref", "//linkedtree", "//linkedstage", "//readhead", "//directref", "//library/std"],
+)
+
+rattle_binary(
+    name = "candidate",
+    root = "main.rs",
+    srcs = ["main.rs"],
+    proofs = [],
+    specs = [],
+    o3 = True,
+    fallback = False,
+    deps = [":linkedreftree", "//linkedref", "//linkedtree", "//linkedstage", "//readhead", "//directref", "//library/std"],
+)

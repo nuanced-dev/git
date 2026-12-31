@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.linkedref.specs use valid as shared
+from Rattle.linkedtree.specs use accepted
+pub from Rattle.linkedtree.specs use line, root
+
+-- The selected loose ref supplies the revision for the commit frame.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid file back admin marker common request branch reference name digest raw =
+    shared file back admin marker common request branch reference ×
+    accepted reference name digest raw

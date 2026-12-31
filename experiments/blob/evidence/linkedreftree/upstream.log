@@ -1,0 +1,47 @@
+ok 1 - set up basic repo with 1 file (hello) and 4 commits
+ok 2 - works with one good rev
+ok 3 - fails with any bad rev or many good revs
+ok 4 - fails silently when using -q
+ok 5 - fails silently when using -q with deleted reflogs
+ok 6 - fails silently when using -q with not enough reflogs
+ok 7 - succeeds silently with -q and reflogs that do not go far back enough in time
+ok 8 - no stdout output on error
+ok 9 - use --default
+ok 10 - main@{n} for various n
+ok 11 - options can appear after --verify
+ok 12 - verify respects --end-of-options
+# passed all 12 test(s)
+1..12
+ok 1 - setup
+ok 2 - ref^{non-existent}
+ok 3 - ref^{}
+ok 4 - ref^{commit}
+ok 5 - ref^{tree}
+ok 6 - ref^{tag}
+ok 7 - ref^{/.}
+ok 8 - ref^{/non-existent}
+ok 9 - ref^{/Initial}
+ok 10 - ref^{/!Exp}
+ok 11 - ref^{/!}
+ok 12 - ref^{/!!Exp}
+ok 13 - ref^{/!-}
+ok 14 - ref^{/!-.}
+ok 15 - ref^{/!-non-existent}
+ok 16 - ref^{/!-Changed}
+ok 17 - ref^{/!-!Exp}
+# passed all 17 test(s)
+1..17
+ok 1 - setup
+ok 2 - refuse to overwrite: checked out in worktree
+ok 3 - refuse to overwrite: worktree in bisect
+ok 4 - refuse to overwrite: worktree in rebase (apply)
+ok 5 - refuse to overwrite: worktree in rebase (merge)
+ok 6 - refuse to overwrite: worktree in rebase with --update-refs
+ok 7 - refuse to fetch over ref: checked out
+ok 8 - refuse to fetch over ref: worktree in bisect
+ok 9 - refuse to fetch over ref: worktree in rebase
+ok 10 - refuse to overwrite when in error states
+ok 11 - refuse to overwrite during rebase with --update-refs
+ok 12 - $EDITOR and friends are unchanged
+# passed all 12 test(s)
+1..12

@@ -868,3 +868,7 @@ example with tighter parent and size limits.
 ## M242 · Resolve shared branches from a linked worktree
 
 [Evidence and replay](evidence/linkedref/README.md) compare the primary and attached branch IDs, an absent branch and a shared ref that moves and returns.
+
+## M243 · Resolve shared branch trees
+
+[Evidence and replay](evidence/linkedreftree/README.md) compare root tree IDs from a linked worktree as a branch moves and exercise recovery after a substituted commit.
