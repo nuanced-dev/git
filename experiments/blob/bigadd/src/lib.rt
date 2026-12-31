@@ -1,0 +1,16 @@
+#[total]
+pub fn prepare<'a>(p: &[u8], mode: u32, body: &[u8], id: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], out: &'a mut [u8]) -> (bool,&'a [u8])
+    requires { 100010 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid p.now mode body.now id.now xs.now ys.now }
+    ensures { result.0 ≡ true → length body.now < 10000 → result.1.now ≡ specs.serialize body.now }
+    ensures { result.0 ≡ true → 10000 ≤ length body.now → result.1.now ≡ specs.five body.now }
+    ensures { result.0 ≡ false → result.1.now ≡ [] }
+{
+    if !bigreplace::check(p,id,xs,ys) { return (false,&[]); }
+    largeadd::prepare(p,mode,body,out)
+}
+
+pub fn checked<'a>(p: &[u8], mode: u32, body: &[u8], id: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], out: &'a mut [u8]) -> (bool,&'a [u8]) {
+    if out.len() < 100010 { panic!("capacity"); }
+    prepare(p,mode,body,id,xs,ys,out)
+}

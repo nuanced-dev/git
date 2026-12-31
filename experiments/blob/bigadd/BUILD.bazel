@@ -1,0 +1,17 @@
+load("//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "bigadd",
+    deps = ["//largeadd", "//bigreplace", "//rebuild", "//indexheader", "//indexrecords", "//addfile", "//largewrite", "//largeblob", "//looseread", "//loosepath", "//unframe", "//indexentry", "//frames", "//showfile", "//blob", "//library/std"],
+)
+
+rattle_binary(
+    name = "candidate",
+    root = "main.rs",
+    srcs = ["main.rs"],
+    proofs = [],
+    specs = [],
+    o3 = True,
+    fallback = False,
+    deps = [":bigadd", "//largeadd", "//bigreplace", "//rebuild", "//indexheader", "//indexrecords", "//addfile", "//largewrite", "//largeblob", "//looseread", "//loosepath", "//unframe", "//indexentry", "//frames", "//showfile", "//blob", "//library/std"],
+)

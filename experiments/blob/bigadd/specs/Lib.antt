@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.rebuild.specs use Entry
+from Rattle.bigreplace.specs use valid as replacement
+from Rattle.largeadd.specs use allowed
+pub from Rattle.largeadd.specs use serialize, five
+
+-- The caller checks that id is the SHA-1 digest of the returned frame.
+abbrev pub valid : List ℕ → ℕ → List ℕ → List ℕ → List Entry → List Entry → Type 0
+valid p mode body id xs ys = allowed p mode body × replacement p id xs ys

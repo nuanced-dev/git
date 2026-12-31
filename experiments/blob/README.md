@@ -536,3 +536,7 @@ example with tighter parent and size limits.
 ## M159 · Replace one staged decoder ID
 
 [Evidence and replay](evidence/bigreplace/README.md) compare update-index --cacheinfo with Git on the 2,349-entry experiments index, including exact restoration while preserving an unstaged edit.
+
+## M160 · Stage a working decoder edit
+
+[Evidence and replay](evidence/bigadd/README.md) compare literal add with Git on the 2,349-entry experiments index, including loose blob creation and restoration from the working file.

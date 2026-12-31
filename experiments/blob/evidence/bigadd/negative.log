@@ -1,0 +1,51 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //bigadd:bigadd; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //bigadd:candidate ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //bigadd:candidate; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/bigadd/BUILD.bazel:3:15: Checking the theorem of //bigadd:bigadd failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //bigadd:bigadd) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bigadd --output bazel-out/k8-fastbuild/bin/bigadd/bigadd.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 167 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> bigadd/src/lib.rt:2:1
+  |
+2 | pub fn prepare<'a>(p: &[u8], mode: u32, body: &[u8], id: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], out: &'a mut [u8]) -> (bool,&'a [u8])
+  | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; mode : ℕ; body : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦100010 ≤ length out.old⟧ where out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; mode : args.mode < (2 ^ 32); body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid target.now id.now xs.now ys.now⟧ where target = args.p, id = args.id, xs = args.xs, ys = args.xs, result = check.result; }; }
+      if-not-check : { is : check.result ≡ false; }
+      end-out : args.out.new ≡ args.out.old
+    goal returns-then-not-check, line 9 : ⟦(result.0 ≡ true) ↔ specs.valid p.now mode body.now id.now xs.now ys.now⟧ where p = args.p, mode = args.mode, body = args.body, id = args.id, xs = args.xs, ys = args.ys, result = (false, { now = []; })
+      -- no longer known: if-not-check, end-out
+      if-not-check : { is : check.result ≡ true; }
+      borrow-prepare : { new : List ℕ; length : length borrow-prepare.new ≡ length args.out.old; }
+      prepare : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.allowed p.now mode body.now; result.0 ≡ true → length body.now < 10000 → result.1.now ≡ specs.serialize body.now; result.0 ≡ true → 10000 ≤ length body.now → result.1.now ≡ specs.five body.now; result.0 ≡ false → result.1.now ≡ []⟧ where p = args.p, mode = args.mode, body = args.body, result = prepare.result; range-field-1-length : (2 * (length prepare.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) prepare.result.1.now; }
+      end-out : args.out.new ≡ borrow-prepare.new
+    goal returns, line 10 : ⟦(result.0 ≡ true) ↔ specs.valid p.now mode body.now id.now xs.now ys.now⟧ where p = args.p, mode = args.mode, body = args.body, id = args.id, xs = args.xs, ys = args.ys, result = prepare.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bigadd.crate.needs use prepare-returns-then-not-check-goal
+      pub prepare-returns-then-not-check {𝓁} : prepare-returns-then-not-check-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns-then-not-check known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.292s, Critical Path: 6.22s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the proposed index
