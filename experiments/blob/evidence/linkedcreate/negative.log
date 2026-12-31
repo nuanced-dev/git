@@ -1,0 +1,52 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedcreate:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedcreate:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedcreate:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkedcreate:linkedcreate; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedcreate:linkedcreate; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedcreate:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedcreate:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedcreate:linkedcreate; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkedcreate/BUILD.bazel:3:15: Checking the theorem of //linkedcreate:linkedcreate failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedcreate:linkedcreate) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedcreate --output bazel-out/k8-fastbuild/bin/linkedcreate/linkedcreate.theorem --threads 12 --logic-hashes ... (remaining 117 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> linkedcreate/src/lib.rt:2:1
+  |
+2 | pub fn prepare(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { file : slice-RefSlice-Value ℕ; back : slice-RefSlice-Value ℕ; admin : slice-RefSlice-Value ℕ; marker : slice-RefSlice-Value ℕ; common : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; head : slice-MutSlice-Value ℕ; }
+      requires : ⟦length head.old ≡ 41⟧ where head = args.head
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { file-length : (2 * (length args.file.now)) < (address_space target); file-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.file.now; back-length : (2 * (length args.back.now)) < (address_space target); back-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.back.now; admin-length : (2 * (length args.admin.now)) < (address_space target); admin-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.admin.now; marker-length : (2 * (length args.marker.now)) < (address_space target); marker-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.marker.now; common-length : (2 * (length args.common.now)) < (address_space target); common-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.common.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; head-last_length : length args.head.new ≡ length args.head.old; head-length : (2 * (length args.head.old)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.old; }
+      if-not : { is : true ≡ false; }
+      end-head : args.head.new ≡ args.head.old
+      -- no longer known: if-not, end-head
+      if-not : { is : true ≡ true; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.head.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.line x.now⟧ where x = args.id, out = { old = args.head.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-head : { head-length; head-items; }
+      end-head : args.head.new ≡ borrow-encode.new
+    goal returns, line 9 : ⟦(result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now id.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, id = args.id, result = encode.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedcreate.crate.needs use prepare-returns-goal
+      pub prepare-returns {𝓁} : prepare-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedcreate:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.125s, Critical Path: 6.45s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring worktree links

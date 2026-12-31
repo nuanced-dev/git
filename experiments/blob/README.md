@@ -792,3 +792,7 @@ example with tighter parent and size limits.
 ## M223 · Rebuild both tree tools from the freshly committed decoder package
 
 [Evidence and replay](evidence/linkedbootstrap/README.md) follow the staged package through commit, a fresh linked checkout and a rebuild of the reader and writer, including comparisons with the child’s Git trees.
+
+## M224 · Create an empty detached worktree with checked metadata
+
+[Evidence and replay](evidence/linkedcreate/README.md) compare two new worktrees with Git, including the absolute links, detached HEAD, shared directory record and worktree listing.

@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.linkedstage.specs use valid as links
+from Rattle.directref.specs use valid as identifier
+pub from Rattle.directref.specs use line
+
+-- Detached setup checks both links and the shared directory before emitting HEAD.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid file back admin marker common id =
+    links file back admin marker common × identifier id
