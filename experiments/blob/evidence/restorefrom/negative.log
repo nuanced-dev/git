@@ -1,0 +1,103 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //restorefrom:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //restorefrom:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //restorefrom:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //restorefrom:restorefrom; 1s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //restorefrom:restorefrom
+[11 / 16] Checking the theorem of //restorefrom:restorefrom; 1s processwrapper-sandbox
+ERROR: /rt/rattle/restorefrom/BUILD.bazel:3:15: Checking the theorem of //restorefrom:restorefrom failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //restorefrom:restorefrom) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name restorefrom --output bazel-out/k8-fastbuild/bin/restorefrom/restorefrom.theorem --threads 12 --logic-hashes ... (remaining 175 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `valid` has goals that its tactic doesn't prove
+  --> restorefrom/src/lib.rt:10:1
+   |
+10 | pub fn valid(request: &[u8], n: u8, p: &[u8], id: &[u8], xs: &[Entry<'_>], ys: &[Entry<'_>],
+   | ^
+      this-call : ThisCall
+      args : { request : slice-RefSlice-Value ℕ; n : ℕ; p : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; records : slice-MutSlice-Value ℕ; }
+      requires : ⟦length buf.old ≡ 4160; length records.old ≡ 532480⟧ where buf = args.buf, records = args.records
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; n : args.n < (2 ^ 8); p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; records-last_length : length args.records.new ≡ length args.records.old; records-length : (2 * (length args.records.old)) < (address_space target); records-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.records.old; }
+      parse-ok : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : (result.0 ≡ true) ↔ specs.supported b.now; result.0 ≡ true → result.1 ≡ specs.distance (drop 5 b.now); result.0 ≡ true → result.2.now ≡ specs.file (drop 5 b.now)⟧ where b = args.request, result = parse-ok.result; range-field-1 : parse-ok.result.1 < (2 ^ 8); range-field-2-length : (2 * (length parse-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.2.now; }
+      if-ok : { is : parse-ok.result.0 ≡ true; }
+      if-k-k : { is : parse-ok.result.1 ≡ parse-ok.result.1; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = parse-ok.result.2, y = args.p, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      borrow-valid : { new : List ℕ; length : length borrow-valid.new ≡ length args.records.old; }
+      borrow-valid-then-same : { new : List ℕ; length : length borrow-valid-then-same.new ≡ length args.buf.old; }
+      -- no longer known: if-ok, if-k-k, same, if-same, borrow-valid, borrow-valid-then-same
+      after-if-ok : { buf : List ℕ; records : List ℕ; value : Bool; buf-keeps_length : length after-if-ok.buf ≡ length args.buf.old; records-keeps_length : length after-if-ok.records ≡ length args.records.old; branch :
+      | inl way
+        if-ok : { is : parse-ok.result.0 ≡ true; }
+        if-k-k : { is : parse-ok.result.1 ≡ parse-ok.result.1; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = parse-ok.result.2, y = args.p, result = same.result; }; }
+        if-same : { is : same.result ≡ true; }
+        borrow-valid : { new : List ℕ; length : length borrow-valid.new ≡ length args.records.old; }
+        borrow-valid-then-same : { new : List ℕ; length : length borrow-valid-then-same.new ≡ length args.buf.old; }
+        valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid p.now id.now xs.now ys.now⟧ where p = args.p, id = args.id, xs = args.xs, ys = args.ys, result = valid.result; }; }
+        ranges-returned-buf : { buf-length; buf-items; }
+        ranges-returned-records : { records-length; records-items; }
+        if-valid : { is : valid.result ≡ true; }
+        buf-is : after-if-ok.buf ≡ borrow-valid-then-same.new
+        records-is : after-if-ok.records ≡ borrow-valid.new
+        value-is : after-if-ok.value ≡ true
+      | inr way
+        not-then-ok : { buf : List ℕ; records : List ℕ; buf-keeps_length : length not-then-ok.buf ≡ length args.buf.old; records-keeps_length : length not-then-ok.records ≡ length args.records.old; branch :
+        | inl way
+          if-ok : { is : parse-ok.result.0 ≡ false; }
+          buf-is : not-then-ok.buf ≡ args.buf.old
+          records-is : not-then-ok.records ≡ args.records.old
+        | inr (inl way)
+          if-ok : { is : parse-ok.result.0 ≡ true; }
+          if-k-k : { is : ¬ (parse-ok.result.1 ≡ parse-ok.result.1); }
+          buf-is : not-then-ok.buf ≡ args.buf.old
+          records-is : not-then-ok.records ≡ args.records.old
+        | inr (inr (inl way))
+          -- as in the way before, through if-ok
+          if-k-k : { is : parse-ok.result.1 ≡ parse-ok.result.1; }
+          same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = parse-ok.result.2, y = args.p, result = same.result; }; }
+          if-same : { is : same.result ≡ false; }
+          buf-is : not-then-ok.buf ≡ args.buf.old
+          records-is : not-then-ok.records ≡ args.records.old
+        | inr (inr (inr way))
+          -- as in the way before, through same
+          if-same : { is : same.result ≡ true; }
+          borrow-valid : { new : List ℕ; length : length borrow-valid.new ≡ length args.records.old; }
+          borrow-valid-then-same : { new : List ℕ; length : length borrow-valid-then-same.new ≡ length args.buf.old; }
+          valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid p.now id.now xs.now ys.now⟧ where p = args.p, id = args.id, xs = args.xs, ys = args.ys, result = valid.result; }; }
+          ranges-returned-buf : { buf-length; buf-items; }
+          ranges-returned-records : { records-length; records-items; }
+          if-valid : { is : valid.result ≡ false; }
+          buf-is : not-then-ok.buf ≡ borrow-valid-then-same.new
+          records-is : not-then-ok.records ≡ borrow-valid.new
+        }
+        ranges-not-then-ok : { buf-length; buf-items; records-length; records-items; }
+        buf-is : after-if-ok.buf ≡ not-then-ok.buf
+        records-is : after-if-ok.records ≡ not-then-ok.records
+        value-is : after-if-ok.value ≡ false
+      }
+      ranges-after-if-ok : { buf-length; buf-items; records-length; records-items; }
+      end-records : args.records.new ≡ after-if-ok.records
+      end-buf : args.buf.new ≡ after-if-ok.buf
+    goal returns, line 17 : ⟦(result ≡ true) ↔ specs.valid request.now n p.now id.now xs.now ys.now⟧ where request = args.request, n = args.n, p = args.p, id = args.id, xs = args.xs, ys = args.ys, result = after-if-ok.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.restorefrom.crate.needs use valid-returns-goal
+      pub valid-returns {𝓁} : valid-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      valid-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //restorefrom:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.311s, Critical Path: 5.80s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the requested distance

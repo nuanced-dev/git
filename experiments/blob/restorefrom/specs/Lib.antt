@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from native.List use drop
+from std.Path use ◌≡◌
+from Rattle.indexsequence.specs use Entry
+from Rattle.ancestorfile.specs use supported, distance, file
+from Rattle.unstage.specs use valid as transition
+
+abbrev pub valid : List ℕ → ℕ → List ℕ → List ℕ → List Entry → List Entry → Type 0
+valid request n p id xs ys = supported request ×
+    (distance (drop 5 request) ≡ n) × (file (drop 5 request) ≡ p) ×
+    transition p id xs ys

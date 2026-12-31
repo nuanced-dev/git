@@ -1,0 +1,24 @@
+use indexsequence::Entry;
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn valid(request: &[u8], n: u8, p: &[u8], id: &[u8], xs: &[Entry<'_>], ys: &[Entry<'_>],
+                 buf: &mut [u8], records: &mut [u8]) -> bool
+    requires { length buf.old ≡ 4160 }
+    requires { length records.old ≡ 532480 }
+    ensures { (result ≡ true) ↔ specs.valid request.now n p.now id.now xs.now ys.now }
+{
+    let (ok,k,path) = ancestorfile::parse(request);
+    ok && k == n && same(path,p) && unstage::valid(p,id,xs,ys,buf,records)
+}
+
+pub fn checked(request: &[u8], n: u8, p: &[u8], id: &[u8], xs: &[Entry<'_>], ys: &[Entry<'_>],
+               buf: &mut [u8], records: &mut [u8]) -> bool {
+    if buf.len() != 4160 || records.len() != 532480 { panic!("capacity"); }
+    valid(request,n,p,id,xs,ys,buf,records)
+}

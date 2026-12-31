@@ -1,0 +1,44 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //restorefrom:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //restorefrom:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //restorefrom:candidate (1 packages loaded, 9 targets configured).
+ERROR: /rt/rattle/restorefrom/BUILD.bazel:3:15: Running the bodies step of //restorefrom:restorefrom failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //restorefrom:restorefrom) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name restorefrom --threads 1 --output bazel-out/k8-fastbuild/bin/restorefrom/restorefrom.rtb --interface ... (remaining 74 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `bool`, found `()`
+  --> restorefrom/src/lib.rt:15:1
+   |
+15 | {
+   | ^
+
+found 1 error
+[7 / 16] Checking the contracts of //restorefrom:restorefrom; 0s processwrapper-sandbox ... (2 actions, 1 running)
+ERROR: /rt/rattle/restorefrom/BUILD.bazel:3:15: Checking the contracts of //restorefrom:restorefrom failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //restorefrom:restorefrom) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name restorefrom --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/restorefrom/restorefrom.contracts ... (remaining 174 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `bool`, found `()`
+  --> restorefrom/src/lib.rt:15:1
+   |
+15 | {
+   | ^
+
+found 1 error
+ERROR: /rt/rattle/restorefrom/BUILD.bazel:3:15: Checking the theorem of //restorefrom:restorefrom.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //restorefrom:restorefrom.tests) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name restorefrom --tests --output bazel-out/k8-fastbuild/bin/restorefrom/restorefrom.tests.theorem --threads 12 --logic-hashes ... (remaining 175 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `bool`, found `()`
+  --> restorefrom/src/lib.rt:15:1
+   |
+15 | {
+   | ^
+
+found 1 error
+INFO: Found 1 target...
+Target //restorefrom:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.923s, Critical Path: 0.72s
+INFO: 9 processes: 7 internal, 2 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

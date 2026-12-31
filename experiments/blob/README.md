@@ -272,3 +272,5 @@ example with tighter parent and size limits.
 [Milestone 64](evidence/ancestor/README.md) verifies the first-parent prefix for `HEAD~N` through distance 31 and returns the selected ID with LF.
 
 [Milestone 65](evidence/ancestorfile/README.md) verifies `HEAD~N:path` parsing and checks historical blob reads against Git through reversed merges.
+
+[Milestone 66](evidence/restorefrom/README.md) checks a literal staged restore against the selected ancestor distance, path and supplied source ID.
