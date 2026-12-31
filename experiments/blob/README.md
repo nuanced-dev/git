@@ -504,3 +504,7 @@ example with tighter parent and size limits.
 ## M151 · Export the staged decoder
 
 [Evidence and replay](evidence/largecheckout/README.md) compare one-file checkout into a fresh output directory with Git when HEAD, the index and the working file all differ.
+
+## M152 · Export the whole staged decoder package
+
+[Evidence and replay](evidence/largeexport/README.md) compare a single checkout-index --all export with Git across all 14 package files, including the staged historical decoder.

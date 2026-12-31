@@ -1,0 +1,19 @@
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+from native.List use length
+from std.Bool use true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Less
+from Rattle.rebuild.specs use Entry, item
+from Rattle.largecheckout.specs use allowed, destination
+
+abbrev pub exported : List ℕ → List Entry → List Entry → Type 0
+exported _ [] [] = true ≡ true
+exported prev (item p b ∷ xs) (item q c ∷ ys) =
+    (list_cmp nat_cmp prev p ≡ Less) × allowed p b ×
+    (destination p ≡ q) × (b ≡ c) × exported p xs ys
+exported _ _ _ = true ≢ true
+
+abbrev pub valid : List Entry → List Entry → Type 0
+valid xs ys = (length xs ≤ 128) × exported [] xs ys

@@ -1,0 +1,31 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn exported(prev: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.exported prev.now xs.now ys.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return ys.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        rebuild::Entry::Item(p,b) => match y {
+            rebuild::Entry::Item(q,c) => {
+                if prev.cmp(p) != std::cmp::Ordering::Less || b.len() >= 100000 { return false; }
+                if !same(b,c) || !addfile::literal(p) || q.len() < 4 { return false; }
+                let (prefix,tail) = q.split_at(4);
+                same(prefix,b"out/") && same(p,tail) && exported(p,xt,yt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid xs.now ys.now }
+{
+    xs.len() <= 128 && exported(&[],xs,ys)
+}

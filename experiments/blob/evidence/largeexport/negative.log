@@ -1,0 +1,154 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //largeexport:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //largeexport:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //largeexport:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //largeexport:largeexport; 0s processwrapper-sandbox ... (2 actions, 1 running)
+ERROR: /rt/rattle/largeexport/BUILD.bazel:8:14: Running the bodies step of //largeexport:candidate failed: (Exit 1): rattle failed: error executing RattleBodies command (from _binary rule target //largeexport:candidate) bazel-out/k8-fastbuild/bin/rattle bodies --crate-name candidate --threads 1 --output bazel-out/k8-fastbuild/bin/largeexport/candidate.rtb --interface bazel-out/k8-fastbuild/bin/library/core/core.rti ... (remaining 41 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `]`
+  --> largeexport/main.rs:12:59
+   |
+12 |         let end = u32::from_be_bytes([b[2],b[3],b[6..b[5]]) as usize;
+   |                                                           ^
+
+found 1 error
+[9 / 16] [Prepa] Checking the theorem of //largeexport:candidate ... (2 actions, 0 running)
+ERROR: /rt/rattle/largeexport/BUILD.bazel:8:14: Checking the theorem of //largeexport:candidate.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //largeexport:candidate.tests) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name candidate --tests --output bazel-out/k8-fastbuild/bin/largeexport/candidate.tests.theorem --threads 12 --logic-hashes ... (remaining 137 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `]`
+  --> largeexport/main.rs:12:59
+   |
+12 |         let end = u32::from_be_bytes([b[2],b[3],b[6..b[5]]) as usize;
+   |                                                           ^
+
+found 1 error
+ERROR: /rt/rattle/largeexport/BUILD.bazel:8:14: Checking the theorem of //largeexport:candidate failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //largeexport:candidate) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name candidate --output bazel-out/k8-fastbuild/bin/largeexport/candidate.theorem --threads 12 --logic-hashes ... (remaining 137 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected `]`
+  --> largeexport/main.rs:12:59
+   |
+12 |         let end = u32::from_be_bytes([b[2],b[3],b[6..b[5]]) as usize;
+   |                                                           ^
+
+found 1 error
+[11 / 16] Checking the theorem of //largeexport:largeexport; 0s processwrapper-sandbox
+ERROR: /rt/rattle/largeexport/BUILD.bazel:3:15: Checking the theorem of //largeexport:largeexport failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //largeexport:largeexport) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name largeexport --output bazel-out/k8-fastbuild/bin/largeexport/largeexport.theorem --threads 12 --logic-hashes ... (remaining 139 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `exported` has goals that its tactic doesn't prove
+ --> largeexport/src/lib.rt:9:1
+  |
+9 | fn exported(prev: &[u8], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { prev : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prev-length : (2 * (length args.prev.now)) < (address_space target); prev-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prev.now; xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.ys, result = is_empty.result; }; }
+      -- no longer known: in-None, is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-xt : { xt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-y : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.ys, result = split_first-y.result; }; range-variants; }
+      in-None-split_first : { is : split_first-y.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-y.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-yt : { yt-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      fields_of-y : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-y.field-0 fields_of-y.field-1; }
+      ranges-fields_of-y : { y-field-0-length : (2 * (length fields_of-y.field-0.now)) < (address_space target); y-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-0.now; y-field-1-length : (2 * (length fields_of-y.field-1.now)) < (address_space target); y-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-1.now; }
+      cmp : { result : cmp-Ordering-Value; ensures : { value : ⟦result ≡ cmp self.now other.now⟧ where self = { now = args.prev; }, other = { now = fields_of-x.field-0; }, result = cmp.result; }; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = cmp.result; }, other = { now = cmp-Ordering-make-Less; }, result = eq.result; }; }
+      after-if-not-eq-6 : { branch :
+      | inl way
+        if-not-eq : { is : eq.result ≡ false; }
+      | inr way
+        if-not-eq : { is : eq.result ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ge100000 : { is : 100000 ≤ len.result; }
+      }
+      -- no longer known: after-if-not-eq-6
+      if-not-eq : { is : eq.result ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-x.field-1, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge100000 : { is : len.result < 100000; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = fields_of-x.field-1, result = same.result; }; }
+      after-if-not-same-2 : { branch :
+      | inl way
+        after-if-not-same-3 : { branch :
+        | inl way
+          if-not-same : { is : same.result ≡ false; }
+        | inr way
+          if-not-same : { is : same.result ≡ true; }
+          literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = fields_of-x.field-0, result = literal.result; }; }
+          if-not-literal : { is : literal.result ≡ false; }
+        }
+      | inr way
+        if-not-same : { is : same.result ≡ true; }
+        literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = fields_of-x.field-0, result = literal.result; }; }
+        if-not-literal : { is : literal.result ≡ true; }
+        len-else-not-literal : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-y.field-0, result = len-else-not-literal.result; }; range : len-else-not-literal.result < (address_space target); }
+        if-len-lt4 : { is : len-else-not-literal.result < 4; }
+      }
+      -- no longer known: after-if-not-same-2
+      if-not-same : { is : same.result ≡ true; }
+      literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = fields_of-x.field-0, result = literal.result; }; }
+      if-not-literal : { is : literal.result ≡ true; }
+      len-else-not-literal : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-y.field-0, result = len-else-not-literal.result; }; range : len-else-not-literal.result < (address_space target); }
+      if-len-lt4 : { is : 4 ≤ len-else-not-literal.result; }
+      split_at-prefix : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = fields_of-y.field-0, middle = 4, result = split_at-prefix.result; range-field-0-length : (2 * (length split_at-prefix.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.0.now; range-field-1-length : (2 * (length split_at-prefix.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.1.now; }
+      same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-prefix.result.0, y = { now = (&exported-string-0).now; }, result = same-2.result; }; }
+      if-same : { is : same-2.result ≡ true; }
+      same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-0, y = split_at-prefix.result.1, result = same-then-same.result; }; }
+      if-same-then-same : { is : same-then-same.result ≡ true; }
+      -- no longer known: if-same, same-then-same, if-same-then-same
+      after-if-same : { value : Bool; branch :
+      | inl way
+        if-same : { is : same-2.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-0, y = split_at-prefix.result.1, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        exported : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.exported prev.now xs.now ys.now⟧ where prev = fields_of-x.field-0, xs = in-Some.field-0.1, ys = in-Some-split_first.field-0.1, result = exported.result; }; }
+        if-exported : { is : exported.result ≡ true; }
+        value-is : after-if-same.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same-2.result ≡ false; }
+        | inr (inl way)
+          if-same : { is : same-2.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-0, y = split_at-prefix.result.1, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through same-then-same
+          if-same-then-same : { is : same-then-same.result ≡ true; }
+          exported : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.exported prev.now xs.now ys.now⟧ where prev = fields_of-x.field-0, xs = in-Some.field-0.1, ys = in-Some-split_first.field-0.1, result = exported.result; }; }
+          if-exported : { is : exported.result ≡ false; }
+        }
+        value-is : after-if-same.value ≡ false
+      }
+    goal returns, line 23 : ⟦(result ≡ true) ↔ specs.exported prev.now xs.now ys.now⟧ where prev = args.prev, xs = args.xs, ys = args.ys, result = after-if-same.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.largeexport.crate.needs use exported-returns-goal
+      pub exported-returns {𝓁} : exported-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      exported-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //largeexport:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.664s, Critical Path: 6.76s
+INFO: 12 processes: 8 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring changes to exported bytes
