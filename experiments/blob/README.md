@@ -828,3 +828,7 @@ example with tighter parent and size limits.
 ## M232 · Populate a detached worktree at the primary revision
 
 [Evidence and replay](evidence/linkeddetach/README.md) compare the detached HEAD, index and entire experiments checkout with an independent Git worktree.
+
+## M233 · Populate a linked worktree from an existing branch
+
+[Evidence and replay](evidence/linkedexisting/README.md) compare a checkout one commit behind main with an independent Git checkout of the same branch.

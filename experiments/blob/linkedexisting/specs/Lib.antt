@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, []
+from std.Bool use true, false
+from Rattle.linkedhead.specs use valid as resolved
+from Rattle.linkedtree.specs use accepted
+pub from Rattle.linkedtree.specs use line, root
+
+-- Both proposed and installed HEAD must select the requested existing branch.
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid head source reference sibling name digest raw =
+    resolved true head source reference ×
+    resolved true sibling source reference × accepted reference name digest raw
