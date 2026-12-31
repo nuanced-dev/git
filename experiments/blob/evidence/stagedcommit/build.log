@@ -1,0 +1,17 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 13 targets (1 packages loaded, 0 targets configured)
+Analyzing: 13 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 13 targets (1 packages loaded, 8 targets configured).
+[23 / 31] Checking the contracts of //stagedcommit:stagedcommit; 1s processwrapper-sandbox
+[26 / 31] Checking the theorem of //stagedcommit:stagedcommit; 0s processwrapper-sandbox
+[27 / 31] [Prepa] Checking the typing of //stagedcommit:stagedcommit
+[27 / 31] Checking the typing of //stagedcommit:stagedcommit; 1s processwrapper-sandbox
+[28 / 31] Checking the verdict of //stagedcommit:candidate; 0s processwrapper-sandbox
+[29 / 31] [Prepa] RattlePublish stagedcommit/candidate
+INFO: Found 13 targets...
+INFO: Elapsed time: 13.183s, Critical Path: 12.70s
+INFO: 10 processes: 18 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions

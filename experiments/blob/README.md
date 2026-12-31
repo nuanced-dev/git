@@ -480,3 +480,7 @@ example with tighter parent and size limits.
 ## M145 · Write the decoder package tree
 
 [Evidence and replay](evidence/largelevel/README.md) show Git Verified writing the original, edited and restored trees from its staged package, with raw index IDs checked against loose blobs through 99,999 bytes.
+
+## M146 · Create commits from the staged package
+
+[Evidence and replay](evidence/stagedcommit/README.md) compare the original decoder, a one-file edit and its restoration with Git. Commit creation leaves the index and refs alone.
