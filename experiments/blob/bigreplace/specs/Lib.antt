@@ -1,0 +1,18 @@
+from std.Bool use true, false
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.List use length
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+
+-- A batch outside the selected path must be unchanged.
+abbrev pub replaced : List ℕ → List ℕ → List Entry → List Entry → Type 0
+replaced _ _ [] ys = length ys ≡ 0
+replaced _ _ (_ ∷ _) [] = true ≡ false
+replaced target id (item p a ∷ xs) (item q b ∷ ys) =
+    (p ≡ q) × (p ≡ target → b ≡ id) × (p ≢ target → b ≡ a) ×
+    replaced target id xs ys
+
+abbrev pub valid : List ℕ → List ℕ → List Entry → List Entry → Type 0
+valid target id xs ys = (length id ≡ 20) × (length xs ≤ 128) × replaced target id xs ys

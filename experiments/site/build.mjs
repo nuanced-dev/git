@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Review staged experiments changes.', latest, 'bigcached/README.md'],
+  ['Replace a staged decoder in the full index.', latest, 'bigreplace/README.md'],
+  ['Review staged experiments changes.', '14d2c4dbfb4c1190bf5fe830a553dadcc13b5475', 'bigcached/README.md'],
   ['List every staged experiments path.', '05ce1f2f0def2e91c42f4afc56c9e241e0ee13c9', 'bigstage/README.md'],
   ['Index the full experiments snapshot.', 'e01ae8b62c5cc5409f81beccc9fef1b6bd208a69', 'bigindex/README.md'],
   ['Compare successive snapshots.', 'd13a747209d19b7313f19686be0442034108d9e5', 'recursivediff/README.md'],
@@ -208,7 +209,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can list staged regular files and compare them with an earlier tree. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/bigcached/checked.log')}">test against Git</a>.</p>
+<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can list staged regular files, compare them with an earlier tree and replace one tracked ID in a synthetic index. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/bigreplace/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

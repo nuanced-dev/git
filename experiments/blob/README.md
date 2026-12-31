@@ -532,3 +532,7 @@ example with tighter parent and size limits.
 ## M158 · Review staged experiments changes
 
 [Evidence and replay](evidence/bigcached/README.md) compare diff --cached --no-renames --name-status -z against Git on two full experiments snapshots and an empty tree.
+
+## M159 · Replace one staged decoder ID
+
+[Evidence and replay](evidence/bigreplace/README.md) compare update-index --cacheinfo with Git on the 2,349-entry experiments index, including exact restoration while preserving an unstaged edit.

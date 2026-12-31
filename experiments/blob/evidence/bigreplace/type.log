@@ -1,0 +1,26 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //bigreplace:bigreplace; 1s processwrapper-sandbox
+ERROR: /rt/rattle/bigreplace/BUILD.bazel:3:15: Checking the contracts of //bigreplace:bigreplace failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //bigreplace:bigreplace) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name bigreplace --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/bigreplace/bigreplace.contracts --threads ... (remaining 133 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: give it as `◌≡◌ {A = …}`, with the operator written before its operands (braces cannot stand between an operator's parts), or put the numeral under a typed `let`
+  --> bigreplace/specs/Lib.antt:11:27
+   |
+11 | replaced _ _ (_ ∷ _) [] = 0 ≡ 1
+   |                           ^
+      the numeral `0` takes its meaning from the type expected here, which is not yet determined
+      it depends on ?0 (the implicit argument {A} of `◌≡◌`)
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.667s, Critical Path: 2.13s
+INFO: 9 processes: 5 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
