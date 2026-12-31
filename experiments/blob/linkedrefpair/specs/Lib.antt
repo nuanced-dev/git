@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.rebuild.specs use Entry
+from Rattle.linkedrefrestore.specs use restored as replace
+from Rattle.linkedrefinsert.specs use restored as insert
+
+-- Both steps use one qualified source and the same intermediate entries.
+abbrev pub restored : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Entry → List Entry → Type 0
+restored branch line a p r h b q s k xs mid ys =
+    replace a branch line p r h xs mid × insert b branch line q s k mid ys

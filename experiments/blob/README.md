@@ -900,3 +900,7 @@ example with tighter parent and size limits.
 ## M250 · Unstage a file absent from the source branch
 
 [Evidence and replay](evidence/linkedrefremove/README.md) show the index returning to its original listing while a local draft remains on disk.
+
+## M251 · Stage a replacement and addition under one index lock
+
+[Evidence and replay](evidence/linkedrefpair/README.md) compare both staged files with Git and show that a missing second path leaves the original index unchanged.

@@ -1,0 +1,9 @@
+#[total]
+pub fn check(branch: &[u8], line: &[u8], a: &[u8], p: &[u8], r: &[u8], h: &[u8],
+             b: &[u8], q: &[u8], s: &[u8], k: &[u8],
+             xs: &[rebuild::Entry<'_>], mid: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.restored branch.now line.now a.now p.now r.now h.now b.now q.now s.now k.now xs.now mid.now ys.now }
+{
+    linkedrefrestore::check(a,branch,line,p,r,h,xs,mid) &&
+        linkedrefinsert::check(b,branch,line,q,s,k,mid,ys)
+}
