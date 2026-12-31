@@ -1,0 +1,31 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn covered(d: &[u8], xs: &[rebuild::Entry<'_>], rs: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.covered d.now xs.now rs.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return rs.is_empty(); };
+    match x {
+        rebuild::Entry::Item(p,a) => {
+            if !dirstatus::matches(d,p,true) { return covered(d,xt,rs); }
+            let Some((r,rt)) = rs.split_first() else { return false; };
+            match r {
+                rebuild::Entry::Item(q,b) => same(p,q) && same(a,b) && covered(d,xt,rt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(d: &[u8], drops: &[rebuild::Entry<'_>], requests: &[rebuild::Entry<'_>], work: &[rebuild::Entry<'_>],
+             old: &[rebuild::Entry<'_>], mid: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid d.now drops.now requests.now work.now old.now mid.now new.now }
+{
+    covered(d,drops,drops) && covered(d,mid,requests) &&
+        mixedrestore::check(drops,requests,work,old,mid,new)
+}

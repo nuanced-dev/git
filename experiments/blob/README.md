@@ -608,3 +608,7 @@ example with tighter parent and size limits.
 ## M177 · Unstage new files alongside tracked edits
 
 [Evidence and replay](evidence/mixedrestore/README.md) show one new file and one tracked edit leaving the index together while newer working edits survive.
+
+## M178 · Stage tracked edits and deletions in a directory
+
+[Evidence and replay](evidence/trackedupdate/README.md) compare a literal directory update with Git while excluding a new file and an edit outside the decoder package.

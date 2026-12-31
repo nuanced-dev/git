@@ -1,0 +1,23 @@
+from std.Bool use true, false
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.List use length
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+from Rattle.dirstatus.specs use selects
+from Rattle.mixedrestore.specs use valid as transition
+
+-- Exactly the descendants of the literal directory in this ordered batch.
+abbrev pub covered : List ℕ → List Entry → List Entry → Type 0
+covered _ [] rs = length rs ≡ 0
+covered d (item p a ∷ xs) [] =
+    (selects d p true → true ≡ false) × covered d xs []
+covered d (item p a ∷ xs) (item q b ∷ rs) =
+    (selects d p true → (p ≡ q) × (a ≡ b) × covered d xs rs) ×
+    ((selects d p true → true ≡ false) → covered d xs (item q b ∷ rs))
+
+abbrev pub valid : List ℕ → List Entry → List Entry → List Entry → List Entry → List Entry → List Entry → Type 0
+valid d drops requests work old mid new =
+    covered d drops drops × covered d mid requests ×
+    transition drops requests work old mid new

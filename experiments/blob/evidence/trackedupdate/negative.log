@@ -1,0 +1,66 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //trackedupdate:trackedupdate; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //trackedupdate:trackedupdate; 2s processwrapper-sandbox
+[10 / 16] Checking the theorem of //trackedupdate:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //trackedupdate:trackedupdate; 4s processwrapper-sandbox
+ERROR: /rt/rattle/trackedupdate/BUILD.bazel:3:15: Checking the theorem of //trackedupdate:trackedupdate failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //trackedupdate:trackedupdate) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name trackedupdate --output bazel-out/k8-fastbuild/bin/trackedupdate/trackedupdate.theorem --threads 12 --logic-hashes ... (remaining 155 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+  --> trackedupdate/src/lib.rt:25:1
+   |
+25 | pub fn check(d: &[u8], drops: &[rebuild::Entry<'_>], requests: &[rebuild::Entry<'_>], work: &[rebuild::Entry<'_>],
+   | ^
+      this-call : ThisCall
+      args : { d : slice-RefSlice-Value ℕ; drops : slice-RefSlice-Value Entry-Value; requests : slice-RefSlice-Value Entry-Value; work : slice-RefSlice-Value Entry-Value; old : slice-RefSlice-Value Entry-Value; mid : slice-RefSlice-Value Entry-Value; new : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { d-length : (2 * (length args.d.now)) < (address_space target); d-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.d.now; drops-length : (length args.drops.now) < (address_space target); requests-length : (length args.requests.now) < (address_space target); work-length : (length args.work.now) < (address_space target); old-length : (length args.old.now) < (address_space target); mid-length : (length args.mid.now) < (address_space target); new-length : (length args.new.now) < (address_space target); }
+      after-if : { value : Bool; branch :
+      | inl way
+        if : { is : true ≡ true; }
+        covered : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.covered d.now xs.now rs.now⟧ where d = args.d, xs = args.mid, rs = args.requests, result = covered.result; }; }
+        if-covered : { is : covered.result ≡ true; }
+        check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid drops.now requests.now head.now old.now mid.now new.now⟧ where drops = args.drops, requests = args.requests, head = args.work, old = args.old, mid = args.mid, new = args.new, result = check.result; }; }
+        if-check : { is : check.result ≡ true; }
+        value-is : after-if.value ≡ true
+      | inr way
+        not-then : { branch :
+        | inl way
+          if : { is : true ≡ false; }
+        | inr (inl way)
+          if : { is : true ≡ true; }
+          covered : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.covered d.now xs.now rs.now⟧ where d = args.d, xs = args.mid, rs = args.requests, result = covered.result; }; }
+          if-covered : { is : covered.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through covered
+          if-covered : { is : covered.result ≡ true; }
+          check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid drops.now requests.now head.now old.now mid.now new.now⟧ where drops = args.drops, requests = args.requests, head = args.work, old = args.old, mid = args.mid, new = args.new, result = check.result; }; }
+          if-check : { is : check.result ≡ false; }
+        }
+        value-is : after-if.value ≡ false
+      }
+    goal returns, line 30 : ⟦(result ≡ true) ↔ specs.valid d.now drops.now requests.now work.now old.now mid.now new.now⟧ where d = args.d, drops = args.drops, requests = args.requests, work = args.work, old = args.old, mid = args.mid, new = args.new, result = after-if.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.trackedupdate.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.745s, Critical Path: 6.61s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects dropping a sibling path
