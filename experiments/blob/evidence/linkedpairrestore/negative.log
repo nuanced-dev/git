@@ -1,0 +1,80 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedpairrestore:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedpairrestore:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedpairrestore:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkedpairrestore:linkedpairrestore; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedpairrestore:linkedpairrestore; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedpairrestore:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedpairrestore:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedpairrestore:linkedpairrestore; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedpairrestore/BUILD.bazel:3:15: Checking the theorem of //linkedpairrestore:linkedpairrestore failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedpairrestore:linkedpairrestore) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedpairrestore --output bazel-out/k8-fastbuild/bin/linkedpairrestore/linkedpairrestore.theorem --threads 12 --logic-hashes ... (remaining 153 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> linkedpairrestore/src/lib.rt:2:1
+  |
+2 | pub fn check(line: &[u8], p: &[u8], r: &[u8], i: &[u8], q: &[u8], s: &[u8], j: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { line : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; r : slice-RefSlice-Value ℕ; i : slice-RefSlice-Value ℕ; q : slice-RefSlice-Value ℕ; s : slice-RefSlice-Value ℕ; j : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; mid : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; r-length : (2 * (length args.r.now)) < (address_space target); r-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.r.now; i-length : (2 * (length args.i.now)) < (address_space target); i-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.i.now; q-length : (2 * (length args.q.now)) < (address_space target); q-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.q.now; s-length : (2 * (length args.s.now)) < (address_space target); s-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.s.now; j-length : (2 * (length args.j.now)) < (address_space target); j-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.j.now; xs-length : (length args.xs.now) < (address_space target); mid-length : (length args.mid.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.p, b = args.r, result = selected.result; }; }
+      after-if-not-selected-2 : { branch :
+      | inl way
+        if-not-selected : { is : selected.result ≡ false; }
+      | inr way
+        if-not-selected : { is : selected.result ≡ true; }
+        if : { is : false ≡ true; }
+      }
+      -- no longer known: after-if-not-selected-2
+      if-not-selected : { is : selected.result ≡ true; }
+      if : { is : false ≡ false; }
+      borrow-decode : { new : List ℕ; }
+      decode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid xs.now; result ≡ true → out.new ≡ specs.raw xs.now; result ≡ true → specs.text out.new ≡ xs.now⟧ where xs = args.i, out = { old = replicate 20 0; new = borrow-decode.new; }, result = decode.result; }
+      ranges-returned-a : { a-length : length borrow-decode.new ≡ 20; a-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-decode.new; }
+      if-not-decode : { is : decode.result ≡ true; }
+      borrow-decode-else-not-decode : { new : List ℕ; }
+      -- no longer known: if-not-decode, borrow-decode-else-not-decode
+      after-if-not-decode-2 : { b : List ℕ; branch :
+      | inl way
+        if-not-decode : { is : decode.result ≡ false; }
+        b-is : after-if-not-decode-2.b ≡ replicate 20 0
+      | inr way
+        if-not-decode : { is : decode.result ≡ true; }
+        borrow-decode-else-not-decode : { new : List ℕ; }
+        decode-else-not-decode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid xs.now; result ≡ true → out.new ≡ specs.raw xs.now; result ≡ true → specs.text out.new ≡ xs.now⟧ where xs = args.j, out = { old = replicate 20 0; new = borrow-decode-else-not-decode.new; }, result = decode-else-not-decode.result; }
+        ranges-returned-b : { b-length : length borrow-decode-else-not-decode.new ≡ 20; b-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-decode-else-not-decode.new; }
+        if-not-decode-else-not-decode : { is : decode-else-not-decode.result ≡ false; }
+        b-is : after-if-not-decode-2.b ≡ borrow-decode-else-not-decode.new
+      }
+      ranges-after-if-not-decode-2 : { b-length; b-items; }
+      -- no longer known: after-if-not-decode-2, ranges-after-if-not-decode-2
+      if-not-decode : { is : decode.result ≡ true; }
+      borrow-decode-else-not-decode : { new : List ℕ; }
+      decode-else-not-decode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid xs.now; result ≡ true → out.new ≡ specs.raw xs.now; result ≡ true → specs.text out.new ≡ xs.now⟧ where xs = args.j, out = { old = replicate 20 0; new = borrow-decode-else-not-decode.new; }, result = decode-else-not-decode.result; }
+      ranges-returned-b : { b-length; b-items; }
+      if-not-decode-else-not-decode : { is : decode-else-not-decode.result ≡ true; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.staged p.now i.now q.now j.now xs.now mid.now ys.now⟧ where p = args.p, i = { now = borrow-decode.new; }, q = args.q, j = { now = borrow-decode-else-not-decode.new; }, xs = args.xs, mid = args.mid, ys = args.ys, result = check.result; }; }
+    goal returns, line 10 : ⟦(result ≡ true) ↔ specs.restored line.now p.now r.now i.now q.now s.now j.now xs.now mid.now ys.now⟧ where line = args.line, p = args.p, r = args.r, i = args.i, q = args.q, s = args.s, j = args.j, xs = args.xs, mid = args.mid, ys = args.ys, result = check.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedpairrestore.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedpairrestore:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.139s, Critical Path: 7.98s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the second tree request

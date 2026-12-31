@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.rebuild.specs use Entry
+from Rattle.oidcodec.specs use valid as hex, raw
+from Rattle.linkedpath.specs use selected
+from Rattle.linkedpairadd.specs use staged
+
+-- Two literal requests share one root. Their decoded IDs replace the
+-- corresponding stage entries in strict path order through the same middle batch.
+abbrev pub restored : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Entry → List Entry → Type 0
+restored line p r i q s j xs mid ys =
+    selected line p r × selected line q s × hex i × hex j × staged p (raw i) q (raw j) xs mid ys

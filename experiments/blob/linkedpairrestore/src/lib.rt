@@ -1,0 +1,11 @@
+#[total]
+pub fn check(line: &[u8], p: &[u8], r: &[u8], i: &[u8], q: &[u8], s: &[u8], j: &[u8],
+             xs: &[rebuild::Entry<'_>], mid: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.restored line.now p.now r.now i.now q.now s.now j.now xs.now mid.now ys.now }
+{
+    if !linkedpath::selected(line,p,r) || !linkedpath::selected(line,q,s) { return false; }
+    let mut a = [0u8;20];
+    let mut b = [0u8;20];
+    if !oidcodec::decode(i,&mut a) || !oidcodec::decode(j,&mut b) { return false; }
+    linkedpairadd::check(p,&a,q,&b,xs,mid,ys)
+}

@@ -932,3 +932,7 @@ example with tighter parent and size limits.
 ## M258 · Stage two tracked edits under one linked index lock
 
 [Evidence and replay](evidence/linkedpairadd/README.md) compare both staged files and every linked index record with Git, including status before and after staging.
+
+## M259 · Unstage two tracked edits and keep both working drafts
+
+[Evidence and replay](evidence/linkedpairrestore/README.md) compare both index replacements with Git while keeping the later working versions of the site and Rust files.
