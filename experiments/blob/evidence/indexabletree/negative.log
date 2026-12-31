@@ -1,0 +1,48 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexabletree:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //indexabletree:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexabletree:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //indexabletree:indexabletree; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexabletree:indexabletree; 0s processwrapper-sandbox
+ERROR: /rt/rattle/indexabletree/BUILD.bazel:3:15: Checking the theorem of //indexabletree:indexabletree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexabletree:indexabletree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexabletree --output bazel-out/k8-fastbuild/bin/indexabletree/indexabletree.theorem --threads 12 --logic-hashes ... (remaining 171 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `populated` has goals that its tactic doesn't prove
+ --> indexabletree/src/lib.rt:2:1
+  |
+2 | pub fn populated(cs: &[dircheck::Child<'_>]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { cs : slice-RefSlice-Value Child-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { cs-length : (length args.cs.now) < (address_space target); }
+      split_first-c : { result : option-Option-Value (TupleOf (cons (RefValue Child-Value) (cons (slice-RefSlice-Value Child-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.cs, result = split_first-c.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Child-Value) (cons (slice-RefSlice-Value Child-Value) nil))) → (split_first-c.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Child-Value) (cons (slice-RefSlice-Value Child-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-c.result ≡ option-Option-make-None (TupleOf (cons (RefValue Child-Value) (cons (slice-RefSlice-Value Child-Value) nil))); }
+      -- no longer known: in-None
+      in-Some : { field-0 : TupleOf (cons (RefValue Child-Value) (cons (slice-RefSlice-Value Child-Value) nil)); is : split_first-c.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Child-Value) (cons (slice-RefSlice-Value Child-Value) nil))) in-Some.field-0; }
+      ranges-rest : { rest-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-c : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; field-3 : slice-RefSlice-Value ℕ; field-4 : slice-RefSlice-Value Entry-Value; is : in-Some.field-0.0.now ≡ Child-make-Item fields_of-c.field-0 fields_of-c.field-1 fields_of-c.field-2 fields_of-c.field-3 fields_of-c.field-4; }
+      ranges-fields_of-c : { c-field-0-length : (2 * (length fields_of-c.field-0.now)) < (address_space target); c-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-0.now; c-field-1-length : (2 * (length fields_of-c.field-1.now)) < (address_space target); c-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-1.now; c-field-2-length : (2 * (length fields_of-c.field-2.now)) < (address_space target); c-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-2.now; c-field-3-length : (2 * (length fields_of-c.field-3.now)) < (address_space target); c-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-c.field-3.now; c-field-4-length : (length fields_of-c.field-4.now) < (address_space target); }
+      populated : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.populated cs.now⟧ where cs = in-Some.field-0.1, result = populated.result; }; }
+    goal returns, line 8 : ⟦(result ≡ true) ↔ specs.populated cs.now⟧ where cs = args.cs, result = populated.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexabletree.crate.needs use populated-returns-goal
+      pub populated-returns {𝓁} : populated-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      populated-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexabletree:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.041s, Critical Path: 5.56s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects allowing empty child trees

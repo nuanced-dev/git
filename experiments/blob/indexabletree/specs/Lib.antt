@@ -1,0 +1,18 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Bool use true, false
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length, take, drop
+from Rattle.trees.specs use Entry, item
+from Rattle.rebuild.specs use Entry as Pair, item as pair
+from Rattle.dircheck.specs use Child, child
+from Rattle.twolevel.specs use valid as snapshot
+
+abbrev pub populated : List Child → Type 0
+populated [] = true ≡ true
+populated (child _ _ _ _ rows ∷ cs) = (rows ≢ []) × populated cs
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair → List Child → List Pair → Type 0
+valid id name digest raw rows dirs cs files =
+    snapshot id name digest raw rows dirs cs files × populated cs

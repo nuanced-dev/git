@@ -364,3 +364,5 @@ example with tighter parent and size limits.
 [Milestone 110](evidence/commitidentity/README.md) compares the recorded author and committer values in order, including time zones.
 
 [Milestone 111](evidence/identitybuild/README.md) checks the recorded author and committer on the reviewed child before rebuilding both revisions.
+
+[Milestone 112](evidence/indexabletree/README.md) rejects empty child trees that disappear from a fresh file-only index.

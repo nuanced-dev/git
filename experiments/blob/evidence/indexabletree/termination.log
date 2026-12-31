@@ -1,0 +1,35 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexabletree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexabletree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexabletree:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //indexabletree:indexabletree; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //indexabletree:indexabletree; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //indexabletree:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //indexabletree:candidate; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/indexabletree/BUILD.bazel:3:15: Checking the theorem of //indexabletree:indexabletree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexabletree:indexabletree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexabletree --output bazel-out/k8-fastbuild/bin/indexabletree/indexabletree.theorem --threads 12 --logic-hashes ... (remaining 171 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `populated` is recursive and has to end, so it needs a size
+ --> indexabletree/src/lib.rt:2:1
+  |
+2 | pub fn populated(cs: &[dircheck::Child<'_>]) -> bool
+  | ^
+    it may call itself
+    a size is a ℕ, from its generics and arguments, that falls at each such call
+    define it in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      use Rattle.indexabletree.crate.given as given
+      abbrev pub populated-size {𝓁} : given.populated-size-type {𝓁}
+      populated-size cs = ..
+
+found 1 error
+INFO: Found 1 target...
+Target //indexabletree:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.602s, Critical Path: 7.06s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

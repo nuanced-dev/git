@@ -1,0 +1,18 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexabletree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexabletree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexabletree:candidate (1 packages loaded, 9 targets configured).
+[11 / 16] Checking the theorem of //indexabletree:indexabletree; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //indexabletree:indexabletree
+[13 / 16] [Prepa] Checking the verdict of //indexabletree:candidate
+[13 / 16] Checking the verdict of //indexabletree:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish indexabletree/candidate
+INFO: Found 1 target...
+Target //indexabletree:candidate up-to-date:
+  bazel-bin/indexabletree/candidate
+INFO: Elapsed time: 11.577s, Critical Path: 10.31s
+INFO: 7 processes: 9 action cache hit, 2 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions
