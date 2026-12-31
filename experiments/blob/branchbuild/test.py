@@ -1,0 +1,252 @@
+"""Rebuild the verifier after publishing two generations of the actual package against independent Git."""
+from pathlib import Path
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+for k in list(os.environ):
+    if k.startswith("GIT_"):
+        del os.environ[k]
+os.environ.update(GIT_EXEC_PATH="/git",GIT_CONFIG_GLOBAL="/dev/null",
+                  GIT_CONFIG_NOSYSTEM="1",GIT_INDEX_VERSION="2")
+for role in ("AUTHOR","COMMITTER"):
+    for key,value in (("NAME","Test"),("EMAIL","test@example.org"),("DATE","1117148400 +0000")):
+        os.environ[f"GIT_{role}_{key}"] = value
+here = Path.cwd()
+files = ["src/lib.rt","specs/Lib.antt","proofs/Lib.antt","proofs/Invariants.antt",
+         "main.rs","BUILD.bazel","check.sh","test.py"]
+sources = {f:(here/f).read_bytes() for f in files}
+isolated = {**os.environ,"PATH":"/nonexistent"}
+isolated.pop("GIT_EXEC_PATH")
+
+
+def git(root,*args):
+    return subprocess.run(["/git/git",*args],cwd=root,capture_output=True,check=True).stdout
+
+
+def candidate(script,*args):
+    return subprocess.run([sys.executable,here.parent/script,*args],cwd=repo,
+                          capture_output=True,check=True,env=isolated,timeout=120).stdout
+
+
+def stage(items):
+    for name,body in items.items():
+        for root in (repo,oracle):
+            file = root/name
+            if body is None:
+                file.unlink()
+                continue
+            file.parent.mkdir(exist_ok=True,parents=True)
+            file.write_bytes(body)
+            file.chmod(0o644)
+    candidate("blobguard/batch.py","add","--",*items)
+    git(oracle,"--literal-pathspecs","add","--",*items)
+
+
+def graph(root,oid):
+    result = {}
+    for row in git(root,"rev-list","--objects",oid).splitlines():
+        obj = row.split()[0]
+        kind = git(root,"cat-file","-t",obj).strip()
+        result[obj] = (kind,git(root,"cat-file",kind,obj))
+    return result
+
+
+def check(parent,label,expected):
+    output = candidate("advance/publish.py","main",parent,label)
+    tree = git(oracle,"write-tree").strip()
+    args = ["-p",parent] if parent else []
+    assert output == git(oracle,"commit-tree",tree,*args,"-m",label)
+    oid = output.strip()
+    git(oracle,"update-ref","refs/heads/main",oid,parent or b"0"*40)
+    for root in (repo,oracle):
+        assert git(root,"rev-parse","HEAD") == output
+        assert (root/".git/HEAD").read_bytes() == b"ref: refs/heads/main\n"
+    assert git(repo,"ls-files","--stage","-z") == git(oracle,"ls-files","--stage","-z")
+    objects = graph(repo,b"HEAD")
+    assert objects == graph(oracle,b"HEAD")
+    print(f"{label:6}  {len(expected)} files  {len(objects):2} objects  HEAD {oid[:12].decode()}")
+
+
+def packet(rows):
+    return bytes([len(rows)])+b"".join(len(p).to_bytes(2,"big")+len(b).to_bytes(2,"big")+p+b
+                                       for p,b in rows)
+
+
+def challenge(binary,original,recovered,listing,tag,other):
+    def run(left,right,status,raw=None,version=tag,changes=report):
+        if raw is None:
+            raw = b"".join(p+b"\0" for p,_ in left)
+        p = subprocess.run([binary],input=bytes([version])+len(changes).to_bytes(2,"big")+changes+packet(left)+packet(right)+raw,capture_output=True,env=isolated)
+        assert p.returncode == status and not p.stdout, (p.returncode,p.stderr[:100])
+    run(original,recovered,0,listing)
+    for bad in (b"",report[:-1],report[17:],report[17:]+report[:17],
+                report.replace(b"M",b"A"),report+b"D\0extra\0"):
+        run(original,recovered,2,listing,changes=bad)
+    run(original,recovered,2,listing,3-tag)
+    run(original,other,2,listing)
+    for bad in (listing[:-1],listing+b"extra\0",b"obsolete\0"+listing,listing.replace(b"\0",b"\n"),b""):
+        run(original,recovered,2,bad)
+    path,body = recovered[0]
+    run(original,original,2)
+    run(original,[(b"bad/"+path[4:],body)]+recovered[1:],2)
+    for bad in (recovered[:-1],recovered[::-1],recovered+recovered[:1],
+                [(path+b"x",body)]+recovered[1:],[(path,body+b"x")]+recovered[1:]):
+        run(original,bad,2)
+    for bad in ([],original[::-1],original[:1]*2,[(b"../x",b"")],[(b".git/x",b"")],
+                [(b"x",b"x"*10000)],[(b"%03d"%i,b"") for i in range(129)]):
+        run(bad,[(b"out/"+p,b) for p,b in bad],2)
+    run([(b"x",bytes(9999))],[(b"out/x",bytes(9999))],0)
+
+
+def manifest(root):
+    result = []
+    for file in sorted((root/"out").rglob("*")):
+        assert not file.is_symlink()
+        if not file.is_dir():
+            assert file.is_file()
+            result.append((os.fsencode(file.relative_to(root)),file.read_bytes()))
+    return sorted(result)
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    repo,oracle = Path(tmp)/"candidate",Path(tmp)/"oracle"
+    subprocess.run([sys.executable,here.parent/"initrepo/init.py","init","-b","main",repo.name],
+                   cwd=tmp,check=True,env=isolated)
+    git(tmp,"init","-q","--template=","-b","main","--object-format=sha1",oracle.name)
+    git(oracle,"config","core.logAllRefUpdates","false")
+    first = sources.copy()
+    for name,pattern in (("src/lib.rt",b"tag == 2"),("specs/Lib.antt","tag ≡ 2".encode())):
+        key = name
+        assert first[key].count(pattern) == 1
+        first[key] = first[key].replace(pattern,pattern[:-1]+b"1")
+    trusted = sorted((p.encode(),b) for p,b in first.items())
+    stage(first)
+    check(b"","root",first)
+    parent = candidate("headref/head.py",".git").strip()
+    stage({k:v for k,v in sources.items() if v != first[k]})
+    check(parent,"child",sources)
+    git(repo,"fsck","--strict","--no-dangling")
+    print("PASS both complete Git histories match and strict fsck passes")
+    for root in (repo,oracle):
+        (root/"src/lib.rt").write_bytes(b"broken")
+        (root/"extra.rt").write_bytes(b"untracked")
+    report = candidate("chaindiff/diff.py","HEAD~1")
+    assert report == git(oracle,"diff","--no-renames","--name-status","-z","HEAD~1","HEAD","--")
+    assert report == b"M\0specs/Lib.antt\0M\0src/lib.rt\0"
+    print("PASS HEAD~1 to HEAD matches Git exactly, specs/Lib.antt and src/lib.rt modified")
+    workspace = Path("/rt/rattle")
+    codes, snapshots = [], []
+    for tag,expected,other in [(1,first,sources),(2,sources,first)]:
+        selector = f"HEAD~{2-tag}"
+        for root in (repo,oracle):
+            (root/".git/index").unlink()
+        assert candidate("readancestor/recover.py","read-tree",selector) == git(oracle,"read-tree",selector) == b""
+        assert git(repo,"ls-files","--stage","-z") == git(oracle,"ls-files","--stage","-z")
+        flags = ["checkout-index","--prefix=out/","--all"]
+        assert candidate("checkoutall/export.py",*flags) == git(oracle,*flags) == b""
+        original = sorted((p.encode(),b) for p,b in expected.items())
+        listing = git(oracle,"ls-tree","-rz","--name-only",selector)
+        assert listing == b"".join(p+b"\0" for p,_ in original)
+        recovered = manifest(repo)
+        snapshots.append((original,recovered,listing))
+        assert recovered == manifest(oracle) == [(b"out/"+p,b) for p,b in original]
+        print(f"PASS {selector} recovers all 8 files and matches the Git index and export")
+        for root in (repo,oracle):
+            assert (root/"src/lib.rt").read_bytes() == b"broken"
+            (root/"out").rename(root/f"export{tag}")
+
+    from branchtip.tip import observe
+    from parentedit.files import part, revision
+    from treesources.files import fields
+
+    def committed(oid,root=repo):
+        header,data,_ = revision(root/".git/objects",oid)
+        return part(header,data)
+
+    child = candidate("headref/head.py",".git").strip()
+    root_packet,child_packet = committed(parent),committed(child)
+
+    def gate(left,right,changes=report,accept=False,reverse=False,
+             baseline=trusted,pair=None,previous=False,branch=b"main"):
+        def export(rows):
+            return bytes([len(rows)])+b"".join(fields(p,b) for p,b in rows)
+        prefix = child_packet+root_packet if reverse else root_packet+child_packet
+        if pair is not None:
+            prefix = pair
+        reference = export(baseline)
+        if not previous:
+            reference += fields(*observe(repo/".git",branch),branch)
+        data = prefix+export(left)+export(right)+reference+changes
+        kernel = "baselinebuild" if previous else "branchbuild"
+        result = subprocess.run([here.parent/kernel/"candidate"],input=data,
+                                capture_output=True,env=isolated,timeout=30)
+        assert result.returncode == (0 if accept else 2) and not result.stdout
+
+    left,right = (s[1] for s in snapshots)
+    gate(left,right,accept=True)
+    print("PASS both exports match the approved parent and child before building")
+    def hidden(rows):
+        return [(p,b+b"!" if p==b"out/main.rs" else b) for p,b in rows]
+    gate(hidden(left),hidden(right))
+    gate(hidden(left),right)
+    gate(left,hidden(right))
+    print("PASS matching hidden edits and either one-sided edit refused")
+    gate(right,left)
+    gate(right,left,reverse=True)
+    gate(left[:-1],right)
+    gate(left,right[:-1])
+    gate(left,right[::-1])
+    gate(left,right,report[:-1])
+    print("PASS swapped exports, reversal, two omissions, reordering and bad report refused")
+
+    for bad in ([],trusted[:-1],trusted[::-1],trusted+trusted[:1],snapshots[1][0]):
+        gate(left,right,baseline=bad)
+    print("PASS five incorrect baseline manifests refused")
+
+    git(repo,"update-ref","refs/heads/review",child)
+    git(repo,"symbolic-ref","HEAD","refs/heads/review")
+    assert git(repo,"symbolic-ref","HEAD").strip() == b"refs/heads/review"
+    assert git(repo,"rev-parse","HEAD").strip() == child
+    gate(left,right,previous=True,accept=True)
+    gate(left,right)
+    gate(left,right,branch=b"review",accept=True)
+    print("PASS same child on review passes M104 and fails M106 when main is expected")
+    print("PASS explicitly expecting review accepts the same pair")
+    git(repo,"update-ref","--no-deref","HEAD",child)
+    assert git(repo,"rev-parse","HEAD").strip() == child
+    gate(left,right)
+    git(repo,"symbolic-ref","HEAD","refs/heads/main")
+    git(repo,"update-ref","refs/heads/main",parent,child)
+    assert git(repo,"rev-parse","HEAD").strip() == parent
+    gate(left,right)
+    print("PASS detached HEAD and stale main refused before compilation")
+    git(repo,"update-ref","refs/heads/main",child,parent)
+    gate(left,right,accept=True)
+    print("PASS restored main points to the reviewed child")
+
+    for tag,expected,other in [(1,first,sources),(2,sources,first)]:
+        original,recovered,listing = snapshots[tag-1]
+        swapped = sorted((b"out/"+p.encode(),b) for p,b in other.items())
+        with tempfile.TemporaryDirectory(prefix="review_",dir=workspace) as fresh:
+            package = Path(fresh)
+            shutil.copytree(repo/f"export{tag}",package,dirs_exist_ok=True)
+            assert sorted(str(f.relative_to(package)) for f in package.rglob("*") if f.is_file()) == sorted(expected)
+            for name,body in expected.items():
+                assert (package/name).read_bytes() == body
+            subprocess.run(["bash","/tmp/build.sh",f"//{package.name}:candidate"],cwd=workspace,check=True)
+            out = workspace/"bazel-bin"/package.name
+            binary = out/"candidate"
+            subprocess.run(["sha256sum",binary,out/"candidate.verdict",out/"reviewbuild.theorem"],check=True)
+            assert binary.read_bytes() == (out/"candidate.verdict").read_bytes()
+            challenge(binary,original,recovered,listing,tag,swapped)
+            if tag == 2:
+                challenge(here/"candidate",original,recovered,listing,tag,swapped)
+            print(f"PASS v{tag} matches its verdict and rejects 27 challenges including v{3-tag}")
+            target = Path(tmp)/f"code{tag}"
+            subprocess.run(["objcopy","-O","binary","--only-section=.text",binary,target],check=True)
+            codes.append(target.read_bytes())
+    assert all(codes) and codes[0] != codes[1]
+    print("PASS the two recovered executables have distinct machine code")

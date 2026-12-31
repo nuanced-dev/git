@@ -1,0 +1,24 @@
+d267835232bdd8f558540c117fcd998c16be2b7b24ded1ef61ed4774ac12d709  reviewbuild/check.sh
+723b9296553b85e4a3be7c718c74259b7fbdff5c37bad8251dcce308241f965f  branchbuild/test.py
+809f0826d7fb2c24a974caac2b280efd696eac2bde39f7ca2836486f83e317a6  branchbuild/check.sh
+root    8 files  13 objects  HEAD 6f02b12ff886
+child   8 files  19 objects  HEAD c9fd644f9a2c
+PASS both complete Git histories match and strict fsck passes
+PASS HEAD~1 to HEAD matches Git exactly, specs/Lib.antt and src/lib.rt modified
+PASS HEAD~1 recovers all 8 files and matches the Git index and export
+PASS HEAD~0 recovers all 8 files and matches the Git index and export
+PASS both exports match the approved parent and child before building
+PASS matching hidden edits and either one-sided edit refused
+PASS swapped exports, reversal, two omissions, reordering and bad report refused
+PASS five incorrect baseline manifests refused
+PASS same child on review passes M104 and fails M106 when main is expected
+PASS explicitly expecting review accepts the same pair
+PASS detached HEAD and stale main refused before compilation
+PASS restored main points to the reviewed child
+PASS HEAD~1 recovers all 8 files and matches the Git index and export
+Traceback (most recent call last):
+  File "/tmp/tmp.qsRipTlR2D/reviewbuild/../branchbuild/test.py", line 247, in <module>
+    (root/"out").rename(root/f"export{tag}")
+  File "/usr/lib/python3.11/pathlib.py", line 1176, in rename
+    os.rename(self, target)
+OSError: [Errno 39] Directory not empty: '/tmp/tmp3ev8vjmk/candidate/out' -> '/tmp/tmp3ev8vjmk/candidate/export1'
