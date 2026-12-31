@@ -500,3 +500,7 @@ example with tighter parent and size limits.
 ## M150 · Stage an earlier decoder without losing working edits
 
 [Evidence and replay](evidence/largerestore/README.md) show a literal staged restore from HEAD~1 and HEAD~2 in an isolated copy of the decoder package.
+
+## M151 · Export the staged decoder
+
+[Evidence and replay](evidence/largecheckout/README.md) compare one-file checkout into a fresh output directory with Git when HEAD, the index and the working file all differ.

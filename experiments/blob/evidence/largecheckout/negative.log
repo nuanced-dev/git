@@ -1,0 +1,74 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //largecheckout:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //largecheckout:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //largecheckout:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //largecheckout:largecheckout; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //largecheckout:largecheckout; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //largecheckout:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //largecheckout:largecheckout; 3s processwrapper-sandbox
+ERROR: /rt/rattle/largecheckout/BUILD.bazel:3:15: Checking the theorem of //largecheckout:largecheckout failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //largecheckout:largecheckout) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name largecheckout --output bazel-out/k8-fastbuild/bin/largecheckout/largecheckout.theorem --threads 12 --logic-hashes ... (remaining 131 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> largecheckout/src/lib.rt:2:1
+  |
+2 | pub fn prepare(p: &[u8], body: &[u8], dst: &mut [u8], data: &mut [u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; body : slice-RefSlice-Value ℕ; dst : slice-MutSlice-Value ℕ; data : slice-MutSlice-Value ℕ; }
+      requires : ⟦length dst.old ≡ 4 + length p.now; length data.old ≡ length body.now⟧ where p = args.p, body = args.body, dst = args.dst, data = args.data
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; dst-last_length : length args.dst.new ≡ length args.dst.old; dst-length : (2 * (length args.dst.old)) < (address_space target); dst-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dst.old; data-last_length : length args.data.new ≡ length args.data.old; data-length : (2 * (length args.data.old)) < (address_space target); data-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.data.old; }
+      literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = args.p, result = literal.result; }; }
+      after-if-not-literal-2 : { branch :
+      | inl way
+        if-not-literal : { is : literal.result ≡ false; }
+      | inr way
+        if-not-literal : { is : literal.result ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ge100000 : { is : 100000 ≤ len.result; }
+      }
+      end-data : args.data.new ≡ args.data.old
+      end-dst : args.dst.new ≡ args.dst.old
+      -- no longer known: after-if-not-literal-2, end-data, end-dst
+      if-not-literal : { is : literal.result ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge100000 : { is : len.result < 100000; }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.dst.old; }
+      split_at_mut-prefix : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.dst.old; new = borrow-split_at_mut.new; }, middle = 4, result = split_at_mut-prefix.result; range-field-0-last_length : length split_at_mut-prefix.result.0.new ≡ length split_at_mut-prefix.result.0.old; range-field-0-length : (2 * (length split_at_mut-prefix.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-prefix.result.0.old; range-field-1-last_length : length split_at_mut-prefix.result.1.new ≡ length split_at_mut-prefix.result.1.old; range-field-1-length : (2 * (length split_at_mut-prefix.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-prefix.result.1.old; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-prefix.result.0.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-prefix.result.0.old; new = borrow-copy_from_slice.new; }, source = { now = (&prepare-string-0).now; }; }; }
+      ranges-returned-prefix : { prefix-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length split_at_mut-prefix.result.1.old; }
+      copy_from_slice-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-prefix.result.1.old; new = borrow-copy_from_slice-2.new; }, source = args.p; }; }
+      ranges-returned-path : { path-length : (2 * (length borrow-copy_from_slice-2.new)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-2.new; }
+      end-path : split_at_mut-prefix.result.1.new ≡ borrow-copy_from_slice-2.new
+      end-prefix : split_at_mut-prefix.result.0.new ≡ borrow-copy_from_slice.new
+      ranges-returned-dst : { dst-length; dst-items; }
+      borrow-copy_from_slice-3 : { new : List ℕ; length : length borrow-copy_from_slice-3.new ≡ length args.data.old; }
+      copy_from_slice-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = args.data.old; new = borrow-copy_from_slice-3.new; }, source = args.body; }; }
+      ranges-returned-data : { data-length; data-items; }
+      end-data : args.data.new ≡ borrow-copy_from_slice-3.new
+      end-dst : args.dst.new ≡ borrow-split_at_mut.new
+    goal returns-clause-unnamed-2, line 14 : ⟦result ≡ true → dst.new ≡ specs.destination p.now⟧ where p = args.p, dst = args.dst, result = true
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.largecheckout.crate.needs use prepare-returns-clause-unnamed-2-goal
+      pub prepare-returns-clause-unnamed-2 {𝓁} : prepare-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //largecheckout:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.416s, Critical Path: 6.25s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects changing the output prefix
