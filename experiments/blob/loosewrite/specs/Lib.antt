@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length
+from std.List use List
+from std.Bool use Bool, true
+from std.Path use ◌≡◌
+pub from Rattle.loosepath.specs use valid, path
+pub from Rattle.frames.specs use frame
+
+-- A present object can be reused only on exact inflated byte equality.
+abbrev pub allowed : List ℕ → List ℕ → Bool → List ℕ → Type 0
+allowed id b present old =
+    valid id × (length b < 10000) × (present ≡ true → old ≡ frame 0 b)

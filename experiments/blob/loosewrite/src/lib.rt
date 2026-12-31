@@ -1,0 +1,47 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn prepare<'a>(id: &[u8], b: &[u8], present: bool, old: &[u8], name: &mut [u8],
+                   scratch: &mut [u8], buf: &'a mut [u8]) -> (bool,&'a [u8])
+    requires { length name.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length buf.old }
+    ensures { (result.0 ≡ true) ↔ specs.allowed id.now b.now present old.now }
+    ensures { result.0 ≡ true → name.new ≡ specs.path id.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.frame 0 b.now }
+{
+    if b.len() >= 10000 || !loosepath::encode(id,name) { return (false,&[]); }
+    let raw = frames::frame(0,b,scratch,buf);
+    if present && !same(old,raw) { return (false,&[]); }
+    (true,raw)
+}
+
+pub fn checked<'a>(id: &[u8], b: &[u8], present: bool, old: &[u8], name: &mut [u8],
+                   scratch: &mut [u8], buf: &'a mut [u8]) -> (bool,&'a [u8]) {
+    if name.len() != 41 || scratch.len() < 10009 || buf.len() < 10011 { panic!("capacity"); }
+    prepare(id,b,present,old,name,scratch,buf)
+}
+
+#[total]
+pub fn round_trip<'a>(id: &[u8], b: &[u8], present: bool, old: &[u8], name: &mut [u8],
+                      buf: &'a mut [u8], expected: &mut [u8], scratch: &mut [u8],
+                      out: &mut [u8]) -> (bool,u8,&'a [u8])
+    requires { specs.allowed id.now b.now present old.now }
+    requires { length name.old ≡ 41 }
+    requires { length expected.old ≡ 41 }
+    requires { 10011 ≤ length buf.old }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { result.0 ≡ true }
+    ensures { result.1 ≡ 0 }
+    ensures { result.2.now ≡ b.now }
+{
+    let (ok,raw) = prepare(id,b,present,old,name,scratch,buf);
+    if !ok { return (false,0,&[]); }
+    looseread::verify(id,name,id,raw,expected,scratch,out)
+}

@@ -1,0 +1,91 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //loosewrite:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //loosewrite:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //loosewrite:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //loosewrite:loosewrite; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //loosewrite:loosewrite; 0s processwrapper-sandbox
+ERROR: /rt/rattle/loosewrite/BUILD.bazel:3:15: Checking the theorem of //loosewrite:loosewrite failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //loosewrite:loosewrite) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name loosewrite --output bazel-out/k8-fastbuild/bin/loosewrite/loosewrite.theorem --threads 12 --logic-hashes ... (remaining 129 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> loosewrite/src/lib.rt:9:1
+  |
+9 | pub fn prepare<'a>(id: &[u8], b: &[u8], present: bool, old: &[u8], name: &mut [u8],
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; present : Bool; old : slice-RefSlice-Value ℕ; name : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; buf : slice-MutSlice-Value ℕ; }
+      requires : ⟦length name.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length buf.old⟧ where old = args.old, name = args.name, scratch = args.scratch, buf = args.buf
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; old-length : (2 * (length args.old.now)) < (address_space target); old-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.old.now; name-last_length : length args.name.new ≡ length args.name.old; name-length : (2 * (length args.name.old)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge10000 : { is : len.result < 10000; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.name.old; }
+      -- no longer known: if-len-ge10000, borrow-encode
+      after-if-len-ge10000-2 : { name : List ℕ; name-keeps_length : length after-if-len-ge10000-2.name ≡ length args.name.old; branch :
+      | inl way
+        if-len-ge10000 : { is : 10000 ≤ len.result; }
+        name-is : after-if-len-ge10000-2.name ≡ args.name.old
+      | inr way
+        if-len-ge10000 : { is : len.result < 10000; }
+        borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.name.old; }
+        encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.path x.now; result ≡ true → specs.canonical out.new⟧ where x = args.id, out = { old = args.name.old; new = borrow-encode.new; }, result = encode.result; }
+        ranges-returned-name : { name-length; name-items; }
+        if-not-encode : { is : encode.result ≡ false; }
+        name-is : after-if-len-ge10000-2.name ≡ borrow-encode.new
+      }
+      ranges-after-if-len-ge10000-2 : { name-length; name-items; }
+      end-buf : args.buf.new ≡ args.buf.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-name : args.name.new ≡ after-if-len-ge10000-2.name
+      -- no longer known: after-if-len-ge10000-2, ranges-after-if-len-ge10000-2, end-buf, end-scratch, end-name
+      if-len-ge10000 : { is : len.result < 10000; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.name.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.path x.now; result ≡ true → specs.canonical out.new⟧ where x = args.id, out = { old = args.name.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-name : { name-length; name-items; }
+      if-not-encode : { is : encode.result ≡ true; }
+      borrow-frame : { new : List ℕ; length : length borrow-frame.new ≡ length args.buf.old; }
+      borrow-frame-2 : { new : List ℕ; length : length borrow-frame-2.new ≡ length args.scratch.old; }
+      frame-raw : { result : slice-RefSlice-Value ℕ; ensures : ⟦value : k < 3 → length b.now < 10000 → result.now ≡ specs.frame k b.now; (0 < length result.now) ↔ ((k < 3) × (length b.now < 10000))⟧ where k = 0, b = args.b, result = frame-raw.result; range-length : (2 * (length frame-raw.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) frame-raw.result.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      if-present : { is : args.present ≡ true; }
+      len-then-present : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len-then-present.result; }; range : len-then-present.result < (address_space target); }
+      len-then-present-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = frame-raw.result, result = len-then-present-2.result; }; range : len-then-present-2.result < (address_space target); }
+      if-len-len : { is : ¬ (len-then-present.result ≡ len-then-present-2.result); }
+      end-buf : args.buf.new ≡ borrow-frame.new
+      end-scratch : args.scratch.new ≡ borrow-frame-2.new
+      end-name : args.name.new ≡ borrow-encode.new
+      -- no longer known: if-present, len-then-present, len-then-present-2, if-len-len, end-buf, end-scratch, end-name
+      not-then-present : { branch :
+      | inl way
+        if-present : { is : args.present ≡ false; }
+      | inr way
+        if-present : { is : args.present ≡ true; }
+        len-then-present : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.old, result = len-then-present.result; }; range : len-then-present.result < (address_space target); }
+        len-then-present-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = frame-raw.result, result = len-then-present-2.result; }; range : len-then-present-2.result < (address_space target); }
+        if-len-len : { is : len-then-present.result ≡ len-then-present-2.result; }
+      }
+      end-buf : args.buf.new ≡ borrow-frame.new
+      end-scratch : args.scratch.new ≡ borrow-frame-2.new
+      end-name : args.name.new ≡ borrow-encode.new
+    goal returns, line 21 : ⟦(result.0 ≡ true) ↔ specs.allowed id.now b.now present old.now⟧ where id = args.id, b = args.b, present = args.present, old = args.old, result = (true, frame-raw.result)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.loosewrite.crate.needs use prepare-returns-goal
+      pub prepare-returns {𝓁} : prepare-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //loosewrite:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.948s, Critical Path: 6.10s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects comparing lengths alone

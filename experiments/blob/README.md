@@ -154,3 +154,5 @@ example with tighter parent and size limits.
 [Milestone 10](evidence/loosepath/README.md) maps full lowercase SHA-1 IDs to relative loose object paths and back.
 
 [Milestone 11](evidence/looseread/README.md) reads bounded loose objects and checks the requested ID against the supplied digest.
+
+[Milestone 12](evidence/loosewrite/README.md) prepares bounded loose blobs and requires exact inflated bytes before reuse.
