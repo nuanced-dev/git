@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['List earlier trees recursively.', latest, 'recursivetree/README.md'],
+  ['Compare successive snapshots.', latest, 'recursivediff/README.md'],
+  ['List earlier trees recursively.', '2154dd44cabd8ca9b85c73841a7daae99fd03c9a', 'recursivetree/README.md'],
   ['Rebuild the staged tree decoder.', '85681139c748fa499b67e1d0273e31069a5d17de', 'decoderbuild/README.md'],
   ['Export the whole decoder package.', '5e8fe2928a74ebb5498383cc68b20e371b1184e0', 'largeexport/README.md'],
   ['Export the staged decoder.', '611886d1c0a54130256d5ff947eedb01031c8d9a', 'largecheckout/README.md'],
@@ -204,7 +205,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We check version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/recursivetree/checked.log')}">test against Git</a>.</p>
+<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We check version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/recursivediff/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

@@ -1,0 +1,51 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //recursivediff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //recursivediff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //recursivediff:candidate (5 packages loaded, 32 targets configured).
+[19 / 40] Checking the contracts of //recursivediff:recursivediff; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[32 / 40] Checking the contracts of //recursivediff:recursivediff; 1s processwrapper-sandbox
+[33 / 40] Checking the theorem of //recursivediff:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[34 / 40] Checking the theorem of //recursivediff:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[35 / 40] Checking the theorem of //recursivediff:recursivediff; 3s processwrapper-sandbox
+ERROR: /rt/rattle/recursivediff/BUILD.bazel:3:15: Checking the theorem of //recursivediff:recursivediff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //recursivediff:recursivediff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name recursivediff --output bazel-out/k8-fastbuild/bin/recursivediff/recursivediff.theorem --threads 12 --logic-hashes ... (remaining 149 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `follows` has goals that its tactic doesn't prove
+ --> recursivediff/src/lib.rt:2:1
+  |
+2 | fn follows(prev: &[u8], xs: &[treediff::Entry<'_>]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { prev : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prev-length : (2 * (length args.prev.now)) < (address_space target); prev-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prev.now; xs-length : (length args.xs.now) < (address_space target); }
+      split_first-first : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-first.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-first.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      fields_of-first : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; field-2 : ℕ; field-3 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-first.field-0 fields_of-first.field-1 fields_of-first.field-2 fields_of-first.field-3; }
+      ranges-fields_of-first : { first-field-0-length : (2 * (length fields_of-first.field-0.now)) < (address_space target); first-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-first.field-0.now; first-field-1-length : (2 * (length fields_of-first.field-1.now)) < (address_space target); first-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-first.field-1.now; first-field-2 : fields_of-first.field-2 < (2 ^ 8); first-field-3-length : (2 * (length fields_of-first.field-3.now)) < (address_space target); first-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-first.field-3.now; }
+      order : { result : cmp-Ordering-Value; ensures : { value : ⟦result ≡ specs.list_cmp specs.nat_cmp a.now b.now⟧ where a = { now = []; }, b = fields_of-first.field-3, result = order.result; }; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = order.result; }, other = { now = cmp-Ordering-make-Less; }, result = eq.result; }; }
+    goal returns, line 8 : ⟦(result ≡ true) ↔ specs.follows prev.now xs.now⟧ where prev = args.prev, xs = args.xs, result = eq.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.recursivediff.crate.needs use follows-returns-goal
+      pub follows-returns {𝓁} : follows-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      follows-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //recursivediff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.627s, Critical Path: 6.31s
+INFO: 12 processes: 24 action cache hit, 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the preceding batch

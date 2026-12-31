@@ -516,3 +516,7 @@ example with tighter parent and size limits.
 ## M154 · List earlier trees recursively
 
 [Evidence and replay](evidence/recursivetree/README.md) compare NUL-delimited file listings across a merge, the public experiments snapshot, the decoder package and an empty tree.
+
+## M155 · Compare successive source snapshots
+
+[Evidence and replay](evidence/recursivediff/README.md) cover recursive name-status output across the public experiments trees before and after the recursive listing change.

@@ -1,0 +1,16 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Bool use true
+from Rattle.core.specs.Traits.Cmp use list_cmp, nat_cmp, Less
+from Rattle.rebuild.specs use Entry
+from Rattle.diffcheck.specs use Row, row, valid as aligned
+pub from Rattle.diffcheck.specs use output
+
+-- Boundary is the last union path, including paths that emitted no change.
+abbrev pub follows : List ℕ → List Row → Type 0
+follows _ [] = true ≡ true
+follows prev (row _ _ _ p ∷ _) = list_cmp nat_cmp prev p ≡ Less
+
+abbrev pub valid : List ℕ → List Entry → List Entry → List Row → Type 0
+valid prev old new xs = follows prev xs × aligned old new xs
