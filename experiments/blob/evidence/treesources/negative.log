@@ -1,0 +1,69 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treesources:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //treesources:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treesources:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //treesources:treesources; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //treesources:treesources; 0s processwrapper-sandbox
+ERROR: /rt/rattle/treesources/BUILD.bazel:3:15: Checking the theorem of //treesources:treesources failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //treesources:treesources) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name treesources --output bazel-out/k8-fastbuild/bin/treesources/treesources.theorem --threads 12 --logic-hashes ... (remaining 179 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> treesources/src/lib.rt:2:1
+  |
+2 | pub fn verify<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; rows : slice-RefSlice-Value Entry-Value; ds : slice-RefSlice-Value Entry-Value; cs : slice-RefSlice-Value Child-Value; files : slice-RefSlice-Value Entry-Value; sources : slice-RefSlice-Value Entry-Value; frames : slice-RefSlice-Value Frame-Value; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where ops = args.ops, expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; rows-length : (length args.rows.now) < (address_space target); ds-length : (length args.ds.now) < (address_space target); cs-length : (length args.cs.now) < (address_space target); files-length : (length args.files.now) < (address_space target); sources-length : (length args.sources.now) < (address_space target); frames-length : (length args.frames.now) < (address_space target); ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.out.old; }
+      borrow-verify-2 : { new : List Entry-Value; length : length borrow-verify-2.new ≡ length args.ops.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.expected.old; }
+      borrow-verify-4 : { new : List ℕ; length : length borrow-verify-4.new ≡ length args.scratch.old; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, result = verify.result; }; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-ops : { ops-length : (length borrow-verify-2.new) < (address_space target); }
+      ranges-returned-out : { out-length; out-items; }
+      after-if-verify : { value : Bool; branch :
+      | inl way
+        if-verify : { is : verify.result ≡ true; }
+        if : { is : true ≡ true; }
+        value-is : after-if-verify.value ≡ true
+      | inr way
+        not-then-verify : { branch :
+        | inl way
+          if-verify : { is : verify.result ≡ false; }
+        | inr way
+          if-verify : { is : verify.result ≡ true; }
+          if : { is : true ≡ false; }
+        }
+        value-is : after-if-verify.value ≡ false
+      }
+      end-out : args.out.new ≡ borrow-verify.new
+      end-scratch : args.scratch.new ≡ borrow-verify-4.new
+      end-expected : args.expected.new ≡ borrow-verify-3.new
+      end-ops : args.ops.new ≡ borrow-verify-2.new
+    goal returns, line 14 : ⟦(result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now sources.now frames.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, sources = args.sources, frames = args.frames, result = after-if-verify.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.treesources.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //treesources:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.142s, Critical Path: 6.66s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping source validation

@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.trees.specs use Entry
+from Rattle.rebuild.specs use Entry as Pair
+from Rattle.dircheck.specs use Child
+from Rattle.twolevel.specs use valid as snapshot
+from Rattle.manifestguard.specs use accepted, Frame
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair →
+    List Child → List Pair → List Pair → List Frame → Type 0
+valid id name digest raw rows dirs cs files sources frames =
+    snapshot id name digest raw rows dirs cs files × accepted files sources frames
