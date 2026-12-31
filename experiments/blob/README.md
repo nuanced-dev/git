@@ -592,3 +592,7 @@ example with tighter parent and size limits.
 ## M173 · Rebuild the decoder from the staged directory
 
 [Evidence and replay](evidence/dirbuild/README.md) check the staged package against its export and build directory, then exercise the recovered tree reader and writer.
+
+## M174 · Stage multiple tracked edits in one update
+
+[Evidence and replay](evidence/multiadd/README.md) compare three staged changes across two batches of the experiments index and check that a missing final file leaves the index intact.

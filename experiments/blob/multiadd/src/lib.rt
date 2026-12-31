@@ -1,0 +1,38 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn verify(edits: &[rebuild::Entry<'_>], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.merged edits.now xs.now ys.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return edits.is_empty() && ys.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        rebuild::Entry::Item(p,a) => match y {
+            rebuild::Entry::Item(q,b) => {
+                if !same(p,q) { return false; }
+                if let Some((e,es)) = edits.split_first() {
+                    match e {
+                        rebuild::Entry::Item(t,id) => {
+                            if same(p,t) {
+                                return id.len()==20 && same(b,id) && verify(es,xt,yt);
+                            }
+                        }
+                    }
+                }
+                same(b,a) && verify(edits,xt,yt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(edits: &[rebuild::Entry<'_>], xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid edits.now xs.now ys.now }
+{
+    xs.len() <= 128 && verify(edits,xs,ys)
+}

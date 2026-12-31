@@ -1,0 +1,21 @@
+from std.Bool use true, false
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.List use length
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item
+
+-- Consume each requested replacement once in index order.
+abbrev pub merged : List Entry → List Entry → List Entry → Type 0
+merged edits [] ys = (length edits ≡ 0) × (length ys ≡ 0)
+merged _ (_ ∷ _) [] = true ≡ false
+merged [] (item p a ∷ xs) (item q b ∷ ys) =
+    (p ≡ q) × (a ≡ b) × merged [] xs ys
+merged (item t id ∷ es) (item p a ∷ xs) (item q b ∷ ys) =
+    (p ≡ q) ×
+    (p ≡ t → (length id ≡ 20) × (b ≡ id) × merged es xs ys) ×
+    (p ≢ t → (b ≡ a) × merged (item t id ∷ es) xs ys)
+
+abbrev pub valid : List Entry → List Entry → List Entry → Type 0
+valid edits xs ys = (length xs ≤ 128) × merged edits xs ys
