@@ -278,3 +278,5 @@ example with tighter parent and size limits.
 [Milestone 67](evidence/checkoutfile/README.md) verifies a staged file’s output path and bytes for a fresh private export.
 
 [Milestone 68](evidence/checkoutall/README.md) checks every staged object ID and destination in index order before exporting the complete source tree.
+
+[Milestone 69](evidence/stagebuild/README.md) checks a complete exported package against its expected source paths and bytes before rebuilding the checker.

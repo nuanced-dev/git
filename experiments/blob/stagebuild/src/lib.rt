@@ -1,0 +1,30 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn exported(xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.exported xs.now ys.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return ys.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        rebuild::Entry::Item(p,b) => match y {
+            rebuild::Entry::Item(q,c) => {
+                if !same(b,c) || !addfile::literal(p) || q.len() < 4 { return false; }
+                let (prefix,tail) = q.split_at(4);
+                same(prefix,b"out/") && same(p,tail) && exported(xt,yt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid xs.now ys.now }
+{
+    rebuild::check(xs,xs) && exported(xs,ys)
+}

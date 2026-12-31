@@ -1,0 +1,16 @@
+from std.Bool use true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.rebuild.specs use Entry, item, match_all
+from Rattle.addfile.specs use literal
+from Rattle.checkoutfile.specs use destination
+
+abbrev pub exported : List Entry → List Entry → Type 0
+exported [] [] = true ≡ true
+exported (item p b ∷ xs) (item q c ∷ ys) =
+    literal p × (destination p ≡ q) × (b ≡ c) × exported xs ys
+exported _ _ = true ≢ true
+
+abbrev pub valid : List Entry → List Entry → Type 0
+valid xs ys = match_all xs xs × exported xs ys

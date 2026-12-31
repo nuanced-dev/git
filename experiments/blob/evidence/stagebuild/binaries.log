@@ -1,0 +1,8 @@
+bazel-bin/stagebuild/candidate 71723befdca8b494c977853712704328079dad6c3e3ed95e34bcc69961494fa5
+bazel-bin/staged_w994x7nf/candidate 80d52493b162c1ede57949cd7ee91d39466d8b3e32aa3955fc0028c4f976725c
+.note.gnu.build-id 24 24 7ec449a92b87d0befdb5ed6375ad428d1ab06e5ee1a0b9cbe7f04e47927ba9c1 8db650f58eeebb42a8100781fdb3d7ae272a87fdef401ec7499946c70d42f022
+.text 130288 130288 b03eca36e8a261d05b8154dea5865974bf36329f2fa22276b9688d9712b1e7fd b03eca36e8a261d05b8154dea5865974bf36329f2fa22276b9688d9712b1e7fd
+.rodata 26224 26224 cc3f74960a3a79edef240dd2e366eede6cba23071a12f202cdde68e3c1fa3305 6264cccf183aab8a6a6e3ffec9dec6854f63c437ececc20783e5413c67426096
+b'\x12stagebuild/main.rs\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' b'\x17staged_w994x7nf/main.rs\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+equal after replacing package label: False
+equal after normalizing build ID, length-prefixed path and padding: True
