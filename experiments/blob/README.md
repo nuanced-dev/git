@@ -816,3 +816,7 @@ example with tighter parent and size limits.
 ## M229 · Read every oversized blob in the experiments snapshot
 
 [Evidence and replay](evidence/wideblob/README.md) compare the 154 files beyond the previous five-digit limit against Git and exercise the six- and seven-digit boundaries.
+
+## M230 · Check out all 2,349 files from a fresh linked index
+
+[Evidence and replay](evidence/linkedall/README.md) compare the complete experiments snapshot with Git by relative path, file contents and permission bits, including all 154 oversized files.

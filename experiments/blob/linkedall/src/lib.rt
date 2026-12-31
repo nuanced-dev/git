@@ -1,0 +1,19 @@
+#[total]
+pub fn prepare(p: &[u8], h: &[u8], row: &[u8], body: &[u8], dst: &mut [u8], data: &mut [u8]) -> bool
+    requires { length dst.old ≡ length p.now }
+    requires { length data.old ≡ length body.now }
+    ensures { (result ≡ true) ↔ specs.valid p.now h.now row.now body.now }
+    ensures { result ≡ true → dst.new ≡ p.now }
+    ensures { result ≡ true → data.new ≡ body.now }
+{
+    if !linkedshow::selected(p,h,row) { return false; }
+    if !addfile::literal(p) || body.len()>=10000000 { return false; }
+    dst.copy_from_slice(p);
+    data.copy_from_slice(body);
+    true
+}
+
+pub fn checked(p: &[u8], h: &[u8], row: &[u8], body: &[u8], dst: &mut [u8], data: &mut [u8]) -> bool {
+    if p.len()>4094 || dst.len()!=p.len() || data.len()!=body.len() { return false; }
+    prepare(p,h,row,body,dst,data)
+}

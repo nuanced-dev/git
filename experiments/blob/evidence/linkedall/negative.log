@@ -1,0 +1,71 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedall:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedall:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedall:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedall:linkedall; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedall:linkedall; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //linkedall:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedall:linkedall; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkedall/BUILD.bazel:3:15: Checking the theorem of //linkedall:linkedall failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedall:linkedall) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedall --output bazel-out/k8-fastbuild/bin/linkedall/linkedall.theorem --threads 12 --logic-hashes ... (remaining 133 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> linkedall/src/lib.rt:2:1
+  |
+2 | pub fn prepare(p: &[u8], h: &[u8], row: &[u8], body: &[u8], dst: &mut [u8], data: &mut [u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; h : slice-RefSlice-Value ℕ; row : slice-RefSlice-Value ℕ; body : slice-RefSlice-Value ℕ; dst : slice-MutSlice-Value ℕ; data : slice-MutSlice-Value ℕ; }
+      requires : ⟦length dst.old ≡ length p.now; length data.old ≡ length body.now⟧ where p = args.p, body = args.body, dst = args.dst, data = args.data
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; h-length : (2 * (length args.h.now)) < (address_space target); h-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.h.now; row-length : (2 * (length args.row.now)) < (address_space target); row-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.row.now; body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; dst-last_length : length args.dst.new ≡ length args.dst.old; dst-length : (2 * (length args.dst.old)) < (address_space target); dst-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dst.old; data-last_length : length args.data.new ≡ length args.data.old; data-length : (2 * (length args.data.old)) < (address_space target); data-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.data.old; }
+      if : { is : false ≡ true; }
+      end-data : args.data.new ≡ args.data.old
+      end-dst : args.dst.new ≡ args.dst.old
+      -- no longer known: if, end-data, end-dst
+      if : { is : false ≡ false; }
+      literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = args.p, result = literal.result; }; }
+      after-if-not-literal-2 : { branch :
+      | inl way
+        if-not-literal : { is : literal.result ≡ false; }
+      | inr way
+        if-not-literal : { is : literal.result ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ge10000000 : { is : 10000000 ≤ len.result; }
+      }
+      end-data : args.data.new ≡ args.data.old
+      end-dst : args.dst.new ≡ args.dst.old
+      -- no longer known: after-if-not-literal-2, end-data, end-dst
+      if-not-literal : { is : literal.result ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge10000000 : { is : len.result < 10000000; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length args.dst.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = args.dst.old; new = borrow-copy_from_slice.new; }, source = args.p; }; }
+      ranges-returned-dst : { dst-length; dst-items; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length args.data.old; }
+      copy_from_slice-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = args.data.old; new = borrow-copy_from_slice-2.new; }, source = args.body; }; }
+      ranges-returned-data : { data-length; data-items; }
+      end-data : args.data.new ≡ borrow-copy_from_slice-2.new
+      end-dst : args.dst.new ≡ borrow-copy_from_slice.new
+    goal returns, line 13 : ⟦(result ≡ true) ↔ specs.valid p.now h.now row.now body.now⟧ where p = args.p, h = args.h, row = args.row, body = args.body, result = true
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedall.crate.needs use prepare-returns-goal
+      pub prepare-returns {𝓁} : prepare-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedall:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.012s, Critical Path: 5.76s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the stage row
