@@ -1,0 +1,23 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Bool use true, false
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length, take, drop
+from Rattle.trees.specs use Entry
+from Rattle.rebuild.specs use Entry as Pair, item as pair
+from Rattle.dircheck.specs use Child, child
+from Rattle.indexabletree.specs use valid as snapshot
+from Rattle.indexsequence.specs use Entry as Stage, item as stage
+from Rattle.indexpaths.specs use valid as index
+from Rattle.addfile.specs use literal
+from Rattle.oidcodec.specs use text
+abbrev pub aligned : List Stage → List Pair → Type 0
+aligned [] [] = true ≡ true
+aligned (stage i p ∷ xs) (pair q j ∷ ys) =
+    (length i ≡ 20) × (text i ≡ j) × literal p × (p ≡ q) × aligned xs ys
+aligned _ _ = true ≢ true
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair → List Child → List Pair → List Stage → Type 0
+valid id name digest raw rows dirs cs files xs =
+    snapshot id name digest raw rows dirs cs files × index xs × aligned xs files
