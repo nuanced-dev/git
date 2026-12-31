@@ -1,0 +1,67 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //stagepath:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //stagepath:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //stagepath:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //stagepath:stagepath; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[9 / 16] checking cached actions
+[10 / 16] Checking the theorem of //stagepath:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //stagepath:stagepath; 3s processwrapper-sandbox
+ERROR: /rt/rattle/stagepath/BUILD.bazel:3:15: Checking the theorem of //stagepath:stagepath failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //stagepath:stagepath) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name stagepath --output bazel-out/k8-fastbuild/bin/stagepath/stagepath.theorem --threads 12 --logic-hashes ... (remaining 147 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `remove` has goals that its tactic doesn't prove
+ --> stagepath/src/lib.rt:4:1
+  |
+4 | pub fn remove<'a>(p: &[u8], xs: &[Entry<'a>], out: &mut [Entry<'a>],
+  | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; out : slice-MutSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; records : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ 128; length buf.old ≡ 4160; length records.old ≡ 532480⟧ where out = args.out, buf = args.buf, records = args.records
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; xs-length : (length args.xs.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (length args.out.old) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; records-last_length : length args.records.new ≡ length args.records.old; records-length : (2 * (length args.records.old)) < (address_space target); records-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.records.old; }
+      borrow-remove : { new : List ℕ; length : length borrow-remove.new ≡ length args.records.old; }
+      borrow-remove-2 : { new : List Entry-Value; length : length borrow-remove-2.new ≡ length args.out.old; }
+      borrow-remove-3 : { new : List ℕ; length : length borrow-remove-3.new ≡ length args.buf.old; }
+      remove-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ (specs.valid xs.now × specs.target p.now); result.1 ≤ length out.old; result.0 ≡ true → take result.1 out.new ≡ specs.remove p.now xs.now; result.0 ≡ true → specs.absent p.now xs.now → take result.1 out.new ≡ xs.now; result.0 ≡ true → ((result.1 ≡ length xs.now) ↔ specs.absent p.now xs.now)⟧ where p = args.p, xs = args.xs, out = { old = args.out.old; new = borrow-remove-2.new; }, result = remove-ok.result; range-field-1 : remove-ok.result.1 < (address_space target); }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-out : { out-length : (length borrow-remove-2.new) < (address_space target); }
+      ranges-returned-records : { records-length; records-items; }
+      after-if-not-ok-2 : { branch :
+      | inl way
+        if-not-ok : { is : remove-ok.result.0 ≡ false; }
+      | inr way
+        if-not-ok : { is : remove-ok.result.0 ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.xs, result = len.result; }; range : len.result < (address_space target); }
+        if-n-len : { is : remove-ok.result.1 ≡ len.result; }
+      }
+      end-records : args.records.new ≡ borrow-remove.new
+      end-buf : args.buf.new ≡ borrow-remove-3.new
+      end-out : args.out.new ≡ borrow-remove-2.new
+      -- no longer known: after-if-not-ok-2, end-records, end-buf, end-out
+      if-not-ok : { is : remove-ok.result.0 ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.xs, result = len.result; }; range : len.result < (address_space target); }
+      if-n-len : { is : ¬ (remove-ok.result.1 ≡ len.result); }
+      end-records : args.records.new ≡ borrow-remove.new
+      end-buf : args.buf.new ≡ borrow-remove-3.new
+      end-out : args.out.new ≡ borrow-remove-2.new
+    goal returns-clause-unnamed-4, line 16 : ⟦result.0 ≡ true → result.1 < length xs.now⟧ where xs = args.xs, result = (true, remove-ok.result.1)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.stagepath.crate.needs use remove-returns-clause-unnamed-4-goal
+      pub remove-returns-clause-unnamed-4 {𝓁} : remove-returns-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      remove-returns-clause-unnamed-4 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //stagepath:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.337s, Critical Path: 6.35s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

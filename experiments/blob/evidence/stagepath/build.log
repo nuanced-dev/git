@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //stagepath:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //stagepath:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //stagepath:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //stagepath:stagepath; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //stagepath:stagepath
+[11 / 16] Checking the theorem of //stagepath:stagepath; 1s processwrapper-sandbox
+[12 / 16] [Prepa] Checking the typing of //stagepath:stagepath
+[13 / 16] [Prepa] Checking the verdict of //stagepath:candidate
+[13 / 16] Checking the verdict of //stagepath:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish stagepath/candidate
+INFO: Found 1 target...
+Target //stagepath:candidate up-to-date:
+  bazel-bin/stagepath/candidate
+INFO: Elapsed time: 13.812s, Critical Path: 12.22s
+INFO: 10 processes: 6 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions

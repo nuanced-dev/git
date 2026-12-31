@@ -252,3 +252,5 @@ example with tighter parent and size limits.
 [Milestone 54](evidence/unborn/README.md) checks tracked status before the first commit and through branch creation.
 
 [Milestone 55](evidence/indexremove/README.md) removes one exact staged path while preserving unrelated entries and worktree files.
+
+[Milestone 56](evidence/stagepath/README.md) stages literal edits and tracked deletions, distinguishing empty files from missing ones.
