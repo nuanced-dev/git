@@ -1,0 +1,13 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.directref.specs use branch
+from Rattle.rebuild.specs use Entry
+from Rattle.diffcheck.specs use Row
+from Rattle.linkedcached.specs use valid as aligned
+pub from Rattle.linkedcached.specs use output
+
+pub from Rattle.linkedref.specs use named
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Entry → List ℕ → List Row → Type 0
+valid request name line root prev old new raw xs =
+    named request name × branch name × aligned line root prev old new raw xs

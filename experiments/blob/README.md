@@ -884,3 +884,7 @@ example with tighter parent and size limits.
 ## M246 · Restore a staged file from another branch
 
 [Evidence and replay](evidence/linkedrefrestore/README.md) compare two staged restores with Git while preserving the working draft and primary index.
+
+## M247 · Compare a linked index with either shared branch
+
+[Evidence and replay](evidence/linkedrefcached/README.md) show how staging the site source from main changes the complete staged diff against each branch.

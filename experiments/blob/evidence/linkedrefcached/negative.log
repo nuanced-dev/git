@@ -1,0 +1,65 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedrefcached:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedrefcached:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedrefcached:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedrefcached:linkedrefcached; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedrefcached:linkedrefcached; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkedrefcached:candidate.tests
+[10 / 16] Checking the theorem of //linkedrefcached:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedrefcached:linkedrefcached; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedrefcached/BUILD.bazel:3:15: Checking the theorem of //linkedrefcached:linkedrefcached failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedrefcached:linkedrefcached) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedrefcached --output bazel-out/k8-fastbuild/bin/linkedrefcached/linkedrefcached.theorem --threads 12 --logic-hashes ... (remaining 173 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+  --> linkedrefcached/src/lib.rt:18:1
+   |
+18 | pub fn encode(request: &[u8], name: &[u8], line: &[u8], root: &[u8], prev: &[u8], old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>],
+   | ^
+      this-call : ThisCall
+      args : { request : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; root : slice-RefSlice-Value ℕ; prev : slice-RefSlice-Value ℕ; old : slice-RefSlice-Value Entry-Value; new : slice-RefSlice-Value Entry-Value; b : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length buf.old ≡ 4097; 1048832 ≤ length out.old⟧ where old = args.old, buf = args.buf, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; root-length : (2 * (length args.root.now)) < (address_space target); root-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.root.now; prev-length : (2 * (length args.prev.now)) < (address_space target); prev-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prev.now; old-length : (length args.old.now) < (address_space target); new-length : (length args.new.now) < (address_space target); b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; xs-length : (length args.xs.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      after-if-2 : { branch :
+      | inl way
+        if : { is : false ≡ true; }
+      | inr way
+        if : { is : false ≡ false; }
+        branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = args.name, result = branch.result; }; }
+        if-not-branch : { is : branch.result ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      end-buf : args.buf.new ≡ args.buf.old
+      -- no longer known: after-if-2, end-out, end-buf
+      if : { is : false ≡ false; }
+      branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = args.name, result = branch.result; }; }
+      if-not-branch : { is : branch.result ≡ true; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.out.old; }
+      borrow-encode-2 : { new : List ℕ; length : length borrow-encode-2.new ≡ length args.buf.old; }
+      encode : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid line.now root.now prev.now old.now new.now b.now xs.now; result.1 ≤ length out.old; result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now; result.0 ≡ true → result.1 ≡ length (specs.output xs.now)⟧ where line = args.line, root = args.root, prev = args.prev, old = args.old, new = args.new, b = args.b, xs = args.xs, out = { old = args.out.old; new = borrow-encode.new; }, result = encode.result; range-field-1 : encode.result.1 < (address_space target); }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-encode.new
+      end-buf : args.buf.new ≡ borrow-encode-2.new
+    goal returns, line 28 : ⟦(result.0 ≡ true) ↔ specs.valid request.now name.now line.now root.now prev.now old.now new.now b.now xs.now⟧ where request = args.request, name = args.name, line = args.line, root = args.root, prev = args.prev, old = args.old, new = args.new, b = args.b, xs = args.xs, result = encode.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedrefcached.crate.needs use encode-returns-goal
+      pub encode-returns {𝓁} : encode-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedrefcached:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.370s, Critical Path: 8.30s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the shared branch argument

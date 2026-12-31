@@ -1,0 +1,35 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn named(request: &[u8], name: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.named request.now name.now }
+{
+    if request.len() < 11 { return false; }
+    let (prefix,tail) = request.split_at(11);
+    same(prefix,b"refs/heads/") && same(tail,name)
+}
+
+#[total]
+pub fn encode(request: &[u8], name: &[u8], line: &[u8], root: &[u8], prev: &[u8], old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>],
+              b: &[u8], xs: &[treediff::Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize)
+    requires { length buf.old ≡ 4097 }
+    requires { 1048832 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid request.now name.now line.now root.now prev.now old.now new.now b.now xs.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.output xs.now) }
+{
+    if !named(request,name) || !directref::branch(name) { return (false,0); }
+    linkedcached::encode(line,root,prev,old,new,b,xs,buf,out)
+}
+
+pub fn checked(request: &[u8], name: &[u8], line: &[u8], root: &[u8], prev: &[u8], old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>],
+               b: &[u8], xs: &[treediff::Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize) {
+    if buf.len() != 4097 || out.len() < 1048832 { panic!("capacity"); }
+    encode(request,name,line,root,prev,old,new,b,xs,buf,out)
+}
