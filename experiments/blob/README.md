@@ -724,3 +724,7 @@ example with tighter parent and size limits.
 ## M206 · Stage a tracked edit in a linked worktree
 
 [Evidence and replay](evidence/linkedadd/README.md) cover staging and restoring the decoder in the review index while preserving the primary and detached indexes.
+
+## M207 · Unstage one tracked edit in a linked worktree
+
+[Evidence and replay](evidence/linkedrestore/README.md) compare the restored index with Git after staging the decoder and editing the working file again.

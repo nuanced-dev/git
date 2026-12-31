@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.rebuild.specs use Entry
+from Rattle.oidcodec.specs use valid as hex, raw
+from Rattle.linkedpath.specs use selected
+from Rattle.bigreplace.specs use valid
+
+-- The same literal path selects the HEAD lookup and index replacement.
+abbrev pub restored : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Entry → Type 0
+restored line path request id xs ys = selected line path request × hex id × valid path (raw id) xs ys

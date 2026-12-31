@@ -1,0 +1,10 @@
+#[total]
+pub fn check(line: &[u8], path: &[u8], request: &[u8], id: &[u8],
+             xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.restored line.now path.now request.now id.now xs.now ys.now }
+{
+    if !linkedpath::selected(line,path,request) { return false; }
+    let mut raw = [0u8;20];
+    if !oidcodec::decode(id,&mut raw) { return false; }
+    bigreplace::check(path,&raw,xs,ys)
+}
