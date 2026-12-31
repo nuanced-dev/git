@@ -1,0 +1,20 @@
+#[total]
+pub fn emit(head: &[u8], line: &[u8], p: &[u8], tip: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ length p.now + 4 }
+    ensures { (result ≡ true) ↔ specs.matches head.now line.now p.now tip.now }
+    ensures { result ≡ true → out.new ≡ specs.row p.now }
+    ensures { result ≡ false → out.new ≡ out.old }
+{
+    if !branchtip::check(head,line,p,tip) { return false; }
+    let (mark,rest) = out.split_at_mut(3);
+    mark.copy_from_slice(&[35,35,32]);
+    let (name,end) = rest.split_at_mut(p.len());
+    name.copy_from_slice(p);
+    end.copy_from_slice(&[0]);
+    true
+}
+
+pub fn checked(head: &[u8], line: &[u8], p: &[u8], tip: &[u8], out: &mut [u8]) -> bool {
+    if out.len()!=p.len()+4 { panic!("capacity"); }
+    emit(head,line,p,tip,out)
+}

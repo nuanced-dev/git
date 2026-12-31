@@ -676,3 +676,7 @@ example with tighter parent and size limits.
 ## M194 · Group new directories in default status
 
 [Evidence and replay](evidence/normalstatus/README.md) show how staging a new directory changes the next untracked file from a grouped entry to an individual path.
+
+## M195 · Include the attached branch in directory status
+
+[Evidence and replay](evidence/branchstatus/README.md) compare the branch header and directory changes before and after staging and on two branches at the same commit.
