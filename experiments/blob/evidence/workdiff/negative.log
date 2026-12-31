@@ -1,0 +1,58 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //workdiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //workdiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //workdiff:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //workdiff:workdiff; 0s processwrapper-sandbox
+[11 / 16] Checking the theorem of //workdiff:workdiff; 0s processwrapper-sandbox
+ERROR: /rt/rattle/workdiff/BUILD.bazel:3:15: Checking the theorem of //workdiff:workdiff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //workdiff:workdiff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name workdiff --output bazel-out/k8-fastbuild/bin/workdiff/workdiff.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 110 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `classify` has goals that its tactic doesn't prove
+ --> workdiff/src/lib.rt:9:1
+  |
+9 | pub fn classify(a: &[u8], present: bool, b: &[u8]) -> (bool,u8)
+  | ^
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; present : Bool; b : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.a, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-ge10000-2 : { branch :
+      | inl way
+        if-len-ge10000 : { is : 10000 ≤ len.result; }
+      | inr way
+        if-len-ge10000 : { is : len.result < 10000; }
+        len-else-len-ge10000 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len-else-len-ge10000.result; }; range : len-else-len-ge10000.result < (address_space target); }
+        if-len-ge10000-else-len-ge10000 : { is : 10000 ≤ len-else-len-ge10000.result; }
+      }
+      -- no longer known: after-if-len-ge10000-2
+      if-len-ge10000 : { is : len.result < 10000; }
+      len-else-len-ge10000 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len-else-len-ge10000.result; }; range : len-else-len-ge10000.result < (address_space target); }
+      if-len-ge10000-else-len-ge10000 : { is : len-else-len-ge10000.result < 10000; }
+      if-not-present : { is : args.present ≡ false; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.b, result = is_empty.result; }; }
+      if-not-is_empty : { is : is_empty.result ≡ false; }
+      -- no longer known: if-not-is_empty
+      if-not-is_empty : { is : is_empty.result ≡ true; }
+    goal returns-then-not-present-clause-unnamed-2, line 17 : ⟦result.0 ≡ true → specs.status a.now present b.now result.1⟧ where a = args.a, present = args.present, b = args.b, result = (true, 0)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.workdiff.crate.needs use classify-returns-then-not-present-clause-unnamed-2-goal
+      pub classify-returns-then-not-present-clause-unnamed-2 {𝓁} : classify-returns-then-not-present-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      classify-returns-then-not-present-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //workdiff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.455s, Critical Path: 4.84s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring a missing file

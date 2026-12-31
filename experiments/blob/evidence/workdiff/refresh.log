@@ -1,0 +1,8 @@
+PASS four tested executables match their verdicts
+Traceback (most recent call last):
+  File "<isolated>/workdiff/test.py", line 68, in <module>
+    check(b"empty",b"")
+  File "<isolated>/workdiff/test.py", line 36, in check
+    assert before == index.read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

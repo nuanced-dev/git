@@ -1,0 +1,21 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn classify(a: &[u8], present: bool, b: &[u8]) -> (bool,u8)
+    ensures { (result.0 ≡ true) ↔ specs.allowed a.now present b.now }
+    ensures { result.0 ≡ true → specs.status a.now present b.now result.1 }
+    ensures { result.0 ≡ false → result.1 ≡ 0 }
+{
+    if a.len() >= 10000 || b.len() >= 10000 { return (false,0); }
+    if !present {
+        if !b.is_empty() { return (false,0); }
+        return (true,68);
+    }
+    if same(a,b) { return (true,0); }
+    (true,77)
+}

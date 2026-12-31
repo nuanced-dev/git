@@ -1,0 +1,17 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.List use List
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from std.Bool use Bool, true, false
+from native.List use length
+
+abbrev pub allowed : List ℕ → Bool → List ℕ → Type 0
+allowed staged present current =
+    (length staged < 10000) × (length current < 10000) ×
+    (present ≡ false → length current ≡ 0)
+
+abbrev pub status : List ℕ → Bool → List ℕ → ℕ → Type 0
+status staged present current code =
+    (present ≡ false → code ≡ 68) ×
+    (present ≡ true → staged ≡ current → code ≡ 0) ×
+    (present ≡ true → staged ≢ current → code ≡ 77)

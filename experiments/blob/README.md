@@ -238,3 +238,5 @@ example with tighter parent and size limits.
 [Milestone 47](evidence/indexlookup/README.md) reads a staged blob by exact path after worktree edits or deletion.
 
 [Milestone 48](evidence/stagediff/README.md) compares one staged regular path with HEAD and reports added, modified, deleted or unchanged.
+
+[Milestone 49](evidence/workdiff/README.md) compares a tracked worktree file with its staged bytes and distinguishes empty files from deletions.

@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //workdiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //workdiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //workdiff:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //workdiff:workdiff; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //workdiff:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //workdiff:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[12 / 16] [Prepa] Checking the typing of //workdiff:workdiff
+[12 / 16] Checking the typing of //workdiff:workdiff; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //workdiff:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish workdiff/candidate
+INFO: Found 1 target...
+Target //workdiff:candidate up-to-date:
+  bazel-bin/workdiff/candidate
+INFO: Elapsed time: 14.439s, Critical Path: 12.49s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions
