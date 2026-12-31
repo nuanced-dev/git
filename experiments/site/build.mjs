@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Index the full experiments snapshot.', latest, 'bigindex/README.md'],
+  ['List every staged experiments path.', latest, 'bigstage/README.md'],
+  ['Index the full experiments snapshot.', 'e01ae8b62c5cc5409f81beccc9fef1b6bd208a69', 'bigindex/README.md'],
   ['Compare successive snapshots.', 'd13a747209d19b7313f19686be0442034108d9e5', 'recursivediff/README.md'],
   ['List earlier trees recursively.', '2154dd44cabd8ca9b85c73841a7daae99fd03c9a', 'recursivetree/README.md'],
   ['Rebuild the staged tree decoder.', '85681139c748fa499b67e1d0273e31069a5d17de', 'decoderbuild/README.md'],
@@ -206,7 +207,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. The existing index reader still supports at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/bigindex/checked.log')}">test against Git</a>.</p>
+<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can list staged regular files across those batches. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/bigstage/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

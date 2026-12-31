@@ -1,0 +1,91 @@
+#[total]
+fn size(k: u32, prev: &[u8], bs: &[u8]) -> usize
+    requires { k ≤ 128 }
+    requires { specs.ordered k prev.now bs.now }
+    ensures { result ≡ specs.size k bs.now }
+    ensures { result ≤ 4145 * k }
+{
+    if k == 0 { return 0; }
+    let (_,_,name,tail) = indexentry::parse(bs);
+    50+name.len()+1+size(k-1,name,tail)
+}
+
+#[total]
+fn header(oid: &[u8], out: &mut [u8])
+    requires { length oid.now ≡ 20 }
+    requires { length out.old ≡ 50 }
+    ensures { out.new ≡ specs.header oid.now }
+{
+    let (prefix,row) = out.split_at_mut(7);
+    let (hex,stage) = row.split_at_mut(40);
+    prefix.copy_from_slice(b"100644 ");
+    oidcodec::encode(oid,hex);
+    stage.copy_from_slice(&[32,48,9]);
+}
+
+#[total]
+fn row(oid: &[u8], name: &[u8], out: &mut [u8])
+    requires { length oid.now ≡ 20 }
+    requires { length out.old ≡ 51 + length name.now }
+    ensures { out.new ≡ specs.row oid.now name.now }
+{
+    let (metadata,data) = out.split_at_mut(50);
+    let (raw,nul) = data.split_at_mut(name.len());
+    header(oid,metadata);
+    raw.copy_from_slice(name);
+    nul.copy_from_slice(&[0]);
+}
+
+#[total]
+fn write(k: u32, prev: &[u8], bs: &[u8], out: &mut [u8])
+    requires { k ≤ 128 }
+    requires { specs.ordered k prev.now bs.now }
+    requires { length out.old ≡ specs.size k bs.now }
+    ensures { out.new ≡ specs.paths k bs.now }
+{
+    if k == 0 { return; }
+    let (_,oid,name,tail) = indexentry::parse(bs);
+    let (first,rest) = out.split_at_mut(51+name.len());
+    row(oid,name,first);
+    write(k-1,name,tail,rest);
+}
+
+#[total]
+fn walk<'a>(k: u32, prev: &'a [u8], bs: &'a [u8]) -> (bool,&'a [u8],&'a [u8])
+    requires { k ≤ 128 }
+    ensures { result.0 ≡ true → specs.ordered k prev.now bs.now }
+    ensures { specs.ordered k prev.now bs.now → result.0 ≡ true }
+    ensures { result.0 ≡ true → result.2.now ≡ specs.after k bs.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.lastPath k prev.now bs.now }
+    ensures { length result.2.now ≤ length bs.now }
+{
+    if k == 0 { return (true,prev,bs); }
+    let (ok,_,name,rest) = indexentry::parse(bs);
+    if !ok { return (false,&[],&[]); }
+    if indexrecords::order(prev,name) != std::cmp::Ordering::Less { return (false,&[],&[]); }
+    walk(k-1,name,rest)
+}
+
+#[total]
+pub fn list<'a>(k: u32, prev: &'a [u8], bs: &'a [u8], out: &mut [u8]) -> (bool,usize,&'a [u8],&'a [u8])
+    requires { k ≤ 128 }
+    requires { 530560 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.ordered k prev.now bs.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.paths k bs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.paths k bs.now) }
+    ensures { result.0 ≡ true → result.2.now ≡ specs.lastPath k prev.now bs.now }
+    ensures { result.0 ≡ true → result.3.now ≡ specs.after k bs.now }
+{
+    let (ok,last,tail) = walk(k,prev,bs);
+    if !ok { return (false,0,&[],&[]); }
+    let n = size(k,prev,bs);
+    let (used,_) = out.split_at_mut(n);
+    write(k,prev,bs,used);
+    (true,n,last,tail)
+}
+
+pub fn checked<'a>(k: u32, prev: &'a [u8], bs: &'a [u8], out: &mut [u8]) -> (bool,usize,&'a [u8],&'a [u8]) {
+    if k > 128 || out.len() < 530560 { panic!("capacity"); }
+    list(k,prev,bs,out)
+}

@@ -1,0 +1,56 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //bigstage:bigstage; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //bigstage:bigstage; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //bigstage:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //bigstage:bigstage; 4s processwrapper-sandbox
+ERROR: /rt/rattle/bigstage/BUILD.bazel:3:15: Checking the theorem of //bigstage:bigstage failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //bigstage:bigstage) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bigstage --output bazel-out/k8-fastbuild/bin/bigstage/bigstage.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 134 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `walk` has goals that its tactic doesn't prove
+  --> bigstage/src/lib.rt:54:1
+   |
+54 | fn walk<'a>(k: u32, prev: &'a [u8], bs: &'a [u8]) -> (bool,&'a [u8],&'a [u8])
+   | ^
+      this-call : ThisCall
+      args : { k : ℕ; prev : slice-RefSlice-Value ℕ; bs : slice-RefSlice-Value ℕ; }
+      requires : ⟦k ≤ 128⟧ where k = args.k
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { k : args.k < (2 ^ 32); prev-length : (2 * (length args.prev.now)) < (address_space target); prev-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prev.now; bs-length : (2 * (length args.bs.now)) < (address_space target); bs-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bs.now; }
+      if-k-eq0 : { is : args.k ≡ 0; }
+      -- no longer known: if-k-eq0
+      if-k-eq0 : { is : ¬ (args.k ≡ 0); }
+      parse-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now; specs.valid bs.now → result.0 ≡ true; result.0 ≡ true → result.1.now ≡ specs.oid bs.now; result.0 ≡ true → length result.1.now ≡ 20; result.0 ≡ true → result.2.now ≡ specs.name bs.now; result.0 ≡ true → result.3.now ≡ specs.tail bs.now; result.0 ≡ true → length result.3.now < length bs.now⟧ where bs = args.bs, result = parse-ok.result; range-field-1-length : (2 * (length parse-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.1.now; range-field-2-length : (2 * (length parse-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.2.now; range-field-3-length : (2 * (length parse-ok.result.3.now)) < (address_space target); range-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.3.now; }
+      if-not-ok : { is : parse-ok.result.0 ≡ false; }
+      -- no longer known: if-not-ok
+      if-not-ok : { is : parse-ok.result.0 ≡ true; }
+      order : { result : cmp-Ordering-Value; ensures : { value : ⟦result ≡ specs.list_cmp specs.nat_cmp a.now b.now⟧ where a = { now = []; }, b = parse-ok.result.2, result = order.result; }; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = order.result; }, other = { now = cmp-Ordering-make-Less; }, result = eq.result; }; }
+      if-not-eq : { is : eq.result ≡ false; }
+      -- no longer known: if-not-eq
+      if-not-eq : { is : eq.result ≡ true; }
+      walk : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : result.0 ≡ true → specs.ordered k prev.now bs.now; specs.ordered k prev.now bs.now → result.0 ≡ true; result.0 ≡ true → result.2.now ≡ specs.after k bs.now; result.0 ≡ true → result.1.now ≡ specs.lastPath k prev.now bs.now; length result.2.now ≤ length bs.now⟧ where k = args.k - 1, prev = parse-ok.result.2, bs = parse-ok.result.3, result = walk.result; range-field-1-length; range-field-1-items; range-field-2-length; range-field-2-items; }
+    goal returns, line 66 : ⟦result.0 ≡ true → specs.ordered k prev.now bs.now⟧ where k = args.k, prev = args.prev, bs = args.bs, result = walk.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bigstage.crate.needs use walk-returns-goal
+      pub walk-returns {𝓁} : walk-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      walk-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 14.388s, Critical Path: 12.08s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the preceding batch

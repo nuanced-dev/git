@@ -524,3 +524,7 @@ example with tighter parent and size limits.
 ## M156 · Create a full experiments index
 
 [Evidence and replay](evidence/bigindex/README.md) compare fresh read-tree indexes from two experiments snapshots with Git, including 2,349 paths in 19 batches.
+
+## M157 · List every staged experiments path
+
+[Evidence and replay](evidence/bigstage/README.md) compare ls-files -sz on Git and Git Verified indexes, including 2,349 staged paths in 19 batches.
