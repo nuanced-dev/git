@@ -1,0 +1,15 @@
+from Prim.Native.Nat use ℕ
+from std.Bool use cond
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from Rattle.trees.specs use Entry, item
+from Rattle.rebuild.specs use Entry as Pair, item as pair
+from Rattle.treesnapshot.specs use valid as snapshot
+
+abbrev pub directories : List Entry → List Pair
+directories [] = []
+directories (item d p id ∷ xs) =
+    cond d (pair p id ∷ directories xs) (directories xs)
+
+abbrev pub valid : List ℕ → List Entry → List Pair → Type 0
+valid body rows dirs = snapshot body rows × (directories rows ≡ dirs)

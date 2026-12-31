@@ -1,0 +1,70 @@
+"""Check snapshots against Git's raw tree bodies in a disposable repository."""
+import hashlib
+from dirs import projection
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+here = Path.cwd()
+checker = here/"candidate"
+for key in list(os.environ):
+    if key.startswith("GIT_"):
+        del os.environ[key]
+os.environ.update(GIT_EXEC_PATH="/git",GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL="/dev/null")
+
+
+def run(*args,data=b"",status=0):
+    p = subprocess.run(args,input=data,capture_output=True,timeout=30)
+    assert p.returncode == status, (args,p.returncode,p.stderr[:160])
+    return p.stdout
+
+
+def git(*args,**kw):
+    return run("/git/git",*args,**kw)
+
+
+def report(tree, status=0):
+    return run("python3",here/"dirs.py",".git/objects",tree,status=status)
+
+
+def compare(rows):
+    listing = b"".join((b"040000 tree " if d else b"100644 blob ")+oid+b"\t"+p+b"\0"
+                       for d,p,oid in rows)
+    tree = git("mktree","-z",data=listing).strip()
+    assert git("ls-tree","-d","-z",tree)==report(tree)
+    return tree
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    os.chdir(tmp)
+    git("init","-q","--template=","--object-format=sha1")
+    a,b = [git("hash-object","-w","--stdin",data=data).strip() for data in (b"abc",bytes(range(256)))]
+    empty = compare([])
+    x = compare([(0,b"leaf",a)])
+    y = compare([(0,b"leaf",b)])
+    rows = [(0,b"a.c",a),(1,b"a",x),(0,b"a0",b),(1,b"d\t\n",empty),(1,b"same",x),(1,b"\xff",y)]
+    root = compare(rows)
+    compare([(1,b"outer",root)])
+    print("PASS 5 Git directory listings including raw names and a shared subtree")
+    body = git("cat-file","tree",root)
+    dirs = [(p,o) for d,p,o in rows if d]
+    for bad in ([],dirs[:-1],dirs[1:],dirs[::-1],dirs+dirs[:1],[(b"a",y)]+dirs[1:],
+                [(b"a.c",a)]+dirs,[(b"A",x)]+dirs[1:]):
+        assert not run(checker,data=projection(rows,bad,body),status=2)
+    assert not run(checker,data=projection(rows[:-1],dirs[:-1],body),status=2)
+    print("PASS 9 invalid projections refused including a shared omission")
+    cap = [(1,b"%03d"%i,x) for i in range(128)]
+    assert not run(checker,data=projection(cap,[(p,o) for _,p,o in cap],b"".join(
+        b"40000 "+p+b"\0"+bytes.fromhex(o.decode()) for _,p,o in cap)))
+    print("PASS 128 ordered names referencing one subtree")
+    def location(oid):
+        return Path(".git/objects")/(oid[:2].decode())/(oid[2:].decode())
+    last = location(y)
+    last.write_bytes(location(x).read_bytes())
+    assert not report(root,2)
+    last.write_bytes(b"broken")
+    assert not report(root,2)
+    last.unlink()
+    assert not report(root,2)
+    print("PASS swapped, corrupt or missing last subtree leaves stdout empty")
