@@ -324,3 +324,5 @@ example with tighter parent and size limits.
 [Milestone 90](evidence/chaincheck/README.md) checks every first-parent body against its supplied loose commit frame before returning an ancestor ID.
 
 [Milestone 91](evidence/chaindiff/README.md) checks every supplied first-parent frame before returning the exact diff against HEAD.
+
+[Milestone 92](evidence/reviewbuild/README.md) reviews a two-file change and rebuilds both committed versions of the checker.

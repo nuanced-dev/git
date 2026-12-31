@@ -1,0 +1,13 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn check(tag: u8, xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], raw: &[u8], report: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid tag xs.now ys.now raw.now report.now }
+{
+    tag == 2 && same(report,b"M\0specs/Lib.antt\0M\0src/lib.rt\0") && headbuild::check(xs,ys,raw)
+}
