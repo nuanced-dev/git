@@ -452,3 +452,7 @@ example with tighter parent and size limits.
 ## M138 · Check the approved source package for each role
 
 [Evidence and replay](evidence/rolebuild/README.md) show how a matching executable and verdict can accompany the wrong sources. The selected role now determines which approved source list must match.
+
+## M139 · Pin each tool to a source commit
+
+[Evidence and replay](evidence/rolepin/README.md) test whether switching a tool and its source approval together can pass under the original commit pins.

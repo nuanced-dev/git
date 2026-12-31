@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //rolepin:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //rolepin:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //rolepin:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //rolepin:rolepin; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //rolepin:candidate ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //rolepin:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //rolepin:rolepin; 5s processwrapper-sandbox
+[12 / 16] Checking the typing of //rolepin:rolepin; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //rolepin:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish rolepin/candidate
+INFO: Found 1 target...
+Target //rolepin:candidate up-to-date:
+  bazel-bin/rolepin/candidate
+INFO: Elapsed time: 19.855s, Critical Path: 17.85s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions
