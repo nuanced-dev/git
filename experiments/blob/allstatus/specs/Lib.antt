@@ -1,0 +1,7 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+pub from Rattle.dirstatus.specs use selects
+
+-- Untracked porcelain v1 row for a supplied raw path.
+abbrev pub row : List ℕ → List ℕ
+row p = [ 63,63,32 ] ++ (p ++ [ 0 ])

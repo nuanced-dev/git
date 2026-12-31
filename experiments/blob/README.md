@@ -668,3 +668,7 @@ example with tighter parent and size limits.
 ## M192 · Stage additions, edits and deletions in one directory
 
 [Evidence and replay](evidence/statall/README.md) compare directory-wide `add -A` with Git on the decoder package.
+
+## M193 · Report untracked files in a directory
+
+[Evidence and replay](evidence/allstatus/README.md) compare NUL-delimited porcelain status before and after staging the decoder directory, including a staged deletion that reappears as an untracked file.
