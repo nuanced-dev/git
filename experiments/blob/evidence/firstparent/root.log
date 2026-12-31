@@ -1,0 +1,11 @@
+PASS 5 tested executables match their verdicts
+Traceback (most recent call last):
+  File "<sandbox>/firstparent/test.py", line 60, in <module>
+    check([root])
+  File "<sandbox>/firstparent/test.py", line 42, in check
+    actual = run(sys.executable,resolver,*flags)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/firstparent/test.py", line 22, in run
+    assert p.returncode == status, (args, p.returncode, p.stderr[:160])
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('/usr/bin/python3', PosixPath('<sandbox>/firstparent/history.py'), 'rev-list', '--first-parent', 'HEAD'), 128, b'')

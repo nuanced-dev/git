@@ -266,3 +266,5 @@ example with tighter parent and size limits.
 [Milestone 61](evidence/selfstage/README.md) checks a complete recursive file listing and rebuilds from committed sources after mixed staging.
 
 [Milestone 62](evidence/unstage/README.md) restores one staged path from HEAD while keeping worktree edits intact.
+
+[Milestone 63](evidence/firstparent/README.md) checks a complete first-parent chain and prints up to 32 commit IDs from HEAD to the root.

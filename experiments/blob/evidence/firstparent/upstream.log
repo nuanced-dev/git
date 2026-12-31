@@ -1,0 +1,26 @@
+ok 1 - setup
+ok 2 - rev-list --objects heeds pathspecs
+ok 3 - rev-list --objects with pathspecs and deeper paths
+ok 4 - rev-list --objects with pathspecs and copied files
+ok 5 - rev-list --objects --no-object-names has no space/names
+ok 6 - rev-list --objects --no-object-names works with cat-file
+ok 7 - --no-object-names and --object-names are last-one-wins
+ok 8 - rev-list A..B and rev-list ^A B are the same
+ok 9 - propagate uninteresting flag down correctly
+ok 10 - symleft flag bit is propagated down from tag
+ok 11 - rev-list can show index objects
+ok 12 - rev-list can negate index objects
+ok 13 - --bisect and --first-parent can be combined
+ok 14 - --header shows a NUL after each commit
+ok 15 - rev-list --end-of-options
+ok 16 - rev-list --count
+ok 17 - rev-list --count --objects
+ok 18 - rev-list --unpacked
+ok 19 - rev-list one-sided unrelated symmetric diff
+ok 20 - rev-list -z
+ok 21 - rev-list -z --objects
+ok 22 - rev-list -z --boundary
+ok 23 - rev-list --boundary incompatible with --maximal-only
+ok 24 - rev-list --maximal-only and --pretty
+# passed all 24 test(s)
+1..24
