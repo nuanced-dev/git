@@ -298,3 +298,5 @@ example with tighter parent and size limits.
 [Milestone 77](evidence/diffcheck/README.md) checks every proposed diff row against both supplied snapshots, including unchanged files.
 
 [Milestone 78](evidence/flatsnapshot/README.md) checks a flat snapshot against the raw tree body, catching omissions shared by both sides of a comparison.
+
+[Milestone 79](evidence/flatdiff/README.md) checks both flat tree bodies before emitting a complete name-status diff.

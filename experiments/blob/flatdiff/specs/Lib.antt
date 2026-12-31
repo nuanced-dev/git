@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.rebuild.specs use Entry
+from Rattle.flatsnapshot.specs use valid as matches
+pub from Rattle.diffcheck.specs use valid as aligned, Row, output
+
+abbrev pub valid : List ℕ → List ℕ → List Entry → List Entry → List Row → Type 0
+valid before after old new rows =
+    matches before old × matches after new × aligned old new rows

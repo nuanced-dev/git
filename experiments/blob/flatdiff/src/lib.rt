@@ -1,0 +1,28 @@
+#[total]
+pub fn encode<'a>(before: &'a [u8], after: &'a [u8],
+              left: &mut [trees::Entry<'a>], right: &mut [trees::Entry<'a>],
+              scratch: &mut [u8], old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>],
+              xs: &[treediff::Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize)
+    requires { length left.old ≡ 128 }
+    requires { length right.old ≡ 128 }
+    requires { 9999 ≤ length scratch.old }
+    requires { length buf.old ≡ 4097 }
+    requires { 1048832 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid before.now after.now old.now new.now xs.now }
+    ensures { result.1 ≤ length out.old }
+    ensures { result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now }
+    ensures { result.0 ≡ true → result.1 ≡ length (specs.output xs.now) }
+{
+    if !flatsnapshot::verify(before,old,left,scratch) { return (false,0); }
+    if !flatsnapshot::verify(after,new,right,scratch) { return (false,0); }
+    diffcheck::encode(old,new,xs,buf,out)
+}
+
+pub fn checked<'a>(before: &'a [u8], after: &'a [u8],
+              left: &mut [trees::Entry<'a>], right: &mut [trees::Entry<'a>],
+              scratch: &mut [u8], old: &[rebuild::Entry<'_>], new: &[rebuild::Entry<'_>],
+               xs: &[treediff::Entry<'_>], buf: &mut [u8], out: &mut [u8]) -> (bool,usize) {
+    if left.len() != 128 || right.len() != 128 || scratch.len() < 9999 { panic!("space"); }
+    if buf.len() != 4097 || out.len() < 1048832 { panic!("capacity"); }
+    encode(before,after,left,right,scratch,old,new,xs,buf,out)
+}

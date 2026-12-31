@@ -1,0 +1,65 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //flatdiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //flatdiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //flatdiff:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //flatdiff:flatdiff; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //flatdiff:flatdiff
+[11 / 16] Checking the theorem of //flatdiff:flatdiff; 1s processwrapper-sandbox
+ERROR: /rt/rattle/flatdiff/BUILD.bazel:3:15: Checking the theorem of //flatdiff:flatdiff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //flatdiff:flatdiff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name flatdiff --output bazel-out/k8-fastbuild/bin/flatdiff/flatdiff.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 166 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+ --> flatdiff/src/lib.rt:2:1
+  |
+2 | pub fn encode<'a>(before: &'a [u8], after: &'a [u8],
+  | ^
+      this-call : ThisCall
+      args : { before : slice-RefSlice-Value ℕ; after : slice-RefSlice-Value ℕ; left : slice-MutSlice-Value Entry-Value; right : slice-MutSlice-Value Entry-Value; scratch : slice-MutSlice-Value ℕ; old : slice-RefSlice-Value Entry-Value; new : slice-RefSlice-Value Entry-Value; xs : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length left.old ≡ 128; length right.old ≡ 128; 9999 ≤ length scratch.old; length buf.old ≡ 4097; 1048832 ≤ length out.old⟧ where left = args.left, right = args.right, scratch = args.scratch, old = args.old, buf = args.buf, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { before-length : (2 * (length args.before.now)) < (address_space target); before-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.before.now; after-length : (2 * (length args.after.now)) < (address_space target); after-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.after.now; left-last_length : length args.left.new ≡ length args.left.old; left-length : (length args.left.old) < (address_space target); right-last_length : length args.right.new ≡ length args.right.old; right-length : (length args.right.old) < (address_space target); scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; old-length : (length args.old.now) < (address_space target); new-length : (length args.new.now) < (address_space target); xs-length : (length args.xs.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.scratch.old; }
+      borrow-verify-2 : { new : List Entry-Value; length : length borrow-verify-2.new ≡ length args.left.old; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid body.now files.now⟧ where body = args.before, files = args.old, result = verify.result; }; }
+      ranges-returned-left : { left-length : (length borrow-verify-2.new) < (address_space target); }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      if-not-verify : { is : verify.result ≡ false; }
+      end-out : args.out.new ≡ args.out.old
+      end-buf : args.buf.new ≡ args.buf.old
+      end-scratch : args.scratch.new ≡ borrow-verify.new
+      end-right : args.right.new ≡ args.right.old
+      end-left : args.left.new ≡ borrow-verify-2.new
+      -- no longer known: if-not-verify, end-out, end-buf, end-scratch, end-right, end-left
+      if-not-verify : { is : verify.result ≡ true; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.out.old; }
+      borrow-encode-2 : { new : List ℕ; length : length borrow-encode-2.new ≡ length args.buf.old; }
+      encode : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid old.now new.now xs.now; result.1 ≤ length out.old; result.0 ≡ true → take result.1 out.new ≡ specs.output xs.now; result.0 ≡ true → result.1 ≡ length (specs.output xs.now)⟧ where old = args.old, new = args.new, xs = args.xs, out = { old = args.out.old; new = borrow-encode.new; }, result = encode.result; range-field-1 : encode.result.1 < (address_space target); }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-encode.new
+      end-buf : args.buf.new ≡ borrow-encode-2.new
+      end-scratch : args.scratch.new ≡ borrow-verify.new
+      end-right : args.right.new ≡ args.right.old
+      end-left : args.left.new ≡ borrow-verify-2.new
+    goal returns, line 17 : ⟦(result.0 ≡ true) ↔ specs.valid before.now after.now old.now new.now xs.now⟧ where before = args.before, after = args.after, old = args.old, new = args.new, xs = args.xs, result = encode.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.flatdiff.crate.needs use encode-returns-goal
+      pub encode-returns {𝓁} : encode-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //flatdiff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.025s, Critical Path: 5.35s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping the second tree
