@@ -1,0 +1,41 @@
+ok 1 - setup
+ok 2 - non-existent index file
+ok 3 - empty index file
+# passed all 3 test(s)
+1..3
+ok 1 - setup
+ok 2 - 3-way (1)
+ok 3 - 3-way (2)
+ok 4 - 3-way (3)
+ok 5 - 2-way (1)
+# passed all 5 test(s)
+1..5
+ok 1 - setup
+ok 2 - symbolic-ref read/write roundtrip
+ok 3 - symbolic-ref refuses non-ref for HEAD
+ok 4 - symbolic-ref refuses bare sha1
+ok 5 - symbolic-ref reports a non-symbolic ref
+ok 6 - symbolic-ref -q is silent on a non-symbolic ref
+ok 7 - HEAD cannot be removed
+ok 8 - symbolic-ref can be deleted
+ok 9 - symbolic-ref can delete dangling symref
+ok 10 - symbolic-ref fails to delete missing FOO
+ok 11 - symbolic-ref fails to delete real ref
+ok 12 - create large ref name
+ok 13 - symbolic-ref can point to large ref name
+ok 14 - we can parse long symbolic ref
+ok 15 - symbolic-ref reports failure in exit code
+ok 16 - symbolic-ref writes reflog entry
+ok 17 - symbolic-ref does not create ref d/f conflicts
+ok 18 - symbolic-ref can overwrite pointer to invalid name
+ok 19 - symbolic-ref can resolve d/f name (EISDIR)
+ok 20 - symbolic-ref can resolve d/f name (ENOTDIR)
+ok 21 - symbolic-ref refuses invalid target for non-HEAD
+ok 22 - symbolic-ref allows top-level target for non-HEAD
+ok 23 - symbolic-ref pointing at another
+ok 24 - symbolic-ref --short handles complex utf8 case
+ok 25 - symbolic-ref --short handles name with suffix
+ok 26 - symbolic-ref --short handles almost-matching name
+ok 27 - symbolic-ref --short handles name with percent
+# passed all 27 test(s)
+1..27

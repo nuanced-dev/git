@@ -282,3 +282,5 @@ example with tighter parent and size limits.
 [Milestone 69](evidence/stagebuild/README.md) checks a complete exported package against its expected source paths and bytes before rebuilding the checker.
 
 [Milestone 70](evidence/readtree/README.md) checks a fresh index against ordered tree rows and compares the reconstructed tree ID with Git.
+
+[Milestone 71](evidence/readhead/README.md) checks the tree selected from a loose HEAD commit and reconstructs a fresh index without changing worktree files.

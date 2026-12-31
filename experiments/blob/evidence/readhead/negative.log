@@ -1,0 +1,61 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //readhead:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //readhead:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //readhead:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //readhead:readhead; 0s processwrapper-sandbox
+[11 / 16] Checking the theorem of //readhead:readhead; 0s processwrapper-sandbox
+ERROR: /rt/rattle/readhead/BUILD.bazel:3:15: Checking the theorem of //readhead:readhead failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //readhead:readhead) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name readhead --output bazel-out/k8-fastbuild/bin/readhead/readhead.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 138 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `select` has goals that its tactic doesn't prove
+ --> readhead/src/lib.rt:2:1
+  |
+2 | pub fn select<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.out.old; }
+      borrow-verify-2 : { new : List ℕ; length : length borrow-verify-2.new ≡ length args.expected.old; }
+      borrow-verify-3 : { new : List ℕ; length : length borrow-verify-3.new ≡ length args.scratch.old; }
+      verify-ok : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : result.0 ≡ true → specs.matches id.now name.now digest.now; result.0 ≡ true → specs.object raw.now result.1 result.2.now; result.0 ≡ true → result.1 ≡ specs.kind raw.now; result.0 ≡ true → result.2.now ≡ specs.payload raw.now; specs.matches id.now name.now digest.now → specs.object raw.now (specs.kind raw.now) (specs.payload raw.now) → result.0 ≡ true⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = verify-ok.result; range-field-1 : verify-ok.result.1 < (2 ^ 8); range-field-2-length : (2 * (length verify-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) verify-ok.result.2.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-out : { out-length; out-items; }
+      if-not-ok : { is : verify-ok.result.0 ≡ false; }
+      end-out : args.out.new ≡ borrow-verify.new
+      end-scratch : args.scratch.new ≡ borrow-verify-3.new
+      end-expected : args.expected.new ≡ borrow-verify-2.new
+      -- no longer known: if-not-ok, end-out, end-scratch, end-expected
+      if-not-ok : { is : verify-ok.result.0 ≡ true; }
+      borrow-link : { new : List ℕ; length : length borrow-link.new ≡ length borrow-verify-3.new; }
+      link-valid : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : (result.0 ≡ true) ↔ specs.available source k b.now; result.0 ≡ true → result.1 ≡ specs.expected k; result.0 ≡ true → result.2.now ≡ specs.target k b.now; result.0 ≡ true → specs.oid result.2.now⟧ where source = verify-ok.result.1, k = 1, b = verify-ok.result.2, result = link-valid.result; range-field-1; range-field-2-length; range-field-2-items; }
+      ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+      end-out : args.out.new ≡ borrow-verify.new
+      end-scratch : args.scratch.new ≡ borrow-link.new
+      end-expected : args.expected.new ≡ borrow-verify-2.new
+    goal returns, line 14 : ⟦(result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = (link-valid.result.0, link-valid.result.2)
+    goal returns-clause-unnamed-2, line 14 : ⟦result.0 ≡ true → result.1.now ≡ specs.tree raw.now⟧ where raw = args.raw, result = (link-valid.result.0, link-valid.result.2)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.readhead.crate.needs use select-returns-goal
+      pub select-returns {𝓁} : select-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      select-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //readhead:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.230s, Critical Path: 8.55s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects selecting a parent instead of the tree

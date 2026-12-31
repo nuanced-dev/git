@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.looseread.specs use matches, object, kind, payload
+from Rattle.commitlink.specs use available, target
+pub from Rattle.commits.specs use oid
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid id name digest raw = matches id name digest ×
+    object raw (kind raw) (payload raw) × available (kind raw) 0 (payload raw)
+
+abbrev pub tree : List ℕ → List ℕ
+tree raw = target 0 (payload raw)

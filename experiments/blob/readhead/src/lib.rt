@@ -1,0 +1,21 @@
+#[total]
+pub fn select<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> (bool,&'a [u8])
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.tree raw.now }
+    ensures { result.0 ≡ true → specs.oid result.1.now }
+{
+    let (ok,kind,body) = looseread::verify(id,name,digest,raw,expected,scratch,out);
+    if !ok { return (false,&[]); }
+    let (valid,_,tree) = commitlink::link(kind,0,body,scratch);
+    (valid,tree)
+}
+
+pub fn checked<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                   expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> (bool,&'a [u8]) {
+    if expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    select(id,name,digest,raw,expected,scratch,out)
+}
