@@ -1,0 +1,194 @@
+ok 1 - verify that the running shell supports "local"
+ok 2 - .git/objects should be empty after git init in an empty repo
+ok 3 - .git/objects should have 3 subdirectories
+ok 4 - success is reported like this
+ok 5 - subtest: 3 passing tests
+ok 6 - subtest: 2/3 tests passing
+ok 7 - subtest: --immediate
+ok 8 - subtest: a failing TODO test
+ok 9 - subtest: a passing TODO test
+ok 10 - subtest: 2 TODO tests, one passin
+ok 11 - subtest: mixed results: pass, failure and a TODO test
+ok 12 - subtest: mixed results: a mixture of all possible results
+ok 13 - subtest: --verbose option
+ok 14 - subtest: --verbose-only option
+ok 15 - subtest: skip one with GIT_SKIP_TESTS
+ok 16 - subtest: skip several with GIT_SKIP_TESTS
+ok 17 - subtest: sh pattern skipping with GIT_SKIP_TESTS
+ok 18 - subtest: skip entire test suite with GIT_SKIP_TESTS
+ok 19 - subtest: GIT_SKIP_TESTS does not skip unmatched suite
+ok 20 - subtest: --run basic
+ok 21 - subtest: --run with a range
+ok 22 - subtest: --run with two ranges
+ok 23 - subtest: --run with a left open range
+ok 24 - subtest: --run with a right open range
+ok 25 - subtest: --run with basic negation
+ok 26 - subtest: --run with two negations
+ok 27 - subtest: --run a range and negation
+ok 28 - subtest: --run range negation
+ok 29 - subtest: --run include, exclude and include
+ok 30 - subtest: --run include, exclude and include, comma separated
+ok 31 - subtest: --run exclude and include
+ok 32 - subtest: --run empty selectors
+ok 33 - subtest: --run substring selector
+ok 34 - subtest: --run keyword selection
+ok 35 - subtest: --run invalid range end
+ok 36 - subtest: --invert-exit-code without --immediate
+ok 37 - subtest: --invert-exit-code with --immediate: all passed
+ok 38 - subtest: --invert-exit-code without --immediate: partial pass
+ok 39 - subtest: --invert-exit-code with --immediate: partial pass
+ok 40 - subtest: --invert-exit-code --immediate: got a failure
+ok 41 - subtest: tests respect prerequisites
+ok 42 - subtest: tests respect lazy prerequisites
+ok 43 - subtest: nested lazy prerequisites
+ok 44 - subtest: lazy prereqs do not turn off tracing
+ok 45 - subtest: EXPENSIVE lock of a dead holder is taken over
+ok 46 - subtest: EXPENSIVE lock carrying our own PID is taken over
+ok 47 - subtest: EXPENSIVE lock is released when exiting mid-test
+ok 48 - subtest: tests clean up after themselves
+ok 49 - subtest: tests clean up even on failures
+ok 50 - subtest: test_atexit is run
+ok 51 - test_oid provides sane info by default
+ok 52 - test_oid can look up data for SHA-1
+ok 53 - test_oid can look up data for SHA-256
+ok 54 - test_oid can look up data for a specified algorithm
+ok 55 - test_bool_env
+ok 56 - git update-index without --add should fail adding
+ok 57 - git update-index with --add should succeed
+ok 58 - writing tree out with git write-tree
+ok 59 - validate object ID of a known tree
+ok 60 - git update-index without --remove should fail removing
+ok 61 - git update-index with --remove should be able to remove
+ok 62 - git write-tree should be able to write an empty tree
+ok 63 - validate object ID of a known tree
+ok 64 - adding various types of objects with git update-index --add
+ok 65 - showing stage with git ls-files --stage
+ok 66 - validate git ls-files output for a known tree
+ok 67 - writing tree out with git write-tree
+ok 68 - validate object ID for a known tree
+ok 69 - showing tree with git ls-tree
+ok 70 - git ls-tree output for a known tree
+ok 71 - showing tree with git ls-tree -r
+ok 72 - git ls-tree -r output for a known tree
+ok 73 - showing tree with git ls-tree -r -t
+ok 74 - git ls-tree -r output for a known tree
+ok 75 - writing partial tree out with git write-tree --prefix
+ok 76 - validate object ID for a known tree
+ok 77 - writing partial tree out with git write-tree --prefix
+ok 78 - validate object ID for a known tree
+ok 79 - put invalid objects into the index
+ok 80 - writing this tree without --missing-ok
+ok 81 - writing this tree with --missing-ok
+ok 82 - git read-tree followed by write-tree should be idempotent
+ok 83 - validate git diff-files output for a know cache/work tree state
+ok 84 - git update-index --refresh should succeed
+ok 85 - no diff after checkout and git update-index --refresh
+ok 86 - git commit-tree records the correct tree in a commit
+ok 87 - git commit-tree records the correct parent in a commit
+ok 88 - git commit-tree omits duplicated parent in a commit
+ok 89 - update-index D/F conflict
+ok 90 - very long name in the index handled sanely
+ok 91 - more update-index D/F conflicts
+ok 92 - test_must_fail on a failing git command
+ok 93 - test_must_fail on a failing git command with env
+ok 94 - test_must_fail rejects a non-git command
+ok 95 - test_must_fail rejects a non-git command with env
+# passed all 95 test(s)
+1..95
+ok 1 - setup
+ok 2 - ls-tree plain
+ok 3 - ls-tree recursive
+ok 4 - ls-tree recursive with -t
+ok 5 - ls-tree recursive with -d
+ok 6 - ls-tree filtered with path
+ok 7 - ls-tree filtered with path1 path0
+ok 8 - ls-tree filtered with path0/
+ok 9 - ls-tree filtered with path2
+ok 10 - ls-tree filtered with path2/
+ok 11 - ls-tree filtered with path2/baz
+ok 12 - ls-tree filtered with path2/bak
+ok 13 - ls-tree -t filtered with path2/bak
+ok 14 - ls-tree with one path a prefix of the other
+# passed all 14 test(s)
+1..14
+ok 1 - setup
+ok 2 - ls-tree plain
+ok 3 - ls-tree recursive
+ok 4 - ls-tree filter 1.txt
+ok 5 - ls-tree filter path1/b/c/1.txt
+ok 6 - ls-tree filter all 1.txt files
+ok 7 - ls-tree filter directories
+ok 8 - ls-tree filter odd names
+ok 9 - ls-tree filter missing files and extra slashes
+ok 10 - ls-tree filter is leading path match
+ok 11 - ls-tree --full-name
+ok 12 - ls-tree --no-full-name
+ok 13 - ls-tree --full-tree
+ok 14 - ls-tree --full-tree -r
+ok 15 - ls-tree --abbrev=5
+ok 16 - ls-tree --name-only
+ok 17 - ls-tree --name-only -r
+ok 18 - ls-tree --name-status
+ok 19 - ls-tree --name-status -r
+# passed all 19 test(s)
+1..19
+ok 1 - Test of git add
+ok 2 - Test with no pathspecs
+ok 3 - Post-check that foo is in the index
+ok 4 - Test that "git add -- -q" works
+ok 5 - git add: core.fsyncmethod=batch
+ok 6 - git update-index: core.fsyncmethod=batch
+ok 7 - git add: Test that executable bit is not used if core.filemode=0
+ok 8 - git add: filemode=0 should not get confused by symlink
+ok 9 - git update-index --add: Test that executable bit is not used...
+ok 10 - git add: filemode=0 should not get confused by symlink
+ok 11 - git update-index --add: Test that executable bit is not used...
+ok 12 - .gitignore test setup
+ok 13 - .gitignore is honored
+ok 14 - error out when attempting to add ignored ones without -f
+ok 15 - error out when attempting to add ignored ones without -f
+ok 16 - error out when attempting to add ignored ones but add others
+ok 17 - add ignored ones with -f
+ok 18 - add ignored ones with -f
+ok 19 - add ignored ones with -f
+ok 20 - .gitignore with subdirectory
+ok 21 - check correct prefix detection
+ok 22 - git add with filemode=0, symlinks=0, and unmerged entries
+ok 23 - git add with filemode=0, symlinks=0 prefers stage 2 over stage 1
+ok 24 - git add --refresh
+ok 25 - git add --refresh with pathspec
+ok 26 - git add --refresh correctly reports no match error
+ok 27 # skip git add should fail atomically upon an unreadable file (missing SANITY of POSIXPERM,SANITY)
+ok 28 # skip git add --ignore-errors (missing SANITY of POSIXPERM,SANITY)
+ok 29 # skip git add (add.ignore-errors) (missing SANITY of POSIXPERM,SANITY)
+ok 30 # skip git add (add.ignore-errors = false) (missing SANITY of POSIXPERM,SANITY)
+ok 31 # skip --no-ignore-errors overrides config (missing SANITY of POSIXPERM,SANITY)
+ok 32 - git add 'fo\[ou\]bar' ignores foobar
+ok 33 - git add to resolve conflicts on otherwise ignored path
+ok 34 - "add non-existent" should fail
+ok 35 - git add -A on empty repo does not error out
+ok 36 - "git add ." in empty repo
+ok 37 - "git add" a embedded repository
+ok 38 - error on a repository with no commits
+ok 39 - git add --dry-run of existing changed file
+ok 40 - git add --dry-run of non-existing file
+ok 41 - git add --dry-run of an existing file output
+ok 42 - git add --dry-run --ignore-missing of non-existing file
+ok 43 - git add --dry-run --ignore-missing of non-existing file output
+ok 44 - git add --dry-run --interactive should fail
+ok 45 - git add empty string should fail
+ok 46 - git add --chmod=[+-]x stages correctly
+ok 47 - git add --chmod=+x with symlinks
+ok 48 - git add --chmod=[+-]x changes index with already added file
+ok 49 - git add --chmod=[+-]x does not change the working tree
+ok 50 - git add --chmod fails with non regular files (but updates the other paths)
+ok 51 - git add --chmod honors --dry-run
+ok 52 - git add --chmod --dry-run reports error for non regular files
+ok 53 - git add --chmod --dry-run reports error for unmatched pathspec
+ok 54 - no file status change if no pathspec is given
+ok 55 - no file status change if no pathspec is given in subdir
+ok 56 - all statuses changed in folder if . is given
+ok 57 - cannot add a submodule of a different algorithm
+ok 58 # skip path is case-insensitive (missing CASE_INSENSITIVE_FS)
+# passed all 58 test(s)
+1..58

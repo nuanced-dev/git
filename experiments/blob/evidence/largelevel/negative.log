@@ -1,0 +1,66 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //largelevel:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //largelevel:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //largelevel:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //largelevel:largelevel; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[9 / 16] [Prepa] Checking the theorem of //largelevel:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //largelevel:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //largelevel:largelevel; 3s processwrapper-sandbox
+ERROR: /rt/rattle/largelevel/BUILD.bazel:3:15: Checking the theorem of //largelevel:largelevel failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //largelevel:largelevel) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name largelevel --output bazel-out/k8-fastbuild/bin/largelevel/largelevel.theorem --threads 12 --logic-hashes ... (remaining 137 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> largelevel/src/lib.rt:2:1
+  |
+2 | pub fn verify(staged: &[u8], name: &[u8], digest: &[u8], raw: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { staged : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; id : slice-MutSlice-Value ℕ; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length id.old ≡ 40; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where id = args.id, expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { staged-length : (2 * (length args.staged.now)) < (address_space target); staged-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.staged.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; id-last_length : length args.id.new ≡ length args.id.old; id-length : (2 * (length args.id.old)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.old; expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.id.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ (length xs.now ≡ 20); result ≡ true → specs.valid out.new; result ≡ true → out.new ≡ specs.text xs.now; result ≡ true → specs.raw out.new ≡ xs.now⟧ where xs = args.staged, out = { old = args.id.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-id : { id-length; id-items; }
+      if-not-encode : { is : encode.result ≡ false; }
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      end-id : args.id.new ≡ borrow-encode.new
+      -- no longer known: if-not-encode, end-out, end-scratch, end-expected, end-id
+      if-not-encode : { is : encode.result ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.raw, result = len.result; }; range : len.result < (address_space target); }
+      if-len-lt10011 : { is : len.result < 10011; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length args.out.old; }
+      borrow-verify-then-len-lt10011 : { new : List ℕ; length : length borrow-verify-then-len-lt10011.new ≡ length args.expected.old; }
+      borrow-verify-then-len-lt10011-2 : { new : List ℕ; length : length borrow-verify-then-len-lt10011-2.new ≡ length args.scratch.old; }
+      verify-ok : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : result.0 ≡ true → specs.matches id.now name.now digest.now; result.0 ≡ true → specs.object raw.now result.1 result.2.now; result.0 ≡ true → result.1 ≡ specs.kind raw.now; result.0 ≡ true → result.2.now ≡ specs.payload raw.now; specs.matches id.now name.now digest.now → specs.object raw.now (specs.kind raw.now) (specs.payload raw.now) → result.0 ≡ true⟧ where id = { now = borrow-encode.new; }, name = args.name, digest = args.digest, raw = args.raw, result = verify-ok.result; range-field-1 : verify-ok.result.1 < (2 ^ 8); range-field-2-length : (2 * (length verify-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) verify-ok.result.2.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-verify.new
+      end-scratch : args.scratch.new ≡ borrow-verify-then-len-lt10011-2.new
+      end-expected : args.expected.new ≡ borrow-verify-then-len-lt10011.new
+      end-id : args.id.new ≡ borrow-encode.new
+    goal returns-then-len-lt10011, line 13 : ⟦(result ≡ true) ↔ specs.valid staged.now name.now digest.now raw.now⟧ where staged = args.staged, name = args.name, digest = args.digest, raw = args.raw, result = verify-ok.result.0
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.largelevel.crate.needs use verify-returns-then-len-lt10011-goal
+      pub verify-returns-then-len-lt10011 {𝓁} : verify-returns-then-len-lt10011-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns-then-len-lt10011 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //largelevel:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.581s, Critical Path: 6.63s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects accepting a tree as a blob

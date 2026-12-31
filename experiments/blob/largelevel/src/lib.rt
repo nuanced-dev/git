@@ -1,0 +1,23 @@
+#[total]
+pub fn verify(staged: &[u8], name: &[u8], digest: &[u8], raw: &[u8],
+              id: &mut [u8], expected: &mut [u8], scratch: &mut [u8], out: &mut [u8]) -> bool
+    requires { length id.old ≡ 40 }
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { (result ≡ true) ↔ specs.valid staged.now name.now digest.now raw.now }
+{
+    if !oidcodec::encode(staged,id) { return false; }
+    if raw.len() < 10011 {
+        let (ok,k,_) = looseread::verify(id,name,digest,raw,expected,scratch,out);
+        return ok && k == 0;
+    }
+    let (ok,_) = largeblob::verify(id,name,digest,raw,expected);
+    ok
+}
+
+pub fn checked(staged: &[u8], name: &[u8], digest: &[u8], raw: &[u8],
+               scratch: &mut [u8], out: &mut [u8]) -> bool {
+    if scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    verify(staged,name,digest,raw,&mut [0;40],&mut [0;41],scratch,out)
+}

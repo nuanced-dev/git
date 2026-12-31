@@ -476,3 +476,7 @@ example with tighter parent and size limits.
 ## M144 · Stage the tree decoder package
 
 [Evidence and replay](evidence/largeadd/README.md) cover adding all 14 files and replacing the largest one. Git read back the edit and reproduced the original tree after restoration.
+
+## M145 · Write the decoder package tree
+
+[Evidence and replay](evidence/largelevel/README.md) show Git Verified writing the original, edited and restored trees from its staged package, with raw index IDs checked against loose blobs through 99,999 bytes.
