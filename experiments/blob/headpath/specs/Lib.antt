@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.branchtip.specs use matches
+from Rattle.readhead.specs use valid as commit
+pub from Rattle.readhead.specs use tree, oid
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid head line branch id name digest raw =
+    matches head line branch id × commit id name digest raw

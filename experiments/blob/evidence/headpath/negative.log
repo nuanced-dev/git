@@ -1,0 +1,59 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //headpath:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //headpath:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //headpath:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //headpath:headpath; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //headpath:headpath; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //headpath:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //headpath:headpath; 4s processwrapper-sandbox
+ERROR: /rt/rattle/headpath/BUILD.bazel:3:15: Checking the theorem of //headpath:headpath failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //headpath:headpath) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name headpath --output bazel-out/k8-fastbuild/bin/headpath/headpath.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 152 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `select` has goals that its tactic doesn't prove
+ --> headpath/src/lib.rt:2:1
+  |
+2 | pub fn select<'a>(head: &[u8], line: &[u8], branch: &[u8], id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      if : { is : false ≡ true; }
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      -- no longer known: if, end-out, end-scratch, end-expected
+      if : { is : false ≡ false; }
+      borrow-select : { new : List ℕ; length : length borrow-select.new ≡ length args.out.old; }
+      borrow-select-2 : { new : List ℕ; length : length borrow-select-2.new ≡ length args.expected.old; }
+      borrow-select-3 : { new : List ℕ; length : length borrow-select-3.new ≡ length args.scratch.old; }
+      select : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now; result.0 ≡ true → result.1.now ≡ specs.tree raw.now; result.0 ≡ true → specs.oid result.1.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = select.result; range-field-1-length : (2 * (length select.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) select.result.1.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-select.new
+      end-scratch : args.scratch.new ≡ borrow-select-3.new
+      end-expected : args.expected.new ≡ borrow-select-2.new
+    goal returns, line 12 : ⟦(result.0 ≡ true) ↔ specs.valid head.now line.now branch.now id.now name.now digest.now raw.now⟧ where head = args.head, line = args.line, branch = args.branch, id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = select.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.headpath.crate.needs use select-returns-goal
+      pub select-returns {𝓁} : select-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      select-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //headpath:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.963s, Critical Path: 9.85s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects omitting the branch check

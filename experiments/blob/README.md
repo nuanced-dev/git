@@ -488,3 +488,7 @@ example with tighter parent and size limits.
 ## M147 · Advance a branch from staged decoder edits
 
 [Evidence and replay](evidence/stagedbranch/README.md) show a disposable main branch created and advanced twice from the decoder package. Git confirmed all three tips and read the staged source through HEAD.
+
+## M148 · Read committed paths through HEAD
+
+[Evidence and replay](evidence/headpath/README.md) cover literal HEAD path lookup and blob reads across three decoder commits, including a staged edit and a different worktree edit.
