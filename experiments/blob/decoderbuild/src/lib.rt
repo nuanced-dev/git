@@ -1,0 +1,28 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn identical(xs: &[rebuild::Entry<'_>], zs: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ (xs.now ≡ zs.now) }
+{
+    let Some((x,xt)) = xs.split_first() else { return zs.is_empty(); };
+    let Some((z,zt)) = zs.split_first() else { return false; };
+    match x {
+        rebuild::Entry::Item(p,b) => match z {
+            rebuild::Entry::Item(q,c) => {
+                same(p,q) && same(b,c) && identical(xt,zt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(xs: &[rebuild::Entry<'_>], ys: &[rebuild::Entry<'_>], zs: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid xs.now ys.now zs.now }
+{
+    largeexport::check(xs,ys) && identical(xs,zs)
+}

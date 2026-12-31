@@ -1,0 +1,8 @@
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.rebuild.specs use Entry
+from Rattle.largeexport.specs use valid as exported
+
+-- Index contents, prefixed export, then files relative to the build package.
+abbrev pub valid : List Entry → List Entry → List Entry → Type 0
+valid xs ys zs = exported xs ys × (xs ≡ zs)

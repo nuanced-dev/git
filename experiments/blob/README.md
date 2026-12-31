@@ -508,3 +508,7 @@ example with tighter parent and size limits.
 ## M152 · Export the whole staged decoder package
 
 [Evidence and replay](evidence/largeexport/README.md) compare a single checkout-index --all export with Git across all 14 package files, including the staged historical decoder.
+
+## M153 · Rebuild the staged tree reader and writer
+
+[Evidence and replay](evidence/decoderbuild/README.md) trace the decoder package from a staged restore through checkout and a fresh build to comparisons on its own Git tree objects.

@@ -1,0 +1,86 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //decoderbuild:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //decoderbuild:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //decoderbuild:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //decoderbuild:decoderbuild; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //decoderbuild:decoderbuild; 2s processwrapper-sandbox
+[10 / 16] Checking the theorem of //decoderbuild:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //decoderbuild:decoderbuild; 3s processwrapper-sandbox
+ERROR: /rt/rattle/decoderbuild/BUILD.bazel:3:15: Checking the theorem of //decoderbuild:decoderbuild failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //decoderbuild:decoderbuild) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name decoderbuild --output bazel-out/k8-fastbuild/bin/decoderbuild/decoderbuild.theorem --threads 12 --logic-hashes ... (remaining 143 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `identical` has goals that its tactic doesn't prove
+ --> decoderbuild/src/lib.rt:9:1
+  |
+9 | fn identical(xs: &[rebuild::Entry<'_>], zs: &[rebuild::Entry<'_>]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; zs : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); zs-length : (length args.zs.now) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.zs, result = is_empty.result; }; }
+      -- no longer known: in-None, is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-xt : { xt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-z : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.zs, result = split_first-z.result; }; range-variants; }
+      in-None-split_first : { is : split_first-z.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-z.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-zt : { zt-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      fields_of-z : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-z.field-0 fields_of-z.field-1; }
+      ranges-fields_of-z : { z-field-0-length : (2 * (length fields_of-z.field-0.now)) < (address_space target); z-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-z.field-0.now; z-field-1-length : (2 * (length fields_of-z.field-1.now)) < (address_space target); z-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-z.field-1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-0, y = fields_of-z.field-0, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = fields_of-x.field-1, result = same-then-same.result; }; }
+      if-same-then-same : { is : same-then-same.result ≡ true; }
+      -- no longer known: if-same, same-then-same, if-same-then-same
+      after-if-same-5 : { value : Bool; branch :
+      | inl way
+        if-same : { is : same.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = fields_of-x.field-1, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        identical : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (xs.now ≡ zs.now)⟧ where xs = in-Some.field-0.1, zs = in-Some-split_first.field-0.1, result = identical.result; }; }
+        if-identical : { is : identical.result ≡ true; }
+        value-is : after-if-same-5.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same.result ≡ false; }
+        | inr (inl way)
+          if-same : { is : same.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = fields_of-x.field-1, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through same-then-same
+          if-same-then-same : { is : same-then-same.result ≡ true; }
+          identical : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (xs.now ≡ zs.now)⟧ where xs = in-Some.field-0.1, zs = in-Some-split_first.field-0.1, result = identical.result; }; }
+          if-identical : { is : identical.result ≡ false; }
+        }
+        value-is : after-if-same-5.value ≡ false
+      }
+    goal returns, line 20 : ⟦(result ≡ true) ↔ (xs.now ≡ zs.now)⟧ where xs = args.xs, zs = args.zs, result = after-if-same-5.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.decoderbuild.crate.needs use identical-returns-goal
+      pub identical-returns {𝓁} : identical-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      identical-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //decoderbuild:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.987s, Critical Path: 5.96s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring changes to build inputs
