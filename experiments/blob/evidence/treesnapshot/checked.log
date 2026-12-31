@@ -1,0 +1,53 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //treesnapshot:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //treesnapshot:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //treesnapshot:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //treesnapshot:treesnapshot; 0s processwrapper-sandbox
+[10 / 16] [Prepa] Checking the theorem of //treesnapshot:treesnapshot
+[11 / 16] Checking the theorem of //treesnapshot:treesnapshot; 1s processwrapper-sandbox
+INFO: Found 1 target...
+Target //treesnapshot:candidate up-to-date:
+  bazel-bin/treesnapshot/candidate
+INFO: Elapsed time: 7.008s, Critical Path: 5.39s
+INFO: 6 processes: 10 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+28c046e4dfd551074e59eebf8601e2681ab7860d97ca2dcde4ce24ac3ded090a  loosepath/BUILD.bazel
+1dedefb3581d24eae5307b1908ecdff1c00008233418adf42e17db04ef337ac3  loosepath/src/lib.rt
+0f769384d69dac72b76943bfdc6c83db949c63a75c8172602f5ac3468dcbd797  loosepath/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  loosepath/proofs/Lib.antt
+234c919e3d05ecbd7a2f0279082aa1c181b7373441aa1d04fb0c4a29b22c8504  loosepath/specs/Lib.antt
+dba32e3b512b3be3d60d12a0e581de28a4ce25d875d79d9e6ab091b0a35ddb06  oidcodec/BUILD.bazel
+2798a98ab6ff6b4c6a8aabe279d01524d09dd6e8dabcfaae00af729dd0bee1dd  oidcodec/src/lib.rt
+a7858dfcf0967ff975479587a29a11a136ed95c48f062da6fdcaa5270f239996  oidcodec/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  oidcodec/proofs/Lib.antt
+a7fd68711e2a7df9b8afe262aaa51e200de6b8503b5e55d917fb964ffa20ce35  oidcodec/specs/Lib.antt
+07db2057ce8e681b3c61755f4a93f1497bf1663f5f18551a19afde72ee686dca  trees/BUILD.bazel
+8b1634d03bc76151dffe86dfa59edf16362494b646b0af6473da6ce877179d44  trees/src/lib.rt
+1428c1bd6338dbb631fb0f1b7ecf344db499bbcf3722174a4052cd1a9dd29915  trees/proofs/Invariants.antt
+a86e26d55dec57a290f65fc2f4496c6aa6a2df1261702fa289071092251279b6  trees/proofs/Lib.antt
+4933ca6d9bb35962c324df3175e92a4c4c082e52f98b5054028987127d8b3240  trees/specs/Lib.antt
+ab4c82483937e59d01ec7ca2f8dfff7e3d47ce8036d6032bd4572a9ae7fbb6ef  treesnapshot/BUILD.bazel
+9af104ee8fa23eb829a8cedab741a58d2b5c22bf025d1899de8a5f812483b007  treesnapshot/src/lib.rt
+4b6bb2c880b5e703fdaef83c989e54a17c116389877833ab1ac1f19deebb1346  treesnapshot/proofs/Invariants.antt
+4161da568088981db1438cb9df016cc69323930a168510c021896becba73a657  treesnapshot/proofs/Lib.antt
+6f8fdc3f9022e22b37ab53498a2ea836f5d1958d24539dee576f6f05fd6ce3f6  treesnapshot/specs/Lib.antt
+d726187098d3f25bfcdc6f14e0038e99529817153e8211cd5ef9254a4e615823  treesnapshot/test.py
+412ab8041f95f4ce2e0c30e15eb24eb14c9cbee1dc6dbe4fed83116e5089d6a5  treesnapshot/check.sh
+b0780dd39ae50ee0f5d35be42ce708662c69169311f0432c7b8dbd87375f0bcd  treesnapshot/main.rs
+2c6122fa60903f4d45409555df93438fed1424112601843f13f4c080630ffb58  bazel-bin/treesnapshot/candidate
+2c6122fa60903f4d45409555df93438fed1424112601843f13f4c080630ffb58  bazel-bin/treesnapshot/candidate.verdict
+7ae6d1a01554e682fe74700c50a2834588550f66cfc2a4e46baf2d22550bb188  bazel-bin/treesnapshot/treesnapshot.theorem
+PASS tested executable matches its verdict
+PASS 5 Git trees including raw names and 128 entries in 9999 bytes
+PASS 24 altered snapshots rejected including swapped directory IDs
+PASS all 148 proper byte prefixes rejected
+PASS 9 invalid cases including wrong order and a repeated name

@@ -1,0 +1,19 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.Bool use true, false
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length
+pub from Rattle.trees.specs use Entry, item, profile, ordered, output, unpack
+from Rattle.oidcodec.specs use text
+
+abbrev pub exact : List Entry → List Entry → Type 0
+exact [] [] = true ≡ true
+exact (item d p id ∷ xs) (item e q hex ∷ ys) =
+    (d ≡ e) × (p ≡ q) × (text id ≡ hex) × exact xs ys
+exact _ _ = true ≢ true
+
+abbrev pub valid : List ℕ → List Entry → Type 0
+valid body children =
+    (length body < 10000) × profile (unpack 128 body) × ordered (unpack 128 body) ×
+    (output (unpack 128 body) ≡ body) × exact (unpack 128 body) children

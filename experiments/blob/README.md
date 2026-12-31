@@ -300,3 +300,5 @@ example with tighter parent and size limits.
 [Milestone 78](evidence/flatsnapshot/README.md) checks a flat snapshot against the raw tree body, catching omissions shared by both sides of a comparison.
 
 [Milestone 79](evidence/flatdiff/README.md) checks both flat tree bodies before emitting a complete name-status diff.
+
+[Milestone 80](evidence/treesnapshot/README.md) checks each file and directory against a serialized tree, including its position, mode, raw name and object ID.
