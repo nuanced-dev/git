@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //chaindiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //chaindiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //chaindiff:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //chaindiff:chaindiff; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //chaindiff:chaindiff; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //chaindiff:candidate.tests; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //chaindiff:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //chaindiff:candidate; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //chaindiff:chaindiff; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //chaindiff:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish chaindiff/candidate
+INFO: Found 1 target...
+Target //chaindiff:candidate up-to-date:
+  bazel-bin/chaindiff/candidate
+INFO: Elapsed time: 16.588s, Critical Path: 14.07s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

@@ -1,0 +1,19 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.rebuild.specs use Entry as Pair
+from Rattle.trees.specs use Entry
+from Rattle.dircheck.specs use Child
+from std.Path use ◌≡◌
+from Rattle.chaincheck.specs use valid as checked, selected, Frame
+from Rattle.directref.specs use valid as oid, line
+from Rattle.commitdiff.specs use valid as compare
+pub from Rattle.leveldiff.specs use Row, output
+
+abbrev pub valid :
+    ℕ → List Pair → List Frame →
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair → List Child → List Pair →
+    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair → List Child → List Pair →
+    List Row → Type 0
+valid n chain fs a an ah af ap ad ar ax asrc ac old b bn bh bf bp bd br bx bsrc bc new rows =
+    checked b n chain fs × oid a × (selected chain ≡ line a) ×
+    compare a an ah af ap ad ar ax asrc ac old b bn bh bf bp bd br bx bsrc bc new rows
