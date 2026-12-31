@@ -540,3 +540,7 @@ example with tighter parent and size limits.
 ## M160 · Stage a working decoder edit
 
 [Evidence and replay](evidence/bigadd/README.md) compare literal add with Git on the 2,349-entry experiments index, including loose blob creation and restoration from the working file.
+
+## M161 · Add a new source file to the full index
+
+[Evidence and replay](evidence/biginsert/README.md) compare literal add of M160’s own implementation against Git, bringing the experiments index to 2,350 staged paths.
