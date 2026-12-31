@@ -1,0 +1,25 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //unstage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //unstage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //unstage:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //unstage:unstage; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //unstage:unstage; 2s processwrapper-sandbox
+ERROR: /rt/rattle/unstage/BUILD.bazel:3:15: Checking the contracts of //unstage:unstage failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //unstage:unstage) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name unstage --library-crates core,os,access,global,alloc,heap,std --output bazel-out/k8-fastbuild/bin/unstage/unstage.contracts --threads 12 ... (remaining 164 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `◌∷◌` is not in scope: add `from std.List use ◌∷◌`, or add `◌∷◌` to a list of names from `std.List` that is there (module `std.List`, which a `use` line of this file names, has it, but no line brings it in) (note: `[ a, b ]` stands for `a ∷ b ∷ []`)
+ --> unstage/specs/Lib.antt:8:34
+  |
+8 | valid p id xs ys = transition xs [ item id p ] ys
+  |                                  ^
+
+found 1 error
+INFO: Found 1 target...
+Target //unstage:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.834s, Critical Path: 2.10s
+INFO: 9 processes: 5 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,31 @@
+ok 1 - setup
+ok 2 - restore without pathspec is not ok
+ok 3 - restore a file, ignoring branch of same name
+ok 4 - restore a file on worktree from another ref
+ok 5 - restore a file in the index from another ref
+ok 6 - restore a file in both the index and worktree from another ref
+ok 7 - restore --staged uses HEAD as source
+ok 8 - restore --worktree --staged uses HEAD as source
+ok 9 - restore --ignore-unmerged ignores unmerged entries
+ok 10 - restore --staged adds deleted intent-to-add file back to index
+ok 11 - restore --staged invalidates cache tree for deletions
+ok 12 - restore --merge to unresolve
+ok 13 - restore --merge to unresolve after (mistaken) resolution
+ok 14 - restore --merge to unresolve after (mistaken) resolution
+ok 15 - restore with merge options are incompatible with certain options
+# passed all 15 test(s)
+1..15
+ok 1 - setup
+ok 2 - --pathspec-from-file from stdin
+ok 3 - --pathspec-from-file from file
+ok 4 - NUL delimiters
+ok 5 - LF delimiters
+ok 6 - no trailing delimiter
+ok 7 - CRLF delimiters
+ok 8 - quotes
+ok 9 - quotes not compatible with --pathspec-file-nul
+ok 10 - only touches what was listed
+ok 11 - error conditions
+ok 12 - wildcard pathspec matches file in subdirectory
+# passed all 12 test(s)
+1..12

@@ -1,0 +1,19 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //unstage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //unstage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //unstage:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //unstage:unstage; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //unstage:unstage; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //unstage:candidate; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[13 / 16] [Prepa] Checking the verdict of //unstage:candidate
+[13 / 16] Checking the verdict of //unstage:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish unstage/candidate
+INFO: Found 1 target...
+Target //unstage:candidate up-to-date:
+  bazel-bin/unstage/candidate
+INFO: Elapsed time: 13.838s, Critical Path: 12.45s
+INFO: 10 processes: 6 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions

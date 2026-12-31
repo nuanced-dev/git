@@ -264,3 +264,5 @@ example with tighter parent and size limits.
 [Milestone 60](evidence/blobguard/README.md) reopens proposed loose blobs and checks their bytes against the captured files before staging.
 
 [Milestone 61](evidence/selfstage/README.md) checks a complete recursive file listing and rebuilds from committed sources after mixed staging.
+
+[Milestone 62](evidence/unstage/README.md) restores one staged path from HEAD while keeping worktree edits intact.

@@ -1,0 +1,18 @@
+use indexsequence::Entry;
+
+#[total]
+pub fn valid<'a>(p: &'a [u8], id: &'a [u8], xs: &[Entry<'_>], ys: &[Entry<'_>],
+                 buf: &mut [u8], records: &mut [u8]) -> bool
+    requires { length buf.old ≡ 4160 }
+    requires { length records.old ≡ 532480 }
+    ensures { (result ≡ true) ↔ specs.valid p.now id.now xs.now ys.now }
+{
+    let edit = [Entry::Item(id,p)];
+    batchcheck::valid(xs,&edit,ys,buf,records)
+}
+
+pub fn checked(p: &[u8], id: &[u8], xs: &[Entry<'_>], ys: &[Entry<'_>],
+               buf: &mut [u8], records: &mut [u8]) -> bool {
+    if buf.len() != 4160 || records.len() != 532480 { panic!("capacity"); }
+    valid(p,id,xs,ys,buf,records)
+}

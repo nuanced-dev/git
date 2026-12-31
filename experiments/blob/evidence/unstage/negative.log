@@ -1,0 +1,48 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //unstage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //unstage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //unstage:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //unstage:unstage; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //unstage:unstage; 0s processwrapper-sandbox
+ERROR: /rt/rattle/unstage/BUILD.bazel:3:15: Checking the theorem of //unstage:unstage failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //unstage:unstage) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name unstage --output bazel-out/k8-fastbuild/bin/unstage/unstage.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 166 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `valid` has goals that its tactic doesn't prove
+ --> unstage/src/lib.rt:4:1
+  |
+4 | pub fn valid<'a>(p: &'a [u8], id: &'a [u8], xs: &[Entry<'_>], ys: &[Entry<'_>],
+  | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; id : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; buf : slice-MutSlice-Value ℕ; records : slice-MutSlice-Value ℕ; }
+      requires : ⟦length buf.old ≡ 4160; length records.old ≡ 532480⟧ where buf = args.buf, records = args.records
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; records-last_length : length args.records.new ≡ length args.records.old; records-length : (2 * (length args.records.old)) < (address_space target); records-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.records.old; }
+      borrow-valid : { new : List ℕ; length : length borrow-valid.new ≡ length args.records.old; }
+      borrow-valid-2 : { new : List ℕ; length : length borrow-valid-2.new ≡ length args.buf.old; }
+      valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid xs.now es.now ys.now⟧ where xs = args.xs, es = { now = (Entry-make-Item args.p args.id) ∷ []; }, ys = args.ys, result = valid.result; }; }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-records : { records-length; records-items; }
+      end-records : args.records.new ≡ borrow-valid.new
+      end-buf : args.buf.new ≡ borrow-valid-2.new
+    goal returns, line 11 : ⟦(result ≡ true) ↔ specs.valid p.now id.now xs.now ys.now⟧ where p = args.p, id = args.id, xs = args.xs, ys = args.ys, result = valid.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.unstage.crate.needs use valid-returns-goal
+      pub valid-returns {𝓁} : valid-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      valid-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //unstage:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 5.941s, Critical Path: 5.21s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects swapping the path and HEAD ID
