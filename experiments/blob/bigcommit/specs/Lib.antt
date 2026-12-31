@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.branchtip.specs use matches
+from Rattle.stagedcommit.specs use fits, staged
+
+-- The observed branch tip is the sole parent of the child.
+abbrev pub accepts : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+accepts head refline branch line p who m =
+    matches head refline branch p × fits line p who m
+
+abbrev pub child : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ
+child line p who m = staged line p who m

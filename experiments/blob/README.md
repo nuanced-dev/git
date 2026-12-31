@@ -556,3 +556,7 @@ example with tighter parent and size limits.
 ## M164 · Check staged objects before writing trees
 
 [Evidence and replay](evidence/presenttree/README.md) compare ordinary write-tree on two public experiments indexes, including failure when the final staged object is missing.
+
+## M165 · Create a child commit from the full index
+
+[Evidence and replay](evidence/bigcommit/README.md) compare a staged 2,350-path snapshot with Git write-tree and commit-tree. The attached branch stays at the parent.
