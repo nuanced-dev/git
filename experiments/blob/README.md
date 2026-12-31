@@ -548,3 +548,7 @@ example with tighter parent and size limits.
 ## M162 · Remove a staged path and preserve working edits
 
 [Evidence and replay](evidence/bigremove/README.md) compare update-index --force-remove with Git for a newly staged implementation and a tracked decoder in the full experiments index.
+
+## M163 · Write the full experiments tree
+
+[Evidence and replay](evidence/bigtree/README.md) compare write-tree --missing-ok against Git in separate empty object stores before and after staging the M160 implementation.

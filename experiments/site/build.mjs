@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Remove a staged path and keep working edits.', latest, 'bigremove/README.md'],
+  ['Write the full experiments tree.', latest, 'bigtree/README.md'],
+  ['Remove a staged path and keep working edits.', '9747ba0c5990530b60e7846b8429ee9fe50df658', 'bigremove/README.md'],
   ['Add a new source file to the full index.', '6509e04a08de7779479dffcd9ce48af3b577b94f', 'biginsert/README.md'],
   ['Stage a working decoder edit.', '27eff79bd5909b79bc787f1774ca6496d5b5f7b9', 'bigadd/README.md'],
   ['Replace a staged decoder in the full index.', 'ba88acc0ad4e2a050d64f6ef8c178a0a6c9bccb2', 'bigreplace/README.md'],
@@ -212,7 +213,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can list staged regular files, compare them with an earlier tree and add or remove a path in a synthetic index. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/bigremove/checked.log')}">test against Git</a>.</p>
+<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can list staged regular files, compare them with an earlier tree and add or remove a path in a synthetic index. We can write trees with up to 256 entries per directory when missing blobs are allowed. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/bigtree/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

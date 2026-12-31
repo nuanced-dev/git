@@ -1,0 +1,45 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //bigtree:bigtree; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //bigtree:bigtree; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //bigtree:candidate; 0s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/bigtree/BUILD.bazel:3:15: Checking the theorem of //bigtree:bigtree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //bigtree:bigtree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bigtree --output bazel-out/k8-fastbuild/bin/bigtree/bigtree.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 118 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+  --> bigtree/src/lib.rt:32:1
+   |
+32 | pub fn encode(xs: &[trees::Entry<'_>], out: &mut [u8]) -> (bool,usize)
+   | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦9999 ≤ length out.old⟧ where out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.xs, result = len.result; }; range : len.result < (address_space target); }
+      if-len-gt128 : { is : 128 < len.result; }
+      end-out : args.out.new ≡ args.out.old
+    goal returns-then-len-gt128, line 39 : ⟦(result.0 ≡ true) ↔ specs.allowed xs.now⟧ where xs = args.xs, result = (false, 0)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bigtree.crate.needs use encode-returns-then-len-gt128-goal
+      pub encode-returns-then-len-gt128 {𝓁} : encode-returns-then-len-gt128-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns-then-len-gt128 known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.336s, Critical Path: 6.22s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects reinstating the 128 entry limit
