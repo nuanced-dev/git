@@ -604,3 +604,7 @@ example with tighter parent and size limits.
 ## M176 · Stage new files alongside tracked edits
 
 [Evidence and replay](evidence/mixedadd/README.md) compare one index replacement adding two staging sources and editing three tracked files with Git.
+
+## M177 · Unstage new files alongside tracked edits
+
+[Evidence and replay](evidence/mixedrestore/README.md) show one new file and one tracked edit leaving the index together while newer working edits survive.

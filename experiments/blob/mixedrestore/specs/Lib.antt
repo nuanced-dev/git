@@ -1,0 +1,10 @@
+from std.List use List, []
+from Rattle.rebuild.specs use Entry
+from Rattle.mixedadd.specs use valid as insertions
+from Rattle.multirestore.specs use valid as restore
+
+-- Reinserting the dropped rows must recover the old batch exactly.
+-- Restore only the selected surviving rows from the supplied HEAD observations.
+abbrev pub valid : List Entry → List Entry → List Entry → List Entry → List Entry → List Entry → Type 0
+valid drops requests head old mid new =
+    insertions [] drops mid mid old × restore requests head mid new

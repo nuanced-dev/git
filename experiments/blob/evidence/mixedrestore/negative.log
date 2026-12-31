@@ -1,0 +1,59 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //mixedrestore:mixedrestore; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //mixedrestore:mixedrestore; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //mixedrestore:candidate; 0s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/mixedrestore/BUILD.bazel:3:15: Checking the theorem of //mixedrestore:mixedrestore failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //mixedrestore:mixedrestore) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name mixedrestore --output bazel-out/k8-fastbuild/bin/mixedrestore/mixedrestore.theorem --threads 12 --logic-hashes ... (remaining 145 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+ --> mixedrestore/src/lib.rt:2:1
+  |
+2 | pub fn check(drops: &[rebuild::Entry<'_>], requests: &[rebuild::Entry<'_>], head: &[rebuild::Entry<'_>],
+  | ^
+      this-call : ThisCall
+      args : { drops : slice-RefSlice-Value Entry-Value; requests : slice-RefSlice-Value Entry-Value; head : slice-RefSlice-Value Entry-Value; old : slice-RefSlice-Value Entry-Value; mid : slice-RefSlice-Value Entry-Value; new : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { drops-length : (length args.drops.now) < (address_space target); requests-length : (length args.requests.now) < (address_space target); head-length : (length args.head.now) < (address_space target); old-length : (length args.old.now) < (address_space target); mid-length : (length args.mid.now) < (address_space target); new-length : (length args.new.now) < (address_space target); }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid edits.now adds.now old.now mid.now new.now⟧ where edits = { now = []; }, adds = args.drops, old = args.mid, mid = args.mid, new = args.mid, result = check.result; }; }
+      after-if-check : { value : Bool; branch :
+      | inl way
+        if-check : { is : check.result ≡ true; }
+        check-then-check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid requests.now head.now old.now new.now⟧ where requests = args.requests, head = args.head, old = args.mid, new = args.new, result = check-then-check.result; }; }
+        if-check-then-check : { is : check-then-check.result ≡ true; }
+        value-is : after-if-check.value ≡ true
+      | inr way
+        not-then-check : { branch :
+        | inl way
+          if-check : { is : check.result ≡ false; }
+        | inr way
+          if-check : { is : check.result ≡ true; }
+          check-then-check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid requests.now head.now old.now new.now⟧ where requests = args.requests, head = args.head, old = args.mid, new = args.new, result = check-then-check.result; }; }
+          if-check-then-check : { is : check-then-check.result ≡ false; }
+        }
+        value-is : after-if-check.value ≡ false
+      }
+    goal returns, line 6 : ⟦(result ≡ true) ↔ specs.valid drops.now requests.now head.now old.now mid.now new.now⟧ where drops = args.drops, requests = args.requests, head = args.head, old = args.old, mid = args.mid, new = args.new, result = after-if-check.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.mixedrestore.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.142s, Critical Path: 6.12s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the old index

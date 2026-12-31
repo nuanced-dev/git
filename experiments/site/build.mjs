@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Stage new files alongside tracked edits.', latest, 'mixedadd/README.md'],
+  ['Unstage new files alongside tracked edits.', latest, 'mixedrestore/README.md'],
+  ['Stage new files alongside tracked edits.', 'f62c9f8b66132423e333526f4a7cc50d52cbd504', 'mixedadd/README.md'],
   ['Unstage selected edits while keeping working files.', '1b29995dd61d7f49bf4c232d87122182770b9b01', 'multirestore/README.md'],
   ['Stage multiple tracked edits in one update.', 'a27a200272c726ef3262df8aacdc2227a43b07a5', 'multiadd/README.md'],
   ['Rebuild the decoder from the staged directory.', '2654d4ba0b8254063f83a54b94b635711a3e90a2', 'dirbuild/README.md'],
@@ -226,7 +227,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can report staged and working changes for tracked files in selected directories, list their staged names and object IDs, export up to 128 named files into a fresh directory, compare them with an earlier tree and stage up to 128 new or edited files together in a synthetic index. We can unstage up to 128 tracked edits or remove one path. We can write trees with up to 256 entries per directory and check for missing loose objects. We can create a child commit from that index and conditionally advance an attached loose branch in a private repository. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/mixedadd/checked.log')}">test against Git</a>.</p>
+<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can report staged and working changes for tracked files in selected directories, list their staged names and object IDs, export up to 128 named files into a fresh directory, compare them with an earlier tree and stage or unstage up to 128 new or edited files together in a synthetic index. We can also remove one tracked path. We can write trees with up to 256 entries per directory and check for missing loose objects. We can create a child commit from that index and conditionally advance an attached loose branch in a private repository. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/mixedrestore/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>
