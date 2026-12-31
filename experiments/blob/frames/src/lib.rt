@@ -1,0 +1,31 @@
+#[total]
+fn label(k: u8) -> &'static [u8]
+    ensures { result.now ≡ specs.label k }
+    ensures { length result.now ≤ 6 }
+{
+    if k == 0 { b"blob" } else if k == 1 { b"tree" } else { b"commit" }
+}
+
+// Share the original decimal writer. Keep the space and everything after it.
+#[total]
+pub fn frame<'a>(k: u8, b: &[u8], scratch: &mut [u8], out: &'a mut [u8]) -> &'a [u8]
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { k < 3 → length b.now < 10000 → result.now ≡ specs.frame k b.now }
+    ensures { (0 < length result.now) ↔ ((k < 3) × (length b.now < 10000)) }
+{
+    if k >= 3 || b.len() >= 10000 { return &[]; }
+    let prefix = label(k);
+    let blob = blob::serialize(b, scratch);
+    let rest = &blob[4..];
+    let (used, _) = out.split_at_mut(prefix.len() + rest.len());
+    let (head, tail) = used.split_at_mut(prefix.len());
+    head.copy_from_slice(prefix);
+    tail.copy_from_slice(rest);
+    used
+}
+
+pub fn checked<'a>(k: u8, b: &[u8], scratch: &mut [u8], out: &'a mut [u8]) -> &'a [u8] {
+    if scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    frame(k,b,scratch,out)
+}

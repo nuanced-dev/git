@@ -1,0 +1,46 @@
+ok 1 - setup
+ok 2 - multiple '--stdin's are rejected
+ok 3 - Can't use --stdin and --stdin-paths together
+ok 4 - Can't pass filenames as arguments with --stdin-paths
+ok 5 - Can't use --path with --stdin-paths
+ok 6 - Can't use --path with --no-filters
+ok 7 - hash a file
+ok 8 - blob does not exist in database
+ok 9 - hash from stdin
+ok 10 - blob does not exist in database
+ok 11 - hash a file and write to database
+ok 12 - blob exists in database
+ok 13 - git hash-object --stdin file1 <file0 first operates on file0, then file1
+ok 14 - set up crlf tests
+ok 15 - check that appropriate filter is invoke when --path is used
+ok 16 - gitattributes also work in a subdirectory
+ok 17 - --path works in a subdirectory
+ok 18 - check that --no-filters option works
+ok 19 - check that --no-filters option works with --stdin-paths
+ok 20 - hash from stdin and write to database (-w --stdin)
+ok 21 - blob exists in database
+ok 22 - hash from stdin and write to database (--stdin -w)
+ok 23 - blob exists in database
+ok 24 - hash two files with names on stdin
+ok 25 - hash two files with names on stdin and write to database (-w --stdin-paths)
+ok 26 - blob exists in database
+ok 27 - blob exists in database
+ok 28 - hash two files with names on stdin and write to database (--stdin-paths -w)
+ok 29 - blob exists in database
+ok 30 - blob exists in database
+ok 31 - too-short tree
+ok 32 - malformed mode in tree
+ok 33 - empty filename in tree
+ok 34 - duplicate filename in tree
+ok 35 - corrupt commit
+ok 36 - corrupt tag
+ok 37 - hash-object complains about bogus type name
+ok 38 - hash-object complains about truncated type name
+ok 39 - --literally complains about non-standard types
+ok 40 - --stdin outside of repository (uses default hash)
+ok 41 # skip files over 4GB hash literally (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT)
+ok 42 # skip files over 4GB hash correctly via --stdin (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT)
+ok 43 # skip files over 4GB hash correctly (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT)
+ok 44 # skip hash filtered files over 4GB correctly (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT)
+# passed all 44 test(s)
+1..44

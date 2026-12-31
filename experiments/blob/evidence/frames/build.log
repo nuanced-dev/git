@@ -1,0 +1,19 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //frames:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //frames:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //frames:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //frames:frames; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //frames:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //frames:frames; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[12 / 16] Checking the typing of //frames:frames; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //frames:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish frames/candidate
+INFO: Found 1 target...
+Target //frames:candidate up-to-date:
+  bazel-bin/frames/candidate
+INFO: Elapsed time: 12.828s, Critical Path: 12.49s
+INFO: 10 processes: 6 action cache hit, 2 internal, 8 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions

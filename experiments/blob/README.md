@@ -142,3 +142,7 @@ does not prove semantic Git validity. Identity grammar, timestamps,
 references and history are unchecked. The [commit reader](evidence/commit-codec/README.md) now recovers the exact fields and proves both round trips and injectivity.
 The restricted fields follow the Silmaril
 example with tighter parent and size limits.
+
+## Shared object frames
+
+[Milestone 8](evidence/frames/README.md) verifies the type, byte count and payload before compression for blobs, trees and commits.

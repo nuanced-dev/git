@@ -1,0 +1,19 @@
+from native.Bool use eqb
+from std.Bool use cond
+from Prim.Native.Nat use ℕ
+from native.List use length
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use ap, ◌≡◌
+from Rattle.blob.specs use decimal
+
+-- Defined on tags 0, 1 and 2. The executable rejects all others.
+abbrev pub label : ℕ → List ℕ
+label k = cond (eqb k 0) [ 98,108,111,98 ]
+    (cond (eqb k 1) [ 116,114,101,101 ] [ 99,111,109,109,105,116 ])
+
+abbrev pub frame : ℕ → List ℕ → List ℕ
+frame k b = label k ++ (32 ∷ (decimal (length b) ++ (0 ∷ b)))
+
+pub hash_frame : (h : List ℕ → List ℕ) (k : ℕ) (actual b : List ℕ) →
+    actual ≡ frame k b → h actual ≡ h (frame k b)
+hash_frame h k actual b eq = ap h eq

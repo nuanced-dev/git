@@ -1,0 +1,39 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //frames:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //frames:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //frames:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //frames:frames; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //frames:frames; 0s processwrapper-sandbox
+INFO: Found 1 target...
+Target //frames:candidate up-to-date:
+  bazel-bin/frames/candidate
+INFO: Elapsed time: 5.525s, Critical Path: 5.18s
+INFO: 6 processes: 7 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fadb7d5cefda1575ed170268b81ad6f7e239f6ecddc22a1e32f641ef80d47579  frames/BUILD.bazel
+aa67a2173218397bddc6305fb7796769fca7a38970ed34e8cae26d644fc54167  frames/src/lib.rt
+9c293560c2a51ed2649f33a60932047e1d49aa462cb5ae1154ade1202010f676  frames/main.rs
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  frames/proofs/Lib.antt
+f9ecc22349524fd4ec1f1f0045dc69b93d222fc5e43ae18799d2c61cf6fdca09  frames/specs/Lib.antt
+dc47bceec02a6124a06d4c44e894fe7357070e4fdcd8c39a691d45bb1adb2446  frames/check.sh
+5bd51faed6e4391c80b558e1f3b237e7794c37e06d8d67d7c4f55f46d6dd33b2  frames/test.py
+5f000d8b1654924b912f7ad6a45ac5da62f08321e6134dc834433fa90696aa72  bazel-bin/frames/frames.theorem
+62f8fc8c2bf30968a22840d8086db2aae122277a81f6212f69136b7fbcb6ccb6  bazel-bin/frames/candidate
+62f8fc8c2bf30968a22840d8086db2aae122277a81f6212f69136b7fbcb6ccb6  bazel-bin/frames/candidate.verdict
+PASS executable matches the Rattle verdict byte for byte
+PASS 12 validated objects including Git mktree and commit-tree
+  blob  b'blob 3\x00abc'
+  tree  b'tree 3\x00abc'
+  commit  b'commit 3\x00abc'
+PASS 96 frames matched inflated loose objects and Git IDs
+PASS empty commit requires literal mode, empty blob and tree do not
+PASS missing or invalid selector and 10000-byte rejection for all types
