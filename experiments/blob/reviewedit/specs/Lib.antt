@@ -1,0 +1,22 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from std.Bool use true
+from Rattle.rebuild.specs use Entry, item
+from Rattle.reviewpair.specs use valid as paired
+from Rattle.byteedit.specs use valid as change
+
+abbrev pub at_path : List Entry → List Entry → List ℕ → ℕ → Type 0
+at_path (item p x ∷ xs) (item q y ∷ ys) path i =
+    (p ≡ q) × (p ≡ path → change x y i 49 50) ×
+    (p ≢ path → at_path xs ys path i)
+at_path _ _ _ _ = true ≢ true
+
+-- M92 protocol digits in specs/Lib.antt and src/lib.rt, respectively.
+abbrev pub valid : ℕ → List Entry → List Entry → List ℕ →
+    List Entry → List Entry → List ℕ → List ℕ → Type 0
+valid tag old left before new right after report =
+    paired tag old left before new right after report ×
+    at_path old new [ 115,112,101,99,115,47,76,105,98,46,97,110,116,116 ] 557 ×
+    at_path old new [ 115,114,99,47,108,105,98,46,114,116 ] 337

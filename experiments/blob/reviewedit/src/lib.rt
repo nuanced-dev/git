@@ -1,0 +1,36 @@
+use rebuild::Entry;
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn walk(xs: &[Entry<'_>], ys: &[Entry<'_>], path: &[u8], i: usize) -> bool
+    ensures { (result ≡ true) ↔ specs.at_path xs.now ys.now path.now i }
+{
+    let Some((x,xt)) = xs.split_first() else { return false; };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        Entry::Item(p,a) => match y {
+            Entry::Item(q,b) => {
+                if !same(p,q) { return false; }
+                if same(p,path) { return byteedit::check(a,b,i,49,50); }
+                walk(xt,yt,path,i)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn check(tag: u8, old: &[Entry<'_>], left: &[Entry<'_>], before: &[u8],
+             new: &[Entry<'_>], right: &[Entry<'_>], after: &[u8], report: &[u8]) -> bool
+    ensures {
+        (result ≡ true) ↔ specs.valid tag old.now left.now before.now new.now right.now after.now report.now
+    }
+{
+    reviewpair::check(tag,old,left,before,new,right,after,report) &&
+        walk(old,new,b"specs/Lib.antt",557) &&
+        walk(old,new,b"src/lib.rt",337)
+}

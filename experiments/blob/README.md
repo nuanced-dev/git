@@ -332,3 +332,5 @@ example with tighter parent and size limits.
 [Milestone 94](evidence/reviewpair/README.md) checks both recovered source exports against one reviewed modification report.
 
 [Milestone 95](evidence/byteedit/README.md) verifies a directed byte substitution and checks that every other byte stays unchanged.
+
+[Milestone 96](evidence/reviewedit/README.md) verifies the direction and exact contents of both version edits across complete exports.
