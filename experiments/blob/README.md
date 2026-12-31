@@ -652,3 +652,7 @@ example with tighter parent and size limits.
 ## M188 · Stage a tracked edit with observed file metadata
 
 [Evidence and replay](evidence/statadd/README.md) compare the staged decoder and every version 2 index record with Git.
+
+## M189 · Add a new source file to a Git index
+
+[Evidence and replay](evidence/statinsert/README.md) compare the insertion of M188’s Rattle source and subsequent edits with Git.
