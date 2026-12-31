@@ -1,0 +1,69 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //directref:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //directref:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //directref:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] [Prepa] Checking the theorem of //directref:directref.tests ... (2 actions, 0 running)
+[8 / 16] Checking the contracts of //directref:directref; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //directref:directref; 0s processwrapper-sandbox
+ERROR: /rt/rattle/directref/BUILD.bazel:3:15: Checking the theorem of //directref:directref failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //directref:directref) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name directref --output bazel-out/k8-fastbuild/bin/directref/directref.theorem --threads 12 --logic-hashes ... (remaining 119 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decode` has goals that its tactic doesn't prove
+  --> directref/src/lib.rt:33:1
+   |
+33 | pub fn decode(b: &[u8]) -> (bool,&[u8])
+   | ^
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ne41 : { is : ¬ (len.result ≡ 41); }
+      -- no longer known: if-len-ne41
+      if-len-ne41 : { is : len.result ≡ 41; }
+      split_at-id : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.b, middle = 40, result = split_at-id.result; range-field-0-length : (2 * (length split_at-id.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-id.result.0.now; range-field-1-length : (2 * (length split_at-id.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-id.result.1.now; }
+      split_first-lf : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = split_at-id.result.1, result = split_first-lf.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) → (split_first-lf.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) this-field-0) → BothFacts (this-field-0.0.now < (2 ^ 8)) (BothFacts ((2 * (length this-field-0.1.now)) < (address_space target)) (EachItem ℕ (λ item. item < (2 ^ 8)) this-field-0.1.now)); }; }
+      in-None : { is : split_first-lf.result ≡ option-Option-make-None (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); }
+      -- no longer known: in-None
+      in-Some : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first-lf.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some.field-0; }
+      ranges-lf : { lf : in-Some.field-0.0.now < (2 ^ 8); }
+      ranges-rest : { rest-length : (2 * (length in-Some.field-0.1.now)) < (address_space target); rest-items : EachItem ℕ (λ item. item < (2 ^ 8)) in-Some.field-0.1.now; }
+      after-if-lf-ne13-2 : { branch :
+      | inl way
+        if-lf-ne13 : { is : ¬ (in-Some.field-0.0.now ≡ 13); }
+      | inr way
+        if-lf-ne13 : { is : in-Some.field-0.0.now ≡ 13; }
+        is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = in-Some.field-0.1, result = is_empty.result; }; }
+        if-not-is_empty : { is : is_empty.result ≡ false; }
+      }
+    goal returns-then-not-is_empty, line 42 : ⟦(result.0 ≡ true) ↔ specs.canonical b.now⟧ where b = args.b, result = (false, { now = []; })
+      -- no longer known: after-if-lf-ne13-2
+      if-lf-ne13 : { is : in-Some.field-0.0.now ≡ 13; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = in-Some.field-0.1, result = is_empty.result; }; }
+      if-not-is_empty : { is : is_empty.result ≡ true; }
+      borrow-encode : { new : List ℕ; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.path x.now; result ≡ true → specs.canonical out.new⟧ where x = split_at-id.result.0, out = { old = replicate 41 0; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-path : { path-length : length borrow-encode.new ≡ 41; path-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-encode.new; }
+    goal returns, line 44 : ⟦(result.0 ≡ true) ↔ specs.canonical b.now⟧ where b = args.b, result = (encode.result, split_at-id.result.0)
+    goal returns-clause-unnamed-3, line 44 : ⟦result.0 ≡ true → specs.line result.1.now ≡ b.now⟧ where b = args.b, result = (encode.result, split_at-id.result.0)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.directref.crate.needs use decode-returns-then-not-is_empty-goal
+      pub decode-returns-then-not-is_empty {𝓁} : decode-returns-then-not-is_empty-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decode-returns-then-not-is_empty known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //directref:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.806s, Critical Path: 6.82s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects accepting CR instead of LF

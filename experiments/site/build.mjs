@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Check each path component before reading a file at a commit.', latest, 'showfile/README.md'],
+  ['Read a commit ID from a loose branch file.', latest, 'directref/README.md'],
+  ['Check each path component before reading a file at a commit.', 'f1fb9feadda217c9cc667333ed16c143e9742a5c', 'showfile/README.md'],
   ['Find a file or folder by its exact name.', 'ea04fc57794a8636ed503ac923c31687696a83a8', 'treelink/README.md'],
   ['Follow a commit to its tree or either parent.', '7c09f61157a4da5a166c79f576b205e9a226f77b', 'commitlink/README.md'],
   ['Check commit bytes before storing a loose commit.', '39301f55f05ff6eef642902ed63fad0c4a28dfdc', 'commitwrite/README.md'],
@@ -67,7 +68,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>The proofs cover limited formats up to 9,999 bytes and assume our rules and tools are correct. We also <a href="${file(latest,'evidence/showfile/checked.log')}">test against Git</a>.</p>
+<p>The proofs cover limited formats up to 9,999 bytes and assume our rules and tools are correct. We also <a href="${file(latest,'evidence/directref/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

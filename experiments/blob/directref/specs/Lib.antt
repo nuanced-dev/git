@@ -1,0 +1,23 @@
+from Prim.Native.Nat use ℕ, ◌≤◌, ◌<◌
+from std.Bool use true, false
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from native.List use length, take, drop
+pub from Rattle.loosepath.specs use valid
+
+abbrev pub line : List ℕ → List ℕ
+line x = x ++ [ 10 ]
+
+abbrev pub oid : List ℕ → List ℕ
+oid b = take 40 b
+
+abbrev pub canonical : List ℕ → Type 0
+canonical b = (length b ≡ 41) × valid (oid b) × (drop 40 b ≡ [ 10 ])
+
+abbrev pub suffix : List ℕ → Type 0
+suffix [] = true ≡ true
+suffix (b ∷ bs) = (45 ≤ b) × (45 < b → 48 ≤ b) × (57 < b → 97 ≤ b) × (b ≤ 122) × suffix bs
+
+abbrev pub branch : List ℕ → Type 0
+branch [] = true ≡ false
+branch (b ∷ bs) = (97 ≤ b) × (b ≤ 122) × (length bs < 63) × suffix bs

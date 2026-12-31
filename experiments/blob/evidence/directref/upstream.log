@@ -1,0 +1,14 @@
+ok 1 - setup
+ok 2 - show-ref
+ok 3 - show-ref -q
+ok 4 - show-ref --verify
+ok 5 - show-ref --verify -q
+ok 6 - show-ref -d
+ok 7 - show-ref --branches, --tags, --head, pattern
+ok 8 - show-ref --heads is deprecated and hidden
+ok 9 - show-ref --verify HEAD
+ok 10 - show-ref --verify root refs
+ok 11 - show-ref --verify with dangling ref
+ok 12 - show-ref sub-modes are mutually exclusive
+# passed all 12 test(s)
+1..12

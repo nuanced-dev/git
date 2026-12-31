@@ -1,0 +1,48 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //directref:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //directref:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //directref:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //directref:directref; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //directref:directref; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //directref:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //directref:directref; 3s processwrapper-sandbox
+ERROR: /rt/rattle/directref/BUILD.bazel:3:15: Checking the theorem of //directref:directref failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //directref:directref) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name directref --output bazel-out/k8-fastbuild/bin/directref/directref.theorem --threads 12 --logic-hashes ... (remaining 119 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `recover` has goals that its tactic doesn't prove
+  --> directref/src/lib.rt:48:1
+   |
+48 | pub fn recover<'a>(x: &[u8], out: &'a mut [u8]) -> (bool,&'a [u8])
+   | ^
+      this-call : ThisCall
+      args : { x : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ 41; specs.valid x.now⟧ where x = args.x, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { x-length : (2 * (length args.x.now)) < (address_space target); x-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.x.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.out.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.line x.now⟧ where x = args.x, out = { old = args.out.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-out : { out-length; out-items; }
+      decode : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = { now = borrow-encode.new; }, result = decode.result; range-field-1-length : (2 * (length decode.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode.result.1.now; }
+      end-out : args.out.new ≡ borrow-encode.new
+    goal returns, line 55 : ⟦result.0 ≡ true⟧ where result = decode.result
+    goal returns-clause-unnamed-2, line 55 : ⟦result.1.now ≡ x.now⟧ where x = args.x, result = decode.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.directref.crate.needs use recover-returns-goal
+      pub recover-returns {𝓁} : recover-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      recover-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //directref:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.680s, Critical Path: 6.64s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

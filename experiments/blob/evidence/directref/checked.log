@@ -1,0 +1,59 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (0 packages loaded, 0 targets configured).
+INFO: Found 2 targets...
+INFO: Elapsed time: 0.746s, Critical Path: 0.08s
+INFO: 1 process: 1 internal.
+INFO: Build completed successfully, 1 total action
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fadb7d5cefda1575ed170268b81ad6f7e239f6ecddc22a1e32f641ef80d47579  frames/BUILD.bazel
+aa67a2173218397bddc6305fb7796769fca7a38970ed34e8cae26d644fc54167  frames/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  frames/proofs/Lib.antt
+f9ecc22349524fd4ec1f1f0045dc69b93d222fc5e43ae18799d2c61cf6fdca09  frames/specs/Lib.antt
+154c53af30c998f6f0815c7d7e0fd40793eb2c1b3005c6b03b0c87147b660afb  unframe/BUILD.bazel
+53fc7962e4ede5e4dd95d50b457fde115b58fdf401200b2823451587ecb2db06  unframe/src/lib.rt
+5847e42c61e162b88f11a3f3232254323a157db9800d75eab918d04c5c9a2707  unframe/proofs/Lib.antt
+95171ad6775ee9e5e9ba3eb14f30f84e42d90ee1c6df87e387fa957b1bc1cc26  unframe/specs/Lib.antt
+28c046e4dfd551074e59eebf8601e2681ab7860d97ca2dcde4ce24ac3ded090a  loosepath/BUILD.bazel
+1dedefb3581d24eae5307b1908ecdff1c00008233418adf42e17db04ef337ac3  loosepath/src/lib.rt
+0f769384d69dac72b76943bfdc6c83db949c63a75c8172602f5ac3468dcbd797  loosepath/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  loosepath/proofs/Lib.antt
+234c919e3d05ecbd7a2f0279082aa1c181b7373441aa1d04fb0c4a29b22c8504  loosepath/specs/Lib.antt
+f3e033996d4cef2872a38c30330b5104868ac8244cc0dbc0a223cb02e8500232  looseread/BUILD.bazel
+b28453994772ee3f666e440c7f9aee4366d6c83f1ddfe1529779c3632e34e6bb  looseread/src/lib.rt
+13eff532ac51f65d229e14dfee21a4ce23c935c9aa29d743ab459327400b34d5  looseread/proofs/Lib.antt
+fe8f77783d24850a03a410b52c20bf7da1f540187dac23e6c5c72af514aee1da  looseread/specs/Lib.antt
+d46d18b713e87be6ab1c8039dbc90b5955ac6200781d2d3a5f78e34e38134f24  directref/BUILD.bazel
+f89c5d79176c80cf21b3053ec55ff345b69d4acce6e3e68a81811551ff4343dc  directref/src/lib.rt
+89f9eef70ee39569ea3ade26fff0292113be8aa15bc9d855b39f5b8f99399ab6  directref/proofs/Invariants.antt
+9043fa46f0a751bf845ba24d232b76113d8f6f8687106170a2ba0939d23de703  directref/proofs/Lib.antt
+1778b0faf25e351bfd39dffc934b0ba3360678e200989c2d2bc09e7e1feda168  directref/specs/Lib.antt
+0a1858c6085522cd6c02c4c27045cdfce0f1d097a665937f6ac423a27328c496  looseread/main.rs
+903811df9709775f2148f36c46e7cae1f68e8b4f8d6d81b3c750f05fa6ed12cd  looseread/read.py
+7263cf1bde8e89a8d382aa01060c07567b1df766d60d4fad6fad70fe7441c4d7  directref/main.rs
+7086b3783cd5d5c8db882c60959c0d257efaa417b036f8e5401d0b61b00e80ea  directref/branch.py
+0cd0b5ec80249bab3812b5faeb536dbd2a39ab7b9efdb76b2a251437e3956cfb  directref/test.py
+cb6da9939d2f97ae44674eff6fa82aaa3ab470505f83792250009bda962546e8  directref/check.sh
+cb6c9d43df515a15b938aef3a7b2f8d926efbbcf2784801b759e00501e1946f2  bazel-bin/directref/candidate
+cb6c9d43df515a15b938aef3a7b2f8d926efbbcf2784801b759e00501e1946f2  bazel-bin/directref/candidate.verdict
+4d4af5806479e7cdba4df559db646b3ae3f2016a52c859c4dab587889523b258  bazel-bin/looseread/candidate
+4d4af5806479e7cdba4df559db646b3ae3f2016a52c859c4dab587889523b258  bazel-bin/looseread/candidate.verdict
+00b853dc80319a7ff568372214c8b7dbff169ff5027aaa8220245e1d60589b4c  bazel-bin/directref/directref.theorem
+PASS directref executable matches its verdict
+PASS looseread executable matches its verdict
+  refs/heads/main  8e7608c75f86f303db2ec17039bf897277c4d12a
+  refs/heads/main  dbd0dd13e1d00a72b677400fea46d93cc2ae075f
+PASS eight Git branch reads and exact loose lines before and after updates
+PASS missing branch, nine invalid requests and four excluded Git names
+PASS eight malformed or unsupported lines and three invalid targets
+PASS symlink leaf, FIFO and symlink directory rejected
+PASS 768 byte probes across name start, suffix and line ending

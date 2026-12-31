@@ -1,0 +1,72 @@
+#[total]
+fn suffix(bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.suffix bs.now }
+{
+    let Some((b, rest)) = bs.split_first() else { return true; };
+    if *b < 45 || (*b > 45 && *b < 48) || (*b > 57 && *b < 97) || *b > 122 { return false; }
+    suffix(rest)
+}
+
+#[total]
+pub fn branch(bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.branch bs.now }
+{
+    let Some((b, rest)) = bs.split_first() else { return false; };
+    *b >= 97 && *b <= 122 && rest.len() < 63 && suffix(rest)
+}
+
+#[total]
+pub fn encode(x: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.valid x.now }
+    ensures { result ≡ true → out.new ≡ specs.line x.now }
+{
+    let mut path = [0u8;41];
+    if !loosepath::encode(x,&mut path) { return false; }
+    let (id,end) = out.split_at_mut(40);
+    id.copy_from_slice(x);
+    end.copy_from_slice(&[10]);
+    true
+}
+
+#[total]
+pub fn decode(b: &[u8]) -> (bool,&[u8])
+    ensures { (result.0 ≡ true) ↔ specs.canonical b.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.oid b.now }
+    ensures { result.0 ≡ true → specs.line result.1.now ≡ b.now }
+    ensures { result.0 ≡ true → specs.valid result.1.now }
+{
+    if b.len() != 41 { return (false,&[]); }
+    let (id,end) = b.split_at(40);
+    let Some((lf,rest)) = end.split_first() else { return (false,&[]); };
+    if *lf != 10 || !rest.is_empty() { return (false,&[]); }
+    let mut path = [0u8;41];
+    (loosepath::encode(id,&mut path),id)
+}
+
+#[total]
+pub fn recover<'a>(x: &[u8], out: &'a mut [u8]) -> (bool,&'a [u8])
+    requires { length out.old ≡ 41 }
+    requires { specs.valid x.now }
+    ensures { result.0 ≡ true }
+    ensures { result.1.now ≡ x.now }
+{
+    encode(x,out);
+    decode(out)
+}
+
+pub fn checked(x: &[u8], out: &mut [u8]) -> bool {
+    if out.len() != 41 { panic!("capacity"); }
+    encode(x,out)
+}
+
+#[total]
+pub fn reverse(b: &[u8], out: &mut [u8]) -> bool
+    requires { length out.old ≡ 41 }
+    requires { specs.canonical b.now }
+    ensures { result ≡ true }
+    ensures { out.new ≡ b.now }
+{
+    let (_,id) = decode(b);
+    encode(id,out)
+}

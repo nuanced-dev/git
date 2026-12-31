@@ -168,3 +168,7 @@ example with tighter parent and size limits.
 [Milestone 16](evidence/treelink/README.md) selects one file or directory by its exact name in a validated tree.
 
 [Milestone 17](evidence/showfile/README.md) validates relative paths and reads file bytes from a loose commit.
+
+## References
+
+[Milestone 18](evidence/directref/README.md) checks direct loose branch names and reads their commit IDs.
