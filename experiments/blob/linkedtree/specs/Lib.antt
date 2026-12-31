@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.directref.specs use canonical, oid, valid
+from Rattle.readhead.specs use valid as commit, tree
+pub from Rattle.directref.specs use line
+pub from Rattle.readhead.specs use tree as root
+
+abbrev pub accepted : List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+accepted head name digest raw = canonical head × commit (oid head) name digest raw × valid (tree raw)

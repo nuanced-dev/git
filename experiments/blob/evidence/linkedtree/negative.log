@@ -1,0 +1,72 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedtree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedtree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedtree:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //linkedtree:linkedtree; 0s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkedtree:candidate.tests ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //linkedtree:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedtree:linkedtree; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkedtree/BUILD.bazel:3:15: Checking the theorem of //linkedtree:linkedtree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedtree:linkedtree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedtree --output bazel-out/k8-fastbuild/bin/linkedtree/linkedtree.theorem --threads 12 --logic-hashes ... (remaining 117 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `resolve` has goals that its tactic doesn't prove
+ --> linkedtree/src/lib.rt:2:1
+  |
+2 | pub fn resolve(head: &[u8], name: &[u8], digest: &[u8], raw: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { head : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; line : slice-MutSlice-Value ℕ; }
+      requires : ⟦length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old; length line.old ≡ 41⟧ where expected = args.expected, scratch = args.scratch, out = args.out, line = args.line
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; line-last_length : length args.line.new ≡ length args.line.old; line-length : (2 * (length args.line.old)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.old; }
+      decode-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.head, result = decode-ok.result; range-field-1-length : (2 * (length decode-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.1.now; }
+      if-not-ok : { is : decode-ok.result.0 ≡ false; }
+      end-line : args.line.new ≡ args.line.old
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-expected : args.expected.new ≡ args.expected.old
+      -- no longer known: if-not-ok, end-line, end-out, end-scratch, end-expected
+      if-not-ok : { is : decode-ok.result.0 ≡ true; }
+      borrow-select : { new : List ℕ; length : length borrow-select.new ≡ length args.out.old; }
+      borrow-select-2 : { new : List ℕ; length : length borrow-select-2.new ≡ length args.expected.old; }
+      borrow-select-3 : { new : List ℕ; length : length borrow-select-3.new ≡ length args.scratch.old; }
+      select-found : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now; result.0 ≡ true → result.1.now ≡ specs.tree raw.now; result.0 ≡ true → specs.oid result.1.now⟧ where id = decode-ok.result.1, name = args.name, digest = args.digest, raw = args.raw, result = select-found.result; range-field-1-length; range-field-1-items; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-out : { out-length; out-items; }
+      if-not-found : { is : select-found.result.0 ≡ false; }
+      end-line : args.line.new ≡ args.line.old
+      end-out : args.out.new ≡ borrow-select.new
+      end-scratch : args.scratch.new ≡ borrow-select-3.new
+      end-expected : args.expected.new ≡ borrow-select-2.new
+      -- no longer known: if-not-found, end-line, end-out, end-scratch, end-expected
+      if-not-found : { is : select-found.result.0 ≡ true; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length args.line.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.line x.now⟧ where x = decode-ok.result.1, out = { old = args.line.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-line : { line-length; line-items; }
+      end-line : args.line.new ≡ borrow-encode.new
+      end-out : args.out.new ≡ borrow-select.new
+      end-scratch : args.scratch.new ≡ borrow-select-3.new
+      end-expected : args.expected.new ≡ borrow-select-2.new
+    goal returns-clause-unnamed-2, line 15 : ⟦result ≡ true → line.new ≡ specs.line (specs.root raw.now)⟧ where raw = args.raw, line = args.line, result = encode.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedtree.crate.needs use resolve-returns-clause-unnamed-2-goal
+      pub resolve-returns-clause-unnamed-2 {𝓁} : resolve-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resolve-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedtree:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.263s, Critical Path: 8.97s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects printing commit ID instead of tree ID

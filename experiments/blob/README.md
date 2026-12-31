@@ -708,3 +708,7 @@ example with tighter parent and size limits.
 ## M202 · Resolve HEAD in a linked worktree
 
 [Evidence and replay](evidence/linkedhead/README.md) cover attached and detached revision lines, a shared branch move and an unborn branch on two public experiments snapshots.
+
+## M203 · Resolve a linked worktree’s root tree
+
+[Evidence and replay](evidence/linkedtree/README.md) cover attached and detached HEAD, a shared branch move, an unborn branch and refusals for missing or damaged objects.

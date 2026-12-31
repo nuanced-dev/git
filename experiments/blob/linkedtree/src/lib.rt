@@ -1,0 +1,22 @@
+#[total]
+pub fn resolve(head: &[u8], name: &[u8], digest: &[u8], raw: &[u8],
+               expected: &mut [u8], scratch: &mut [u8], out: &mut [u8], line: &mut [u8]) -> bool
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    requires { length line.old ≡ 41 }
+    ensures { (result ≡ true) ↔ specs.accepted head.now name.now digest.now raw.now }
+    ensures { result ≡ true → line.new ≡ specs.line (specs.root raw.now) }
+{
+    let (ok,id) = directref::decode(head);
+    if !ok { return false; }
+    let (found,tree) = readhead::select(id,name,digest,raw,expected,scratch,out);
+    if !found { return false; }
+    directref::encode(tree,line)
+}
+
+pub fn checked(head: &[u8], name: &[u8], digest: &[u8], raw: &[u8]) -> (bool,[u8;41]) {
+    let mut line = [0u8;41];
+    let ok = resolve(head,name,digest,raw,&mut [0;41],&mut [0;10009],&mut [0;10011],&mut line);
+    (ok,line)
+}
