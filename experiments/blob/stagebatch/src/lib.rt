@@ -1,0 +1,44 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn separate(p: &[u8], q: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.separate p.now q.now }
+{
+    if p.len() >= q.len() { return true; }
+    let (prefix,rest) = q.split_at(p.len());
+    if !same(prefix,p) { return true; }
+    let Some((b,_)) = rest.split_first() else { return true; };
+    *b != 47
+}
+
+#[total]
+fn against(p: &[u8], xs: &[indexsequence::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.against p.now xs.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return true; };
+    match x {
+        indexsequence::Entry::Item(_,q) => !same(p,q) && separate(p,q) && separate(q,p) && against(p,tail),
+    }
+}
+
+#[total]
+fn compatible(xs: &[indexsequence::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.compatible xs.now }
+{
+    let Some((x,tail)) = xs.split_first() else { return true; };
+    match x {
+        indexsequence::Entry::Item(_,p) => addfile::literal(p) && against(p,tail) && compatible(tail),
+    }
+}
+
+#[total]
+pub fn valid(xs: &[indexsequence::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid xs.now }
+{
+    xs.len() > 0 && xs.len() < 17 && compatible(xs)
+}

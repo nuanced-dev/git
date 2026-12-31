@@ -1,0 +1,26 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.Bool use true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length, take, drop
+pub from Rattle.indexsequence.specs use Entry, item, output
+from Rattle.addfile.specs use literal
+
+abbrev pub clear : List ℕ → Type 0
+clear [] = true ≡ true
+clear (b ∷ _) = b ≢ 47
+
+abbrev pub separate : List ℕ → List ℕ → Type 0
+separate p q = length p < length q → take (length p) q ≡ p → clear (drop (length p) q)
+
+abbrev pub against : List ℕ → List Entry → Type 0
+against _ [] = true ≡ true
+against p (item _ q ∷ xs) = (p ≢ q) × separate p q × separate q p × against p xs
+
+abbrev pub compatible : List Entry → Type 0
+compatible [] = true ≡ true
+compatible (item _ p ∷ xs) = literal p × against p xs × compatible xs
+
+abbrev pub valid : List Entry → Type 0
+valid xs = (0 < length xs) × (length xs < 17) × compatible xs

@@ -1,0 +1,21 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //stagebatch:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //stagebatch:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //stagebatch:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //stagebatch:stagebatch; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //stagebatch:stagebatch; 2s processwrapper-sandbox
+[10 / 16] Checking the theorem of //stagebatch:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //stagebatch:stagebatch; 3s processwrapper-sandbox
+[12 / 16] Checking the typing of //stagebatch:stagebatch; 0s processwrapper-sandbox
+[13 / 16] [Prepa] Checking the verdict of //stagebatch:candidate
+[13 / 16] Checking the verdict of //stagebatch:candidate; 1s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish stagebatch/candidate
+INFO: Found 1 target...
+Target //stagebatch:candidate up-to-date:
+  bazel-bin/stagebatch/candidate
+INFO: Elapsed time: 14.879s, Critical Path: 12.85s
+INFO: 16 processes: 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions

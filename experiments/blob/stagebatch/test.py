@@ -1,0 +1,128 @@
+"""Exercise literal batch staging in a temporary SHA-1 repository."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+import batch
+
+for k in list(os.environ):
+    if k.startswith("GIT_"):
+        del os.environ[k]
+os.environ["GIT_INDEX_VERSION"] = "2"
+
+
+def git(*args, alternate=None):
+    env = dict(os.environ)
+    if alternate:
+        env["GIT_INDEX_FILE"] = str(alternate)
+    return subprocess.run(["/git/git",*args],capture_output=True,env=env)
+
+
+def run(p):
+    return subprocess.run([sys.executable,batch.__file__,"add","--",*p],capture_output=True)
+
+
+def compare(p, code=0):
+    old = index.read_bytes() if index.exists() else None
+    if old is not None:
+        oracle.write_bytes(old)
+    actual = run(p)
+    expected = git("--literal-pathspecs","add","--",*p,alternate=oracle)
+    assert actual.returncode == expected.returncode == code, (p,actual,expected)
+    assert actual.stdout == expected.stdout == b""
+    if code:
+        assert index.read_bytes() == old
+    else:
+        for alt in (None,oracle):
+            listing = git("ls-files","--stage","-z",alternate=alt)
+            assert not listing.returncode
+            if alt is None:
+                rows = listing.stdout
+            else:
+                assert rows == listing.stdout
+        clone.write_bytes(index.read_bytes())
+        trees = [git("write-tree",alternate=f) for f in (clone,oracle)]
+        assert all(t.returncode == 0 for t in trees) and trees[0].stdout == trees[1].stdout
+
+
+def refuse(p):
+    old = index.read_bytes()
+    assert run(p).returncode and index.read_bytes() == old
+
+
+def validate(paths):
+    packet = b"".join(len(p).to_bytes(2,"big")+p for p in paths)
+    return subprocess.run([batch.HERE/"candidate"],input=packet).returncode == 0
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    oracle,clone = root/"oracle",root/"clone"
+    (root/"repo").mkdir()
+    os.chdir(root/"repo")
+    assert not git("init","-q","--object-format=sha1").returncode
+    index,lock = Path(".git/index"),Path(".git/index.lock")
+    Path("src").mkdir()
+    for name in ["lib.rt","Lib.antt"]:
+        Path("src",name).write_bytes((batch.HERE/name).read_bytes())
+    Path("a.c").write_bytes(b"original")
+    compare(["src/lib.rt","a.c","src/Lib.antt"])
+    print("PASS stage the batch validator and its specification with a sibling")
+    Path("src/lib.rt").unlink()
+    Path("a.c").write_bytes(b"\0modified")
+    Path("a").mkdir()
+    raw = b"a/\xff*"
+    Path(os.fsdecode(raw)).write_bytes(b"\xff\0")
+    compare([raw,"a.c","src/lib.rt"])
+    print("PASS add a raw name, modify a binary file and stage a deletion together")
+    names = [f"f{i}" for i in range(16)]
+    for name in names:
+        Path(name).write_bytes(name.encode())
+    compare(names[::-1])
+    compare(["a.c"])
+    assert validate([b"a"]*1)
+    assert validate([b"a.c",b"a/b",b"ab"])
+    for paths in [[],[b"x",b"z",b"x"],[b"a",b"a.c",b"a/b"],[b"a/b",b"z",b"a"],
+                  [b"x",b".git/x"],[b"a//b"],[b"../x"],[b"x\0z"],
+                  [str(i).encode() for i in range(17)]]:
+        assert not validate(paths)
+    print("PASS 4 Git listings and tree IDs through 16 paths, 9 invalid batches refused")
+    Path("f0").unlink()
+    Path("f1").write_bytes(b"changed")
+    compare(["f0","f1","missing"],128)
+    Path("sym").symlink_to("missing")
+    refuse(["f0","f1","sym"])
+    refuse(["f0","f1","f0"])
+    lock.write_bytes(b"held")
+    refuse(["f0","f1"])
+    assert lock.read_bytes() == b"held"
+    lock.unlink()
+    previous = index.read_bytes()
+    original = batch.install
+    def compete(*args):
+        assert index.read_bytes() == previous
+        Path("extra").write_bytes(b"winner")
+        assert not git("add","extra").returncode
+        winner = index.read_bytes()
+        try:
+            return original(*args)
+        finally:
+            assert index.read_bytes() == winner
+    with patch.object(batch,"install",side_effect=compete) as install:
+        try:
+            batch.batch(".",[b"f0",b"f1"])
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("stale")
+        assert install.call_count == 1 and not lock.exists()
+    print("PASS late errors preserve the index, one installation attempt loses to Git")
+    oid = git("rev-parse",":extra").stdout.strip()
+    count = git("ls-files","-z").stdout.count(b"\0")
+    for i in range(128-count):
+        assert not git("update-index","--add","--cacheinfo","100644",oid,f"pad{i}").returncode
+    Path("overflow").write_bytes(b"x")
+    refuse(["f1","overflow"])
+    print("PASS late overflow at 128 entries leaves the first edit unpublished")
