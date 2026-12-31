@@ -1,0 +1,28 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn named(request: &[u8], name: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.named request.now name.now }
+{
+    if request.len() < 11 { return false; }
+    let (prefix,tail) = request.split_at(11);
+    same(prefix,b"refs/heads/") && same(tail,name)
+}
+
+#[total]
+pub fn resolve<'a>(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8],
+                   request: &[u8], name: &[u8], reference: &'a [u8]) -> (bool,&'a [u8])
+    ensures { (result.0 ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now request.now name.now reference.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.line (specs.oid reference.now) }
+    ensures { result.0 ≡ false → result.1.now ≡ [] }
+{
+    let (ok,_) = directref::decode(reference);
+    if !ok || !linkedstage::check(file,back,admin,marker,common) ||
+        !named(request,name) || !directref::branch(name) { return (false,&[]); }
+    (true,reference)
+}

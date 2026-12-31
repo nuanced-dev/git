@@ -864,3 +864,7 @@ example with tighter parent and size limits.
 ## M241 · Check out an earlier commit on a new linked branch
 
 [Evidence and replay](evidence/pastworktree/README.md) compare the branch, linked HEAD, entire index and working files against a separate Git checkout of the parent.
+
+## M242 · Resolve shared branches from a linked worktree
+
+[Evidence and replay](evidence/linkedref/README.md) compare the primary and attached branch IDs, an absent branch and a shared ref that moves and returns.

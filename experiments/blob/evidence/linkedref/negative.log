@@ -1,0 +1,73 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedref:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedref:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedref:candidate (1 packages loaded, 8 targets configured).
+[11 / 16] Checking the theorem of //linkedref:linkedref; 1s processwrapper-sandbox
+ERROR: /rt/rattle/linkedref/BUILD.bazel:3:15: Checking the theorem of //linkedref:linkedref failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedref:linkedref) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedref --output bazel-out/k8-fastbuild/bin/linkedref/linkedref.theorem --threads 12 --logic-hashes ... (remaining 121 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `resolve` has goals that its tactic doesn't prove
+  --> linkedref/src/lib.rt:18:1
+   |
+18 | pub fn resolve<'a>(file: &[u8], back: &[u8], admin: &[u8], marker: &[u8], common: &[u8],
+   | ^
+      this-call : ThisCall
+      args : { file : slice-RefSlice-Value ℕ; back : slice-RefSlice-Value ℕ; admin : slice-RefSlice-Value ℕ; marker : slice-RefSlice-Value ℕ; common : slice-RefSlice-Value ℕ; request : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; reference : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { file-length : (2 * (length args.file.now)) < (address_space target); file-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.file.now; back-length : (2 * (length args.back.now)) < (address_space target); back-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.back.now; admin-length : (2 * (length args.admin.now)) < (address_space target); admin-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.admin.now; marker-length : (2 * (length args.marker.now)) < (address_space target); marker-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.marker.now; common-length : (2 * (length args.common.now)) < (address_space target); common-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.common.now; request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; reference-length : (2 * (length args.reference.now)) < (address_space target); reference-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.reference.now; }
+      decode-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.reference, result = decode-ok.result; range-field-1-length : (2 * (length decode-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.1.now; }
+      after-if-not-ok-2 : { branch :
+      | inl way
+        after-if-not-ok-3 : { branch :
+        | inl way
+          after-if-not-ok-4 : { branch :
+          | inl way
+            if-not-ok : { is : decode-ok.result.0 ≡ false; }
+          | inr way
+            if-not-ok : { is : decode-ok.result.0 ≡ true; }
+            check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, result = check.result; }; }
+            if-not-check : { is : check.result ≡ false; }
+          }
+        | inr way
+          if-not-ok : { is : decode-ok.result.0 ≡ true; }
+          check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, result = check.result; }; }
+          if-not-check : { is : check.result ≡ true; }
+          if : { is : false ≡ true; }
+        }
+      | inr way
+        if-not-ok : { is : decode-ok.result.0 ≡ true; }
+        check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, result = check.result; }; }
+        if-not-check : { is : check.result ≡ true; }
+        if : { is : false ≡ false; }
+        branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = args.name, result = branch.result; }; }
+        if-not-branch : { is : branch.result ≡ false; }
+      }
+      -- no longer known: after-if-not-ok-2
+      if-not-ok : { is : decode-ok.result.0 ≡ true; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, result = check.result; }; }
+      if-not-check : { is : check.result ≡ true; }
+      if : { is : false ≡ false; }
+      branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = args.name, result = branch.result; }; }
+      if-not-branch : { is : branch.result ≡ true; }
+    goal returns, line 27 : ⟦(result.0 ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now request.now name.now reference.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.marker, common = args.common, request = args.request, name = args.name, reference = args.reference, result = (true, args.reference)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedref.crate.needs use resolve-returns-goal
+      pub resolve-returns {𝓁} : resolve-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resolve-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedref:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 5.987s, Critical Path: 4.47s
+INFO: 3 processes: 9 action cache hit, 2 internal, 1 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the requested ref path

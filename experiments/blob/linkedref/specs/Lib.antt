@@ -1,0 +1,16 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from Rattle.linkedstage.specs use valid as links
+from Rattle.directref.specs use branch, canonical
+pub from Rattle.directref.specs use line, oid
+
+abbrev pub prefix : List ℕ
+prefix = [ 114,101,102,115,47,104,101,97,100,115,47 ]
+
+abbrev pub named : List ℕ → List ℕ → Type 0
+named request name = request ≡ (prefix ++ name)
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid file back admin marker common request name reference =
+    links file back admin marker common × named request name × branch name × canonical reference
