@@ -416,3 +416,7 @@ example with tighter parent and size limits.
 ## M129 · Rebuild checkout and export its own sources
 
 [Evidence and replay](evidence/exportbuild/README.md) cover a fresh checkout build, a second export of the nine committed package files and four changes to the output.
+
+## M130 · Rebuild the installer and checkout tool twice
+
+[Evidence and replay](evidence/pairbuild/README.md) show how the first rebuilt pair recovers both packages for another build. Both build directories must match the committed files.
