@@ -1,0 +1,66 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexpaths:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexpaths:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexpaths:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //indexpaths:indexpaths; 1s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //indexpaths:indexpaths
+[11 / 16] Checking the theorem of //indexpaths:indexpaths; 1s processwrapper-sandbox
+ERROR: /rt/rattle/indexpaths/BUILD.bazel:3:15: Checking the theorem of //indexpaths:indexpaths failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexpaths:indexpaths) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexpaths --output bazel-out/k8-fastbuild/bin/indexpaths/indexpaths.theorem --threads 12 --logic-hashes ... (remaining 139 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `against` has goals that its tactic doesn't prove
+  --> indexpaths/src/lib.rt:20:1
+   |
+20 | fn against(p: &[u8], xs: &[indexsequence::Entry<'_>]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; xs-length : (length args.xs.now) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-tail : { tail-length : (length in-Some.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      separate : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.separate p.now q.now⟧ where p = args.p, q = fields_of-x.field-1, result = separate.result; }; }
+      after-if-separate-3 : { value : Bool; branch :
+      | inl way
+        if-separate : { is : separate.result ≡ true; }
+        separate-then-separate : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.separate p.now q.now⟧ where p = fields_of-x.field-1, q = args.p, result = separate-then-separate.result; }; }
+        if-separate-then-separate : { is : separate-then-separate.result ≡ true; }
+        value-is : after-if-separate-3.value ≡ true
+      | inr way
+        not-then-separate : { branch :
+        | inl way
+          if-separate : { is : separate.result ≡ false; }
+        | inr way
+          if-separate : { is : separate.result ≡ true; }
+          separate-then-separate : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.separate p.now q.now⟧ where p = fields_of-x.field-1, q = args.p, result = separate-then-separate.result; }; }
+          if-separate-then-separate : { is : separate-then-separate.result ≡ false; }
+        }
+        value-is : after-if-separate-3.value ≡ false
+      }
+    goal returns, line 26 : ⟦(result ≡ true) ↔ specs.against p.now xs.now⟧ where p = args.p, xs = args.xs, result = after-if-separate-3.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexpaths.crate.needs use against-returns-goal
+      pub against-returns {𝓁} : against-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      against-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexpaths:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.619s, Critical Path: 6.17s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects checking only adjacent names

@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Write up to 128 index entries in strict path order.', latest, 'indexsequence/README.md'],
+  ['Reject file and directory conflicts anywhere in the index.', latest, 'indexpaths/README.md'],
+  ['Write up to 128 index entries in strict path order.', '42292cb59d26c432317ca54fe6c76918b15a6f17', 'indexsequence/README.md'],
   ['Read back a written index entry and preserve every byte after it.', '26d060bd46cb415acbebc636a6eaa66bb31ab64d', 'indexround/README.md'],
   ['Encode a regular file entry for a version 2 index.', '2cdc36af69899c90e173df3717d874cd5f537d8a', 'indexencode/README.md'],
   ['Print the mode, object ID and stage beside each path.', 'fdedcddae11660f775d3e2ead1db6b25a626530f', 'liststage/README.md'],
@@ -81,7 +82,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/indexsequence/checked.log')}">test against Git</a>.</p>
+<p>We check object bodies up to 9,999 bytes and version 2 indexes up to 1 MiB with at most 128 entries. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/indexpaths/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

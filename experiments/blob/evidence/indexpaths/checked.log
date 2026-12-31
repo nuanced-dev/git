@@ -1,0 +1,77 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexpaths:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //indexpaths:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexpaths:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //indexpaths:indexpaths; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexpaths:indexpaths; 0s processwrapper-sandbox
+INFO: Found 1 target...
+Target //indexpaths:candidate up-to-date:
+  bazel-bin/indexpaths/candidate
+INFO: Elapsed time: 6.262s, Critical Path: 5.72s
+INFO: 6 processes: 7 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+adba7068ee2cb7b75575b94f4b07c81e20e3776b065d33764721bf21f2070199  blob/BUILD.bazel
+de496a66f3973e41fc9f28f1f0b5c454ed0b815d794ff78d547c9c99caf01d24  blob/src/lib.rt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  blob/proofs/Lib.antt
+a1137e8453d41c0b92f9a5f0858fac25c90f113c547940293f0a7f636ed82cca  blob/specs/Lib.antt
+fac878de29e109e269746f52526593b69b64c538a6cf5e59f686515c20163b8a  showfile/BUILD.bazel
+ae228898fc199d34b6030b2c26368eaeebd75f6a59bbb3debe36d3ae42686b2d  showfile/src/lib.rt
+04ee81eaebfe95d8f2cc6c374dd8044d94b2bde940d7ed86a524e7a6c7d8c97c  showfile/proofs/Invariants.antt
+35be487d36c9a3d8ba78eb11046c56b67009484e656c7af1a7c3448eddb0060b  showfile/proofs/Lib.antt
+622f61692f5117b4fc8f5011334cb76ce2a46cc8c53a318be567c8c246484550  showfile/specs/Lib.antt
+ecf2a021a0796cbae32bcb02d57237471626047b17412da57ff3b7c04e8ce28b  indexentry/BUILD.bazel
+e687b07a2e69df9400b4a19fff5caa8ad4672df383f197125616635cf80fa1ad  indexentry/src/lib.rt
+1dd971d657c2f2db3bdb3ba00b1ffc834287389cd86e35de4aae38c7f710ba3b  indexentry/proofs/Invariants.antt
+07df7eceaee64261d1e42e99da11327a5e0fdaeddaa7ff2330000bcf219d050f  indexentry/proofs/Lib.antt
+fd80646ed6a00abdc0ab957db2c5d64344e8592caa65f4a370852af1ba2498fe  indexentry/specs/Lib.antt
+2fc0f47fd9fb31ef38ea19273e2240e791863cea33d9505daf71106d23d5a400  indexheader/BUILD.bazel
+bed3b2e173e74730c77a4e31177b90cba93b7eb59dea5fb1626d0c27cd0998df  indexheader/src/lib.rt
+a2f0305a10eab3708e14083eab8787c7c4e4db2f22722ae38a5f61b1afe15972  indexheader/proofs/Lib.antt
+92fee2f921cbbad59deb6a196e244de9e5ad80b524dfc9b7ab72f55f7bf9f3be  indexheader/specs/Lib.antt
+b98448a742a4867a726455f5a77df3d6b95f2f5726aa2219b99be5b014bab16e  indexrecords/BUILD.bazel
+e96f80b4b57f0b38d406b492bc750188bd1774c0a396623041facf33bc0ac3d3  indexrecords/src/lib.rt
+2243629b172dfb7f1b54863f3a91d1d1fe0c26b9aa22175b4a566ae0b3988c17  indexrecords/proofs/Invariants.antt
+b510b8cf4edabe0bf22d3006b57470800382f56961590e5572493810c38efc7d  indexrecords/proofs/Lib.antt
+bef1608fd9621f017ef3d7f643b0f4e68ea762010fa6f153c1271e0850471961  indexrecords/specs/Lib.antt
+5a5def212da406c936f1c5d6ca9d3c058ddd6e52936388c5cbf26745aa5bc435  indexencode/BUILD.bazel
+886fb256dc2fb01c556c2aaa25d23c8fcc25b8f828481dbe556987219d5d4921  indexencode/src/lib.rt
+17385e4889c1dea6e2d68d428dfa7f560ac50e70ff5dde429e7b66e86abb84ed  indexencode/proofs/Invariants.antt
+660205ed78e195a578be3b151bea63d6d90f64c0508083afdd15cce51bd2aa74  indexencode/proofs/Lib.antt
+95057b4475ca0c1a5e7b2aa86138b777ccac8b877e996d2f247cabf23ebe6b70  indexencode/specs/Lib.antt
+4cef08edf6f043dc825f2b8b68028640834e0876e378955e00bd4ab93c8e2d4a  indexsequence/BUILD.bazel
+3231082fdb0decfed5394a3f315f4b981d21e20dca0ac659e0eada3584b0db07  indexsequence/src/lib.rt
+90ecba7f91c0c7de76ce5acf7f3ac7d916d0ee1e86892ab4227d78f54c7d0fdc  indexsequence/proofs/Invariants.antt
+3cb504151016d9a8ff2f0fc2e6f56e8b5e161ea2dba3d91ce57e324679f92116  indexsequence/proofs/Lib.antt
+c103fceec7e67035ba3cf8edcf777b88d5112d494571571bbf9e45ff83d1ecec  indexsequence/specs/Lib.antt
+4cf3218c5698950c8dd579aeb0d5f0919622c4c6c1e81e3f78c58c55f5e5b3bd  indexpaths/BUILD.bazel
+e8e486ab93665d5706e435b0cf8eea11c0b429504715ca80916b230a435f5442  indexpaths/src/lib.rt
+96a03690ac4aa4bb72cd68104c209d67299606fc8d44e5471a70e0c26c409adf  indexpaths/proofs/Invariants.antt
+b2905011b8f302d522fc571d79d6f14fabd266ab261236b32b0af2446ad8559e  indexpaths/proofs/Lib.antt
+169a75ada434ea763b9038ff536f596e026bf0dd27ce956322021e3023808954  indexpaths/specs/Lib.antt
+fb5040b58814d31ab369fef4056f5a768b4b0123511da37bd4605efd78711d68  indexpaths/main.rs
+5eb3b3be7a457b005cfc734eacc434712b3b292ed321d5b59e2d085738d55629  indexpaths/test.py
+390e4c6efdd4cb344be8fafaf8265667e099fd1e56ef208597ba8ede643b6fd0  indexpaths/check.sh
+c4f56a20f9f6288af27774ec1a5c3174b87486ef102e7d01dc85c7eeae0e4c40  bazel-bin/indexpaths/candidate
+c4f56a20f9f6288af27774ec1a5c3174b87486ef102e7d01dc85c7eeae0e4c40  bazel-bin/indexpaths/candidate.verdict
+cc5c04bfdf8f22cb4b014dc119f2685d67558f4979f9cf650bb95815ab806b12  bazel-bin/indexpaths/indexpaths.theorem
+PASS tested executable matches its verdict
+empty            0 entries       0 bytes
+single           1 entries      72 bytes
+raw names       14 entries     976 bytes
+count limit    128 entries    9216 bytes
+maximum        128 entries  532480 bytes
+PASS 5 Git record regions, including 128 paths of 4094 bytes
+PASS Git sorts and coalesces inputs outside the writer profile
+PASS 8 invalid sequences and a truncated packet rejected
+siblings         5 entries     360 bytes
+gap   0   Git refused --cacheinfo   writer rejected   --index-info replaced
+gap   1   Git refused --cacheinfo   writer rejected   --index-info replaced
+gap   1   Git refused --cacheinfo   writer rejected   --index-info replaced
+gap   1   Git refused --cacheinfo   writer rejected   --index-info replaced
+gap 126   Git refused --cacheinfo   writer rejected   --index-info replaced
+PASS 5 conflicts including first and last of 128 entries

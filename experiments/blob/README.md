@@ -204,3 +204,5 @@ example with tighter parent and size limits.
 [Milestone 30](evidence/indexround/README.md) proves exact recovery of a synthetic index entry while preserving any bytes that follow.
 
 [Milestone 31](evidence/indexsequence/README.md) writes a bounded sequence of synthetic index entries in strict path order.
+
+[Milestone 32](evidence/indexpaths/README.md) excludes file and directory conflicts across all pairs of staged paths.
