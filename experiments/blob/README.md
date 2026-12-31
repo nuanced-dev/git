@@ -788,3 +788,7 @@ example with tighter parent and size limits.
 ## M222 · Check out the committed decoder in a fresh linked worktree
 
 [Evidence and replay](evidence/linkedrecheckout/README.md) compare the new package with Git and check that the original unstaged edit stays in its own worktree.
+
+## M223 · Rebuild both tree tools from the freshly committed decoder package
+
+[Evidence and replay](evidence/linkedbootstrap/README.md) follow the staged package through commit, a fresh linked checkout and a rebuild of the reader and writer, including comparisons with the child’s Git trees.

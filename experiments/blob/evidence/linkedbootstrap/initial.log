@@ -1,0 +1,26 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedbootstrap:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedbootstrap:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedbootstrap:candidate (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //linkedbootstrap:linkedbootstrap; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedbootstrap:linkedbootstrap; 1s processwrapper-sandbox
+ERROR: /rt/rattle/linkedbootstrap/BUILD.bazel:3:15: Checking the contracts of //linkedbootstrap:linkedbootstrap failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //linkedbootstrap:linkedbootstrap) bazel-out/k8-fastbuild/bin/rattle contracts --crate-name linkedbootstrap --library-crates core,os,access,global,alloc,heap,std --output ... (remaining 155 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected the name to bring it in as, found `package`
+ --> linkedbootstrap/specs/Lib.antt:6:46
+  |
+6 | from Rattle.linkedrebuild.specs use valid as package
+  |                                              ^^^^^^^
+      `package` is a reserved word (it stands only before a module's whole path, `package.lib.M.x`, and there it stands for the libraries themselves); if it was meant as a name, rename it, or write it escaped wherever it is a name: `«package»`
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedbootstrap:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 4.383s, Critical Path: 2.36s
+INFO: 9 processes: 5 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
