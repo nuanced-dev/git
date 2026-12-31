@@ -338,3 +338,5 @@ example with tighter parent and size limits.
 [Milestone 97](evidence/manifestguard/README.md) checks every ordered source path and its contents against supplied Git IDs and loose blob frames.
 
 [Milestone 98](evidence/treesources/README.md) checks source contents against the complete file list from a two-level Git tree.
+
+[Milestone 99](evidence/commitsources/README.md) checks the complete source snapshot against the tree named by a requested commit.

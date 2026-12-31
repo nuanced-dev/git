@@ -1,0 +1,109 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //commitsources:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //commitsources:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commitsources:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //commitsources:commitsources; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //commitsources:commitsources; 0s processwrapper-sandbox
+ERROR: /rt/rattle/commitsources/BUILD.bazel:3:15: Checking the theorem of //commitsources:commitsources failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //commitsources:commitsources) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name commitsources --output bazel-out/k8-fastbuild/bin/commitsources/commitsources.theorem --threads 12 --logic-hashes ... (remaining 195 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+ --> commitsources/src/lib.rt:2:1
+  |
+2 | pub fn verify<'a>(id: &[u8], path: &[u8], hash: &[u8], frame: &[u8],
+  | ^
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; path : slice-RefSlice-Value ℕ; hash : slice-RefSlice-Value ℕ; frame : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; rows : slice-RefSlice-Value Entry-Value; ds : slice-RefSlice-Value Entry-Value; cs : slice-RefSlice-Value Child-Value; files : slice-RefSlice-Value Entry-Value; sources : slice-RefSlice-Value Entry-Value; frames : slice-RefSlice-Value Frame-Value; ops : slice-MutSlice-Value Entry-Value; expected : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length ops.old ≡ 128; length expected.old ≡ 41; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where ops = args.ops, expected = args.expected, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; path-length : (2 * (length args.path.now)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.now; hash-length : (2 * (length args.hash.now)) < (address_space target); hash-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.hash.now; frame-length : (2 * (length args.frame.now)) < (address_space target); frame-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.frame.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; rows-length : (length args.rows.now) < (address_space target); ds-length : (length args.ds.now) < (address_space target); cs-length : (length args.cs.now) < (address_space target); files-length : (length args.files.now) < (address_space target); sources-length : (length args.sources.now) < (address_space target); frames-length : (length args.frames.now) < (address_space target); ops-last_length : length args.ops.new ≡ length args.ops.old; ops-length : (length args.ops.old) < (address_space target); expected-last_length : length args.expected.new ≡ length args.expected.old; expected-length : (2 * (length args.expected.old)) < (address_space target); expected-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.expected.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-select : { new : List ℕ; length : length borrow-select.new ≡ length args.out.old; }
+      borrow-select-2 : { new : List ℕ; length : length borrow-select-2.new ≡ length args.expected.old; }
+      borrow-select-3 : { new : List ℕ; length : length borrow-select-3.new ≡ length args.scratch.old; }
+      select-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now; result.0 ≡ true → result.1.now ≡ specs.tree raw.now; result.0 ≡ true → specs.oid result.1.now⟧ where id = args.id, name = args.path, digest = args.hash, raw = args.frame, result = select-ok.result; range-field-1-length : (2 * (length select-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) select-ok.result.1.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-expected : { expected-length; expected-items; }
+      ranges-returned-out : { out-length; out-items; }
+      if-ok : { is : select-ok.result.0 ≡ true; }
+      borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length borrow-select.new; }
+      borrow-verify-then-ok : { new : List Entry-Value; length : length borrow-verify-then-ok.new ≡ length args.ops.old; }
+      borrow-verify-then-ok-2 : { new : List ℕ; length : length borrow-verify-then-ok-2.new ≡ length borrow-select-2.new; }
+      borrow-verify-then-ok-3 : { new : List ℕ; length : length borrow-verify-then-ok-3.new ≡ length borrow-select-3.new; }
+      -- no longer known: if-ok, borrow-verify, borrow-verify-then-ok, borrow-verify-then-ok-2, borrow-verify-then-ok-3
+      after-if-ok : { ops : List Entry-Value; expected : List ℕ; scratch : List ℕ; out : List ℕ; value : Bool; ops-keeps_length : length after-if-ok.ops ≡ length args.ops.old; expected-keeps_length : length after-if-ok.expected ≡ length borrow-select-2.new; scratch-keeps_length : length after-if-ok.scratch ≡ length borrow-select-3.new; out-keeps_length : length after-if-ok.out ≡ length borrow-select.new; branch :
+      | inl way
+        if-ok : { is : select-ok.result.0 ≡ true; }
+        borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length borrow-select.new; }
+        borrow-verify-then-ok : { new : List Entry-Value; length : length borrow-verify-then-ok.new ≡ length args.ops.old; }
+        borrow-verify-then-ok-2 : { new : List ℕ; length : length borrow-verify-then-ok-2.new ≡ length borrow-select-2.new; }
+        borrow-verify-then-ok-3 : { new : List ℕ; length : length borrow-verify-then-ok-3.new ≡ length borrow-select-3.new; }
+        verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now sources.now frames.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, sources = args.sources, frames = args.frames, result = verify.result; }; }
+        ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+        ranges-returned-expected-2 : { expected-length; expected-items; }
+        ranges-returned-ops : { ops-length : (length borrow-verify-then-ok.new) < (address_space target); }
+        ranges-returned-out-2 : { out-length; out-items; }
+        if-verify : { is : verify.result ≡ true; }
+        ops-is : after-if-ok.ops ≡ borrow-verify-then-ok.new
+        expected-is : after-if-ok.expected ≡ borrow-verify-then-ok-2.new
+        scratch-is : after-if-ok.scratch ≡ borrow-verify-then-ok-3.new
+        out-is : after-if-ok.out ≡ borrow-verify.new
+        value-is : after-if-ok.value ≡ true
+      | inr way
+        not-then-ok : { ops : List Entry-Value; expected : List ℕ; scratch : List ℕ; out : List ℕ; ops-keeps_length : length not-then-ok.ops ≡ length args.ops.old; expected-keeps_length : length not-then-ok.expected ≡ length borrow-select-2.new; scratch-keeps_length : length not-then-ok.scratch ≡ length borrow-select-3.new; out-keeps_length : length not-then-ok.out ≡ length borrow-select.new; branch :
+        | inl way
+          if-ok : { is : select-ok.result.0 ≡ false; }
+          ops-is : not-then-ok.ops ≡ args.ops.old
+          expected-is : not-then-ok.expected ≡ borrow-select-2.new
+          scratch-is : not-then-ok.scratch ≡ borrow-select-3.new
+          out-is : not-then-ok.out ≡ borrow-select.new
+        | inr way
+          if-ok : { is : select-ok.result.0 ≡ true; }
+          borrow-verify : { new : List ℕ; length : length borrow-verify.new ≡ length borrow-select.new; }
+          borrow-verify-then-ok : { new : List Entry-Value; length : length borrow-verify-then-ok.new ≡ length args.ops.old; }
+          borrow-verify-then-ok-2 : { new : List ℕ; length : length borrow-verify-then-ok-2.new ≡ length borrow-select-2.new; }
+          borrow-verify-then-ok-3 : { new : List ℕ; length : length borrow-verify-then-ok-3.new ≡ length borrow-select-3.new; }
+          verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now sources.now frames.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, sources = args.sources, frames = args.frames, result = verify.result; }; }
+          ranges-returned-scratch-2 : { scratch-length; scratch-items; }
+          ranges-returned-expected-2 : { expected-length; expected-items; }
+          ranges-returned-ops : { ops-length : (length borrow-verify-then-ok.new) < (address_space target); }
+          ranges-returned-out-2 : { out-length; out-items; }
+          if-verify : { is : verify.result ≡ false; }
+          ops-is : not-then-ok.ops ≡ borrow-verify-then-ok.new
+          expected-is : not-then-ok.expected ≡ borrow-verify-then-ok-2.new
+          scratch-is : not-then-ok.scratch ≡ borrow-verify-then-ok-3.new
+          out-is : not-then-ok.out ≡ borrow-verify.new
+        }
+        ranges-not-then-ok : { ops-length; expected-length; expected-items; scratch-length; scratch-items; out-length; out-items; }
+        ops-is : after-if-ok.ops ≡ not-then-ok.ops
+        expected-is : after-if-ok.expected ≡ not-then-ok.expected
+        scratch-is : after-if-ok.scratch ≡ not-then-ok.scratch
+        out-is : after-if-ok.out ≡ not-then-ok.out
+        value-is : after-if-ok.value ≡ false
+      }
+      ranges-after-if-ok : { ops-length; expected-length; expected-items; scratch-length; scratch-items; out-length; out-items; }
+      end-out : args.out.new ≡ after-if-ok.out
+      end-scratch : args.scratch.new ≡ after-if-ok.scratch
+      end-expected : args.expected.new ≡ after-if-ok.expected
+      end-ops : args.ops.new ≡ after-if-ok.ops
+    goal returns, line 15 : ⟦(result ≡ true) ↔ specs.valid id.now path.now hash.now frame.now name.now digest.now raw.now rows.now ds.now cs.now files.now sources.now frames.now⟧ where id = args.id, path = args.path, hash = args.hash, frame = args.frame, name = args.name, digest = args.digest, raw = args.raw, rows = args.rows, ds = args.ds, cs = args.cs, files = args.files, sources = args.sources, frames = args.frames, result = after-if-ok.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.commitsources.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //commitsources:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.922s, Critical Path: 8.56s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects using the commit ID as the tree ID
