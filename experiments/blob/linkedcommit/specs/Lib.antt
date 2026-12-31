@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.directref.specs use canonical, oid
+from Rattle.stagedcommit.specs use fits, staged
+
+-- The supplied parent must be exactly the revision resolved in this linked checkout.
+abbrev pub accepts : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+accepts head line p who m = canonical head × (oid head ≡ p) × fits line p who m
+
+abbrev pub child : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ
+child line p who m = staged line p who m

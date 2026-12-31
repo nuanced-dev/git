@@ -1,0 +1,28 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn prepare<'a>(head: &[u8], line: &[u8], p: &[u8], who: &[u8], m: &[u8], out: &'a mut [u8]) -> (bool,&'a [u8])
+    requires { length p.now ≤ 40 }
+    requires { length who.now ≤ 255 }
+    requires { length m.now ≤ 10000 }
+    requires { 9999 ≤ length out.old }
+    ensures { (result.0 ≡ true) ↔ specs.accepts head.now line.now p.now who.now m.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.child line.now p.now who.now m.now }
+{
+    let (ok,id) = directref::decode(head);
+    if !ok || !same(id,p) { return (false,&[]); }
+    stagedcommit::prepare(line,p,who,m,out)
+}
+
+pub fn checked<'a>(head: &[u8], line: &[u8], p: &[u8], who: &[u8], raw: &[u8],
+                   buf: &mut [u8], out: &'a mut [u8]) -> (bool,&'a [u8]) {
+    if p.len() != 40 || who.len() > 255 || raw.len() >= 10000 ||
+       buf.len() < 10000 || out.len() < 9999 { return (false,&[]); }
+    let m = makecommit::finish(raw,buf);
+    prepare(head,line,p,who,m,out)
+}

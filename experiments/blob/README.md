@@ -732,3 +732,7 @@ example with tighter parent and size limits.
 ## M208 · Write the linked index as a tree
 
 [Evidence and replay](evidence/linkedwrite/README.md) compare a linked checkout’s staged tree with Git after a second decoder edit changes the working copy.
+
+## M209 · Create a child from a linked worktree
+
+[Evidence and replay](evidence/linkedcommit/README.md) compare a child built from the linked index with Git in a separate object store, without moving refs.
