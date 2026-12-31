@@ -852,3 +852,7 @@ example with tighter parent and size limits.
 ## M238 · Create a locked worktree on a new branch
 
 [Evidence and replay](evidence/lockedadd/README.md) compare registration without checkout, explicit and default lock reasons and independent unlocks with Git.
+
+## M239 · Check out all files on a new locked branch
+
+[Evidence and replay](evidence/lockedfull/README.md) compare the complete index, working files, modes, lock and subsequent unlock with Git.

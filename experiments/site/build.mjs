@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Create a locked worktree on a new branch without checking out files.', latest, 'lockedadd/README.md'],
+  ['Check out all files on a new locked branch.', latest, 'lockedfull/README.md'],
+  ['Create a locked worktree on a new branch without checking out files.', 'bf27a7b43ba4ffba80a2c9cc2fb5c3ed79afe2b6', 'lockedadd/README.md'],
   ['Unlock one worktree while preserving the other lock.', 'a2462beaade99746f494da972a84682bca62f8c9', 'worktreeunlock/README.md'],
   ['Lock a linked worktree and show its reason in the listing.', 'b5c56e2ff084e4939ee06c87e3806bf3056fd28c', 'worktreelock/README.md'],
   ['List primary, attached and detached worktrees with NUL separators.', '9d25db755579550cf09ba406cb11ae642f54cab7', 'worktreelist/README.md'],
