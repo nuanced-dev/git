@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.linkedshow.specs use selected
+from Rattle.addfile.specs use literal
+
+abbrev pub valid : List ℕ → ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+valid request end p h row body =
+    selected p h row × (request ≡ p) × (end ≡ 0) × literal p × (length body < 100000)

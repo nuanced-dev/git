@@ -1,0 +1,89 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedpopulate:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedpopulate:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedpopulate:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedpopulate:linkedpopulate; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedpopulate:linkedpopulate; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedpopulate:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedpopulate:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedpopulate:linkedpopulate; 3s processwrapper-sandbox
+ERROR: /rt/rattle/linkedpopulate/BUILD.bazel:3:15: Checking the theorem of //linkedpopulate:linkedpopulate failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedpopulate:linkedpopulate) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedpopulate --output bazel-out/k8-fastbuild/bin/linkedpopulate/linkedpopulate.theorem --threads 12 --logic-hashes ... (remaining 133 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `prepare` has goals that its tactic doesn't prove
+ --> linkedpopulate/src/lib.rt:9:1
+  |
+9 | pub fn prepare(request: &[u8], end: u8, p: &[u8], h: &[u8], row: &[u8], body: &[u8], dst: &mut [u8], data: &mut [u8]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { request : slice-RefSlice-Value ℕ; end : ℕ; p : slice-RefSlice-Value ℕ; h : slice-RefSlice-Value ℕ; row : slice-RefSlice-Value ℕ; body : slice-RefSlice-Value ℕ; dst : slice-MutSlice-Value ℕ; data : slice-MutSlice-Value ℕ; }
+      requires : ⟦length dst.old ≡ length p.now; length data.old ≡ length body.now⟧ where p = args.p, body = args.body, dst = args.dst, data = args.data
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; end : args.end < (2 ^ 8); p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; h-length : (2 * (length args.h.now)) < (address_space target); h-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.h.now; row-length : (2 * (length args.row.now)) < (address_space target); row-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.row.now; body-length : (2 * (length args.body.now)) < (address_space target); body-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.body.now; dst-last_length : length args.dst.new ≡ length args.dst.old; dst-length : (2 * (length args.dst.old)) < (address_space target); dst-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dst.old; data-last_length : length args.data.new ≡ length args.data.old; data-length : (2 * (length args.data.old)) < (address_space target); data-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.data.old; }
+      selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected p.now h.now b.now⟧ where p = args.p, h = args.h, b = args.row, result = selected.result; }; }
+      after-if-not-selected-2 : { branch :
+      | inl way
+        after-if-not-selected-3 : { branch :
+        | inl way
+          if-not-selected : { is : selected.result ≡ false; }
+        | inr way
+          if-not-selected : { is : selected.result ≡ true; }
+          if : { is : false ≡ true; }
+        }
+      | inr way
+        if-not-selected : { is : selected.result ≡ true; }
+        if : { is : false ≡ false; }
+        if-end-ne0 : { is : ¬ (args.end ≡ 0); }
+      }
+      end-data : args.data.new ≡ args.data.old
+      end-dst : args.dst.new ≡ args.dst.old
+      -- no longer known: after-if-not-selected-2, end-data, end-dst
+      if-not-selected : { is : selected.result ≡ true; }
+      if : { is : false ≡ false; }
+      if-end-ne0 : { is : args.end ≡ 0; }
+      literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = args.p, result = literal.result; }; }
+      after-if-not-literal-2 : { branch :
+      | inl way
+        if-not-literal : { is : literal.result ≡ false; }
+      | inr way
+        if-not-literal : { is : literal.result ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ge100000 : { is : 100000 ≤ len.result; }
+      }
+      end-data : args.data.new ≡ args.data.old
+      end-dst : args.dst.new ≡ args.dst.old
+      -- no longer known: after-if-not-literal-2, end-data, end-dst
+      if-not-literal : { is : literal.result ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.body, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge100000 : { is : len.result < 100000; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length args.dst.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = args.dst.old; new = borrow-copy_from_slice.new; }, source = args.p; }; }
+      ranges-returned-dst : { dst-length; dst-items; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length args.data.old; }
+      copy_from_slice-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = args.data.old; new = borrow-copy_from_slice-2.new; }, source = args.body; }; }
+      ranges-returned-data : { data-length; data-items; }
+      end-data : args.data.new ≡ borrow-copy_from_slice-2.new
+      end-dst : args.dst.new ≡ borrow-copy_from_slice.new
+    goal returns, line 20 : ⟦(result ≡ true) ↔ specs.valid request.now end p.now h.now row.now body.now⟧ where request = args.request, end = args.end, p = args.p, h = args.h, row = args.row, body = args.body, result = true
+    goal returns-clause-unnamed-2, line 20 : ⟦result ≡ true → dst.new ≡ request.now⟧ where request = args.request, dst = args.dst, result = true
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedpopulate.crate.needs use prepare-returns-goal
+      pub prepare-returns {𝓁} : prepare-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prepare-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedpopulate:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.254s, Critical Path: 7.87s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the requested name

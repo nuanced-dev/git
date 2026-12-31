@@ -764,3 +764,7 @@ example with tighter parent and size limits.
 ## M216 · Populate a missing linked index
 
 [Evidence and replay](evidence/linkedread/README.md) compare complete stage listings and reconstructed tree IDs with Git for the tip and its parent.
+
+## M217 · Populate working files from a checked linked index
+
+[Evidence and replay](evidence/linkedpopulate/README.md) compare the decoder package and site build script at their working paths with Git’s checkout.

@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Create a missing linked index from history.', latest, 'linkedread/README.md'],
+  ['Populate working files from a checked linked index.', latest, 'linkedpopulate/README.md'],
+  ['Create a missing linked index from history.', '0392ca1e866daa83c6a619be255782be8eddabc1', 'linkedread/README.md'],
   ['Compare the full linked index with a historical tree.', '5e886885dc19f5944c6f032c74544d52858a2b48', 'linkedcached/README.md'],
   ['Compare staged files with linked history.', 'd7dce55c6631e7de23476dd4f31226c4f351af57', 'linkeddiff/README.md'],
   ['Restore a staged file from linked history.', 'b7379feff479b98afe71beccd01a48f9614d3fc9', 'linkedpast/README.md'],
