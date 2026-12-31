@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.rebuild.specs use Entry
+from Rattle.chaincheck.specs use Frame
+from Rattle.linkedhistory.specs use valid, line, root
+
+abbrev pub source : ℕ → List ℕ → List ℕ → ℕ → List Entry → List Frame →
+                    List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+source depth head tip n xs fs chosen name digest raw target =
+    (depth ≡ n) × valid head tip n xs fs chosen name digest raw ×
+    (line (root raw) ≡ target)

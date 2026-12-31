@@ -748,3 +748,7 @@ example with tighter parent and size limits.
 ## M212 · Read a historical file in a linked checkout
 
 [Evidence and replay](evidence/linkedhistory/README.md) compare `show HEAD~N:path` with Git across adjacent site revisions and a file added at the tip.
+
+## M213 · Restore a staged file from linked history
+
+[Evidence and replay](evidence/linkedpast/README.md) compare the complete linked index records after restoring the site build script from the parent and then the tip.
