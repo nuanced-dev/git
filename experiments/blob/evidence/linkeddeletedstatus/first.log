@@ -1,0 +1,71 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 11 targets (1 packages loaded, 0 targets configured)
+Analyzing: 11 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 11 targets (1 packages loaded, 9 targets configured).
+[7 / 16] Checking the contracts of //linkeddeletedstatus:linkeddeletedstatus; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkeddeletedstatus:linkeddeletedstatus; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkeddeletedstatus:linkeddeletedstatus
+[11 / 16] Checking the theorem of //linkeddeletedstatus:linkeddeletedstatus; 1s processwrapper-sandbox
+ERROR: /rt/rattle/linkeddeletedstatus/BUILD.bazel:3:15: Checking the theorem of //linkeddeletedstatus:linkeddeletedstatus failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkeddeletedstatus:linkeddeletedstatus) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkeddeletedstatus --output bazel-out/k8-fastbuild/bin/linkeddeletedstatus/linkeddeletedstatus.theorem --threads 12 --logic-hashes ... (remaining 155 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `deleted` has goals that its tactic doesn't prove
+  --> linkeddeletedstatus/src/lib.rt:19:1
+   |
+19 | pub fn deleted(prefix: &[u8], line: &[u8], p: &[u8], request: &[u8], names: &[rebuild::Entry<'_>], out: &mut [u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { prefix : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; request : slice-RefSlice-Value ℕ; names : slice-RefSlice-Value Entry-Value; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length p.now + 4⟧ where p = args.p, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prefix-length : (2 * (length args.prefix.now)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prefix.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; names-length : (length args.names.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      matches : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selects prefix.now path.now directory⟧ where prefix = args.prefix, path = args.p, directory = true, result = matches.result; }; }
+      after-if-not-matches-2 : { branch :
+      | inl way
+        after-if-not-matches-3 : { branch :
+        | inl way
+          if-not-matches : { is : matches.result ≡ false; }
+        | inr way
+          if-not-matches : { is : matches.result ≡ true; }
+          selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.p, b = args.request, result = selected.result; }; }
+          if-not-selected : { is : selected.result ≡ false; }
+        }
+      | inr way
+        if-not-matches : { is : matches.result ≡ true; }
+        selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.p, b = args.request, result = selected.result; }; }
+        if-not-selected : { is : selected.result ≡ true; }
+        absent : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.absent path.now tree.now⟧ where path = args.p, tree = args.names, result = absent.result; }; }
+        if-not-absent : { is : absent.result ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: after-if-not-matches-2, end-out
+      if-not-matches : { is : matches.result ≡ true; }
+      selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.p, b = args.request, result = selected.result; }; }
+      if-not-selected : { is : selected.result ≡ true; }
+      absent : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.absent path.now tree.now⟧ where path = args.p, tree = args.names, result = absent.result; }; }
+      if-not-absent : { is : absent.result ≡ true; }
+      borrow-render : { new : List ℕ; length : length borrow-render.new ≡ length args.out.old; }
+      render-emit : { result : TupleOf (cons Bool (cons Bool nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid x y p.now; result.0 ≡ false → result.1 ≡ false; result.0 ≡ true → ((result.1 ≡ false) ↔ (x ≡ 32 × y ≡ 32)); result.1 ≡ true → out.new ≡ specs.row x y p.now⟧ where x = 68, y = 32, p = args.p, out = { old = args.out.old; new = borrow-render.new; }, result = render-emit.result; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-render.new
+    goal returns, line 28 : ⟦(result ≡ true) ↔ specs.deleted prefix.now line.now p.now request.now names.now⟧ where prefix = args.prefix, line = args.line, p = args.p, request = args.request, names = args.names, result = render-emit.result.1
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkeddeletedstatus.crate.needs use deleted-returns-goal
+      pub deleted-returns {𝓁} : deleted-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      deleted-returns known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 10 of 11 top-level targets
+INFO: Found 11 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 13.454s, Critical Path: 11.00s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

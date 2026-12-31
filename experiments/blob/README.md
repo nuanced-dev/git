@@ -960,3 +960,7 @@ example with tighter parent and size limits.
 ## M265 · Report tracked changes inside a linked directory
 
 [Evidence and replay](evidence/linkeddirstatus/README.md) compare status for the tree codec directory with Git, including nested edits and a missing working file.
+
+## M266 · Report staged deletions even when working copies remain
+
+[Evidence and replay](evidence/linkeddeletedstatus/README.md) compare directory status with Git after removing tracked files from the index while retaining, editing or deleting their working copies.

@@ -1,0 +1,20 @@
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.List use length
+from Rattle.showfile.specs use path
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from std.Bool use true
+from Rattle.rebuild.specs use Entry, item
+from Rattle.linkedpath.specs use selected
+from Rattle.dirstatus.specs use selects
+pub from Rattle.pathstatus.specs use row
+
+abbrev pub absent : List ℕ → List Entry → Type 0
+absent p [] = (p ≡ p)
+absent p (item q _ ∷ rest) = (p ≢ q) × absent p rest
+
+-- A staged deletion ignores a surviving worktree copy when untracked files are hidden.
+abbrev pub deleted : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → Type 0
+deleted prefix line p request names =
+    selects prefix p true × selected line p request × absent p names × (length p < 4095) × path 16 p

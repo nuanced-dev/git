@@ -1,0 +1,101 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkeddeletedstatus:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkeddeletedstatus:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkeddeletedstatus:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //linkeddeletedstatus:linkeddeletedstatus; 0s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkeddeletedstatus:candidate.tests
+[10 / 16] Checking the theorem of //linkeddeletedstatus:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkeddeletedstatus:linkeddeletedstatus; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkeddeletedstatus/BUILD.bazel:3:15: Checking the theorem of //linkeddeletedstatus:linkeddeletedstatus failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkeddeletedstatus:linkeddeletedstatus) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkeddeletedstatus --output bazel-out/k8-fastbuild/bin/linkeddeletedstatus/linkeddeletedstatus.theorem --threads 12 --logic-hashes ... (remaining 155 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `deleted` has goals that its tactic doesn't prove
+  --> linkeddeletedstatus/src/lib.rt:19:1
+   |
+19 | pub fn deleted(prefix: &[u8], line: &[u8], p: &[u8], request: &[u8], names: &[rebuild::Entry<'_>], out: &mut [u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { prefix : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; request : slice-RefSlice-Value ℕ; names : slice-RefSlice-Value Entry-Value; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length p.now + 4⟧ where p = args.p, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prefix-length : (2 * (length args.prefix.now)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prefix.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; names-length : (length args.names.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      matches : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selects prefix.now path.now directory⟧ where prefix = args.prefix, path = args.p, directory = true, result = matches.result; }; }
+      after-if-not-matches-2 : { branch :
+      | inl way
+        after-if-not-matches-3 : { branch :
+        | inl way
+          if-not-matches : { is : matches.result ≡ false; }
+        | inr way
+          if-not-matches : { is : matches.result ≡ true; }
+          selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.p, b = args.request, result = selected.result; }; }
+          if-not-selected : { is : selected.result ≡ false; }
+        }
+      | inr way
+        if-not-matches : { is : matches.result ≡ true; }
+        selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.p, b = args.request, result = selected.result; }; }
+        if-not-selected : { is : selected.result ≡ true; }
+        if-not : { is : true ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: after-if-not-matches-2, end-out
+      if-not-matches : { is : matches.result ≡ true; }
+      selected : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.selected line.now p.now b.now⟧ where line = args.line, p = args.p, b = args.request, result = selected.result; }; }
+      if-not-selected : { is : selected.result ≡ true; }
+      if-not : { is : true ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-ge4095-2 : { branch :
+      | inl way
+        if-len-ge4095 : { is : 4095 ≤ len.result; }
+      | inr way
+        if-len-ge4095 : { is : len.result < 4095; }
+        valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = args.p, result = valid.result; }; }
+        if-not-valid : { is : valid.result ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: after-if-len-ge4095-2, end-out
+      if-len-ge4095 : { is : len.result < 4095; }
+      valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = args.p, result = valid.result; }; }
+      if-not-valid : { is : valid.result ≡ true; }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-columns : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = 3, result = split_at_mut-columns.result; range-field-0-last_length : length split_at_mut-columns.result.0.new ≡ length split_at_mut-columns.result.0.old; range-field-0-length : (2 * (length split_at_mut-columns.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-columns.result.0.old; range-field-1-last_length : length split_at_mut-columns.result.1.new ≡ length split_at_mut-columns.result.1.old; range-field-1-length : (2 * (length split_at_mut-columns.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-columns.result.1.old; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len-2.result; }; range : len-2.result < (address_space target); }
+      borrow-split_at_mut-2 : { new : List ℕ; length : length borrow-split_at_mut-2.new ≡ length split_at_mut-columns.result.1.old; }
+      split_at_mut-name : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-columns.result.1.old; new = borrow-split_at_mut-2.new; }, middle = len-2.result, result = split_at_mut-name.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-columns.result.0.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-columns.result.0.old; new = borrow-copy_from_slice.new; }, source = { now = 68 ∷ (32 ∷ (32 ∷ [])); }; }; }
+      ranges-returned-columns : { columns-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); columns-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length split_at_mut-name.result.0.old; }
+      copy_from_slice-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-name.result.0.old; new = borrow-copy_from_slice-2.new; }, source = args.p; }; }
+      ranges-returned-name : { name-length : (2 * (length borrow-copy_from_slice-2.new)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-2.new; }
+      borrow-copy_from_slice-3 : { new : List ℕ; length : length borrow-copy_from_slice-3.new ≡ length split_at_mut-name.result.1.old; }
+      copy_from_slice-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-name.result.1.old; new = borrow-copy_from_slice-3.new; }, source = { now = 0 ∷ []; }; }; }
+      ranges-returned-end : { end-length : (2 * (length borrow-copy_from_slice-3.new)) < (address_space target); end-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-3.new; }
+      end-end : split_at_mut-name.result.1.new ≡ borrow-copy_from_slice-3.new
+      end-name : split_at_mut-name.result.0.new ≡ borrow-copy_from_slice-2.new
+      ranges-returned-data : { data-length : (2 * (length borrow-split_at_mut-2.new)) < (address_space target); data-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-split_at_mut-2.new; }
+      end-data : split_at_mut-columns.result.1.new ≡ borrow-split_at_mut-2.new
+      end-columns : split_at_mut-columns.result.0.new ≡ borrow-copy_from_slice.new
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+    goal returns, line 33 : ⟦(result ≡ true) ↔ specs.deleted prefix.now line.now p.now request.now names.now⟧ where prefix = args.prefix, line = args.line, p = args.p, request = args.request, names = args.names, result = true
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkeddeletedstatus.crate.needs use deleted-returns-goal
+      pub deleted-returns {𝓁} : deleted-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      deleted-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkeddeletedstatus:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.030s, Critical Path: 8.67s
+INFO: 8 processes: 4 action cache hit, 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring index absence
