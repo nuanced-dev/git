@@ -1,0 +1,38 @@
+t3004-ls-files-basic.sh
+ok 1 - ls-files in empty repository
+ok 2 - ls-files with nonexistent path
+ok 3 - ls-files with nonsense option
+ok 4 - ls-files -h in corrupt repository
+ok 5 - ls-files does not crash with -h
+ok 6 - ls-files with absolute paths to symlinks
+# passed all 6 test(s)
+1..6
+t3012-ls-files-dedup.sh
+ok 1 - setup
+ok 2 - git ls-files --deduplicate to show unique unmerged path
+ok 3 - git ls-files -d -m --deduplicate with different display options
+# passed all 3 test(s)
+1..3
+t3013-ls-files-format.sh
+ok 1 - usage: --format is incompatible with -s
+ok 2 - usage: --format is incompatible with -o
+ok 3 - usage: --format is incompatible with -k
+ok 4 - usage: --format is incompatible with -t
+ok 5 - usage: --format is incompatible with --resolve-undo
+ok 6 - usage: --format is incompatible with --deduplicate
+ok 7 - usage: --format is incompatible with --eol
+ok 8 - setup
+ok 9 - git ls-files --format objectmode v.s. -s
+ok 10 - git ls-files --format objectname v.s. -s
+ok 11 - git ls-files --format objecttype
+ok 12 - git ls-files --format objectsize
+ok 13 - git ls-files --format objectsize:padded
+ok 14 - git ls-files --format v.s. --eol
+ok 15 - git ls-files --format path v.s. -s
+ok 16 - git ls-files --format with relative path
+ok 17 - git ls-files --format with -m
+ok 18 - git ls-files --format with -d
+ok 19 - git ls-files --format v.s -s
+ok 20 - git ls-files --format with --debug
+# passed all 20 test(s)
+1..20

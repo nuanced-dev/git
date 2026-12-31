@@ -1,0 +1,73 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //liststage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //liststage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //liststage:candidate (1 packages loaded, 9 targets configured).
+[11 / 16] Checking the theorem of //liststage:liststage; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //liststage:liststage; 11s processwrapper-sandbox
+ERROR: /rt/rattle/liststage/BUILD.bazel:3:15: Checking the theorem of //liststage:liststage failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //liststage:liststage) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name liststage --output bazel-out/k8-fastbuild/bin/liststage/liststage.theorem --threads 12 --logic-hashes ... (remaining 139 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind only (…)`: it then reads no others
+  --> liststage/proofs/Lib.antt:21:43
+   |
+21 | write-split_at_mut-stage-requires known = grind lengths
+   |                                           ^^^^^^^^^^^^^
+      `grind` stopped at its own limit of 4000000 steps (`steps n` at the end of a call of `grind` sets it, up to 12800000), so the goal may hold
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`, `std.List.zip_with`
+
+error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind only (…)`: it then reads no others
+  --> liststage/proofs/Lib.antt:24:41
+   |
+24 | write-split_at_mut-raw-requires known = grind lengths
+   |                                         ^^^^^^^^^^^^^
+      `grind` stopped at its own limit of 4000000 steps (`steps n` at the end of a call of `grind` sets it, up to 12800000), so the goal may hold
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`, `std.List.zip_with`
+
+error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind only (…)`: it then reads no others
+  --> liststage/proofs/Lib.antt:27:41
+   |
+27 | write-split_at_mut-nul-requires known = grind lengths
+   |                                         ^^^^^^^^^^^^^
+      `grind` stopped at its own limit of 4000000 steps (`steps n` at the end of a call of `grind` sets it, up to 12800000), so the goal may hold
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`, `std.List.zip_with`
+
+error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind only (…)`: it then reads no others
+  --> liststage/proofs/Lib.antt:30:39
+   |
+30 | write-copy_from_slice-allowed known = grind lengths
+   |                                       ^^^^^^^^^^^^^
+      `grind` stopped at its own limit of 4000000 steps (`steps n` at the end of a call of `grind` sets it, up to 12800000), so the goal may hold
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`, `std.List.zip_with`
+
+error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind only (…)`: it then reads no others
+  --> liststage/proofs/Lib.antt:33:31
+   |
+33 | write-encode-requires known = grind lengths
+   |                               ^^^^^^^^^^^^^
+      `grind` stopped at its own limit of splits in one case, past which no list or tree is split, so the goal may hold
+      the first search took no instance of `known.ranges-returned-prefix.prefix-items`, `known.split_at_mut-nul.range-field-0-items`, `known.split_at_mut-nul.range-field-1-items` (if the goal needs one, list it with its arguments)
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`, `std.List.zip_with`
+
+error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind only (…)`: it then reads no others
+  --> liststage/proofs/Lib.antt:36:41
+   |
+36 | write-copy_from_slice-2-allowed known = grind lengths
+   |                                         ^^^^^^^^^^^^^
+      `grind` stopped at its own limit of comparisons of terms and attempts to prove premises, so the goal may hold. By the facts that it had used, the goal fails, where it asks for `⊥`, at `known.split_at_mut-stage.result.0.old` = `[]`, `known.borrow-copy_from_slice-2.new` = `[]`, `length_in {𝓁} ℕ known.borrow-encode.new` = `6`, `known.target.pointer_size` = `bits32`,
+        `word_bytes known.target` = `4`, `256 ^ word_bytes known.target` = `4294967296`, `known.borrow-copy_from_slice.new` = `49 ∷ 48 ∷ 48 ∷ 54 ∷ 52 ∷ 52 ∷ 32 ∷ []`, `length_in {𝓁} ℕ known.borrow-copy_from_slice.new` = `7`, `known.split_at_mut-hex.result.0.old` = `x5 ∷ x6`, `length_in {𝓁} ℕ known.split_at_mut-hex.result.0.old` = `6`, `known.split_at_mut-prefix.result.0.old`
+        = `x25 ∷ (elim x26 as (λ xs. List ℕ) [ [] ↦ [] | ◌∷◌ x27 xs ↦ x27 ∷ take {A = ℕ} 5 xs ])`
+      `length_in {𝓁} ℕ known.split_at_mut-prefix.result.0.old` = `7`, and 168 more terms
+      the first search took no instance of `known.ranges-returned-hex.hex-items`, `known.ranges-returned-prefix.prefix-items`, `known.split_at_mut-nul.range-field-0-items` (if the goal needs one, list it with its arguments)
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`, `std.List.zip_with`
+      (to paste this, add: from RattleGenerated.Prelude use List, [], ℕ, ◌^◌, ◌∷◌; from RattleLanguage.Target use bits32, word_bytes; from RattleTyping.Ranges use length_in; from native.List use take)
+
+found 6 errors
+INFO: Found 1 target...
+Target //liststage:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 15.620s, Critical Path: 14.56s
+INFO: 3 processes: 9 action cache hit, 2 internal, 1 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

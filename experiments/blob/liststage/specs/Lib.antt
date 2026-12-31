@@ -1,0 +1,24 @@
+from Prim.Native.Nat use ℕ, suc, zero, ◌+◌
+from native.List use length, drop
+from std.List use List, [], ◌∷◌, ◌++◌
+pub from Rattle.indexfile.specs use valid, content
+pub from Rattle.indexrecords.specs use ordered, entries
+from Rattle.indexentry.specs use name, tail, oid
+from Rattle.oidcodec.specs use text
+
+abbrev pub header : List ℕ → List ℕ
+header o = [ 49,48,48,54,52,52,32 ] ++ (text o ++ [ 32,48,9 ])
+
+abbrev pub row : List ℕ → List ℕ → List ℕ
+row o n = header o ++ (n ++ [ 0 ])
+
+abbrev pub paths : ℕ → List ℕ → List ℕ
+paths zero _ = []
+paths (suc k) bs = row (oid bs) (name bs) ++ paths k (tail bs)
+
+abbrev pub size : ℕ → List ℕ → ℕ
+size zero _ = 0
+size (suc k) bs = 51 + length (name bs) + size k (tail bs)
+
+abbrev pub listing : List ℕ → List ℕ
+listing bs = paths (entries (content bs)) (drop 12 (content bs))

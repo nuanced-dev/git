@@ -196,3 +196,5 @@ example with tighter parent and size limits.
 [Milestone 26](evidence/indexfile/README.md) validates optional extension framing and compares the index trailer with the supplied digest.
 
 [Milestone 27](evidence/listfiles/README.md) prints the staged paths of a supported index with exact NUL separators.
+
+[Milestone 28](evidence/liststage/README.md) includes the mode, full object ID and stage in each NUL-terminated index listing row.

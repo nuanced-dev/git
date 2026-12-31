@@ -1,0 +1,72 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //liststage:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //liststage:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //liststage:candidate (1 packages loaded, 9 targets configured).
+[5 / 16] Running the bodies step of //liststage:liststage; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //liststage:liststage; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //liststage:candidate; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[10 / 16] Checking the theorem of //liststage:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //liststage:liststage; 3s processwrapper-sandbox
+[11 / 16] Checking the theorem of //liststage:liststage; 14s processwrapper-sandbox
+ERROR: /rt/rattle/liststage/BUILD.bazel:3:15: Checking the theorem of //liststage:liststage failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //liststage:liststage) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name liststage --output bazel-out/k8-fastbuild/bin/liststage/liststage.theorem --threads 12 --logic-hashes ... (remaining 139 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `write` has goals that its tactic doesn't prove
+  --> liststage/src/lib.rt:14:1
+   |
+14 | fn write(k: u32, prev: &[u8], bs: &[u8], out: &mut [u8])
+   | ^
+      this-call : ThisCall
+      args : { k : ℕ; prev : slice-RefSlice-Value ℕ; bs : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦k ≤ 128; specs.ordered k prev.now bs.now; length out.old ≡ specs.size k bs.now⟧ where k = args.k, prev = args.prev, bs = args.bs, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { k : args.k < (2 ^ 32); prev-length : (2 * (length args.prev.now)) < (address_space target); prev-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prev.now; bs-length : (2 * (length args.bs.now)) < (address_space target); bs-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bs.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      if-k-eq0 : { is : args.k ≡ 0; }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: if-k-eq0, end-out
+      if-k-eq0 : { is : ¬ (args.k ≡ 0); }
+      parse-oid : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)))); ensures : ⟦value : result.0 ≡ true → specs.valid bs.now; specs.valid bs.now → result.0 ≡ true; result.0 ≡ true → result.1.now ≡ specs.oid bs.now; result.0 ≡ true → length result.1.now ≡ 20; result.0 ≡ true → result.2.now ≡ specs.name bs.now; result.0 ≡ true → result.3.now ≡ specs.tail bs.now; result.0 ≡ true → length result.3.now < length bs.now⟧ where bs = args.bs, result = parse-oid.result; range-field-1-length : (2 * (length parse-oid.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-oid.result.1.now; range-field-2-length : (2 * (length parse-oid.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-oid.result.2.now; range-field-3-length : (2 * (length parse-oid.result.3.now)) < (address_space target); range-field-3-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-oid.result.3.now; }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-prefix : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = 7, result = split_at_mut-prefix.result; range-field-0-last_length : length split_at_mut-prefix.result.0.new ≡ length split_at_mut-prefix.result.0.old; range-field-0-length : (2 * (length split_at_mut-prefix.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-prefix.result.0.old; range-field-1-last_length : length split_at_mut-prefix.result.1.new ≡ length split_at_mut-prefix.result.1.old; range-field-1-length; range-field-1-items; }
+      borrow-split_at_mut-2 : { new : List ℕ; length : length borrow-split_at_mut-2.new ≡ length split_at_mut-prefix.result.1.old; }
+      split_at_mut-hex : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-prefix.result.1.old; new = borrow-split_at_mut-2.new; }, middle = 40, result = split_at_mut-hex.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      borrow-split_at_mut-3 : { new : List ℕ; length : length borrow-split_at_mut-3.new ≡ length split_at_mut-hex.result.1.old; }
+    goal split_at_mut-stage-requires, line 24 : ⟦middle ≤ length self.old⟧ where self = { old = split_at_mut-hex.result.1.old; new = borrow-split_at_mut-3.new; }, middle = 3
+      split_at_mut-stage : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-hex.result.1.old; new = borrow-split_at_mut-3.new; }, middle = 3, result = split_at_mut-stage.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = parse-oid.result.2, result = len.result; }; range : len.result < (address_space target); }
+      borrow-split_at_mut-4 : { new : List ℕ; length : length borrow-split_at_mut-4.new ≡ length split_at_mut-stage.result.1.old; }
+    goal split_at_mut-raw-requires, line 25 : ⟦middle ≤ length self.old⟧ where self = { old = split_at_mut-stage.result.1.old; new = borrow-split_at_mut-4.new; }, middle = len.result
+      split_at_mut-raw : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-stage.result.1.old; new = borrow-split_at_mut-4.new; }, middle = len.result, result = split_at_mut-raw.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      borrow-split_at_mut-5 : { new : List ℕ; length : length borrow-split_at_mut-5.new ≡ length split_at_mut-raw.result.1.old; }
+    goal split_at_mut-nul-requires, line 26 : ⟦middle ≤ length self.old⟧ where self = { old = split_at_mut-raw.result.1.old; new = borrow-split_at_mut-5.new; }, middle = 1
+      split_at_mut-nul : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-raw.result.1.old; new = borrow-split_at_mut-5.new; }, middle = 1, result = split_at_mut-nul.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-prefix.result.0.old; }
+    goal copy_from_slice-allowed, line 27 : (⟦¬ (length self.old ≡ length source.now)⟧ where self = { old = split_at_mut-prefix.result.0.old; new = borrow-copy_from_slice.new; }, source = { now = (&write-string-0).now; }) → (write-panics_only_if this-call args.k args.prev args.bs args.out)
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-prefix.result.0.old; new = borrow-copy_from_slice.new; }, source = { now = (&write-string-0).now; }; }; }
+      ranges-returned-prefix : { prefix-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length split_at_mut-hex.result.0.old; }
+    goal encode-requires, line 28 : ⟦length out.old ≡ 40⟧ where out = { old = split_at_mut-hex.result.0.old; new = borrow-encode.new; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ (length xs.now ≡ 20); result ≡ true → specs.valid out.new; result ≡ true → out.new ≡ specs.text xs.now; result ≡ true → specs.raw out.new ≡ xs.now⟧ where xs = parse-oid.result.1, out = { old = split_at_mut-hex.result.0.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-hex : { hex-length : (2 * (length borrow-encode.new)) < (address_space target); hex-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-encode.new; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length split_at_mut-stage.result.0.old; }
+    goal copy_from_slice-2-allowed, line 29 : (⟦¬ (length self.old ≡ length source.now)⟧ where self = { old = split_at_mut-stage.result.0.old; new = borrow-copy_from_slice-2.new; }, source = { now = 32 ∷ (48 ∷ (9 ∷ [])); }) → (write-panics_only_if this-call args.k args.prev args.bs args.out)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.liststage.crate.needs use write-split_at_mut-stage-requires-goal
+      pub write-split_at_mut-stage-requires {𝓁} : write-split_at_mut-stage-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      write-split_at_mut-stage-requires known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //liststage:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 20.800s, Critical Path: 17.99s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
