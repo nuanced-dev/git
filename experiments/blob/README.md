@@ -704,3 +704,7 @@ example with tighter parent and size limits.
 ## M201 · Rebuild both tree tools from a staged linked export
 
 [Evidence and replay](evidence/linkedbuild/README.md) trace the decoder package from a linked index to a fresh build, then use its reader and writer on the package’s own Git trees.
+
+## M202 · Resolve HEAD in a linked worktree
+
+[Evidence and replay](evidence/linkedhead/README.md) cover attached and detached revision lines, a shared branch move and an unborn branch on two public experiments snapshots.

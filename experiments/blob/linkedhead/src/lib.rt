@@ -1,0 +1,21 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn resolve<'a>(attached: bool, head: &[u8], branch: &[u8], reference: &'a [u8]) -> (bool,&'a [u8])
+    ensures { (result.0 ≡ true) ↔ specs.valid attached head.now branch.now reference.now }
+    ensures { result.0 ≡ true → result.1.now ≡ specs.line (specs.oid reference.now) }
+    ensures { result.0 ≡ false → result.1.now ≡ [] }
+{
+    let (ok,_) = directref::decode(reference);
+    if !ok { return (false,&[]); }
+    if attached {
+        let (found,name) = headref::symbolic(head);
+        if !found || !same(name,branch) { return (false,&[]); }
+    } else if !branch.is_empty() || !same(head,reference) { return (false,&[]); }
+    (true,reference)
+}

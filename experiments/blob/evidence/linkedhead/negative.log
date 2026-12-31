@@ -1,0 +1,80 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedhead:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedhead:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedhead:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //linkedhead:linkedhead; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //linkedhead:linkedhead; 1s processwrapper-sandbox
+[10 / 16] Checking the theorem of //linkedhead:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedhead:linkedhead; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedhead/BUILD.bazel:3:15: Checking the theorem of //linkedhead:linkedhead failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedhead:linkedhead) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedhead --output bazel-out/k8-fastbuild/bin/linkedhead/linkedhead.theorem --threads 12 --logic-hashes ... (remaining 121 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `resolve` has goals that its tactic doesn't prove
+ --> linkedhead/src/lib.rt:9:1
+  |
+9 | pub fn resolve<'a>(attached: bool, head: &[u8], branch: &[u8], reference: &'a [u8]) -> (bool,&'a [u8])
+  | ^
+      this-call : ThisCall
+      args : { attached : Bool; head : slice-RefSlice-Value ℕ; branch : slice-RefSlice-Value ℕ; reference : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { head-length : (2 * (length args.head.now)) < (address_space target); head-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.head.now; branch-length : (2 * (length args.branch.now)) < (address_space target); branch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.branch.now; reference-length : (2 * (length args.reference.now)) < (address_space target); reference-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.reference.now; }
+      decode-ok : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.canonical b.now; result.0 ≡ true → result.1.now ≡ specs.oid b.now; result.0 ≡ true → specs.line result.1.now ≡ b.now; result.0 ≡ true → specs.valid result.1.now⟧ where b = args.reference, result = decode-ok.result; range-field-1-length : (2 * (length decode-ok.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) decode-ok.result.1.now; }
+      if-not-ok : { is : decode-ok.result.0 ≡ false; }
+      -- no longer known: if-not-ok
+      if-not-ok : { is : decode-ok.result.0 ≡ true; }
+      if-attached : { is : args.attached ≡ true; }
+      symbolic-found : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.symbolic b.now; result.0 ≡ true → result.1.now ≡ specs.name b.now; result.0 ≡ true → specs.attached result.1.now ≡ b.now⟧ where b = args.head, result = symbolic-found.result; range-field-1-length; range-field-1-items; }
+      after-if-not-found-then-attached : { branch :
+      | inl way
+        if-not-found : { is : symbolic-found.result.0 ≡ false; }
+      | inr way
+        if-not-found : { is : symbolic-found.result.0 ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = symbolic-found.result.1, y = args.branch, result = same.result; }; }
+        if-not-same : { is : same.result ≡ false; }
+      }
+      -- no longer known: if-attached, symbolic-found, after-if-not-found-then-attached
+      if-attached : { is : args.attached ≡ false; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.branch, result = is_empty.result; }; }
+      after-if-not-is_empty-else-attached : { branch :
+      | inl way
+        if-not-is_empty : { is : is_empty.result ≡ false; }
+      | inr way
+        if-not-is_empty : { is : is_empty.result ≡ true; }
+        if-not : { is : true ≡ false; }
+      }
+      -- no longer known: if-attached, is_empty, after-if-not-is_empty-else-attached
+      if-attached : { branch :
+      | inl way
+        if-attached : { is : args.attached ≡ true; }
+        symbolic-found : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.symbolic b.now; result.0 ≡ true → result.1.now ≡ specs.name b.now; result.0 ≡ true → specs.attached result.1.now ≡ b.now⟧ where b = args.head, result = symbolic-found.result; range-field-1-length; range-field-1-items; }
+        if-not-found : { is : symbolic-found.result.0 ≡ true; }
+        same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = symbolic-found.result.1, y = args.branch, result = same.result; }; }
+        if-not-same : { is : same.result ≡ true; }
+      | inr way
+        if-attached : { is : args.attached ≡ false; }
+        is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.branch, result = is_empty.result; }; }
+        if-not-is_empty : { is : is_empty.result ≡ true; }
+        if-not : { is : true ≡ true; }
+      }
+    goal returns, line 20 : ⟦(result.0 ≡ true) ↔ specs.valid attached head.now branch.now reference.now⟧ where attached = args.attached, head = args.head, branch = args.branch, reference = args.reference, result = (true, args.reference)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedhead.crate.needs use resolve-returns-goal
+      pub resolve-returns {𝓁} : resolve-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resolve-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedhead:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.326s, Critical Path: 6.79s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring detached HEAD equality
