@@ -1,0 +1,41 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexheader:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //indexheader:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexheader:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //indexheader:indexheader; 0s processwrapper-sandbox
+[11 / 16] [Prepa] Checking the theorem of //indexheader:indexheader
+[11 / 16] Checking the theorem of //indexheader:indexheader; 1s processwrapper-sandbox
+INFO: Found 1 target...
+Target //indexheader:candidate up-to-date:
+  bazel-bin/indexheader/candidate
+INFO: Elapsed time: 7.282s, Critical Path: 5.63s
+INFO: 6 processes: 7 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+2fc0f47fd9fb31ef38ea19273e2240e791863cea33d9505daf71106d23d5a400  indexheader/BUILD.bazel
+bed3b2e173e74730c77a4e31177b90cba93b7eb59dea5fb1626d0c27cd0998df  indexheader/src/lib.rt
+a2f0305a10eab3708e14083eab8787c7c4e4db2f22722ae38a5f61b1afe15972  indexheader/proofs/Lib.antt
+92fee2f921cbbad59deb6a196e244de9e5ad80b524dfc9b7ab72f55f7bf9f3be  indexheader/specs/Lib.antt
+1c2ccfdd507337ec0ed68d517b19c386834bf8a74762694f9dc98ce941f400d7  indexheader/main.rs
+eb49eabe12bcc7ad1d18d77d350cf29aa66d8a32493563ea9a266ddc54b1bc11  indexheader/test.py
+2e7b69fecc91852d54cba8a68ade9b982566dd2f149af277511580150335c984  indexheader/check.sh
+267e85494e6a33d642d4bf9f20a2544bbfc9f2e010392f4d8b9601daadadcbbb  bazel-bin/indexheader/candidate
+267e85494e6a33d642d4bf9f20a2544bbfc9f2e010392f4d8b9601daadadcbbb  bazel-bin/indexheader/candidate.verdict
+a3a4ff99a43c44666c29a4bb7d72f87d2beade5721690733ea24cd11872b9988  bazel-bin/indexheader/indexheader.theorem
+PASS tested executable matches its verdict
+      0 entries    44 49 52 43 00 00 00 02 00 00 00 00
+      1 entries    44 49 52 43 00 00 00 02 00 00 00 01
+    255 entries    44 49 52 43 00 00 00 02 00 00 00 ff
+    256 entries    44 49 52 43 00 00 00 02 00 00 01 00
+    257 entries    44 49 52 43 00 00 00 02 00 00 01 01
+  65535 entries    44 49 52 43 00 00 00 02 00 00 ff ff
+  65536 entries    44 49 52 43 00 00 00 02 00 01 00 00
+PASS seven Git indexes match ls-files counts and exact headers
+PASS one conflicted path occupies three index entries
+PASS Git reads version 3 and 4 fixtures excluded by the codec
+PASS six synthetic counts through 4294967295
+PASS eight prefix changes, 12 truncations and five packet rejections

@@ -1,0 +1,20 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌/◌, ◌%◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from native.List use length, take, drop
+
+abbrev pub prefix : List ℕ
+prefix = [ 68,73,82,67,0,0,0,2 ]
+
+abbrev pub header : ℕ → List ℕ
+header n = [ 68,73,82,67,0,0,0,2,n / 16777216,(n / 65536) % 256,(n / 256) % 256,n % 256 ]
+
+abbrev pub number : List ℕ → ℕ
+number (a ∷ b ∷ c ∷ d ∷ []) = a * 16777216 + b * 65536 + c * 256 + d
+number _ = 0
+
+abbrev pub count : List ℕ → ℕ
+count bs = number (drop 8 bs)
+
+abbrev pub valid : List ℕ → Type 0
+valid bs = (length bs ≡ 12) × (take 8 bs ≡ prefix)

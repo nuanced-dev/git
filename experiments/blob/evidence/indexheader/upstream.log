@@ -1,0 +1,20 @@
+ok 1 - setup
+ok 2 - bogus GIT_INDEX_VERSION issues warning
+ok 3 - out of bounds GIT_INDEX_VERSION issues warning
+ok 4 - no warning with bogus GIT_INDEX_VERSION and existing index
+ok 5 - out of bounds index.version issues warning
+ok 6 - index.skipHash config option
+ok 7 - cache entry with a representable name length is accepted
+ok 8 - over-long cache entry name length is rejected rather than truncated
+ok 9 - path length enforced from filesystem to index
+ok 10 - path length enforced from tree to index
+ok 11 - index.maxPathLen rejects out-of-range values
+ok 12 # skip set up a tree path whose length wraps to a small int (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT,LONG_IS_64BIT)
+ok 13 # skip checkout rejects a path before its length is truncated (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT,LONG_IS_64BIT)
+ok 14 # skip restore rejects a path before its length is truncated (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT,LONG_IS_64BIT)
+ok 15 # skip ls-files rejects a path before its length is truncated (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT,LONG_IS_64BIT)
+ok 16 # skip clean up the large tree (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT,LONG_IS_64BIT)
+ok 17 # skip ls-files includes the terminator without signed overflow (missing EXPENSIVE of EXPENSIVE,SIZE_T_IS_64BIT)
+ok 18 - index version config precedence
+# passed all 18 test(s)
+1..18

@@ -1,0 +1,59 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn encode(n: u32, out: &mut [u8])
+    requires { length out.old ≡ 12 }
+    ensures { out.new ≡ specs.header n }
+    ensures { specs.valid out.new }
+    ensures { specs.count out.new ≡ n }
+{
+    out.copy_from_slice(&[68,73,82,67,0,0,0,2,
+        (n/16777216) as u8, ((n/65536)%256) as u8,
+        ((n/256)%256) as u8, (n%256) as u8]);
+}
+
+#[total]
+pub fn decode(bs: &[u8]) -> (bool,u32)
+    ensures { (result.0 ≡ true) ↔ specs.valid bs.now }
+    ensures { result.0 ≡ true → result.1 ≡ specs.count bs.now }
+    ensures { result.0 ≡ true → specs.header result.1 ≡ bs.now }
+{
+    if bs.len() != 12 { return (false,0); }
+    let (prefix,tail) = bs.split_at(8);
+    if !same(prefix,&[68,73,82,67,0,0,0,2]) { return (false,0); }
+    let Some((a,tail)) = tail.split_first() else { return (false,0); };
+    let Some((b,tail)) = tail.split_first() else { return (false,0); };
+    let Some((c,tail)) = tail.split_first() else { return (false,0); };
+    let Some((d,_)) = tail.split_first() else { return (false,0); };
+    (true, (*a as u32)*16777216 + (*b as u32)*65536 + (*c as u32)*256 + (*d as u32))
+}
+
+#[total]
+pub fn recover(n: u32, out: &mut [u8]) -> (bool,u32)
+    requires { length out.old ≡ 12 }
+    ensures { result.0 ≡ true }
+    ensures { result.1 ≡ n }
+{
+    encode(n,out);
+    decode(out)
+}
+
+#[total]
+pub fn reverse(bs: &[u8], out: &mut [u8])
+    requires { length out.old ≡ 12 }
+    requires { specs.valid bs.now }
+    ensures { out.new ≡ bs.now }
+{
+    let (_,n) = decode(bs);
+    encode(n,out);
+}
+
+pub fn checked(n: u32, out: &mut [u8]) {
+    if out.len() != 12 { panic!("capacity"); }
+    encode(n,out)
+}

@@ -1,0 +1,46 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexheader:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexheader:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexheader:candidate (1 packages loaded, 8 targets configured).
+[8 / 16] Checking the contracts of //indexheader:indexheader; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexheader:indexheader; 0s processwrapper-sandbox
+ERROR: /rt/rattle/indexheader/BUILD.bazel:3:15: Checking the theorem of //indexheader:indexheader failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexheader:indexheader) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexheader --output bazel-out/k8-fastbuild/bin/indexheader/indexheader.theorem --threads 12 --logic-hashes ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `encode` has goals that its tactic doesn't prove
+ --> indexheader/src/lib.rt:9:1
+  |
+9 | pub fn encode(n: u32, out: &mut [u8])
+  | ^
+      this-call : ThisCall
+      args : { n : ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ 12⟧ where out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { n : args.n < (2 ^ 32); out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length args.out.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = args.out.old; new = borrow-copy_from_slice.new; }, source = { now = 68 ∷ (73 ∷ (82 ∷ (67 ∷ (0 ∷ (0 ∷ (0 ∷ (3 ∷ ((args.n / 16777216) ∷ (((args.n / 65536) % 256) ∷ (((args.n / 256) % 256) ∷ ((args.n % 256) ∷ []))))))))))); }; }; }
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-copy_from_slice.new
+    goal returns, line 17 : ⟦out.new ≡ specs.header n⟧ where n = args.n, out = args.out
+    goal returns-clause-unnamed-2, line 17 : ⟦specs.valid out.new⟧ where out = args.out
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexheader.crate.needs use encode-returns-goal
+      pub encode-returns {𝓁} : encode-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      encode-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexheader:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.682s, Critical Path: 5.70s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects emitting version 3 instead of 2

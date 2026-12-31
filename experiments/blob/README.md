@@ -184,3 +184,7 @@ example with tighter parent and size limits.
 ## Tree listings
 
 [Milestone 22](evidence/listtree/README.md) emits exact nonrecursive `ls-tree -z` records for bounded loose trees.
+
+## Index
+
+[Milestone 23](evidence/indexheader/README.md) reads and writes the version 2 header and its 32-bit entry count.
