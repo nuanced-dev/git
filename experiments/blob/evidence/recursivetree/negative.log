@@ -1,0 +1,107 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //recursivetree:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //recursivetree:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //recursivetree:candidate (1 packages loaded, 8 targets configured).
+[7 / 16] Checking the contracts of //recursivetree:recursivetree; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[9 / 16] [Sched] Checking the theorem of //recursivetree:candidate ... (2 actions, 0 running)
+[10 / 16] Checking the theorem of //recursivetree:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //recursivetree:recursivetree; 3s processwrapper-sandbox
+ERROR: /rt/rattle/recursivetree/BUILD.bazel:3:15: Checking the theorem of //recursivetree:recursivetree failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //recursivetree:recursivetree) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name recursivetree --output bazel-out/k8-fastbuild/bin/recursivetree/recursivetree.theorem --threads 12 --logic-hashes ... (remaining 141 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `row` has goals that its tactic doesn't prove
+ --> recursivetree/src/lib.rt:2:1
+  |
+2 | fn row(dir: bool, prefix: &[u8], name: &[u8], oid: &[u8], out: &mut [u8])
+  | ^
+      this-call : ThisCall
+      args : { dir : Bool; prefix : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; oid : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length oid.now ≡ 20; length out.old ≡ 54 + length prefix.now + length name.now⟧ where prefix = args.prefix, name = args.name, oid = args.oid, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prefix-length : (2 * (length args.prefix.now)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prefix.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; oid-length : (2 * (length args.oid.now)) < (address_space target); oid-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.oid.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-mode : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = 12, result = split_at_mut-mode.result; range-field-0-last_length : length split_at_mut-mode.result.0.new ≡ length split_at_mut-mode.result.0.old; range-field-0-length : (2 * (length split_at_mut-mode.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-mode.result.0.old; range-field-1-last_length : length split_at_mut-mode.result.1.new ≡ length split_at_mut-mode.result.1.old; range-field-1-length : (2 * (length split_at_mut-mode.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-mode.result.1.old; }
+      borrow-split_at_mut-2 : { new : List ℕ; length : length borrow-split_at_mut-2.new ≡ length split_at_mut-mode.result.1.old; }
+      split_at_mut-id : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-mode.result.1.old; new = borrow-split_at_mut-2.new; }, middle = 40, result = split_at_mut-id.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      borrow-split_at_mut-3 : { new : List ℕ; length : length borrow-split_at_mut-3.new ≡ length split_at_mut-id.result.1.old; }
+      split_at_mut-tab : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-id.result.1.old; new = borrow-split_at_mut-3.new; }, middle = 1, result = split_at_mut-tab.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.prefix, result = len.result; }; range : len.result < (address_space target); }
+      borrow-split_at_mut-4 : { new : List ℕ; length : length borrow-split_at_mut-4.new ≡ length split_at_mut-tab.result.1.old; }
+      split_at_mut-base : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-tab.result.1.old; new = borrow-split_at_mut-4.new; }, middle = len.result, result = split_at_mut-base.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.name, result = len-2.result; }; range : len-2.result < (address_space target); }
+      borrow-split_at_mut-5 : { new : List ℕ; length : length borrow-split_at_mut-5.new ≡ length split_at_mut-base.result.1.old; }
+      split_at_mut-leaf : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-base.result.1.old; new = borrow-split_at_mut-5.new; }, middle = len-2.result, result = split_at_mut-leaf.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      if-dir : { is : args.dir ≡ true; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-mode.result.0.old; }
+      -- no longer known: if-dir, borrow-copy_from_slice
+      if-dir : { is : args.dir ≡ false; }
+      borrow-copy_from_slice-else-dir : { new : List ℕ; length : length borrow-copy_from_slice-else-dir.new ≡ length split_at_mut-mode.result.0.old; }
+      -- no longer known: if-dir, borrow-copy_from_slice-else-dir
+      if-dir : { mode : List ℕ; mode-keeps_length : length if-dir.mode ≡ length split_at_mut-mode.result.0.old; branch :
+      | inl way
+        if-dir : { is : args.dir ≡ true; }
+        borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-mode.result.0.old; }
+        copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-mode.result.0.old; new = borrow-copy_from_slice.new; }, source = { now = (&row-string-0).now; }; }; }
+        ranges-returned-mode : { mode-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); mode-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+        mode-is : if-dir.mode ≡ borrow-copy_from_slice.new
+      | inr way
+        if-dir : { is : args.dir ≡ false; }
+        borrow-copy_from_slice-else-dir : { new : List ℕ; length : length borrow-copy_from_slice-else-dir.new ≡ length split_at_mut-mode.result.0.old; }
+        copy_from_slice-else-dir : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-mode.result.0.old; new = borrow-copy_from_slice-else-dir.new; }, source = { now = (&row-string-1).now; }; }; }
+        ranges-returned-mode : { mode-length; mode-items; }
+        mode-is : if-dir.mode ≡ borrow-copy_from_slice-else-dir.new
+      }
+      ranges-if-dir : { mode-length; mode-items; }
+      borrow-encode : { new : List ℕ; length : length borrow-encode.new ≡ length split_at_mut-id.result.0.old; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ (length xs.now ≡ 20); result ≡ true → specs.valid out.new; result ≡ true → out.new ≡ specs.text xs.now; result ≡ true → specs.raw out.new ≡ xs.now⟧ where xs = args.oid, out = { old = split_at_mut-id.result.0.old; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-id : { id-length : (2 * (length borrow-encode.new)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-encode.new; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length split_at_mut-tab.result.0.old; }
+      copy_from_slice-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-tab.result.0.old; new = borrow-copy_from_slice-2.new; }, source = { now = 32 ∷ []; }; }; }
+      ranges-returned-tab : { tab-length : (2 * (length borrow-copy_from_slice-2.new)) < (address_space target); tab-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-2.new; }
+      borrow-copy_from_slice-3 : { new : List ℕ; length : length borrow-copy_from_slice-3.new ≡ length split_at_mut-base.result.0.old; }
+      copy_from_slice-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-base.result.0.old; new = borrow-copy_from_slice-3.new; }, source = args.prefix; }; }
+      ranges-returned-base : { base-length : (2 * (length borrow-copy_from_slice-3.new)) < (address_space target); base-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-3.new; }
+      borrow-copy_from_slice-4 : { new : List ℕ; length : length borrow-copy_from_slice-4.new ≡ length split_at_mut-leaf.result.0.old; }
+      copy_from_slice-4 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-leaf.result.0.old; new = borrow-copy_from_slice-4.new; }, source = args.name; }; }
+      ranges-returned-leaf : { leaf-length : (2 * (length borrow-copy_from_slice-4.new)) < (address_space target); leaf-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-4.new; }
+      borrow-copy_from_slice-5 : { new : List ℕ; length : length borrow-copy_from_slice-5.new ≡ length split_at_mut-leaf.result.1.old; }
+      copy_from_slice-5 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-leaf.result.1.old; new = borrow-copy_from_slice-5.new; }, source = { now = 0 ∷ []; }; }; }
+      ranges-returned-nul : { nul-length : (2 * (length borrow-copy_from_slice-5.new)) < (address_space target); nul-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-5.new; }
+      end-nul : split_at_mut-leaf.result.1.new ≡ borrow-copy_from_slice-5.new
+      end-leaf : split_at_mut-leaf.result.0.new ≡ borrow-copy_from_slice-4.new
+      ranges-returned-rest : { rest-length : (2 * (length borrow-split_at_mut-5.new)) < (address_space target); rest-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-split_at_mut-5.new; }
+      end-rest : split_at_mut-base.result.1.new ≡ borrow-split_at_mut-5.new
+      end-base : split_at_mut-base.result.0.new ≡ borrow-copy_from_slice-3.new
+      ranges-returned-rest-2 : { rest-length; rest-items; }
+      end-rest-2 : split_at_mut-tab.result.1.new ≡ borrow-split_at_mut-4.new
+      end-tab : split_at_mut-tab.result.0.new ≡ borrow-copy_from_slice-2.new
+      ranges-returned-rest-3 : { rest-length; rest-items; }
+      end-rest-3 : split_at_mut-id.result.1.new ≡ borrow-split_at_mut-3.new
+      end-id : split_at_mut-id.result.0.new ≡ borrow-encode.new
+      ranges-returned-rest-4 : { rest-length; rest-items; }
+      end-rest-4 : split_at_mut-mode.result.1.new ≡ borrow-split_at_mut-2.new
+      end-mode : split_at_mut-mode.result.0.new ≡ if-dir.mode
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+    goal returns, line 18 : ⟦out.new ≡ specs.row dir prefix.now name.now oid.now⟧ where dir = args.dir, prefix = args.prefix, name = args.name, oid = args.oid, out = args.out
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.recursivetree.crate.needs use row-returns-goal
+      pub row-returns {𝓁} : row-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      row-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //recursivetree:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.886s, Critical Path: 7.87s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects replacing TAB with a space

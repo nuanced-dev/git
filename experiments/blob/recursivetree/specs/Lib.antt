@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ
+from std.Bool use Bool
+from std.List use List, ◌∷◌, [], ◌++◌
+from Rattle.listtree.specs use header
+from Rattle.oidcodec.specs use text
+
+-- The root prefix is empty. A child prefix includes its trailing slash.
+abbrev pub row : Bool → List ℕ → List ℕ → List ℕ → List ℕ
+row dir prefix name oid =
+    header dir ++ (text oid ++ (9 ∷ (prefix ++ (name ++ [ 0 ]))))

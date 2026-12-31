@@ -1,0 +1,25 @@
+#[total]
+fn row(dir: bool, prefix: &[u8], name: &[u8], oid: &[u8], out: &mut [u8])
+    requires { length oid.now ≡ 20 }
+    requires { length out.old ≡ 54 + length prefix.now + length name.now }
+    ensures { out.new ≡ specs.row dir prefix.now name.now oid.now }
+{
+    let (mode,rest) = out.split_at_mut(12);
+    let (id,rest) = rest.split_at_mut(40);
+    let (tab,rest) = rest.split_at_mut(1);
+    let (base,rest) = rest.split_at_mut(prefix.len());
+    let (leaf,nul) = rest.split_at_mut(name.len());
+    if dir { mode.copy_from_slice(b"040000 tree "); }
+    else { mode.copy_from_slice(b"100644 blob "); }
+    oidcodec::encode(oid,id);
+    tab.copy_from_slice(&[9]);
+    base.copy_from_slice(prefix);
+    leaf.copy_from_slice(name);
+    nul.copy_from_slice(&[0]);
+}
+
+pub fn checked(dir: bool, prefix: &[u8], name: &[u8], oid: &[u8], out: &mut [u8]) {
+    if prefix.len()>4095 || name.len()>255 || oid.len()!=20 ||
+       out.len()!=54+prefix.len()+name.len() { panic!("capacity"); }
+    row(dir,prefix,name,oid,out)
+}

@@ -512,3 +512,7 @@ example with tighter parent and size limits.
 ## M153 · Rebuild the staged tree reader and writer
 
 [Evidence and replay](evidence/decoderbuild/README.md) trace the decoder package from a staged restore through checkout and a fresh build to comparisons on its own Git tree objects.
+
+## M154 · List earlier trees recursively
+
+[Evidence and replay](evidence/recursivetree/README.md) compare NUL-delimited file listings across a merge, the public experiments snapshot, the decoder package and an empty tree.
