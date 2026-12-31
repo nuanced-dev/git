@@ -4,13 +4,15 @@ import assert from 'node:assert/strict';
 
 const first = '57a59897fcd2e18ec0d66c26899a931b4ef13caf';
 const current = process.env.VERCEL_GIT_COMMIT_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-const latest = '601f133461e691c39bc36e9bd554b78c8a1c9bef';
+const latest = current;
+const trees = '601f133461e691c39bc36e9bd554b78c8a1c9bef';
 const source = 'https://github.com/nuanced-dev/git';
 const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Recover every folder entry exactly.', latest, 'tree-codec/README.md'],
+  ['Read commits with parent order and message intact.', latest, 'commit-codec/README.md'],
+  ['Recover every folder entry exactly.', trees, 'tree-codec/README.md'],
   ['Check order and catch duplicate names.', 'd54cefdd0f52217589196500222dace581503546', 'ordering/README.md'],
   ['Write commits with 0–2 parents.', first, 'commits.log'],
   ['Write Git folder listings.', first, 'tree-body.log'],
@@ -55,10 +57,10 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>The proofs cover limited formats up to 9,999 bytes and assume our rules and tools are correct. We also <a href="${file(latest,'evidence/tree-codec/checked.log')}">test against Git</a>.</p>
-<p>Reading commits and handling larger objects remain open. Git itself is unverified here.</p>
+<p>The proofs cover limited formats up to 9,999 bytes and assume our rules and tools are correct. We also <a href="${file(latest,'evidence/commit-codec/checked.log')}">test against Git</a>.</p>
+<p>Signed commits, larger objects and repository storage remain open. Git itself is unverified here.</p>
 <footer>
-<a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'SPEC.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>
+<a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>
 <div>Made with &lt;3 in SF by <a href="https://nuanced.dev/">nuanced.dev</a></div>
 </footer>
 </main>

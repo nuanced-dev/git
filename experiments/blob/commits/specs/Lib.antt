@@ -1,5 +1,11 @@
 from Prim.Native.Nat use ℕ
 from std.List use List, [], ◌++◌, ◌∷◌
+from Prim.Native.Nat use ◌<◌, ◌≤◌, zero, suc
+from std.Bool use true, cond
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length, take, drop
+from native.Bool use eqb, leb
 
 abbrev pub parent : List ℕ → List ℕ
 parent [] = []
@@ -7,6 +13,65 @@ parent (h ∷ t) = [ 112,97,114,101,110,116,32 ] ++ (h ∷ t) ++ [ 10 ]
 
 abbrev pub body : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ
 body tree first second author committer msg =
-  [ 116,114,101,101,32 ] ++ tree ++ [ 10 ] ++ parent first ++ parent second ++
-  [ 97,117,116,104,111,114,32 ] ++ author ++ [ 10 ] ++
-  [ 99,111,109,109,105,116,116,101,114,32 ] ++ committer ++ [ 10,10 ] ++ msg
+  [ 116,114,101,101,32 ] ++ (tree ++ (10 ∷ (parent first ++ (parent second ++
+  ([ 97,117,116,104,111,114,32 ] ++ (author ++ (10 ∷
+  ([ 99,111,109,109,105,116,116,101,114,32 ] ++ (committer ++ (10 ∷ 10 ∷ msg))))))))))
+
+pub data Commit : Type 0 where
+  fields : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Commit
+
+abbrev pub output : Commit → List ℕ
+output (fields t p q a c m) = body t p q a c m
+
+abbrev pub hex : List ℕ → Type 0
+hex [] = true ≡ true
+hex (b ∷ bs) = (48 ≤ b) × (b ≤ 102) × (57 < b → 97 ≤ b) × hex bs
+
+abbrev pub oid : List ℕ → Type 0
+oid bs = (length bs ≡ 40) × hex bs
+
+abbrev pub optional : List ℕ → Type 0
+optional bs = (length bs ≢ 0 → oid bs)
+
+abbrev pub clean : List ℕ → Type 0
+clean [] = true ≡ true
+clean (b ∷ bs) = (b ≢ 10) × (b ≢ 0) × clean bs
+
+abbrev pub ident : List ℕ → Type 0
+ident bs = (0 < length bs) × (length bs < 256) × clean bs
+
+abbrev pub message : List ℕ → Type 0
+message [] = true ≡ true
+message (b ∷ bs) = (b ≢ 0) × message bs
+
+abbrev pub profile : Commit → Type 0
+profile (fields t p q a c m) =
+    oid t × optional p × optional q × (length p ≡ 0 → length q ≡ 0) ×
+    ident a × ident c × message m × (length (body t p q a c m) < 10000)
+
+abbrev pub width : ℕ → List ℕ → ℕ
+width zero _ = 0
+width (suc _) [] = 0
+width (suc k) (b ∷ bs) = cond (eqb b 10) 0 (suc (width k bs))
+
+abbrev pub line : List ℕ → List ℕ
+line bs = take (width 256 bs) bs
+
+abbrev pub after : List ℕ → List ℕ
+after bs = drop 1 (drop (width 256 bs) bs)
+
+abbrev pub pid : List ℕ → List ℕ
+pid [] = []
+pid (b ∷ bs) = cond (eqb b 112) (take 40 (drop 7 (b ∷ bs))) []
+
+abbrev pub next : List ℕ → List ℕ
+next [] = []
+next (b ∷ bs) = cond (eqb b 112) (drop 1 (drop 40 (drop 7 (b ∷ bs)))) (b ∷ bs)
+
+abbrev pub unpack : List ℕ → Commit
+unpack bs =
+    let u = drop 1 (drop 40 (drop 5 bs)) in
+    let v = next u in
+    let a = drop 7 (next v) in
+    let c = drop 10 (after a) in
+    fields (take 40 (drop 5 bs)) (pid u) (pid v) (line a) (line c) (drop 1 (after c))

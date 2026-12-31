@@ -1,0 +1,53 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //commits:reader (0 packages loaded, 0 targets configured)
+Analyzing: target //commits:reader (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //commits:reader (0 packages loaded, 0 targets configured).
+[6 / 16] Checking the contracts of //commits:commits; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[8 / 16] Checking the contracts of //commits:commits; 2s processwrapper-sandbox
+[11 / 16] Checking the theorem of //commits:commits; 0s processwrapper-sandbox
+ERROR: /rt/rattle/commits/BUILD.bazel:3:15: Checking the theorem of //commits:commits failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //commits:commits) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name commits --output bazel-out/k8-fastbuild/bin/commits/commits.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 114 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `decode` has goals that its tactic doesn't prove
+   --> commits/src/lib.rt:204:1
+    |
+204 | pub fn decode<'a>(bs: &'a [u8], scratch: &mut [u8]) -> (bool, Commit<'a>)
+    | ^
+      this-call : ThisCall
+      args : { bs : slice-RefSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { bs-length : (2 * (length args.bs.now)) < (address_space target); bs-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bs.now; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; }
+      project-x : { result : Commit-Value; ensures : { value : ⟦result ≡ specs.unpack bs.now⟧ where bs = args.bs, result = project-x.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.scratch.old; }, result = len.result; }; range : len.result < (address_space target); }
+      fits : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (specs.profile x.now × (length (specs.output x.now) ≡ n))⟧ where x = { now = project-x.result; }, n = len.result, result = fits.result; }; }
+      if-not-fits : { is : fits.result ≡ false; }
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      -- no longer known: if-not-fits, end-scratch
+      if-not-fits : { is : fits.result ≡ true; }
+      borrow-write : { new : List ℕ; length : length borrow-write.new ≡ length args.scratch.old; }
+      write : { result : ⊤; ensures : { value : ⟦out.new ≡ specs.output x.now⟧ where x = { now = project-x.result; }, out = { old = args.scratch.old; new = borrow-write.new; }; }; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      end-scratch : args.scratch.new ≡ borrow-write.new
+    goal returns-clause-unnamed-5, line 216 : ⟦length bs.now ≡ length scratch.old → specs.profile (specs.unpack bs.now) → specs.output (specs.unpack bs.now) ≡ bs.now → result.0 ≡ true⟧ where bs = args.bs, scratch = args.scratch, result = (false, project-x.result)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.commits.crate.needs use decode-returns-clause-unnamed-5-goal
+      pub decode-returns-clause-unnamed-5 {𝓁} : decode-returns-clause-unnamed-5-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      decode-returns-clause-unnamed-5 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //commits:reader failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+[16 / 16] no actions running
+INFO: Elapsed time: 13.606s, Critical Path: 12.48s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS rejecting all bodies violates the acceptance obligation

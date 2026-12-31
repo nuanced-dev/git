@@ -1,0 +1,6 @@
+Git merge  d9f1f5cf3d4b
+Recovered  6494c416eced then e181821c0152
+PASS exact body including unterminated message
+Git merge  433454d54b25
+Recovered  e181821c0152 then 6494c416eced
+PASS exact body including unterminated message

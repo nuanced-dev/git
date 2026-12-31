@@ -1,11 +1,95 @@
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
-pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 from Rattle.commits.crate.needs use parent-returns-clause-unnamed-2-goal, encode-returns-goal
 from std.List use append_assoc
+from Rattle.commits.crate.needs use cut-returns-then-n-len-goal
+from native.List use take_of_length-le, drop_of_length-le
+from Rattle.commits.crate.needs use same-returns-goal
+from Rattle.core.specs.Lemmas.Text.Pattern use same_bytes
+from Rattle.commits.specs use Commit, fields, profile, output, unpack, clean, ident, width, line, after, parent, optional, pid, next
+from Prim.Native.Nat use ℕ, suc, zero, ◌<◌
+from native.List use length, take, drop, take_left, drop_left
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use ap, sym, refl, ◌∙◌, ◌≡◌
+from Rattle.commits.crate.needs use round_trip-returns-goal, round_trip-returns-clause-unnamed-2-goal, injective-returns-goal
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 
 pub parent-returns-clause-unnamed-2 {𝓁} : parent-returns-clause-unnamed-2-goal {𝓁}
 parent-returns-clause-unnamed-2 known = grind append_assoc
 
 pub encode-returns {𝓁} : encode-returns-goal {𝓁}
 encode-returns known = grind append_assoc
+
+pub cut-returns-then-n-len {𝓁} : cut-returns-then-n-len-goal {𝓁}
+cut-returns-then-n-len known = grind (take_of_length-le, drop_of_length-le)
+pub same-returns {𝓁} : same-returns-goal {𝓁}
+same-returns known = grind (same_bytes known.args.x.now known.args.y.now)
+
+
+line_width : (n rest : List ℕ) (k : ℕ) → clean n → length n < k
+    → width k (n ++ (10 ∷ rest)) ≡ length n
+line_width _ _ zero _ short = absurd (omega only short)
+line_width [] _ (suc _) _ _ = refl
+line_width (b ∷ bs) rest (suc k) ok short =
+    grind only (ok.0, line_width bs rest k ok.2 (omega only short))
+
+read_ident : (n rest : List ℕ) → ident n →
+    (line (n ++ (10 ∷ rest)) ≡ n) × (after (n ++ (10 ∷ rest)) ≡ rest)
+read_ident n rest ok =
+    let w = line_width n rest 256 ok.2 ok.1 in
+    (grind only (w, take_left n (10 ∷ rest)),
+     ap (λ i. drop 1 (drop i (n ++ (10 ∷ rest)))) w
+       ∙ ap (drop 1) (drop_left n (10 ∷ rest)))
+
+read_pid : (p rest : List ℕ) → optional p →
+    (pid (parent p ++ (97 ∷ rest)) ≡ p) × (next (parent p ++ (97 ∷ rest)) ≡ (97 ∷ rest))
+read_pid [] _ _ = (refl, refl)
+read_pid (b ∷ bs) rest ok =
+    let len = (ok (grind)).0 in
+    (grind only (len, append_assoc, take_left (b ∷ bs) (10 ∷ 97 ∷ rest)),
+     grind only (len, append_assoc, drop_left (b ∷ bs) (10 ∷ 97 ∷ rest)))
+
+read_first : (p q rest : List ℕ) → optional p → (length p ≡ 0 → length q ≡ 0) →
+    let tail = parent q ++ (97 ∷ rest) in
+    (pid (parent p ++ tail) ≡ p) × (next (parent p ++ tail) ≡ tail)
+read_first [] [] _ _ _ = (refl, refl)
+read_first [] (_ ∷ _) _ _ slots = absurd (omega only (slots refl))
+read_first (b ∷ bs) q rest ok _ =
+    let len = (ok (grind)).0 in
+    let tail = parent q ++ (97 ∷ rest) in
+    (grind only (len, append_assoc, take_left (b ∷ bs) (10 ∷ tail)),
+     grind only (len, append_assoc, drop_left (b ∷ bs) (10 ∷ tail)))
+
+step : (f : List ℕ → List ℕ → Commit) {x y u v : List ℕ} →
+    (x ≡ u) × (y ≡ v) → f x y ≡ f u v
+step f {x} {y} {u} {v} parts = ap (λ a. f a y) parts.0 ∙ ap (f u) parts.1
+
+pub recover : (x : Commit) → profile x → unpack (output x) ≡ x
+recover (fields t p q a c m) ok =
+    let cm = [ 99,111,109,109,105,116,116,101,114,32 ] ++ (c ++ (10 ∷ 10 ∷ m)) in
+    let au = [ 117,116,104,111,114,32 ] ++ (a ++ (10 ∷ cm)) in
+    let ps = parent p ++ (parent q ++ (97 ∷ au)) in
+    let tree : (take 40 (t ++ (10 ∷ ps)) ≡ t) × (drop 1 (drop 40 (t ++ (10 ∷ ps))) ≡ ps) =
+        (grind only (ok.0.0, take_left t (10 ∷ ps)), grind only (ok.0.0, drop_left t (10 ∷ ps))) in
+    let last : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Commit = λ t p q a bs. fields t p q a (line (drop 10 bs)) (drop 1 (after (drop 10 bs))) in
+    let who : List ℕ → List ℕ → List ℕ → List ℕ → Commit = λ t p q bs. last t p q (line (drop 7 bs)) (after (drop 7 bs)) in
+    let second : List ℕ → List ℕ → List ℕ → Commit = λ t p bs. who t p (pid bs) (next bs) in
+    let first : List ℕ → List ℕ → Commit = λ t bs. second t (pid bs) (next bs) in
+    let form : output (fields t p q a c m) ≡ [ 116,114,101,101,32 ] ++ (t ++ (10 ∷ ps)) = refl in
+    ap unpack form ∙ step first tree ∙ step (second t) (read_first p q au ok.1 ok.3)
+      ∙ step (who t p) (read_pid q au ok.2)
+      ∙ step (last t p q) (read_ident a cm ok.4)
+      ∙ step (λ x y. fields t p q a x (drop 1 y)) (read_ident c (10 ∷ m) ok.5)
+
+pub unique : (x y : Commit) → profile x → profile y → output x ≡ output y → x ≡ y
+unique x y vx vy eq = sym (recover x vx) ∙ ap unpack eq ∙ recover y vy
+
+
+pub round_trip-returns {𝓁} : round_trip-returns-goal {𝓁}
+round_trip-returns known = grind (recover known.args.x.now)
+
+pub round_trip-returns-clause-unnamed-2 {𝓁} : round_trip-returns-clause-unnamed-2-goal {𝓁}
+round_trip-returns-clause-unnamed-2 known = grind (recover known.args.x.now)
+
+pub injective-returns {𝓁} : injective-returns-goal {𝓁}
+injective-returns known = grind (unique known.args.x.now known.args.y.now)

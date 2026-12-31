@@ -53,3 +53,186 @@ pub fn checked(tree: &[u8], first: &[u8], second: &[u8], author: &[u8], committe
     if out.len() != 66 + parent_len(first) + parent_len(second) + author.len() + committer.len() + msg.len() { panic!("size"); }
     encode(tree,first,second,author,committer,msg,out);
 }
+
+use std::marker::Model;
+
+#[derive(Drop)]
+pub enum Commit<'a> {
+    Fields(&'a [u8], &'a [u8], &'a [u8], &'a [u8], &'a [u8], &'a [u8]),
+}
+
+impl<'a> Model for Commit<'a> {
+    ghost Value = { specs.Commit };
+    ghost Fields = { λ t p q a c m. specs.fields t.now p.now q.now a.now c.now m.now };
+}
+
+#[total]
+fn hex(bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.hex bs.now }
+{
+    let Some((b, rest)) = bs.split_first() else { return true; };
+    if *b < 48 || *b > 102 || (*b > 57 && *b < 97) { return false; }
+    hex(rest)
+}
+
+#[total]
+fn clean(bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.clean bs.now }
+{
+    let Some((b, rest)) = bs.split_first() else { return true; };
+    if *b == 0 || *b == 10 { return false; }
+    clean(rest)
+}
+
+#[total]
+fn message(bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.message bs.now }
+{
+    let Some((b, rest)) = bs.split_first() else { return true; };
+    if *b == 0 { return false; }
+    message(rest)
+}
+
+#[total]
+fn scan(k: usize, bytes: &[u8]) -> usize
+    ensures { result ≡ specs.width k bytes.now }
+    ensures { result ≤ length bytes.now }
+{
+    if k == 0 { return 0; }
+    let Some((b, rest)) = bytes.split_first() else { return 0; };
+    if *b == 10 { return 0; }
+    1 + scan(k-1, rest)
+}
+
+#[total]
+fn cut(bytes: &[u8], n: usize) -> (&[u8], &[u8])
+    ensures { result.0.now ≡ take n bytes.now }
+    ensures { result.1.now ≡ drop n bytes.now }
+{
+    if n > bytes.len() { return (bytes, &[]); }
+    bytes.split_at(n)
+}
+
+#[total]
+fn read_parent(bs: &[u8]) -> (&[u8], &[u8])
+    ensures { result.0.now ≡ specs.pid bs.now }
+    ensures { result.1.now ≡ specs.next bs.now }
+{
+    let Some((b, _)) = bs.split_first() else { return (&[], bs); };
+    if *b != 112 { return (&[], bs); }
+    (cut(cut(bs,7).1,40).0, cut(cut(cut(bs,7).1,40).1,1).1)
+}
+
+#[total]
+fn read_line(bs: &[u8]) -> (&[u8], &[u8])
+    ensures { result.0.now ≡ specs.line bs.now }
+    ensures { result.1.now ≡ specs.after bs.now }
+{
+    let (value, rest) = bs.split_at(scan(256,bs));
+    (value, cut(rest,1).1)
+}
+
+#[total]
+fn project(bs: &[u8]) -> Commit<'_>
+    ensures { result ≡ specs.unpack bs.now }
+{
+    let t = cut(cut(bs,5).1,40).0;
+    let (p, rest) = read_parent(cut(cut(cut(bs,5).1,40).1,1).1);
+    let (q, rest) = read_parent(rest);
+    let (a, rest) = read_line(cut(rest,7).1);
+    let (c, rest) = read_line(cut(rest,10).1);
+    Commit::Fields(t,p,q,a,c,cut(rest,1).1)
+}
+
+#[total]
+fn optional(bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.optional bs.now }
+{
+    bs.is_empty() || (bs.len() == 40 && hex(bs))
+}
+
+#[total]
+fn ident(bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.ident bs.now }
+{
+    !bs.is_empty() && bs.len() < 256 && clean(bs)
+}
+
+#[total]
+fn plen(bs: &[u8]) -> usize
+    requires { specs.optional bs.now }
+    ensures { result ≡ length (specs.parent bs.now) }
+    ensures { result ≤ 48 }
+{
+    if bs.is_empty() { 0 } else { 48 }
+}
+
+#[total]
+fn fits(x: &Commit<'_>, n: usize) -> bool
+    ensures { (result ≡ true) ↔ (specs.profile x.now × (length (specs.output x.now) ≡ n)) }
+{
+    match x {
+        Commit::Fields(t,p,q,a,c,m) => {
+            if n >= 10000 || t.len() != 40 || !hex(t) || !optional(p) || !optional(q) {
+                return false;
+            }
+            if p.is_empty() && !q.is_empty() { return false; }
+            if !ident(a) || !ident(c) || m.len() >= 10000 || !message(m) { return false; }
+            66 + plen(p) + plen(q) + a.len() + c.len() + m.len() == n
+        }
+    }
+}
+
+#[total]
+fn write(x: &Commit<'_>, out: &mut [u8])
+    requires { length (specs.output x.now) ≡ length out.old }
+    ensures { out.new ≡ specs.output x.now }
+{
+    match x {
+        Commit::Fields(t,p,q,a,c,m) => encode(t,p,q,a,c,m,out),
+    }
+}
+
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+pub fn decode<'a>(bs: &'a [u8], scratch: &mut [u8]) -> (bool, Commit<'a>)
+    ensures { result.1 ≡ specs.unpack bs.now }
+    ensures { result.0 ≡ true → specs.profile result.1 }
+    ensures { result.0 ≡ true → specs.output result.1 ≡ bs.now }
+    ensures { result.0 ≡ true → scratch.new ≡ bs.now }
+    ensures {
+              length bs.now ≡ length scratch.old → specs.profile (specs.unpack bs.now) →
+              specs.output (specs.unpack bs.now) ≡ bs.now → result.0 ≡ true }
+{
+    let x = project(bs);
+    if !fits(&x,scratch.len()) { return (false,x); }
+    write(&x,scratch);
+    (same(scratch,bs),x)
+}
+
+#[total]
+pub fn round_trip<'a>(x: &Commit<'_>, bs: &'a mut [u8], scratch: &mut [u8]) -> (bool, Commit<'a>)
+    requires { specs.profile x.now }
+    requires { length (specs.output x.now) ≡ length bs.old }
+    requires { length bs.old ≡ length scratch.old }
+    ensures { result.0 ≡ true }
+    ensures { result.1 ≡ x.now }
+{
+    write(x,bs);
+    decode(bs,scratch)
+}
+
+#[total]
+pub fn injective(x: &Commit<'_>, y: &Commit<'_>)
+    requires { specs.profile x.now }
+    requires { specs.profile y.now }
+    requires { specs.output x.now ≡ specs.output y.now }
+    ensures { x.now ≡ y.now }
+{
+}

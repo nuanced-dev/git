@@ -139,6 +139,6 @@ The [first Git comparison](evidence/nul-in-commit.log) rejected an exact
 serialization with a NUL message. The driver now excludes this byte and
 the harness preserves Git's rejection as a negative test. Byte equality
 does not prove semantic Git validity. Identity grammar, timestamps,
-references and history are unchecked. This package has no commit decoder.
+references and history are unchecked. The [commit reader](evidence/commit-codec/README.md) now recovers the exact fields and proves both round trips and injectivity.
 The restricted fields follow the Silmaril
 example with tighter parent and size limits.

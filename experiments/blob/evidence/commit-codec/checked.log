@@ -1,0 +1,40 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (0 packages loaded, 3 targets configured).
+[6 / 16] Checking the contracts of //commits:commits; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[15 / 25] [Prepa] Checking the theorem of //commits:commits
+[17 / 25] Checking the theorem of //commits:commits; 1s processwrapper-sandbox
+INFO: Found 2 targets...
+INFO: Elapsed time: 8.887s, Critical Path: 8.18s
+INFO: 6 processes: 16 action cache hit, 1 internal, 5 processwrapper-sandbox.
+INFO: Build completed successfully, 6 total actions
+4d55a54f115b085f67343ee9d07903c9560bd30fde1de189e5fc7a6a0d1ba866  commits/BUILD.bazel
+4510b40bf03f704c8cca72819c4df2fb2c9befd893e4366dbe03c58b716dd9eb  commits/main.rs
+4d18d8801f53155a64b43e688ea766e29bc5540281b454e8f3926905fc0595d4  commits/read.rs
+4267a3c342fd8826a58aec5766ff2b670a80da777bb6d365410906e35d476530  commits/src/lib.rt
+7b0e6c810cbf3e5a20e3981e90ba799e3ad743d7c4a5fb3a14423dbfc841d550  commits/specs/Lib.antt
+67f2ded052f59ca23196700b3f4efcd5ade2b7cb06f02259461626e693eef00e  commits/proofs/Invariants.antt
+8bbfb410422999557a314cd71685ac5ea6604a35c81a1740f13f4050b9a15e24  commits/proofs/Lib.antt
+ea372e359a3312427146dbb4f1b5a9f01c2d77baa17a6ab14a82e982036c0509  commits/codec.py
+51be1c0abffef37ed877678fa01c06d50eaeafa65959324074a5ece24e9e44bd  commits/test.py
+43d6bc6f574aa82365bd9443a64c7a5c529353b555097a0be9a423697a40631b  commits/check.sh
+76e801c8fde011aa3adf310ebd3b8dda78d034e6d3b3af8859344d69241a6649  bazel-bin/commits/commits.theorem
+9ae9bb9c810ea60072e6f11e67ed9a3d27706aa407c006855f61975a4494cbde  bazel-bin/commits/reader
+9ae9bb9c810ea60072e6f11e67ed9a3d27706aa407c006855f61975a4494cbde  bazel-bin/commits/reader.verdict
+cd79c9961d467752d3ca9f55481c3e8de6b85ec59ace8a75ba26419113406975  bazel-bin/commits/candidate
+cd79c9961d467752d3ca9f55481c3e8de6b85ec59ace8a75ba26419113406975  bazel-bin/commits/candidate.verdict
+6a0a2f6a90c1cff9a9292a0ebc133887f3228fe3b8b5f717d72ea9176ce1ce49  /git/git
+PASS reader test copy matches verdict byte for byte
+PASS candidate test copy matches verdict byte for byte
+PASS 27 commit bodies and Git IDs, parent order, 9999 bytes, 9 rejections
+PASS compiled Git independently rejects NUL message with nulInCommit
+PASS 26 Git commit-tree bodies and IDs including t1100, both merge orders and 9998/9999
+PASS four over-limit bodies rejected
+PASS opaque identities, every nonzero message byte and repeated parent
+PASS 158 truncated headers and 19 malformed/profile cases
+PASS Git independently rejects NUL message
+PASS Git accepts encoding, signature header and three parents outside the profile
