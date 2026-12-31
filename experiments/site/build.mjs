@@ -285,15 +285,15 @@ const log = [
 ];
 
 const milestones = {
-  status: ['See what changed', 'Compare drafts, staged edits and earlier versions.'],
-  stage: ['Choose what to save', 'Stage or unstage files and keep later edits intact.'],
-  commit: ['Create a commit', 'Turn staged files into a snapshot with a message and parents.'],
-  files: ['Recover saved files', 'Find a path in history and check out its contents.'],
-  branch: ['Work with branches', 'Create a branch, follow its history and update its tip.'],
-  worktree: ['Work in separate folders', 'Set up linked checkouts, list them and manage their locks.'],
-  index: ['Manage the staging index', 'Read and write Git’s index and check for conflicting paths.'],
-  storage: ['Preserve file and folder data', 'Check byte counts, names and ordering as Git objects are stored.'],
-  rebuild: ['Rebuild the tools from Git', 'Recover the project’s own source and compare rebuilt programs.'],
+  status: 'See what changed',
+  stage: 'Choose what to save',
+  commit: 'Create a commit',
+  files: 'Recover saved files',
+  branch: 'Work with branches',
+  worktree: 'Work in separate folders',
+  index: 'Manage the staging index',
+  storage: 'Preserve file and folder data',
+  rebuild: 'Rebuild the tools from Git',
 };
 
 // Early evidence predates the convention of one package per report.
@@ -315,22 +315,17 @@ for (const [text, rev, path, key] of log) {
   const pkg = legacy.get(id) ?? id;
   const code = file(rev, (pkg ? pkg + '/' : '') + 'src/lib.rt');
   const evidence = file(rev, 'evidence/' + path);
-  groups.get(key).push(`<li id="check-${id}"><span>${text}</span>
-    <span class="links"><a href="${code}" aria-label="Source for ${text}">Source ↗</a>
-    <a href="${evidence}" aria-label="Evidence for ${text}">Evidence ↗</a></span></li>`);
+  groups.get(key).push(`<li id="check-${id}"><a href="${code}" aria-label="Source for ${text}">${text}</a>
+    <a href="${evidence}" aria-label="Evidence for ${text}">Evidence</a></li>`);
 }
 const sections = Array.from(groups, ([key, checks]) => {
   assert(checks.length > 0);
-  const [title, summary] = milestones[key];
   return `<details id="${key}">
-  <summary>
-    <span><strong>${title}</strong><span class="description">${summary}</span></span>
-    <span class="count">${checks.length} checks</span><span class="toggle" aria-hidden="true"></span>
-  </summary>
+  <summary>${milestones[key]}</summary>
   <ul>${checks.join('\n')}</ul>
 </details>`;
 });
-const intro = 'We’re building a Git client that can prove you get back exactly the bytes you saved.';
+const intro = 'We’re proving that our code preserves every byte when it writes and reads Git data, so you get back exactly what you saved.';
 cpSync('assets', 'public', { recursive: true });
 writeFileSync('public/index.html', `<!doctype html>
 <html lang="en">
@@ -355,19 +350,17 @@ writeFileSync('public/index.html', `<!doctype html>
 <main>
 <header><h1>Git Verified</h1><span>Independent progress log</span></header>
 <p class="intro">${intro}</p>
-<div class="scope">
-<p><b>Today</b> We can stage, commit and recover this project’s own files in controlled local repositories.</p>
-<p><b>Still open</b> Our linked directory status check still needs support for ignore rules and symlinks. Git itself remains unverified.</p>
-</div>
-<div class="heading"><h2>Milestones</h2><span>${log.length} checks across ${groups.size} milestones</span><button hidden>Expand all</button></div>
+<h2>Proved so far</h2>
+<div class="timeline" data-checks="${log.length}">
 ${sections.join('\n')}
+</div>
 <aside>
-<h2>How to read a check</h2>
-<p>Source opens the code at the revision tested. Evidence gives the proof or test record. For example, <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}">a duplicate name can hide between sorted entries ↗</a>.</p>
-<p>The proofs trust filesystem access, hashing and compression. Limits vary by operation. We read loose files up to 9,999,999 bytes and write up to 99,999 bytes. See the <a href="${file(latest,'README.md')}">full scope ↗</a> and a <a href="${file(latest,'evidence/linkedrebuild/checked.log')}">comparison with Git ↗</a>.</p>
+<p>We can stage, commit and recover this project’s own files in controlled local repositories. Our linked directory status check still needs support for ignore rules and symlinks.</p>
+<p>Open a milestone and select a check to read its source. Evidence links to the proof or test record. For example, <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}">a duplicate name can hide between sorted entries</a>.</p>
+<p>We trust filesystem access, hashing and compression. Git itself remains unverified. See the <a href="${file(latest,'README.md')}">full scope</a> and a <a href="${file(latest,'evidence/linkedrebuild/checked.log')}">comparison with Git</a>.</p>
 </aside>
 <footer>
-<nav aria-label="Repository"><a href="${source}/tree/verified-git/experiments/blob">Source ↗</a> · <a href="${source}/commits/verified-git/experiments/blob">History ↗</a></nav>
+<nav aria-label="Repository"><a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a></nav>
 <div>Made with &lt;3 in SF by <a href="https://nuanced.dev/">nuanced.dev</a></div>
 </footer>
 </main>

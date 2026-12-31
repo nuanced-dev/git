@@ -1,17 +1,5 @@
-const sections = [...document.querySelectorAll('details')];
-const control = document.querySelector('.heading button');
-const allOpen = () => sections.every(section => section.open);
-function sync() {
-  control.textContent = allOpen() ? 'Collapse all' : 'Expand all';
-}
-control.addEventListener('click', () => {
-  const expand = !allOpen();
-  for (const section of sections) section.open = expand;
-  sync();
-});
-for (const section of sections) {
+for (const section of document.querySelectorAll("details")) {
   const summary = section.querySelector('summary');
-  section.addEventListener('toggle', sync);
   new ResizeObserver(() => {
     section.style.setProperty('--offset', (summary.offsetHeight + 8) + 'px');
     summary.style.position = summary.offsetHeight > innerHeight / 2 ? 'static' : '';
@@ -29,5 +17,3 @@ function reveal() {
 }
 window.addEventListener('hashchange', reveal);
 reveal();
-sync();
-control.hidden = false;
