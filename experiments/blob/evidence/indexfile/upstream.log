@@ -1,0 +1,26 @@
+ok 1 - initial commit has cache-tree
+ok 2 - read-tree HEAD establishes cache-tree
+ok 3 - git-add invalidates cache-tree
+ok 4 - git-add in subdir invalidates cache-tree
+ok 5 - git-add in subdir does not invalidate sibling cache-tree
+ok 6 - update-index invalidates cache-tree
+ok 7 - write-tree establishes cache-tree
+ok 8 - test-tool scrap-cache-tree works
+ok 9 - second commit has cache-tree
+ok 10 - commit --interactive gives cache-tree on partial commit
+ok 11 - commit -p with shrinking cache-tree
+ok 12 - commit in child dir has cache-tree
+ok 13 - reset --hard gives cache-tree
+ok 14 - reset --hard without index gives cache-tree
+ok 15 - checkout gives cache-tree
+ok 16 - checkout -b gives cache-tree
+ok 17 - checkout -B gives cache-tree
+ok 18 - merge --ff-only maintains cache-tree
+ok 19 - merge maintains cache-tree
+ok 20 - partial commit gives cache-tree
+ok 21 - no phantom error when switching trees
+ok 22 - switching trees does not invalidate shared index
+ok 23 - cache-tree is used by write-tree when valid
+ok 24 - write-tree succeeds while the index is locked
+# passed all 24 test(s)
+1..24

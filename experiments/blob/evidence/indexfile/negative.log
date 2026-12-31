@@ -1,0 +1,76 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //indexfile:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //indexfile:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //indexfile:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //indexfile:indexfile; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //indexfile:indexfile; 0s processwrapper-sandbox
+ERROR: /rt/rattle/indexfile/BUILD.bazel:3:15: Checking the theorem of //indexfile:indexfile failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //indexfile:indexfile) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name indexfile --output bazel-out/k8-fastbuild/bin/indexfile/indexfile.theorem --threads 12 --logic-hashes ... (remaining 131 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `parse` has goals that its tactic doesn't prove
+  --> indexfile/src/lib.rt:38:1
+   |
+38 | pub fn parse<'a>(bs: &'a [u8], digest: &[u8]) -> (bool,u32,&'a [u8])
+   | ^
+      this-call : ThisCall
+      args : { bs : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { bs-length : (2 * (length args.bs.now)) < (address_space target); bs-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bs.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bs, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-lt20-2 : { branch :
+      | inl way
+        after-if-len-lt20-3 : { branch :
+        | inl way
+          if-len-lt20 : { is : len.result < 20; }
+        | inr way
+          if-len-lt20 : { is : 20 ≤ len.result; }
+          len-else-len-lt20 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bs, result = len-else-len-lt20.result; }; range : len-else-len-lt20.result < (address_space target); }
+          if-len-gt1048576 : { is : 1048576 < len-else-len-lt20.result; }
+        }
+      | inr way
+        if-len-lt20 : { is : 20 ≤ len.result; }
+        len-else-len-lt20 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bs, result = len-else-len-lt20.result; }; range : len-else-len-lt20.result < (address_space target); }
+        if-len-gt1048576 : { is : len-else-len-lt20.result ≤ 1048576; }
+        len-else-len-gt1048576 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.digest, result = len-else-len-gt1048576.result; }; range : len-else-len-gt1048576.result < (address_space target); }
+        if-len-ne20 : { is : ¬ (len-else-len-gt1048576.result ≡ 20); }
+      }
+      -- no longer known: after-if-len-lt20-2
+      if-len-lt20 : { is : 20 ≤ len.result; }
+      len-else-len-lt20 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bs, result = len-else-len-lt20.result; }; range : len-else-len-lt20.result < (address_space target); }
+      if-len-gt1048576 : { is : len-else-len-lt20.result ≤ 1048576; }
+      len-else-len-gt1048576 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.digest, result = len-else-len-gt1048576.result; }; range : len-else-len-gt1048576.result < (address_space target); }
+      if-len-ne20 : { is : len-else-len-gt1048576.result ≡ 20; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bs, result = len-2.result; }; range : len-2.result < (address_space target); }
+      split_at-content : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = args.bs, middle = len-2.result - 20, result = split_at-content.result; range-field-0-length : (2 * (length split_at-content.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-content.result.0.now; range-field-1-length : (2 * (length split_at-content.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-content.result.1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-content.result.1, y = args.digest, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+    goal returns-then-same-clause-unnamed-2, line 47 : ⟦specs.valid bs.now digest.now → result.0 ≡ true⟧ where bs = args.bs, digest = args.digest, result = { 0 = false; 1 = 0; 2 = { now = []; }; }
+      -- no longer known: if-same
+      if-same : { is : same.result ≡ false; }
+      parse-ok : { result : TupleOf (cons Bool (cons ℕ (cons (slice-RefSlice-Value ℕ) nil))); ensures : ⟦value : result.0 ≡ true → specs.supported bs.now; specs.supported bs.now → result.0 ≡ true; result.0 ≡ true → result.1 ≡ specs.entries bs.now; result.0 ≡ true → result.1 ≤ 128; result.0 ≡ true → result.2.now ≡ specs.suffix bs.now; result.0 ≡ true → length result.2.now < length bs.now⟧ where bs = split_at-content.result.0, result = parse-ok.result; range-field-1 : parse-ok.result.1 < (2 ^ 32); range-field-2-length : (2 * (length parse-ok.result.2.now)) < (address_space target); range-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) parse-ok.result.2.now; }
+      if-not-ok : { is : parse-ok.result.0 ≡ false; }
+      -- no longer known: if-not-ok
+      if-not-ok : { is : parse-ok.result.0 ≡ true; }
+      extensions : { result : Bool; ensures : ⟦value : result ≡ true → specs.extensions k bs.now; specs.extensions k bs.now → result ≡ true⟧ where k = 16, bs = parse-ok.result.2, result = extensions.result; }
+    goal returns, line 50 : ⟦result.0 ≡ true → specs.valid bs.now digest.now⟧ where bs = args.bs, digest = args.digest, result = { 0 = extensions.result; 1 = parse-ok.result.1; 2 = split_at-content.result.0; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.indexfile.crate.needs use parse-returns-then-same-clause-unnamed-2-goal
+      pub parse-returns-then-same-clause-unnamed-2 {𝓁} : parse-returns-then-same-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      parse-returns-then-same-clause-unnamed-2 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //indexfile:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.114s, Critical Path: 6.51s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects inverting trailer equality

@@ -192,3 +192,5 @@ example with tighter parent and size limits.
 [Milestone 24](evidence/indexentry/README.md) parses a stage-zero file entry and preserves the bytes that follow it.
 
 [Milestone 25](evidence/indexrecords/README.md) checks the declared stage-zero entries in raw path order and preserves the suffix.
+
+[Milestone 26](evidence/indexfile/README.md) validates optional extension framing and compares the index trailer with the supplied digest.

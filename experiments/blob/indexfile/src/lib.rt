@@ -1,0 +1,51 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn size(bs: &[u8]) -> u32
+    requires { 8 ≤ length bs.now }
+    ensures { result ≡ specs.size bs.now }
+{
+    let (_,rest) = bs.split_at(4);
+    let (word,_) = rest.split_at(4);
+    let Some((a,tail)) = word.split_first() else { return 0; };
+    let Some((b,tail)) = tail.split_first() else { return 0; };
+    let Some((c,tail)) = tail.split_first() else { return 0; };
+    let Some((d,_)) = tail.split_first() else { return 0; };
+    (*a as u32)*16777216 + (*b as u32)*65536 + (*c as u32)*256 + (*d as u32)
+}
+
+#[total]
+fn extensions(k: usize, bs: &[u8]) -> bool
+    ensures { result ≡ true → specs.extensions k bs.now }
+    ensures { specs.extensions k bs.now → result ≡ true }
+{
+    let Some((first,_)) = bs.split_first() else { return true; };
+    if k == 0 || bs.len() < 8 { return false; }
+    if *first < 65 || *first > 90 { return false; }
+    let n = size(bs);
+    let (_,payload) = bs.split_at(8);
+    if (n as u64) > (payload.len() as u64) { return false; }
+    let (_,tail) = payload.split_at(n as usize);
+    extensions(k-1,tail)
+}
+
+#[total]
+pub fn parse<'a>(bs: &'a [u8], digest: &[u8]) -> (bool,u32,&'a [u8])
+    ensures { result.0 ≡ true → specs.valid bs.now digest.now }
+    ensures { specs.valid bs.now digest.now → result.0 ≡ true }
+    ensures { result.0 ≡ true → result.1 ≡ specs.entries (specs.content bs.now) }
+    ensures { result.0 ≡ true → result.2.now ≡ specs.content bs.now }
+    ensures { result.0 ≡ true → result.1 ≤ 128 }
+{
+    if bs.len() < 20 || bs.len() > 1048576 || digest.len() != 20 { return (false,0,&[]); }
+    let (content,trailer) = bs.split_at(bs.len()-20);
+    if !same(trailer,digest) { return (false,0,&[]); }
+    let (ok,count,tail) = indexrecords::parse(content);
+    if !ok { return (false,0,&[]); }
+    (extensions(16,tail),count,content)
+}

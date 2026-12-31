@@ -1,0 +1,31 @@
+from Prim.Native.Nat use ℕ, suc, zero, ◌-◌, ◌≤◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Bool use true, false
+from native.List use length, take, drop
+from Rattle.indexheader.specs use number
+pub from Rattle.indexrecords.specs use supported, entries, suffix
+
+abbrev pub size : List ℕ → ℕ
+size bs = number (take 4 (drop 4 bs))
+
+abbrev pub optional : List ℕ → Type 0
+optional [] = true ≡ false
+optional (x ∷ _) = (65 ≤ x) × (x ≤ 90)
+
+abbrev pub extensions : ℕ → List ℕ → Type 0
+extensions _ [] = true ≡ true
+extensions zero (_ ∷ _) = true ≡ false
+extensions (suc k) (x ∷ xs) =
+    let bs = x ∷ xs in
+    (8 ≤ length bs) × optional bs × (size bs ≤ length (drop 8 bs)) ×
+    extensions k (drop (size bs) (drop 8 bs))
+
+abbrev pub content : List ℕ → List ℕ
+content bs = take (length bs - 20) bs
+
+abbrev pub valid : List ℕ → List ℕ → Type 0
+valid bs digest =
+    (20 ≤ length bs) × (length bs ≤ 1048576) × (length digest ≡ 20) ×
+    (drop (length bs - 20) bs ≡ digest) × supported (content bs) ×
+    extensions 16 (suffix (content bs))
