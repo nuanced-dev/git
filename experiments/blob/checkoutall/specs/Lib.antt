@@ -1,0 +1,17 @@
+from std.Bool use true
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from Rattle.indexsequence.specs use Entry, item
+from Rattle.indexpaths.specs use valid as snapshot
+from Rattle.addfile.specs use literal
+from Rattle.checkoutfile.specs use destination
+
+abbrev pub aligned : List Entry → List Entry → Type 0
+aligned [] [] = true ≡ true
+aligned (item i p ∷ xs) (item j q ∷ ys) =
+    (i ≡ j) × literal p × (destination p ≡ q) × aligned xs ys
+aligned _ _ = true ≢ true
+
+abbrev pub valid : List Entry → List Entry → Type 0
+valid xs ys = snapshot xs × aligned xs ys

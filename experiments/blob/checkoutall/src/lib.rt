@@ -1,0 +1,40 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn aligned(xs: &[indexsequence::Entry<'_>], ys: &[indexsequence::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.aligned xs.now ys.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return ys.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        indexsequence::Entry::Item(i,p) => match y {
+            indexsequence::Entry::Item(j,q) => {
+                if !same(i,j) || !addfile::literal(p) || q.len() < 4 { return false; }
+                let (prefix,tail) = q.split_at(4);
+                same(prefix,b"out/") && same(p,tail) && aligned(xt,yt)
+            }
+        }
+    }
+}
+
+#[total]
+pub fn valid(xs: &[indexsequence::Entry<'_>], ys: &[indexsequence::Entry<'_>],
+             buf: &mut [u8], records: &mut [u8]) -> bool
+    requires { length buf.old ≡ 4160 }
+    requires { length records.old ≡ 532480 }
+    ensures { (result ≡ true) ↔ specs.valid xs.now ys.now }
+{
+    let (ok,_) = indexpaths::encode(xs,buf,records);
+    ok && aligned(xs,ys)
+}
+
+pub fn checked(xs: &[indexsequence::Entry<'_>], ys: &[indexsequence::Entry<'_>],
+               buf: &mut [u8], records: &mut [u8]) -> bool {
+    if buf.len() != 4160 || records.len() != 532480 { panic!("capacity"); }
+    valid(xs,ys,buf,records)
+}

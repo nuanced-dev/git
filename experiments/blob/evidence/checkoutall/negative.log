@@ -1,0 +1,109 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //checkoutall:candidate (0 packages loaded, 0 targets configured)
+Analyzing: target //checkoutall:candidate (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //checkoutall:candidate (0 packages loaded, 0 targets configured).
+[8 / 16] Checking the contracts of //checkoutall:checkoutall; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //checkoutall:checkoutall; 0s processwrapper-sandbox
+ERROR: /rt/rattle/checkoutall/BUILD.bazel:3:15: Checking the theorem of //checkoutall:checkoutall failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //checkoutall:checkoutall) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name checkoutall --output bazel-out/k8-fastbuild/bin/checkoutall/checkoutall.theorem --threads 12 --logic-hashes ... (remaining 155 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `aligned` has goals that its tactic doesn't prove
+ --> checkoutall/src/lib.rt:9:1
+  |
+9 | fn aligned(xs: &[indexsequence::Entry<'_>], ys: &[indexsequence::Entry<'_>]) -> bool
+  | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.ys, result = is_empty.result; }; }
+      -- no longer known: in-None, is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-xt : { xt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-y : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.ys, result = split_first-y.result; }; range-variants; }
+      in-None-split_first : { is : split_first-y.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-y.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-yt : { yt-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1; }
+      ranges-fields_of-x : { x-field-0-length : (2 * (length fields_of-x.field-0.now)) < (address_space target); x-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-0.now; x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; }
+      fields_of-y : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-y.field-0 fields_of-y.field-1; }
+      ranges-fields_of-y : { y-field-0-length : (2 * (length fields_of-y.field-0.now)) < (address_space target); y-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-0.now; y-field-1-length : (2 * (length fields_of-y.field-1.now)) < (address_space target); y-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-1.now; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-0, y = fields_of-x.field-0, result = same.result; }; }
+      after-if-not-same-6 : { branch :
+      | inl way
+        after-if-not-same-7 : { branch :
+        | inl way
+          if-not-same : { is : same.result ≡ false; }
+        | inr way
+          if-not-same : { is : same.result ≡ true; }
+          literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = fields_of-x.field-1, result = literal.result; }; }
+          if-not-literal : { is : literal.result ≡ false; }
+        }
+      | inr way
+        if-not-same : { is : same.result ≡ true; }
+        literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = fields_of-x.field-1, result = literal.result; }; }
+        if-not-literal : { is : literal.result ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-y.field-1, result = len.result; }; range : len.result < (address_space target); }
+        if-len-lt4 : { is : len.result < 4; }
+      }
+      -- no longer known: after-if-not-same-6
+      if-not-same : { is : same.result ≡ true; }
+      literal : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.literal p.now⟧ where p = fields_of-x.field-1, result = literal.result; }; }
+      if-not-literal : { is : literal.result ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = fields_of-y.field-1, result = len.result; }; range : len.result < (address_space target); }
+      if-len-lt4 : { is : 4 ≤ len.result; }
+      split_at-prefix : { result : TupleOf (cons (slice-RefSlice-Value ℕ) (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦front : result.0.now ≡ take middle self.now; rest : result.1.now ≡ drop middle self.now⟧ where self = fields_of-y.field-1, middle = 4, result = split_at-prefix.result; range-field-0-length : (2 * (length split_at-prefix.result.0.now)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.0.now; range-field-1-length : (2 * (length split_at-prefix.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at-prefix.result.1.now; }
+      same-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = split_at-prefix.result.0, y = { now = (&aligned-string-0).now; }, result = same-2.result; }; }
+      if-same : { is : same-2.result ≡ true; }
+      same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = split_at-prefix.result.1, result = same-then-same.result; }; }
+      if-same-then-same : { is : same-then-same.result ≡ true; }
+      -- no longer known: if-same, same-then-same, if-same-then-same
+      after-if-same : { value : Bool; branch :
+      | inl way
+        if-same : { is : same-2.result ≡ true; }
+        same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = split_at-prefix.result.1, result = same-then-same.result; }; }
+        if-same-then-same : { is : same-then-same.result ≡ true; }
+        aligned : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.aligned xs.now ys.now⟧ where xs = in-Some.field-0.1, ys = in-Some-split_first.field-0.1, result = aligned.result; }; }
+        if-aligned : { is : aligned.result ≡ true; }
+        value-is : after-if-same.value ≡ true
+      | inr way
+        not-then-same : { branch :
+        | inl way
+          if-same : { is : same-2.result ≡ false; }
+        | inr (inl way)
+          if-same : { is : same-2.result ≡ true; }
+          same-then-same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = fields_of-x.field-1, y = split_at-prefix.result.1, result = same-then-same.result; }; }
+          if-same-then-same : { is : same-then-same.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through same-then-same
+          if-same-then-same : { is : same-then-same.result ≡ true; }
+          aligned : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.aligned xs.now ys.now⟧ where xs = in-Some.field-0.1, ys = in-Some-split_first.field-0.1, result = aligned.result; }; }
+          if-aligned : { is : aligned.result ≡ false; }
+        }
+        value-is : after-if-same.value ≡ false
+      }
+    goal returns, line 22 : ⟦(result ≡ true) ↔ specs.aligned xs.now ys.now⟧ where xs = args.xs, ys = args.ys, result = after-if-same.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.checkoutall.crate.needs use aligned-returns-goal
+      pub aligned-returns {𝓁} : aligned-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      aligned-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //checkoutall:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.596s, Critical Path: 6.49s
+INFO: 6 processes: 3 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring object ID substitution

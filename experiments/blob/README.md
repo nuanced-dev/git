@@ -276,3 +276,5 @@ example with tighter parent and size limits.
 [Milestone 66](evidence/restorefrom/README.md) checks a literal staged restore against the selected ancestor distance, path and supplied source ID.
 
 [Milestone 67](evidence/checkoutfile/README.md) verifies a staged file’s output path and bytes for a fresh private export.
+
+[Milestone 68](evidence/checkoutall/README.md) checks every staged object ID and destination in index order before exporting the complete source tree.

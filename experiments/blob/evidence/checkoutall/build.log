@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //checkoutall:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //checkoutall:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //checkoutall:candidate (2 packages loaded, 15 targets configured).
+[13 / 22] Checking the contracts of //checkoutall:checkoutall; 0s processwrapper-sandbox ... (2 actions running)
+[14 / 22] Checking the contracts of //checkoutall:checkoutall; 1s processwrapper-sandbox
+[16 / 22] Checking the theorem of //checkoutall:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[18 / 22] [Prepa] Checking the typing of //checkoutall:checkoutall
+[18 / 22] Checking the typing of //checkoutall:checkoutall; 1s processwrapper-sandbox
+[19 / 22] Checking the verdict of //checkoutall:candidate; 0s processwrapper-sandbox
+[20 / 22] [Prepa] RattlePublish checkoutall/candidate
+INFO: Found 1 target...
+Target //checkoutall:candidate up-to-date:
+  bazel-bin/checkoutall/candidate
+INFO: Elapsed time: 15.311s, Critical Path: 12.98s
+INFO: 16 processes: 6 action cache hit, 5 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 16 total actions
