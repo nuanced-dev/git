@@ -1,0 +1,16 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.linkedrefread.crate.needs use same-returns-goal
+from Rattle.core.specs.Lemmas.Text.Pattern use same_bytes
+from Rattle.linkedrefread.crate.needs use named-returns-goal
+from Rattle.linkedref.specs use prefix
+from native.List use lengths, take_left, drop_left, take-append-drop
+
+pub same-returns {𝓁} : same-returns-goal {𝓁}
+same-returns known = grind (same_bytes known.args.x.now known.args.y.now)
+
+pub named-returns {𝓁} : named-returns-goal {𝓁}
+named-returns known =
+    grind (lengths, take_left prefix known.args.name.now, drop_left prefix known.args.name.now,
+           take-append-drop 11 known.args.request.now)

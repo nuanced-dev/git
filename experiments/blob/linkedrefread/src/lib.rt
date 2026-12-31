@@ -1,0 +1,23 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn named(request: &[u8], name: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.named request.now name.now }
+{
+    if request.len() < 11 { return false; }
+    let (prefix,tail) = request.split_at(11);
+    same(prefix,b"refs/heads/") && same(tail,name)
+}
+
+#[total]
+pub fn verify(request: &[u8], name: &[u8], line: &[u8], root: &[u8], xs: &[rebuild::Entry<'_>], bs: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.valid request.now name.now line.now root.now xs.now bs.now }
+{
+    if !named(request,name) || !directref::branch(name) { return false; }
+    linkedread::verify(line,root,xs,bs)
+}

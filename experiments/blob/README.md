@@ -888,3 +888,7 @@ example with tighter parent and size limits.
 ## M247 · Compare a linked index with either shared branch
 
 [Evidence and replay](evidence/linkedrefcached/README.md) show how staging the site source from main changes the complete staged diff against each branch.
+
+## M248 · Populate a linked index from another branch
+
+[Evidence and replay](evidence/linkedrefread/README.md) compare the new index with Git and show the staged changes against both branches.

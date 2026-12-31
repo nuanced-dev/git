@@ -1,0 +1,56 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedrefread:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedrefread:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedrefread:candidate (1 packages loaded, 8 targets configured).
+[6 / 16] Checking the contracts of //linkedrefread:linkedrefread; 0s processwrapper-sandbox ... (2 actions running)
+[8 / 16] Checking the contracts of //linkedrefread:linkedrefread; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //linkedrefread:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //linkedrefread:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //linkedrefread:linkedrefread; 4s processwrapper-sandbox
+ERROR: /rt/rattle/linkedrefread/BUILD.bazel:3:15: Checking the theorem of //linkedrefread:linkedrefread failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedrefread:linkedrefread) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedrefread --output bazel-out/k8-fastbuild/bin/linkedrefread/linkedrefread.theorem --threads 12 --logic-hashes ... (remaining 153 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `verify` has goals that its tactic doesn't prove
+  --> linkedrefread/src/lib.rt:18:1
+   |
+18 | pub fn verify(request: &[u8], name: &[u8], line: &[u8], root: &[u8], xs: &[rebuild::Entry<'_>], bs: &[u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { request : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; line : slice-RefSlice-Value ℕ; root : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; bs : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { request-length : (2 * (length args.request.now)) < (address_space target); request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; line-length : (2 * (length args.line.now)) < (address_space target); line-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.line.now; root-length : (2 * (length args.root.now)) < (address_space target); root-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.root.now; xs-length : (length args.xs.now) < (address_space target); bs-length : (2 * (length args.bs.now)) < (address_space target); bs-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bs.now; }
+      after-if-2 : { branch :
+      | inl way
+        if : { is : false ≡ true; }
+      | inr way
+        if : { is : false ≡ false; }
+        branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = args.name, result = branch.result; }; }
+        if-not-branch : { is : branch.result ≡ false; }
+      }
+      -- no longer known: after-if-2
+      if : { is : false ≡ false; }
+      branch : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.branch bs.now⟧ where bs = args.name, result = branch.result; }; }
+      if-not-branch : { is : branch.result ≡ true; }
+      verify : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid line.now root.now xs.now bs.now⟧ where line = args.line, root = args.root, xs = args.xs, bs = args.bs, result = verify.result; }; }
+    goal returns, line 22 : ⟦(result ≡ true) ↔ specs.valid request.now name.now line.now root.now xs.now bs.now⟧ where request = args.request, name = args.name, line = args.line, root = args.root, xs = args.xs, bs = args.bs, result = verify.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedrefread.crate.needs use verify-returns-goal
+      pub verify-returns {𝓁} : verify-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      verify-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedrefread:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.406s, Critical Path: 7.58s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the shared branch argument

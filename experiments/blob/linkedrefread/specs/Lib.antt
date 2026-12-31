@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from Rattle.directref.specs use branch
+from Rattle.rebuild.specs use Entry
+from Rattle.linkedread.specs use valid as aligned
+pub from Rattle.linkedref.specs use named
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List ℕ → Type 0
+valid request name line root xs bs = named request name × branch name × aligned line root xs bs
