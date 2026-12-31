@@ -428,3 +428,7 @@ example with tighter parent and size limits.
 ## M132 · Rebuild the single-file checkout helper
 
 [Evidence and replay](evidence/helperbuild/README.md) cover two generations of four tools, checkout with a missing helper and comparison of the copied replay sources with the pinned package.
+
+## M133 · Rebuild the index snapshot helper
+
+[Evidence and replay](evidence/snapshotbuild/README.md) cover two generations of five tools, checkout with missing helpers and verification of both replay directories against the pinned package.
