@@ -290,3 +290,5 @@ example with tighter parent and size limits.
 [Milestone 73](evidence/readancestor/README.md) checks a first-parent ancestor against its loose commit frame and reconstructs a fresh index from its tree.
 
 [Milestone 74](evidence/revisionbuild/README.md) recovers two complete revisions and checks that each rebuilt executable accepts its own protocol byte.
+
+[Milestone 75](evidence/revisiondiff/README.md) compares a literal path between a first-parent ancestor and HEAD, preserving raw name-status bytes.

@@ -1,0 +1,68 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //revisiondiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //revisiondiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //revisiondiff:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //revisiondiff:revisiondiff; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //revisiondiff:revisiondiff; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //revisiondiff:revisiondiff; 3s processwrapper-sandbox ... (2 actions, 1 running)
+ERROR: /rt/rattle/revisiondiff/BUILD.bazel:3:15: Checking the theorem of //revisiondiff:revisiondiff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //revisiondiff:revisiondiff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name revisiondiff --output bazel-out/k8-fastbuild/bin/revisiondiff/revisiondiff.theorem --threads 12 --logic-hashes ... (remaining 123 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `render` has goals that its tactic doesn't prove
+ --> revisiondiff/src/lib.rt:2:1
+  |
+2 | pub fn render(a: &[u8], b: &[u8], p: &[u8], out: &mut [u8]) -> (bool,u8)
+  | ^
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length p.now + 3⟧ where p = args.p, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      classify-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ (specs.slot a.now × specs.slot b.now); result.0 ≡ true → specs.status a.now b.now result.1; result.0 ≡ false → result.1 ≡ 0⟧ where a = args.a, b = args.b, result = classify-ok.result; range-field-1 : classify-ok.result.1 < (2 ^ 8); }
+      after-if-not-ok-2 : { branch :
+      | inl way
+        after-if-not-ok-3 : { branch :
+        | inl way
+          if-not-ok : { is : classify-ok.result.0 ≡ false; }
+        | inr way
+          if-not-ok : { is : classify-ok.result.0 ≡ true; }
+          len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len.result; }; range : len.result < (address_space target); }
+          if-len-ge4095 : { is : 4095 ≤ len.result; }
+        }
+      | inr way
+        if-not-ok : { is : classify-ok.result.0 ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ge4095 : { is : len.result < 4095; }
+        valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = args.p, result = valid.result; }; }
+        if-not-valid : { is : valid.result ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: after-if-not-ok-2, end-out
+      if-not-ok : { is : classify-ok.result.0 ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge4095 : { is : len.result < 4095; }
+      valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = args.p, result = valid.result; }; }
+      if-not-valid : { is : valid.result ≡ true; }
+      if-code-eq0 : { is : classify-ok.result.1 ≡ 0; }
+      end-out : args.out.new ≡ args.out.old
+    goal returns-then-code-eq0-clause-unnamed-4, line 12 : ⟦result.0 ≡ true → ((result.1 ≡ 0) ↔ (a.now ≡ b.now))⟧ where a = args.a, b = args.b, result = (true, 0)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.revisiondiff.crate.needs use render-returns-then-code-eq0-clause-unnamed-4-goal
+      pub render-returns-then-code-eq0-clause-unnamed-4 {𝓁} : render-returns-then-code-eq0-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      render-returns-then-code-eq0-clause-unnamed-4 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //revisiondiff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.938s, Critical Path: 6.46s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

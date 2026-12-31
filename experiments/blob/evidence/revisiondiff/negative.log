@@ -1,0 +1,92 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //revisiondiff:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //revisiondiff:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //revisiondiff:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //revisiondiff:revisiondiff; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //revisiondiff:revisiondiff; 0s processwrapper-sandbox
+ERROR: /rt/rattle/revisiondiff/BUILD.bazel:3:15: Checking the theorem of //revisiondiff:revisiondiff failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //revisiondiff:revisiondiff) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name revisiondiff --output bazel-out/k8-fastbuild/bin/revisiondiff/revisiondiff.theorem --threads 12 --logic-hashes ... (remaining 123 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `render` has goals that its tactic doesn't prove
+ --> revisiondiff/src/lib.rt:9:1
+  |
+9 | pub fn render(a: &[u8], b: &[u8], p: &[u8], out: &mut [u8]) -> (bool,u8)
+  | ^
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length p.now + 3⟧ where p = args.p, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      classify-ok : { result : TupleOf (cons Bool (cons ℕ nil)); ensures : ⟦value : (result.0 ≡ true) ↔ (specs.slot a.now × specs.slot b.now); result.0 ≡ true → specs.status a.now b.now result.1; result.0 ≡ false → result.1 ≡ 0⟧ where a = args.a, b = args.b, result = classify-ok.result; range-field-1 : classify-ok.result.1 < (2 ^ 8); }
+      after-if-not-ok-2 : { branch :
+      | inl way
+        after-if-not-ok-3 : { branch :
+        | inl way
+          if-not-ok : { is : classify-ok.result.0 ≡ false; }
+        | inr way
+          if-not-ok : { is : classify-ok.result.0 ≡ true; }
+          len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len.result; }; range : len.result < (address_space target); }
+          if-len-ge4095 : { is : 4095 ≤ len.result; }
+        }
+      | inr way
+        if-not-ok : { is : classify-ok.result.0 ≡ true; }
+        len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len.result; }; range : len.result < (address_space target); }
+        if-len-ge4095 : { is : len.result < 4095; }
+        valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = args.p, result = valid.result; }; }
+        if-not-valid : { is : valid.result ≡ false; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: after-if-not-ok-2, end-out
+      if-not-ok : { is : classify-ok.result.0 ≡ true; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ge4095 : { is : len.result < 4095; }
+      valid : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.path k p.now⟧ where k = 16, p = args.p, result = valid.result; }; }
+      if-not-valid : { is : valid.result ≡ true; }
+      same : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (x.now ≡ y.now)⟧ where x = args.a, y = args.b, result = same.result; }; }
+      if-same : { is : same.result ≡ true; }
+      end-out : args.out.new ≡ args.out.old
+      -- no longer known: if-same, end-out
+      if-same : { is : same.result ≡ false; }
+      borrow-split_at_mut : { new : List ℕ; length : length borrow-split_at_mut.new ≡ length args.out.old; }
+      split_at_mut-prefix : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = args.out.old; new = borrow-split_at_mut.new; }, middle = 2, result = split_at_mut-prefix.result; range-field-0-last_length : length split_at_mut-prefix.result.0.new ≡ length split_at_mut-prefix.result.0.old; range-field-0-length : (2 * (length split_at_mut-prefix.result.0.old)) < (address_space target); range-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-prefix.result.0.old; range-field-1-last_length : length split_at_mut-prefix.result.1.new ≡ length split_at_mut-prefix.result.1.old; range-field-1-length : (2 * (length split_at_mut-prefix.result.1.old)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) split_at_mut-prefix.result.1.old; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.p, result = len-2.result; }; range : len-2.result < (address_space target); }
+      borrow-split_at_mut-2 : { new : List ℕ; length : length borrow-split_at_mut-2.new ≡ length split_at_mut-prefix.result.1.old; }
+      split_at_mut-name : { result : TupleOf (cons (slice-MutSlice-Value ℕ) (cons (slice-MutSlice-Value ℕ) nil)); ensures : ⟦front : result.0.old ≡ take middle self.old; rest : result.1.old ≡ drop middle self.old; writes_back : self.new ≡ result.0.new ++ result.1.new⟧ where self = { old = split_at_mut-prefix.result.1.old; new = borrow-split_at_mut-2.new; }, middle = len-2.result, result = split_at_mut-name.result; range-field-0-last_length; range-field-0-length; range-field-0-items; range-field-1-last_length; range-field-1-length; range-field-1-items; }
+      borrow-copy_from_slice : { new : List ℕ; length : length borrow-copy_from_slice.new ≡ length split_at_mut-prefix.result.0.old; }
+      copy_from_slice : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-prefix.result.0.old; new = borrow-copy_from_slice.new; }, source = { now = classify-ok.result.1 ∷ (10 ∷ []); }; }; }
+      ranges-returned-prefix : { prefix-length : (2 * (length borrow-copy_from_slice.new)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice.new; }
+      borrow-copy_from_slice-2 : { new : List ℕ; length : length borrow-copy_from_slice-2.new ≡ length split_at_mut-name.result.0.old; }
+      copy_from_slice-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-name.result.0.old; new = borrow-copy_from_slice-2.new; }, source = args.p; }; }
+      ranges-returned-name : { name-length : (2 * (length borrow-copy_from_slice-2.new)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-2.new; }
+      borrow-copy_from_slice-3 : { new : List ℕ; length : length borrow-copy_from_slice-3.new ≡ length split_at_mut-name.result.1.old; }
+      copy_from_slice-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ source.now⟧ where self = { old = split_at_mut-name.result.1.old; new = borrow-copy_from_slice-3.new; }, source = { now = 0 ∷ []; }; }; }
+      ranges-returned-end : { end-length : (2 * (length borrow-copy_from_slice-3.new)) < (address_space target); end-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-copy_from_slice-3.new; }
+      end-end : split_at_mut-name.result.1.new ≡ borrow-copy_from_slice-3.new
+      end-name : split_at_mut-name.result.0.new ≡ borrow-copy_from_slice-2.new
+      ranges-returned-data : { data-length : (2 * (length borrow-split_at_mut-2.new)) < (address_space target); data-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-split_at_mut-2.new; }
+      end-data : split_at_mut-prefix.result.1.new ≡ borrow-split_at_mut-2.new
+      end-prefix : split_at_mut-prefix.result.0.new ≡ borrow-copy_from_slice.new
+      ranges-returned-out : { out-length; out-items; }
+      end-out : args.out.new ≡ borrow-split_at_mut.new
+    goal returns-clause-unnamed-5, line 25 : ⟦result.1 ≢ 0 → out.new ≡ specs.row result.1 p.now⟧ where p = args.p, out = args.out, result = (true, classify-ok.result.1)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.revisiondiff.crate.needs use render-returns-clause-unnamed-5-goal
+      pub render-returns-clause-unnamed-5 {𝓁} : render-returns-clause-unnamed-5-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      render-returns-clause-unnamed-5 known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //revisiondiff:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.696s, Critical Path: 6.08s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects replacing the NUL delimiter with LF
