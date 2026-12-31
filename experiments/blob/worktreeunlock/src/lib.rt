@@ -1,0 +1,36 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn target(admin: &[u8], dst: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (dst.now ≡ specs.target admin.now) }
+{
+    if dst.len() <= admin.len() { return false; }
+    let (prefix,end) = dst.split_at(admin.len());
+    same(prefix,admin) && same(end,b"/locked")
+}
+
+#[total]
+fn message(reason: &[u8], saved: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (saved.now ≡ specs.marker reason.now) }
+{
+    if saved.len() <= reason.len() { return false; }
+    let (prefix,end) = saved.split_at(reason.len());
+    same(prefix,reason) && same(end,b"\n")
+}
+
+#[total]
+pub fn check(file: &[u8], back: &[u8], admin: &[u8], link: &[u8], common: &[u8],
+             dst: &[u8], explained: bool, reason: &[u8], saved: &[u8], current: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.bound file.now back.now admin.now link.now common.now dst.now explained reason.now saved.now current.now }
+{
+    if !linkedstage::check(file,back,admin,link,common) || !target(admin,dst) { return false; }
+    if explained {
+        if !message(reason,saved) { return false; }
+    } else if !reason.is_empty() || !saved.is_empty() { return false; }
+    same(saved,current)
+}

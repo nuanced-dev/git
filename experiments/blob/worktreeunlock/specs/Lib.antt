@@ -1,0 +1,19 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Bool use Bool, true, false
+from Rattle.linkedstage.specs use valid
+pub from Rattle.worktreelock.specs use marker
+
+abbrev pub target : List ℕ → List ℕ
+target admin = admin ++ [ 47,108,111,99,107,101,100 ]
+
+abbrev pub content : Bool → List ℕ → List ℕ → Type 0
+content true reason saved = saved ≡ marker reason
+content false reason saved = (reason ≡ []) × (saved ≡ [])
+
+-- The inspected marker belongs to this linked directory and is unchanged.
+abbrev pub bound : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Bool → List ℕ → List ℕ → List ℕ → Type 0
+bound file back admin link common dst explained reason saved current =
+    valid file back admin link common × (dst ≡ target admin) ×
+    content explained reason saved × (saved ≡ current)

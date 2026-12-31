@@ -1,0 +1,82 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //worktreeunlock:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //worktreeunlock:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //worktreeunlock:candidate (2 packages loaded, 13 targets configured).
+[14 / 22] Checking the contracts of //worktreeunlock:worktreeunlock; 0s processwrapper-sandbox
+[15 / 22] [Prepa] Checking the theorem of //worktreeunlock:candidate.tests ... (2 actions, 0 running)
+[16 / 22] Checking the theorem of //worktreeunlock:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[17 / 22] Checking the theorem of //worktreeunlock:worktreeunlock; 4s processwrapper-sandbox
+ERROR: /rt/rattle/worktreeunlock/BUILD.bazel:3:15: Checking the theorem of //worktreeunlock:worktreeunlock failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //worktreeunlock:worktreeunlock) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name worktreeunlock --output bazel-out/k8-fastbuild/bin/worktreeunlock/worktreeunlock.theorem --threads 12 --logic-hashes ... (remaining 117 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `check` has goals that its tactic doesn't prove
+  --> worktreeunlock/src/lib.rt:27:1
+   |
+27 | pub fn check(file: &[u8], back: &[u8], admin: &[u8], link: &[u8], common: &[u8],
+   | ^
+      this-call : ThisCall
+      args : { file : slice-RefSlice-Value ℕ; back : slice-RefSlice-Value ℕ; admin : slice-RefSlice-Value ℕ; link : slice-RefSlice-Value ℕ; common : slice-RefSlice-Value ℕ; dst : slice-RefSlice-Value ℕ; explained : Bool; reason : slice-RefSlice-Value ℕ; saved : slice-RefSlice-Value ℕ; current : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { file-length : (2 * (length args.file.now)) < (address_space target); file-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.file.now; back-length : (2 * (length args.back.now)) < (address_space target); back-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.back.now; admin-length : (2 * (length args.admin.now)) < (address_space target); admin-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.admin.now; link-length : (2 * (length args.link.now)) < (address_space target); link-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.link.now; common-length : (2 * (length args.common.now)) < (address_space target); common-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.common.now; dst-length : (2 * (length args.dst.now)) < (address_space target); dst-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.dst.now; reason-length : (2 * (length args.reason.now)) < (address_space target); reason-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.reason.now; saved-length : (2 * (length args.saved.now)) < (address_space target); saved-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.saved.now; current-length : (2 * (length args.current.now)) < (address_space target); current-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.current.now; }
+      check : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.valid file.now back.now admin.now marker.now common.now⟧ where file = args.file, back = args.back, admin = args.admin, marker = args.link, common = args.common, result = check.result; }; }
+      after-if-not-check-2 : { branch :
+      | inl way
+        if-not-check : { is : check.result ≡ false; }
+      | inr way
+        if-not-check : { is : check.result ≡ true; }
+        target-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (dst.now ≡ specs.target admin.now)⟧ where admin = args.admin, dst = args.dst, result = target-2.result; }; }
+        if-not-target : { is : target-2.result ≡ false; }
+      }
+      -- no longer known: after-if-not-check-2
+      if-not-check : { is : check.result ≡ true; }
+      target-2 : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (dst.now ≡ specs.target admin.now)⟧ where admin = args.admin, dst = args.dst, result = target-2.result; }; }
+      if-not-target : { is : target-2.result ≡ true; }
+      if-explained : { is : args.explained ≡ true; }
+      message : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (saved.now ≡ specs.marker reason.now)⟧ where reason = args.reason, saved = args.saved, result = message.result; }; }
+      if-not-message : { is : message.result ≡ false; }
+      -- no longer known: if-explained, message, if-not-message
+      if-explained : { is : args.explained ≡ false; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.reason, result = is_empty.result; }; }
+      after-if-not-is_empty-else-explained : { branch :
+      | inl way
+        if-not-is_empty : { is : is_empty.result ≡ false; }
+      | inr way
+        if-not-is_empty : { is : is_empty.result ≡ true; }
+        is_empty-else-not-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.saved, result = is_empty-else-not-is_empty.result; }; }
+        if-not-is_empty-else-not-is_empty : { is : is_empty-else-not-is_empty.result ≡ false; }
+      }
+      -- no longer known: if-explained, is_empty, after-if-not-is_empty-else-explained
+      if-explained : { branch :
+      | inl way
+        if-explained : { is : args.explained ≡ true; }
+        message : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ (saved.now ≡ specs.marker reason.now)⟧ where reason = args.reason, saved = args.saved, result = message.result; }; }
+        if-not-message : { is : message.result ≡ true; }
+      | inr way
+        if-explained : { is : args.explained ≡ false; }
+        is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.reason, result = is_empty.result; }; }
+        if-not-is_empty : { is : is_empty.result ≡ true; }
+        is_empty-else-not-is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.saved, result = is_empty-else-not-is_empty.result; }; }
+        if-not-is_empty-else-not-is_empty : { is : is_empty-else-not-is_empty.result ≡ true; }
+      }
+    goal returns, line 35 : ⟦(result ≡ true) ↔ specs.bound file.now back.now admin.now link.now common.now dst.now explained reason.now saved.now current.now⟧ where file = args.file, back = args.back, admin = args.admin, link = args.link, common = args.common, dst = args.dst, explained = args.explained, reason = args.reason, saved = args.saved, current = args.current, result = true
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.worktreeunlock.crate.needs use check-returns-goal
+      pub check-returns {𝓁} : check-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      check-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //worktreeunlock:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.827s, Critical Path: 6.63s
+INFO: 12 processes: 6 action cache hit, 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring a changed marker

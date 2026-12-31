@@ -844,3 +844,7 @@ example with tighter parent and size limits.
 ## M236 · Lock a linked worktree and list the reason
 
 [Evidence and replay](evidence/worktreelock/README.md) compare marker files and NUL-delimited listings with Git on an attached worktree and a detached one.
+
+## M237 · Unlock one linked worktree at a time
+
+[Evidence and replay](evidence/worktreeunlock/README.md) compare two successive unlocks with Git and test refusal of changed or replaced markers.

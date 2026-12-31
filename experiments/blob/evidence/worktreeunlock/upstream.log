@@ -1,0 +1,78 @@
+ok 1 - setup
+ok 2 - rev-parse --git-common-dir on main worktree
+ok 3 - rev-parse --git-path objects linked worktree
+ok 4 - "list" all worktrees from main core.quotepath=false
+ok 5 - "list" all worktrees from main core.quotepath=true
+ok 6 - "list" all worktrees from linked
+ok 7 - "list" all worktrees --porcelain
+ok 8 - "list" all worktrees --porcelain -z
+ok 9 - "list" -z fails without --porcelain
+ok 10 - "list" all worktrees with locked annotation
+ok 11 - "list" all worktrees --porcelain with locked
+ok 12 - "list" all worktrees --porcelain with locked reason newline escaped
+ok 13 - "list" all worktrees with prunable annotation
+ok 14 - "list" all worktrees --porcelain with prunable
+ok 15 - "list" all worktrees with prunable consistent with "prune"
+ok 16 - "list" --verbose and --porcelain mutually exclusive
+ok 17 - "list" all worktrees --verbose with locked
+ok 18 - "list" all worktrees --verbose with prunable
+ok 19 - bare repo setup
+ok 20 - "list" all worktrees from bare main
+ok 21 - "list" all worktrees --porcelain from bare main
+ok 22 - "list" all worktrees from linked with a bare main
+ok 23 - bare repo cleanup
+ok 24 - broken main worktree still at the top
+ok 25 - linked worktrees are sorted
+ok 26 - linked worktrees with relative paths are shown with absolute paths
+ok 27 - worktree path when called in .git directory
+# passed all 27 test(s)
+1..27
+ok 1 - setup
+ok 2 - lock main worktree
+ok 3 - lock linked worktree
+ok 4 - lock linked worktree from another worktree
+ok 5 - lock worktree twice
+ok 6 - lock worktree twice (from the locked worktree)
+ok 7 - unlock main worktree
+ok 8 - unlock linked worktree
+ok 9 - unlock worktree twice
+ok 10 - move non-worktree
+ok 11 - move locked worktree
+ok 12 - move worktree
+ok 13 - move main worktree
+ok 14 - move worktree to another dir
+ok 15 - move locked worktree (force)
+ok 16 - refuse to move worktree atop existing path
+ok 17 - move atop existing but missing worktree
+ok 18 - move a repo with uninitialized submodule
+ok 19 - not move a repo with initialized submodule
+ok 20 - remove main worktree
+ok 21 - remove locked worktree
+ok 22 - remove worktree with dirty tracked file
+ok 23 - remove worktree with untracked file
+ok 24 - force remove worktree with untracked file
+ok 25 - remove missing worktree
+ok 26 - NOT remove missing-but-locked worktree
+ok 27 - proper error when worktree not found
+ok 28 - remove locked worktree (force)
+ok 29 - remove cleans up .git/worktrees when empty
+ok 30 - remove a repo with uninitialized submodule
+ok 31 - not remove a repo with initialized submodule
+ok 32 - move worktree with absolute path to relative path
+ok 33 - move worktree with relative path to absolute path
+# passed all 33 test(s)
+1..33
+ok 1 - setup
+ok 2 - refuse to overwrite: checked out in worktree
+ok 3 - refuse to overwrite: worktree in bisect
+ok 4 - refuse to overwrite: worktree in rebase (apply)
+ok 5 - refuse to overwrite: worktree in rebase (merge)
+ok 6 - refuse to overwrite: worktree in rebase with --update-refs
+ok 7 - refuse to fetch over ref: checked out
+ok 8 - refuse to fetch over ref: worktree in bisect
+ok 9 - refuse to fetch over ref: worktree in rebase
+ok 10 - refuse to overwrite when in error states
+ok 11 - refuse to overwrite during rebase with --update-refs
+ok 12 - $EDITOR and friends are unchanged
+# passed all 12 test(s)
+1..12
