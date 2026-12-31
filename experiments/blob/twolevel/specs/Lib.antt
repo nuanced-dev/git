@@ -1,0 +1,32 @@
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Bool use true, false
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+from native.List use length, take, drop
+from Rattle.trees.specs use Entry, item
+from Rattle.rebuild.specs use Entry as Pair, item as pair
+from Rattle.dircheck.specs use Child, child
+from Rattle.rootcheck.specs use valid as root
+
+abbrev pub joined : List ℕ → List ℕ → List ℕ → Type 0
+joined p n q = (length p ≤ 255) × (length n ≤ 255) × (p ++ (47 ∷ n) ≡ q)
+
+abbrev pub leaves : List ℕ → List Entry → List Pair → Type 0
+leaves _ [] [] = true ≡ true
+leaves p (item d n id ∷ xs) (pair q o ∷ ys) =
+    (d ≡ false) × joined p n q × (id ≡ o) × leaves p xs ys
+leaves _ _ _ = true ≢ true
+
+abbrev pub flat : List Entry → List Child → List Pair → Type 0
+flat [] [] [] = true ≡ true
+flat (item false p id ∷ xs) cs (pair q o ∷ ys) =
+    (p ≡ q) × (id ≡ o) × flat xs cs ys
+flat (item true p _ ∷ xs) (child _ _ _ _ entries ∷ cs) ys =
+    (length entries ≤ length ys) × leaves p entries (take (length entries) ys) ×
+    flat xs cs (drop (length entries) ys)
+flat _ _ _ = true ≢ true
+
+abbrev pub valid : List ℕ → List ℕ → List ℕ → List ℕ → List Entry → List Pair → List Child → List Pair → Type 0
+valid id name digest raw rows dirs cs files =
+    root id name digest raw rows dirs cs × (length files ≤ 128) × flat rows cs files

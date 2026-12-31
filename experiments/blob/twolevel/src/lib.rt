@@ -1,0 +1,83 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn joined(p: &[u8], n: &[u8], q: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ specs.joined p.now n.now q.now }
+{
+    if p.len() > 255 || n.len() > 255 { return false; }
+    let mut buf = [0u8;511];
+    let path = &mut buf[..p.len()+1+n.len()];
+    let (prefix,tail) = path.split_at_mut(p.len());
+    let (slash,name) = tail.split_at_mut(1);
+    prefix.copy_from_slice(p);
+    slash.copy_from_slice(&[47]);
+    name.copy_from_slice(n);
+    same(path,q)
+}
+
+#[total]
+fn leaves(p: &[u8], xs: &[trees::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.leaves p.now xs.now ys.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return ys.is_empty(); };
+    let Some((y,yt)) = ys.split_first() else { return false; };
+    match x {
+        trees::Entry::Item(d,n,id) => match y {
+            rebuild::Entry::Item(q,o) =>
+                !*d && joined(p,n,q) && same(id,o) && leaves(p,xt,yt)
+        }
+    }
+}
+
+#[total]
+fn flat(xs: &[trees::Entry<'_>], cs: &[dircheck::Child<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.flat xs.now cs.now ys.now }
+{
+    let Some((x,xt)) = xs.split_first() else { return cs.is_empty() && ys.is_empty(); };
+    match x {
+        trees::Entry::Item(d,p,id) => {
+            if !*d {
+                let Some((y,yt)) = ys.split_first() else { return false; };
+                return match y {
+                    rebuild::Entry::Item(q,o) => same(p,q) && same(id,o) && flat(xt,cs,yt)
+                };
+            }
+            let Some((c,ct)) = cs.split_first() else { return false; };
+            match c {
+                dircheck::Child::Item(_,_,_,_,rows) => {
+                    if rows.len() > ys.len() { return false; }
+                    let (group,rest) = ys.split_at(rows.len());
+                    leaves(p,rows,group) && flat(xt,ct,rest)
+                }
+            }
+        }
+    }
+}
+
+#[total]
+pub fn verify<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  rows: &[trees::Entry<'_>], ds: &[rebuild::Entry<'_>],
+                  cs: &[dircheck::Child<'a>], files: &[rebuild::Entry<'_>], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+                  scratch: &mut [u8], out: &mut [u8]) -> bool
+    requires { length ops.old ≡ 128 }
+    requires { length expected.old ≡ 41 }
+    requires { 10009 ≤ length scratch.old }
+    requires { 10011 ≤ length out.old }
+    ensures { (result ≡ true) ↔ specs.valid id.now name.now digest.now raw.now rows.now ds.now cs.now files.now }
+{
+    files.len() <= 128 && rootcheck::verify(id,name,digest,raw,rows,ds,cs,ops,expected,scratch,out)
+        && flat(rows,cs,files)
+}
+
+pub fn checked<'a>(id: &[u8], name: &[u8], digest: &[u8], raw: &'a [u8],
+                  rows: &[trees::Entry<'_>], ds: &[rebuild::Entry<'_>],
+                   cs: &[dircheck::Child<'a>], files: &[rebuild::Entry<'_>], ops: &mut [trees::Entry<'a>], expected: &mut [u8],
+                   scratch: &mut [u8], out: &mut [u8]) -> bool {
+    if ops.len() != 128 || expected.len() != 41 || scratch.len() < 10009 || out.len() < 10011 { panic!("capacity"); }
+    verify(id,name,digest,raw,rows,ds,cs,files,ops,expected,scratch,out)
+}

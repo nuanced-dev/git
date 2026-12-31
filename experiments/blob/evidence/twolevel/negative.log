@@ -1,0 +1,83 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //twolevel:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //twolevel:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //twolevel:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //twolevel:twolevel; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //twolevel:twolevel; 0s processwrapper-sandbox
+ERROR: /rt/rattle/twolevel/BUILD.bazel:3:15: Checking the theorem of //twolevel:twolevel failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //twolevel:twolevel) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name twolevel --output bazel-out/k8-fastbuild/bin/twolevel/twolevel.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 166 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `leaves` has goals that its tactic doesn't prove
+  --> twolevel/src/lib.rt:24:1
+   |
+24 | fn leaves(p: &[u8], xs: &[trees::Entry<'_>], ys: &[rebuild::Entry<'_>]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { p : slice-RefSlice-Value ℕ; xs : slice-RefSlice-Value Entry-Value; ys : slice-RefSlice-Value Entry-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; xs-length : (length args.xs.now) < (address_space target); ys-length : (length args.ys.now) < (address_space target); }
+      split_first-x : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.xs, result = split_first-x.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) → (split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) this-field-0) → (length this-field-0.1.now) < (address_space target); }; }
+      in-None : { is : split_first-x.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.ys, result = is_empty.result; }; }
+      -- no longer known: in-None, is_empty
+      in-Some : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-x.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some.field-0; }
+      ranges-xt : { xt-length : (length in-Some.field-0.1.now) < (address_space target); }
+      split_first-y : { result : option-Option-Value (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.ys, result = split_first-y.result; }; range-variants; }
+      in-None-split_first : { is : split_first-y.result ≡ option-Option-make-None (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil)); is : split_first-y.result ≡ option-Option-make-Some (TupleOf (cons (RefValue Entry-Value) (cons (slice-RefSlice-Value Entry-Value) nil))) in-Some-split_first.field-0; }
+      ranges-yt : { yt-length : (length in-Some-split_first.field-0.1.now) < (address_space target); }
+      fields_of-x : { field-0 : Bool; field-1 : slice-RefSlice-Value ℕ; field-2 : slice-RefSlice-Value ℕ; is : in-Some.field-0.0.now ≡ Entry-make-Item fields_of-x.field-0 fields_of-x.field-1 fields_of-x.field-2; }
+      ranges-fields_of-x : { x-field-1-length : (2 * (length fields_of-x.field-1.now)) < (address_space target); x-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-1.now; x-field-2-length : (2 * (length fields_of-x.field-2.now)) < (address_space target); x-field-2-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-x.field-2.now; }
+      fields_of-y : { field-0 : slice-RefSlice-Value ℕ; field-1 : slice-RefSlice-Value ℕ; is : in-Some-split_first.field-0.0.now ≡ Entry-make-Item fields_of-y.field-0 fields_of-y.field-1; }
+      ranges-fields_of-y : { y-field-0-length : (2 * (length fields_of-y.field-0.now)) < (address_space target); y-field-0-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-0.now; y-field-1-length : (2 * (length fields_of-y.field-1.now)) < (address_space target); y-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) fields_of-y.field-1.now; }
+      if-not-d : { is : fields_of-x.field-0 ≡ false; }
+      joined : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.joined p.now n.now q.now⟧ where p = args.p, n = fields_of-x.field-1, q = fields_of-y.field-0, result = joined.result; }; }
+      if-joined : { is : joined.result ≡ true; }
+      -- no longer known: if-not-d, joined, if-joined
+      after-if-not-d-5 : { value : Bool; branch :
+      | inl way
+        if-not-d : { is : fields_of-x.field-0 ≡ false; }
+        joined : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.joined p.now n.now q.now⟧ where p = args.p, n = fields_of-x.field-1, q = fields_of-y.field-0, result = joined.result; }; }
+        if-joined : { is : joined.result ≡ true; }
+        leaves : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.leaves p.now xs.now ys.now⟧ where p = args.p, xs = in-Some.field-0.1, ys = in-Some-split_first.field-0.1, result = leaves.result; }; }
+        if-leaves : { is : leaves.result ≡ true; }
+        value-is : after-if-not-d-5.value ≡ true
+      | inr way
+        not-then-not-d : { branch :
+        | inl way
+          if-not-d : { is : fields_of-x.field-0 ≡ true; }
+        | inr (inl way)
+          if-not-d : { is : fields_of-x.field-0 ≡ false; }
+          joined : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.joined p.now n.now q.now⟧ where p = args.p, n = fields_of-x.field-1, q = fields_of-y.field-0, result = joined.result; }; }
+          if-joined : { is : joined.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through joined
+          if-joined : { is : joined.result ≡ true; }
+          leaves : { result : Bool; ensures : { value : ⟦(result ≡ true) ↔ specs.leaves p.now xs.now ys.now⟧ where p = args.p, xs = in-Some.field-0.1, ys = in-Some-split_first.field-0.1, result = leaves.result; }; }
+          if-leaves : { is : leaves.result ≡ false; }
+        }
+        value-is : after-if-not-d-5.value ≡ false
+      }
+    goal returns, line 34 : ⟦(result ≡ true) ↔ specs.leaves p.now xs.now ys.now⟧ where p = args.p, xs = args.xs, ys = args.ys, result = after-if-not-d-5.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.twolevel.crate.needs use leaves-returns-goal
+      pub leaves-returns {𝓁} : leaves-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      leaves-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //twolevel:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.036s, Critical Path: 6.42s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects skipping child file ID equality
