@@ -1,0 +1,78 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //readancestor:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //readancestor:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //readancestor:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //readancestor:readancestor; 1s processwrapper-sandbox
+[11 / 16] Checking the theorem of //readancestor:readancestor; 0s processwrapper-sandbox
+ERROR: /rt/rattle/readancestor/BUILD.bazel:3:15: Checking the theorem of //readancestor:readancestor failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //readancestor:readancestor) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name readancestor --output bazel-out/k8-fastbuild/bin/readancestor/readancestor.theorem --threads 12 --logic-hashes ... (remaining 159 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `select` has goals that its tactic doesn't prove
+  --> readancestor/src/lib.rt:10:1
+   |
+10 | pub fn select<'a>(tip: &[u8], n: u8, xs: &[Entry<'_>], id: &[u8], name: &[u8],
+   | ^
+      this-call : ThisCall
+      args : { tip : slice-RefSlice-Value ℕ; n : ℕ; xs : slice-RefSlice-Value Entry-Value; id : slice-RefSlice-Value ℕ; name : slice-RefSlice-Value ℕ; digest : slice-RefSlice-Value ℕ; raw : slice-RefSlice-Value ℕ; buf : slice-MutSlice-Value ℕ; scratch : slice-MutSlice-Value ℕ; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length buf.old ≡ 9999; 10009 ≤ length scratch.old; 10011 ≤ length out.old⟧ where buf = args.buf, scratch = args.scratch, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { tip-length : (2 * (length args.tip.now)) < (address_space target); tip-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.tip.now; n : args.n < (2 ^ 8); xs-length : (length args.xs.now) < (address_space target); id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; name-length : (2 * (length args.name.now)) < (address_space target); name-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.name.now; digest-length : (2 * (length args.digest.now)) < (address_space target); digest-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.digest.now; raw-length : (2 * (length args.raw.now)) < (address_space target); raw-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.raw.now; buf-last_length : length args.buf.new ≡ length args.buf.old; buf-length : (2 * (length args.buf.old)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.old; scratch-last_length : length args.scratch.new ≡ length args.scratch.old; scratch-length : (2 * (length args.scratch.old)) < (address_space target); scratch-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.scratch.old; out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      borrow-list : { new : List ℕ; }
+      borrow-list-2 : { new : List ℕ; length : length borrow-list-2.new ≡ length args.buf.old; }
+      list : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.accepted tip.now n xs.now; result ≡ true → out.new ≡ specs.selected xs.now⟧ where tip = args.tip, n = args.n, xs = args.xs, out = { old = replicate 41 0; new = borrow-list.new; }, result = list.result; }
+      ranges-returned-buf : { buf-length; buf-items; }
+      ranges-returned-chosen : { chosen-length : length borrow-list.new ≡ 41; chosen-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-list.new; }
+      if-not-list : { is : list.result ≡ false; }
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-buf : args.buf.new ≡ borrow-list-2.new
+      -- no longer known: if-not-list, end-out, end-scratch, end-buf
+      if-not-list : { is : list.result ≡ true; }
+      borrow-encode : { new : List ℕ; }
+      encode : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.valid x.now; result ≡ true → out.new ≡ specs.line x.now⟧ where x = args.id, out = { old = replicate 41 0; new = borrow-encode.new; }, result = encode.result; }
+      ranges-returned-line : { line-length : length borrow-encode.new ≡ 41; line-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow-encode.new; }
+      after-if-not-encode-2 : { branch :
+      | inl way
+        if-not-encode : { is : encode.result ≡ false; }
+      | inr way
+        if-not-encode : { is : encode.result ≡ true; }
+        if : { is : false ≡ true; }
+      }
+      end-out : args.out.new ≡ args.out.old
+      end-scratch : args.scratch.new ≡ args.scratch.old
+      end-buf : args.buf.new ≡ borrow-list-2.new
+      -- no longer known: after-if-not-encode-2, end-out, end-scratch, end-buf
+      if-not-encode : { is : encode.result ≡ true; }
+      if : { is : false ≡ false; }
+      borrow-select : { new : List ℕ; }
+      borrow-select-2 : { new : List ℕ; length : length borrow-select-2.new ≡ length args.out.old; }
+      borrow-select-3 : { new : List ℕ; length : length borrow-select-3.new ≡ length args.scratch.old; }
+      select : { result : TupleOf (cons Bool (cons (slice-RefSlice-Value ℕ) nil)); ensures : ⟦value : (result.0 ≡ true) ↔ specs.valid id.now name.now digest.now raw.now; result.0 ≡ true → result.1.now ≡ specs.tree raw.now; result.0 ≡ true → specs.oid result.1.now⟧ where id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = select.result; range-field-1-length : (2 * (length select.result.1.now)) < (address_space target); range-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) select.result.1.now; }
+      ranges-returned-scratch : { scratch-length; scratch-items; }
+      ranges-returned-out : { out-length; out-items; }
+      ranges-returned-line-2 : { line-length; line-items; }
+      end-out : args.out.new ≡ borrow-select-2.new
+      end-scratch : args.scratch.new ≡ borrow-select-3.new
+      end-buf : args.buf.new ≡ borrow-list-2.new
+    goal returns, line 24 : ⟦(result.0 ≡ true) ↔ specs.matches tip.now n xs.now id.now name.now digest.now raw.now⟧ where tip = args.tip, n = args.n, xs = args.xs, id = args.id, name = args.name, digest = args.digest, raw = args.raw, result = select.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.readancestor.crate.needs use select-returns-goal
+      pub select-returns {𝓁} : select-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      select-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //readancestor:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 9.425s, Critical Path: 8.89s
+INFO: 6 processes: 6 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring the selected ancestor ID

@@ -1,0 +1,20 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //readancestor:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //readancestor:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //readancestor:candidate (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //readancestor:readancestor; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //readancestor:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //readancestor:candidate; 2s processwrapper-sandbox ... (2 actions running)
+[12 / 16] [Prepa] Checking the typing of //readancestor:readancestor
+[12 / 16] Checking the typing of //readancestor:readancestor; 1s processwrapper-sandbox
+[13 / 16] Checking the verdict of //readancestor:candidate; 0s processwrapper-sandbox
+[14 / 16] [Prepa] RattlePublish readancestor/candidate
+INFO: Found 1 target...
+Target //readancestor:candidate up-to-date:
+  bazel-bin/readancestor/candidate
+INFO: Elapsed time: 13.807s, Critical Path: 12.63s
+INFO: 13 processes: 3 action cache hit, 2 internal, 11 processwrapper-sandbox.
+INFO: Build completed successfully, 13 total actions

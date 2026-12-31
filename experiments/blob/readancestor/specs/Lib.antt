@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from std.List use List
+from std.Path use ◌≡◌
+from Rattle.ancestor.specs use Entry, accepted, selected
+from Rattle.directref.specs use valid, line
+pub from Rattle.readhead.specs use tree, oid
+from Rattle.readhead.specs use valid as verified
+
+abbrev pub matches : List ℕ → ℕ → List Entry → List ℕ → List ℕ → List ℕ → List ℕ → Type 0
+matches tip n xs id name digest raw =
+    accepted tip n xs × valid id × (selected xs ≡ line id) × verified id name digest raw
