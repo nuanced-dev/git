@@ -576,3 +576,7 @@ example with tighter parent and size limits.
 ## M169 · Report added and removed files in status
 
 [Evidence and replay](evidence/bigchanges/README.md) compare porcelain v1 output for multiple literal paths, including new staged sources and a staged deletion with working edits still on disk.
+
+## M170 · Check status for a whole directory
+
+[Evidence and replay](evidence/dirstatus/README.md) compare literal directory status for the decoder package, overlapping selections and a similarly named sibling.

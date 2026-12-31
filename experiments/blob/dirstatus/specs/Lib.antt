@@ -1,0 +1,11 @@
+from Prim.Native.Nat use ℕ
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from std.Bool use Bool, true, false
+
+-- The caller removes a trailing slash and sets directory in that case.
+abbrev pub selects : List ℕ → List ℕ → Bool → Type 0
+selects [] [] directory = directory ≡ false
+selects [] (b ∷ _) _ = b ≡ 47
+selects (_ ∷ _) [] _ = true ≡ false
+selects (a ∷ xs) (b ∷ ys) directory = (a ≡ b) × selects xs ys directory

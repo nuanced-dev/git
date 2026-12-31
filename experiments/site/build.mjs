@@ -11,7 +11,8 @@ const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
 
 // Newest first. Use current for same-commit evidence.
 const log = [
-  ['Report added and removed files in status.', latest, 'bigchanges/README.md'],
+  ['Check status for a whole directory.', latest, 'dirstatus/README.md'],
+  ['Report added and removed files in status.', 'd81338c89efd063761f43124c6148c8fc2249dec', 'bigchanges/README.md'],
   ['Report staged and working changes together.', '256fbed96827c4a5b8aaac52f246797ddab577ad', 'bigstatus/README.md'],
   ['Compare a working file with the full index.', '4a9500e69ad0d42147104c4a79c77cfb457d4064', 'bigwork/README.md'],
   ['Advance the branch to the staged child.', '4fa7abe1fb68c749e48c046224be7f0ea36cb5fe', 'bigadvance/README.md'],
@@ -219,7 +220,7 @@ writeFileSync('public/index.html', `<!doctype html>
 ${entries.join('\n')}
 </ol>
 <p>A file <code>a</code> and a folder <code>a/</code> share a name. Checking only neighbors misses that when <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}"><code>a.c</code> sorts between them</a>.</p>
-<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can report staged and working changes for selected tracked files, list staged regular files, compare them with an earlier tree and add or remove a path in a synthetic index. We can write trees with up to 256 entries per directory and check for missing loose objects. We can create a child commit from that index and conditionally advance an attached loose branch in a private repository. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/bigchanges/checked.log')}">test against Git</a>.</p>
+<p>We read and write loose blobs up to 99,999 bytes and tree bodies up to 9,999 bytes. We create fresh version 2 indexes up to 1 MiB in batches of 128 entries. We can report staged and working changes for tracked files in selected directories, list staged regular files, compare them with an earlier tree and add or remove a path in a synthetic index. We can write trees with up to 256 entries per directory and check for missing loose objects. We can create a child commit from that index and conditionally advance an attached loose branch in a private repository. The proofs assume our rules and tools are correct. We also <a href="${file(latest,'evidence/dirstatus/checked.log')}">test against Git</a>.</p>
 <p>Loose object reads and writes trust the filesystem, zlib and hashing. Git itself remains unverified.</p>
 <footer>
 <a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${file(latest,'README.md')}">Scope</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a>

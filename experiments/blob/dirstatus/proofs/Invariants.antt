@@ -1,0 +1,9 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ℕ
+from native.List use length
+from RattleOwnership.References use RefValue
+from std.List use List
+from std.Bool use Bool
+abbrev pub matches-size : RefValue (List ℕ) → RefValue (List ℕ) → Bool → ℕ
+matches-size prefix _ _ = length prefix.now

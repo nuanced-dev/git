@@ -1,0 +1,49 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 9 targets configured).
+[8 / 16] Checking the contracts of //dirstatus:dirstatus; 1s processwrapper-sandbox
+[9 / 16] Checking the theorem of //dirstatus:candidate; 0s processwrapper-sandbox ... (2 actions running)
+[10 / 16] Checking the theorem of //dirstatus:candidate; 1s processwrapper-sandbox ... (2 actions running)
+[11 / 16] Checking the theorem of //dirstatus:dirstatus; 3s processwrapper-sandbox
+ERROR: /rt/rattle/dirstatus/BUILD.bazel:3:15: Checking the theorem of //dirstatus:dirstatus failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //dirstatus:dirstatus) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name dirstatus --output bazel-out/k8-fastbuild/bin/dirstatus/dirstatus.theorem --threads 12 --logic-hashes ... (remaining 111 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `matches` has goals that its tactic doesn't prove
+ --> dirstatus/src/lib.rt:2:1
+  |
+2 | pub fn matches(prefix: &[u8], path: &[u8], directory: bool) -> bool
+  | ^
+      this-call : ThisCall
+      args : { prefix : slice-RefSlice-Value ℕ; path : slice-RefSlice-Value ℕ; directory : Bool; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prefix-length : (2 * (length args.prefix.now)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prefix.now; path-length : (2 * (length args.path.now)) < (address_space target); path-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.path.now; }
+      split_first-a : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.prefix, result = split_first-a.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) → (split_first-a.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) this-field-0) → BothFacts (this-field-0.0.now < (2 ^ 8)) (BothFacts ((2 * (length this-field-0.1.now)) < (address_space target)) (EachItem ℕ (λ item. item < (2 ^ 8)) this-field-0.1.now)); }; }
+      in-None : { is : split_first-a.result ≡ option-Option-make-None (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); }
+      split_first-b : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.path, result = split_first-b.result; }; range-variants; }
+      in-None-split_first : { is : split_first-b.result ≡ option-Option-make-None (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); }
+      -- no longer known: in-None-split_first
+      in-Some-split_first : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first-b.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some-split_first.field-0; }
+      ranges-b : { b : in-Some-split_first.field-0.0.now < (2 ^ 8); }
+    goal returns-else-split_first-2, line 7 : ⟦(result ≡ true) ↔ specs.selects prefix.now path.now directory⟧ where prefix = args.prefix, path = args.path, directory = args.directory, result = true
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.dirstatus.crate.needs use matches-returns-else-split_first-2-goal
+      pub matches-returns-else-split_first-2 {𝓁} : matches-returns-else-split_first-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      matches-returns-else-split_first-2 known = grind_qf
+
+found 1 error
+INFO: Build succeeded for only 1 of 2 top-level targets
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.628s, Critical Path: 5.81s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects accepting a sibling with the same byte prefix

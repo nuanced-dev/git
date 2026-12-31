@@ -1,0 +1,11 @@
+#[total]
+pub fn matches(prefix: &[u8], path: &[u8], directory: bool) -> bool
+    ensures { (result ≡ true) ↔ specs.selects prefix.now path.now directory }
+{
+    let Some((a,xs)) = prefix.split_first() else {
+        let Some((b,_)) = path.split_first() else { return !directory; };
+        return *b == 47;
+    };
+    let Some((b,ys)) = path.split_first() else { return false; };
+    *a == *b && matches(xs,ys,directory)
+}
