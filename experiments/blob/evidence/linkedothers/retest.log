@@ -1,0 +1,126 @@
+ok 1 - setup
+ok 2 - refuse to overwrite: checked out in worktree
+ok 3 - refuse to overwrite: worktree in bisect
+ok 4 - refuse to overwrite: worktree in rebase (apply)
+ok 5 - refuse to overwrite: worktree in rebase (merge)
+ok 6 - refuse to overwrite: worktree in rebase with --update-refs
+ok 7 - refuse to fetch over ref: checked out
+ok 8 - refuse to fetch over ref: worktree in bisect
+ok 9 - refuse to fetch over ref: worktree in rebase
+ok 10 - refuse to overwrite when in error states
+ok 11 - refuse to overwrite during rebase with --update-refs
+ok 12 - $EDITOR and friends are unchanged
+# passed all 12 test(s)
+1..12
+ok 1 - setup
+ok 2 - setup: expected output
+ok 3 - ls-files --others
+not ok 4 - ls-files --others --directory
+#
+#		git ls-files --others --directory >output &&
+#		test_filter_gitconfig output &&
+#		test_cmp expected2 output
+#
+ok 5 - --no-empty-directory hides empty directory
+ok 6 - ls-files --others handles non-submodule .git
+ok 7 - setup nested pathspec search
+ok 8 - ls-files -o --directory with single deep dir pathspec
+ok 9 - ls-files -o --directory with multiple dir pathspecs
+ok 10 - ls-files -o --directory with mix dir/file pathspecs
+ok 11 - ls-files -o --directory with glob filetype match
+ok 12 - ls-files -o --directory with mix of tracked states
+ok 13 - ls-files -o --directory with glob filetype match only
+ok 14 - ls-files -o --directory to get immediate paths under one dir only
+ok 15 - ls-files -o avoids listing untracked non-matching gitdir
+# failed 1 among 15 test(s)
+1..15
+FAILED t3000-ls-files-others.sh
+ok 1 - ls-files in empty repository
+ok 2 - ls-files with nonexistent path
+ok 3 - ls-files with nonsense option
+ok 4 - ls-files -h in corrupt repository
+ok 5 - ls-files does not crash with -h
+ok 6 - ls-files with absolute paths to symlinks
+# passed all 6 test(s)
+1..6
+ok 1 - setup: directories
+ok 2 - ls-files --others handles untracked git repositories
+# passed all 2 test(s)
+1..2
+ok 1 - setup
+ok 2 - restore without pathspec is not ok
+ok 3 - restore a file, ignoring branch of same name
+ok 4 - restore a file on worktree from another ref
+ok 5 - restore a file in the index from another ref
+ok 6 - restore a file in both the index and worktree from another ref
+ok 7 - restore --staged uses HEAD as source
+ok 8 - restore --worktree --staged uses HEAD as source
+ok 9 - restore --ignore-unmerged ignores unmerged entries
+ok 10 - restore --staged adds deleted intent-to-add file back to index
+ok 11 - restore --staged invalidates cache tree for deletions
+ok 12 - restore --merge to unresolve
+ok 13 - restore --merge to unresolve after (mistaken) resolution
+ok 14 - restore --merge to unresolve after (mistaken) resolution
+ok 15 - restore with merge options are incompatible with certain options
+# passed all 15 test(s)
+1..15
+ok 1 - Test of git add
+ok 2 - Test with no pathspecs
+ok 3 - Post-check that foo is in the index
+ok 4 - Test that "git add -- -q" works
+ok 5 - git add: core.fsyncmethod=batch
+ok 6 - git update-index: core.fsyncmethod=batch
+ok 7 - git add: Test that executable bit is not used if core.filemode=0
+ok 8 - git add: filemode=0 should not get confused by symlink
+ok 9 - git update-index --add: Test that executable bit is not used...
+ok 10 - git add: filemode=0 should not get confused by symlink
+ok 11 - git update-index --add: Test that executable bit is not used...
+ok 12 - .gitignore test setup
+ok 13 - .gitignore is honored
+ok 14 - error out when attempting to add ignored ones without -f
+ok 15 - error out when attempting to add ignored ones without -f
+ok 16 - error out when attempting to add ignored ones but add others
+ok 17 - add ignored ones with -f
+ok 18 - add ignored ones with -f
+ok 19 - add ignored ones with -f
+ok 20 - .gitignore with subdirectory
+ok 21 - check correct prefix detection
+ok 22 - git add with filemode=0, symlinks=0, and unmerged entries
+ok 23 - git add with filemode=0, symlinks=0 prefers stage 2 over stage 1
+ok 24 - git add --refresh
+ok 25 - git add --refresh with pathspec
+ok 26 - git add --refresh correctly reports no match error
+ok 27 # skip git add should fail atomically upon an unreadable file (missing SANITY of POSIXPERM,SANITY)
+ok 28 # skip git add --ignore-errors (missing SANITY of POSIXPERM,SANITY)
+ok 29 # skip git add (add.ignore-errors) (missing SANITY of POSIXPERM,SANITY)
+ok 30 # skip git add (add.ignore-errors = false) (missing SANITY of POSIXPERM,SANITY)
+ok 31 # skip --no-ignore-errors overrides config (missing SANITY of POSIXPERM,SANITY)
+ok 32 - git add 'fo\[ou\]bar' ignores foobar
+ok 33 - git add to resolve conflicts on otherwise ignored path
+ok 34 - "add non-existent" should fail
+ok 35 - git add -A on empty repo does not error out
+ok 36 - "git add ." in empty repo
+ok 37 - "git add" a embedded repository
+ok 38 - error on a repository with no commits
+ok 39 - git add --dry-run of existing changed file
+ok 40 - git add --dry-run of non-existing file
+ok 41 - git add --dry-run of an existing file output
+ok 42 - git add --dry-run --ignore-missing of non-existing file
+ok 43 - git add --dry-run --ignore-missing of non-existing file output
+ok 44 - git add --dry-run --interactive should fail
+ok 45 - git add empty string should fail
+ok 46 - git add --chmod=[+-]x stages correctly
+ok 47 - git add --chmod=+x with symlinks
+ok 48 - git add --chmod=[+-]x changes index with already added file
+ok 49 - git add --chmod=[+-]x does not change the working tree
+ok 50 - git add --chmod fails with non regular files (but updates the other paths)
+ok 51 - git add --chmod honors --dry-run
+ok 52 - git add --chmod --dry-run reports error for non regular files
+ok 53 - git add --chmod --dry-run reports error for unmatched pathspec
+ok 54 - no file status change if no pathspec is given
+ok 55 - no file status change if no pathspec is given in subdir
+ok 56 - all statuses changed in folder if . is given
+ok 57 - cannot add a submodule of a different algorithm
+ok 58 # skip path is case-insensitive (missing CASE_INSENSITIVE_FS)
+# passed all 58 test(s)
+1..58

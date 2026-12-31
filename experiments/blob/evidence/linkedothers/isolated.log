@@ -1,0 +1,17 @@
+ok 1 - setup
+ok 2 - setup: expected output
+ok 3 - ls-files --others
+ok 4 - ls-files --others --directory
+ok 5 - --no-empty-directory hides empty directory
+ok 6 - ls-files --others handles non-submodule .git
+ok 7 - setup nested pathspec search
+ok 8 - ls-files -o --directory with single deep dir pathspec
+ok 9 - ls-files -o --directory with multiple dir pathspecs
+ok 10 - ls-files -o --directory with mix dir/file pathspecs
+ok 11 - ls-files -o --directory with glob filetype match
+ok 12 - ls-files -o --directory with mix of tracked states
+ok 13 - ls-files -o --directory with glob filetype match only
+ok 14 - ls-files -o --directory to get immediate paths under one dir only
+ok 15 - ls-files -o avoids listing untracked non-matching gitdir
+# passed all 15 test(s)
+1..15

@@ -1,0 +1,31 @@
+#[total]
+fn same(x: &[u8], y: &[u8]) -> bool
+    ensures { (result ≡ true) ↔ (x.now ≡ y.now) }
+{
+    x == y
+}
+
+#[total]
+fn absent(path: &[u8], tree: &[rebuild::Entry<'_>]) -> bool
+    ensures { (result ≡ true) ↔ specs.absent path.now tree.now }
+{
+    let Some((x,xs)) = tree.split_first() else { return true; };
+    match x {
+        rebuild::Entry::Item(p,_) => !same(path,p) && absent(path,xs)
+    }
+}
+
+#[total]
+pub fn emit(prefix: &[u8], p: &[u8], tracked: &[rebuild::Entry<'_>], out: &mut [u8]) -> bool
+    requires { length out.old ≡ length p.now + 1 }
+    ensures { (result ≡ true) ↔ specs.other prefix.now p.now tracked.now }
+    ensures { result ≡ true → out.new ≡ specs.row p.now }
+    ensures { result ≡ false → out.new ≡ out.old }
+{
+    absent(p,tracked) && dirfiles::emit(prefix,p,true,out)
+}
+
+pub fn checked(prefix: &[u8], p: &[u8], tracked: &[rebuild::Entry<'_>], out: &mut [u8]) -> bool {
+    if out.len()!=p.len()+1 { panic!("capacity"); }
+    emit(prefix,p,tracked,out)
+}

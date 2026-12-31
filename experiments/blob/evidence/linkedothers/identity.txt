@@ -1,0 +1,9 @@
+{
+  "title": "GIT VERIFIED \u00a0 / \u00a0 M270 UNTRACKED FILES \u00a0 \u00b7 \u00a0 01 / 04",
+  "browser": "Chrome/159.0.8154.113",
+  "verdict": "PASS 24 executables match their verdicts",
+  "scenario": "PASS four Git untracked listings and symlink refusal",
+  "binary": "4a0f1f9127ab977452e1f8d7823f194768d9e75df20ed916aca62a55cb6a19d1  bazel-bin/linkedothers/candidate",
+  "sourceTree": "1fa2ad39e17c550a0031170d63b06beb5e1db08e",
+  "build": "bash linkedothers/check.sh < \"$pack\""
+}

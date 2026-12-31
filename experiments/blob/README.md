@@ -976,3 +976,7 @@ example with tighter parent and size limits.
 ## M269 · Unstage a new linked file and keep the later working draft
 
 [Evidence and replay](evidence/linkedunstage/README.md) compare the original and restored stage listings with Git and check the untracked draft byte for byte.
+
+## M270 · List untracked files before staging and after restoring a draft
+
+[Evidence and replay](evidence/linkedothers/README.md) compare four untracked listings with Git through staging and restoring a binary draft.

@@ -1,0 +1,74 @@
+Computing main repo mapping:
+Loading:
+Loading: 0 packages loaded
+Analyzing: target //linkedothers:candidate (1 packages loaded, 0 targets configured)
+Analyzing: target //linkedothers:candidate (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //linkedothers:candidate (1 packages loaded, 9 targets configured).
+[6 / 16] Checking the contracts of //linkedothers:linkedothers; 0s processwrapper-sandbox ... ( 1 action running)
+[8 / 16] Checking the contracts of //linkedothers:linkedothers; 1s processwrapper-sandbox
+[9 / 16] [Prepa] Checking the theorem of //linkedothers:candidate.tests
+[10 / 16] Checking the theorem of //linkedothers:candidate; 1s processwrapper-sandbox ... (2 actions running)
+ERROR: /rt/rattle/linkedothers/BUILD.bazel:3:15: Checking the theorem of //linkedothers:linkedothers failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //linkedothers:linkedothers) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name linkedothers --output bazel-out/k8-fastbuild/bin/linkedothers/linkedothers.theorem --threads 12 --logic-hashes ... (remaining 159 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `emit` has goals that its tactic doesn't prove
+  --> linkedothers/src/lib.rt:19:1
+   |
+19 | pub fn emit(prefix: &[u8], p: &[u8], tracked: &[rebuild::Entry<'_>], out: &mut [u8]) -> bool
+   | ^
+      this-call : ThisCall
+      args : { prefix : slice-RefSlice-Value ℕ; p : slice-RefSlice-Value ℕ; tracked : slice-RefSlice-Value Entry-Value; out : slice-MutSlice-Value ℕ; }
+      requires : ⟦length out.old ≡ length p.now + 1⟧ where p = args.p, out = args.out
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prefix-length : (2 * (length args.prefix.now)) < (address_space target); prefix-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.prefix.now; p-length : (2 * (length args.p.now)) < (address_space target); p-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.p.now; tracked-length : (length args.tracked.now) < (address_space target); out-last_length : length args.out.new ≡ length args.out.old; out-length : (2 * (length args.out.old)) < (address_space target); out-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.out.old; }
+      if : { is : true ≡ true; }
+      borrow-emit : { new : List ℕ; length : length borrow-emit.new ≡ length args.out.old; }
+      -- no longer known: if, borrow-emit
+      after-if : { out : List ℕ; value : Bool; out-keeps_length : length after-if.out ≡ length args.out.old; branch :
+      | inl way
+        if : { is : true ≡ true; }
+        borrow-emit : { new : List ℕ; length : length borrow-emit.new ≡ length args.out.old; }
+        emit : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.selects prefix.now p.now directory; result ≡ true → out.new ≡ specs.row p.now; result ≡ false → out.new ≡ out.old⟧ where prefix = args.prefix, p = args.p, directory = true, out = { old = args.out.old; new = borrow-emit.new; }, result = emit.result; }
+        ranges-returned-out : { out-length; out-items; }
+        if-emit : { is : emit.result ≡ true; }
+        out-is : after-if.out ≡ borrow-emit.new
+        value-is : after-if.value ≡ true
+      | inr way
+        not-then : { out : List ℕ; out-keeps_length : length not-then.out ≡ length args.out.old; branch :
+        | inl way
+          if : { is : true ≡ false; }
+          out-is : not-then.out ≡ args.out.old
+        | inr way
+          if : { is : true ≡ true; }
+          borrow-emit : { new : List ℕ; length : length borrow-emit.new ≡ length args.out.old; }
+          emit : { result : Bool; ensures : ⟦value : (result ≡ true) ↔ specs.selects prefix.now p.now directory; result ≡ true → out.new ≡ specs.row p.now; result ≡ false → out.new ≡ out.old⟧ where prefix = args.prefix, p = args.p, directory = true, out = { old = args.out.old; new = borrow-emit.new; }, result = emit.result; }
+          ranges-returned-out : { out-length; out-items; }
+          if-emit : { is : emit.result ≡ false; }
+          out-is : not-then.out ≡ borrow-emit.new
+        }
+        ranges-not-then : { out-length; out-items; }
+        out-is : after-if.out ≡ not-then.out
+        value-is : after-if.value ≡ false
+      }
+      ranges-after-if : { out-length; out-items; }
+      end-out : args.out.new ≡ after-if.out
+    goal returns, line 25 : ⟦(result ≡ true) ↔ specs.other prefix.now p.now tracked.now⟧ where prefix = args.prefix, p = args.p, tracked = args.tracked, result = after-if.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.linkedothers.crate.needs use emit-returns-goal
+      pub emit-returns {𝓁} : emit-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      emit-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //linkedothers:candidate failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.426s, Critical Path: 7.52s
+INFO: 12 processes: 5 internal, 7 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+PASS proof rejects ignoring stage membership
