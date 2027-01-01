@@ -8,7 +8,7 @@ export const roadmap = [
   },
   {
     id: 'stage', title: 'Stage and unstage edits', state: 'Complete', includes: ['index'],
-    goal: 'Staged too much? In one command, we unstaged a README deletion and seven new files. The index entries matched Git’s. All eight drafts stayed intact. This covers regular files without conflicts.',
+    goal: 'Staged too much? We unstaged a README edit, a deletion and two new files. Five other files stayed staged. Our results matched Git’s, and nothing changed on disk in the working folder. This covers regular files without conflicts.',
     proof: ['linkedpairadd', 'linkedpairrestore'],
   },
   {
