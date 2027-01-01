@@ -25,8 +25,8 @@ details:not(:last-child)::before {
   width: 1px; background: #99999e;
 }
 summary {
-  position: relative; display: block; list-style: none; cursor: pointer;
-  padding: 5px 0 5px 24px; text-decoration: underline #bbb;
+  position: relative; align-items: baseline; list-style: none; cursor: pointer;
+  padding: 5px 0 5px 24px;
   text-underline-offset: 3px; -webkit-tap-highlight-color: transparent;
 }
 summary::-webkit-details-marker { display: none; }
@@ -35,24 +35,19 @@ summary::before {
   border: 2px solid var(--ink); border-radius: 50%; background: #f8f8fa;
 }
 [open] summary::before { background: var(--ink); }
-[open] summary { position: sticky; top: 0; z-index: 1; color: var(--ink); background: #f8f8fa; }
-/* Mask passing text below the sticky title without covering the timeline. */
-[open] summary::after {
-  content: ""; position: absolute; top: 100%; left: 24px; right: 0;
-  height: 10px; pointer-events: none; border-top: 1px solid #dedee3;
-  background: linear-gradient(#f8f8fa 3px, transparent);
-}
-ul { list-style: none; padding: 3px 0 10px; margin: 0 0 0 38px; }
+[open] summary { color: var(--ink); }
+[hidden] { display: none; }
+ul { list-style: none; padding: 0; margin: 0; }
 li {
   display: flex; flex-wrap: wrap; gap: 4px 16px;
   align-items: center; padding: 2px 0;
-  scroll-margin-top: var(--offset, 5em); overflow-wrap: anywhere;
+  overflow-wrap: anywhere;
 }
 li a:first-child { flex: 1 1 10em; }
 a { color: inherit; text-underline-offset: 3px; }
 li a {
   display: flex; align-items: center; min-height: 44px;
-  text-decoration-color: #bbb; scroll-margin-top: var(--offset, 5em);
+  text-decoration-color: #bbb;
 }
 li a + a { font-size: .9em; color: #595961; padding-inline: 4px; }
 @media (hover: hover) {
@@ -72,3 +67,36 @@ footer a { display: inline-block; padding: 6px 0; }
   body { font-size: 13px; }
   .intro { font-size: 15px; }
 }
+
+.heading, summary { display: flex; justify-content: space-between; gap: 12px; }
+.heading { align-items: baseline; flex-wrap: wrap; }
+.heading span, small { font-size: 13px; color: #595961; }
+.heading span, [data-state="Now"] small { color: var(--ink); font-weight: bold; }
+summary span { text-decoration: underline #bbb; text-underline-offset: 3px; }
+summary span, small { overflow-wrap: anywhere; }
+small { flex: 0 0 auto; max-width: 42%; }
+.criterion { padding: 6px 0 10px 24px; color: #46464d; }
+
+@media (hover: hover) {
+  summary:hover span { text-decoration-color: currentColor; }
+}
+@media (max-width: 550px) {
+  summary { gap: 8px; padding-block: 7px; }
+  summary::before { top: 13px; }
+  small { font-size: 12px; }
+}
+[data-state="Complete"] summary::before { background: var(--ink); }
+[data-state="Now"] summary::before { box-shadow: 0 0 0 3px #dedefa; }
+[data-state="Planned"]:not([open]) summary::before { border-color: #99999e; }
+.criterion a { display: block; width: fit-content; padding: 8px 0; color: var(--ink); }
+#evidence h2 { margin: 24px 0 8px; }
+input, select, button {
+  font: inherit; color: inherit; background: transparent;
+  border: 1px solid #99999e; border-radius: 4px; padding: 6px;
+  min-height: 44px;
+}
+input, select { display: block; width: 100%; margin: 4px 0 12px; font-size: 16px; }
+#evidence nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 16px 0; }
+button:enabled { cursor: pointer; color: var(--ink); }
+button:disabled { opacity: .55; }
+#evidence { margin-bottom: 24px; }

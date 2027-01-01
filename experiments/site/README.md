@@ -8,13 +8,16 @@ No package install or changes to Git’s build are needed.
 
 Prepend a row to `log` in `build.mjs` alongside the verification change.
 Use a short plain sentence, `current` for that deployment’s commit and
-a report path relative to `experiments/blob/evidence/`, then a required milestone key from `milestones`. The report directory identifies the package containing `src/lib.rt`. Map exceptions explicitly in `legacy`. Once published,
+a report path relative to `experiments/blob/evidence/`, then a required milestone key from `roadmap.mjs` (including legacy keys in `includes`). The report directory identifies the package containing `src/lib.rt`. Map exceptions explicitly in `legacy`. Once published,
 replace `current` with that full commit ID on the next edit to pin it.
 Local previews default to the sanitized verified-git tip. For a new result set VERCEL_GIT_COMMIT_SHA to the queued public revision before building. Never substitute a private commit.
-Update the limits, remaining work and test link as needed.
+Keep `latest` pinned to a published revision for the scope and comparison links.
+Review the examples and limits in `roadmap.mjs` separately. Only mark a
+goal complete with named published checks demonstrating that exact outcome.
+Keep existing IDs so old bookmarks still open the right example or record.
 
 The build checks labels, full revisions, paths and duplicate targets.
-Run `node verify.mjs` in a full checkout to validate counts, published ancestry and every source and evidence path against the local verified-git queue. Check the claims separately.
+Run `node verify.mjs <public-sha>` in a full checkout to validate counts, ancestry and every source and evidence path against the intended public revision. Check the claims separately.
 Preview at phone and desktop widths and tab through the links.
 
 Vercel project `gitverified` uses the public nuanced-dev/git fork, production

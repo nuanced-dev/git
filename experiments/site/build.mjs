@@ -1,10 +1,11 @@
+import { roadmap } from './roadmap.mjs';
 import { execFileSync } from 'node:child_process';
 import { cpSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const first = '57a59897fcd2e18ec0d66c26899a931b4ef13caf';
 const current = process.env.VERCEL_GIT_COMMIT_SHA || execFileSync('git', ['rev-parse', 'verified-git'], { encoding: 'utf8' }).trim();
-const latest = current;
+const latest = 'dba36ee2d3c71e040a0c13fb4ae1b9cf0568ed06';
 const trees = '601f133461e691c39bc36e9bd554b78c8a1c9bef';
 const source = 'https://github.com/nuanced-dev/git';
 const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
@@ -284,25 +285,15 @@ const log = [
   ['Write files with the right byte count.', first, 'checked.log', 'storage'],
 ];
 
-const milestones = {
-  status: 'See what changed',
-  stage: 'Choose what to save',
-  commit: 'Create a commit',
-  files: 'Recover saved files',
-  branch: 'Work with branches',
-  worktree: 'Work in separate folders',
-  index: 'Manage the staging index',
-  storage: 'Preserve file and folder data',
-  rebuild: 'Rebuild the tools from Git',
-};
-
 // Early evidence predates the convention of one package per report.
 const legacy = new Map([
   ['commit-codec', 'commits'], ['tree-codec', 'trees'], ['ordering', 'trees'],
   ['commits.log', 'commits'], ['tree-body.log', 'trees'], ['decode.log', 'decode'], ['checked.log', ''],
 ]);
-const groups = new Map(Object.keys(milestones).map(key => [key, []]));
-assert(groups.size <= 10);
+const keys = roadmap.flatMap(m => [m.id, ...(m.includes ?? [])]);
+const groups = new Map(keys.map(key => [key, []]));
+assert(roadmap.length <= 10 && groups.size === keys.length);
+const complete = roadmap.filter(m => m.state === 'Complete').length;
 const seen = new Set();
 for (const [text, rev, path, key] of log) {
   assert.match(text, /^[^<>&"]+$/);
@@ -318,14 +309,28 @@ for (const [text, rev, path, key] of log) {
   groups.get(key).push(`<li id="check-${id}"><a href="${code}" aria-label="Source for ${text}">${text}</a>
     <a href="${evidence}" aria-label="Evidence for ${text}">Evidence</a></li>`);
 }
-const sections = Array.from(groups, ([key, checks]) => {
-  assert(checks.length > 0);
-  return `<details id="${key}">
-  <summary>${milestones[key]}</summary>
-  <ul>${checks.join('\n')}</ul>
+const records = [];
+const sections = roadmap.map(({ id, title, state, goal, includes = [], proof }) => {
+  const checks = [id, ...includes].flatMap(key => groups.get(key));
+  assert(['Complete', 'Now', 'Started', 'Planned'].includes(state));
+  assert(goal && title && (state === 'Planned') === !checks.length, id);
+  if (state === 'Complete') {
+    // Surface the supporting demonstrations first, even as new checks arrive.
+    assert(proof?.length, id);
+    for (const name of proof.toReversed()) {
+      const index = checks.findIndex(row => row.includes(`id="check-${name}"`));
+      assert(index >= 0, name);
+      checks.unshift(...checks.splice(index, 1));
+    }
+  }
+  if (checks.length) records.push(`<ul data-topic="${id}" aria-label="${title}">${checks.join('\n')}</ul>`);
+  const link = checks.length ? `<a href="#evidence-${id}">View evidence</a>` : '';
+  return `<details id="${id}" data-state="${state}">
+  <summary><span>${title}</span><small>${state}</small></summary>
+  <div class="criterion">${includes.map(key => `<span id="${key}"></span>`).join('')}${goal} ${link}</div>
 </details>`;
 });
-const intro = 'We’re proving that our code preserves every byte when it writes and reads Git data, so you get back exactly what you saved.';
+const intro = 'What if you could prove that Git gives back exactly what you saved? We’re building a replacement for Git, one proof at a time.';
 cpSync('assets', 'public', { recursive: true });
 writeFileSync('public/index.html', `<!doctype html>
 <html lang="en">
@@ -342,23 +347,38 @@ writeFileSync('public/index.html', `<!doctype html>
 <meta property="og:image" content="https://gitverified.dev/share.png">
 <meta property="og:image:alt" content="Git Verified — Independent progress log">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg">
+<link rel="icon" sizes="16x16 32x32" href="/favicon.ico?v=5a5ad9">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/mark.svg?v=5a5ad9">
 <link rel="stylesheet" href="style.css">
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <main>
 <header><h1>Git Verified</h1><span>Independent progress log</span></header>
+<section id="overview">
 <p class="intro">${intro}</p>
-<h2>Proved so far</h2>
+<p>Our tools can stage, commit and recover their own source files in a test repository. Now we’re working on git status.</p>
+<div class="heading"><h2>Milestones</h2><span>${complete} of ${roadmap.length} complete</span></div>
 <div class="timeline" data-checks="${log.length}">
 ${sections.join('\n')}
 </div>
+<p><a href="#evidence">Search all evidence</a></p>
 <aside>
-<p>We can stage, commit and recover this project’s own files in controlled local repositories. Our linked directory status check still needs support for ignore rules and symlinks.</p>
-<p>Open a milestone and select a check to read its source. Evidence links to the proof or test record. For example, <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}">a duplicate name can hide between sorted entries</a>.</p>
-<p>We trust filesystem access, hashing and compression. Git itself remains unverified. See the <a href="${file(latest,'README.md')}">full scope</a> and a <a href="${file(latest,'evidence/linkedrebuild/checked.log')}">comparison with Git</a>.</p>
+<p>Complete means we’ve demonstrated the example in a controlled repository. Our proofs cover specific operations and rely on the host for file access, hashing and compression. Git itself remains unverified.</p>
+<p><a href="${file(latest,'README.md')}">Full scope</a> · <a href="${file(latest,'evidence/linkedrebuild/checked.log')}">Comparison with Git</a> · <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}">Duplicate name example</a></p>
 </aside>
+</section>
+<section id="evidence" hidden>
+<a href="#overview">← Milestones</a>
+<h2>Evidence</h2>
+<p>Each title opens the source. Evidence opens the proof or test record.</p>
+<label>Milestone<select id="topic"><option value="">All milestones</option>
+${roadmap.filter(m => m.state !== 'Planned').map(m => `<option value="${m.id}">${m.title}</option>`).join('\n')}
+</select></label>
+<label>Search<input type="search" placeholder="Try “draft” or “index”"></label>
+<nav aria-label="Results"><button id="prev">Previous</button><output aria-live="polite"></output><button id="next">Next</button></nav>
+${records.join('\n')}
+</section>
 <footer>
 <nav aria-label="Repository"><a href="${source}/tree/verified-git/experiments/blob">Source</a> · <a href="${source}/commits/verified-git/experiments/blob">History</a></nav>
 <div>Made with &lt;3 in SF by <a href="https://nuanced.dev/">nuanced.dev</a></div>
