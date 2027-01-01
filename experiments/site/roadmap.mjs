@@ -23,7 +23,7 @@ export const roadmap = [
   },
   {
     id: 'status', title: 'Show what changed', state: 'Now',
-    goal: 'Unstage five new notes and all five disappear from git ls-files. They’re still on disk. Our tool checked the listing against the index and matched Git. Ignore rules, symlinks and full-checkout status are still ahead.',
+    goal: 'Ask git ls-files for a folder and a file inside it. How often does the file appear? Just once. Our tool matched Git in 18 tests with two paths. Ignore rules, symlinks and full-checkout status are still ahead.',
   },
   {
     id: 'branch', title: 'Work across branches', state: 'Started', includes: ['worktree'],
