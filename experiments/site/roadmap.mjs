@@ -23,7 +23,7 @@ export const roadmap = [
   },
   {
     id: 'status', title: 'Show what changed', state: 'Now',
-    goal: 'Ask git ls-files for a folder and a file inside it. How often does the file appear? Just once. Our tool matched Git in 18 tests with two paths. Ignore rules, symlinks and full-checkout status are still ahead.',
+    goal: 'Only one of 32 paths matched. With git ls-files --stage --error-unmatch, Git still printed that entry, reported 31 misses and exited with code 1. Our tool did too. Ignore rules, symlinks and full-checkout status are still ahead.',
   },
   {
     id: 'branch', title: 'Work across branches', state: 'Started', includes: ['worktree'],
