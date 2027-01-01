@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 
 const first = '57a59897fcd2e18ec0d66c26899a931b4ef13caf';
 const current = process.env.VERCEL_GIT_COMMIT_SHA || execFileSync('git', ['rev-parse', 'verified-git'], { encoding: 'utf8' }).trim();
-const latest = 'dba36ee2d3c71e040a0c13fb4ae1b9cf0568ed06';
 const trees = '601f133461e691c39bc36e9bd554b78c8a1c9bef';
 const source = 'https://github.com/nuanced-dev/git';
 const file = (rev, path) => `${source}/blob/${rev}/experiments/blob/${path}`;
@@ -324,10 +323,9 @@ const sections = roadmap.map(({ id, title, state, goal, includes = [], proof }) 
     }
   }
   if (checks.length) records.push(`<ul data-topic="${id}" aria-label="${title}">${checks.join('\n')}</ul>`);
-  const link = checks.length ? `<a href="#evidence-${id}">View evidence</a>` : '';
   return `<details id="${id}" data-state="${state}">
   <summary><span>${title}</span><small>${state}</small></summary>
-  <div class="criterion">${includes.map(key => `<span id="${key}"></span>`).join('')}${goal} ${link}</div>
+  <div class="criterion">${includes.map(key => `<span id="${key}"></span>`).join('')}${goal}</div>
 </details>`;
 });
 const intro = 'What if you could prove that Git gives back exactly what you saved? We’re building a replacement for Git, one proof at a time.';
@@ -362,10 +360,8 @@ writeFileSync('public/index.html', `<!doctype html>
 <div class="timeline" data-checks="${log.length}">
 ${sections.join('\n')}
 </div>
-<p><a href="#evidence">Search all evidence</a></p>
 <aside>
 <p>Complete means we’ve demonstrated the example in a controlled repository. Our proofs cover specific operations and rely on the host for file access, hashing and compression. Git itself remains unverified.</p>
-<p><a href="${file(latest,'README.md')}">Full scope</a> · <a href="${file(latest,'evidence/linkedrebuild/checked.log')}">Comparison with Git</a> · <a href="${file('d54cefdd0f52217589196500222dace581503546','evidence/ordering/witness.log')}">Duplicate name example</a></p>
 </aside>
 </section>
 <section id="evidence" hidden>

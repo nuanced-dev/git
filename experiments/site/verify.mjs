@@ -23,7 +23,6 @@ for (const [, key, state, section] of sections) {
   const list = html.match(new RegExp(`<ul data-topic="${key}"[^>]*>([\\s\\S]*?)</ul>`));
   const ids = [...(list?.[1] || '').matchAll(/<li id="([^"]+)">/g)];
   assert.equal(ids.length === 0, state === 'Planned');
-  assert.equal(section.includes(`href="#evidence-${key}"`), ids.length > 0);
   assert(!section.includes('<li'));
   console.log(key, state, ids.length);
   for (const [, id] of ids) {
@@ -49,13 +48,8 @@ for (const [, row] of html.matchAll(/<li id="[^"]+">([\s\S]*?)<\/li>/g)) {
   }
 }
 assert.equal(new Set(paths).size, rows.size * 2);
-const aside = html.match(/<aside>([\s\S]*?)<\/aside>/)[1];
-const extra = [...aside.matchAll(/href="https:\/\/github\.com\/nuanced-dev\/git\/blob\/([0-9a-f]{40})\/(experiments\/blob\/[^"]+)"/g)];
-assert.equal(extra.length, 3);
-for (const [, rev, path] of extra) {
-  assert(history.has(rev), rev);
-  paths.push(rev + ':' + path);
-}
+const overview = html.match(/<section id="overview">([\s\S]*?)<\/section>/)[1];
+assert.doesNotMatch(overview, /<a\b| · |<p>\s*<\/p>/);
 const objects = execFileSync('git', ['cat-file', '--batch-check'], {
   input: paths.join('\n') + '\n', encoding: 'utf8',
 }).trim().split('\n');

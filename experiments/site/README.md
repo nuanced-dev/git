@@ -11,7 +11,8 @@ Use a short plain sentence, `current` for that deployment’s commit and
 a report path relative to `experiments/blob/evidence/`, then a required milestone key from `roadmap.mjs` (including legacy keys in `includes`). The report directory identifies the package containing `src/lib.rt`. Map exceptions explicitly in `legacy`. Once published,
 replace `current` with that full commit ID on the next edit to pin it.
 Local previews default to the sanitized verified-git tip. For a new result set VERCEL_GIT_COMMIT_SHA to the queued public revision before building. Never substitute a private commit.
-Keep `latest` pinned to a published revision for the scope and comparison links.
+Keep evidence accessible at `#evidence`, `#evidence-<topic>` and `#check-<id>`.
+The overview and expanded examples have no link rows.
 Review the examples and limits in `roadmap.mjs` separately. Only mark a
 goal complete with named published checks demonstrating that exact outcome.
 Keep existing IDs so old bookmarks still open the right example or record.

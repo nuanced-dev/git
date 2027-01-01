@@ -33,14 +33,6 @@ search.oninput = topic.onchange = () => update(0);
 previous.onclick = () => update(page - 1);
 next.onclick = () => update(page + 1);
 
-overview.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#evidence"]');
-  if (link) {
-    const open = [...overview.querySelectorAll('details[open]')].map(item => item.id);
-    history.replaceState({ open, from: link.hash }, '');
-  }
-});
-
 function reveal() {
   const id = location.hash.slice(1);
   const target = document.getElementById(id);
@@ -62,14 +54,10 @@ function reveal() {
       scrollTo(0, 0);
     }
   } else {
-    // Back from GitHub can recreate the document instead of restoring its DOM.
-    for (const key of history.state?.open ?? []) document.getElementById(key).open = true;
-    const returnLink = [...overview.querySelectorAll('a')].find(a => a.hash === history.state?.from);
     const milestone = target?.closest('details');
     if (milestone) milestone.open = true;
     if (milestone) milestone.scrollIntoView({ block: 'center' });
     else if (id === 'overview') scrollTo(0, 0);
-    else if (returnLink) returnLink.focus();
   }
 }
 window.addEventListener('hashchange', reveal);
