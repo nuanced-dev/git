@@ -23,7 +23,7 @@ export const roadmap = [
   },
   {
     id: 'status', title: 'Show what changed', state: 'Now',
-    goal: 'What does Git track? We matched git ls-files on a test index with 5,018 entries from our own project. That lists paths without reading file contents. We still need to check for edits across a full checkout, including symlinks and ignore rules.',
+    goal: 'What’s saved, and what’s staged? We matched Git on all 5,018 entries in a test snapshot of our project and its staging index. These listings skip file contents. Full-checkout status, symlinks and ignore rules remain open.',
   },
   {
     id: 'branch', title: 'Work across branches', state: 'Started', includes: ['worktree'],
