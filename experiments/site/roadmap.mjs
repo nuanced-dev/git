@@ -23,7 +23,7 @@ export const roadmap = [
   },
   {
     id: 'status', title: 'Show what changed', state: 'Now',
-    goal: 'Only one of 32 paths matched. With git ls-files --stage --error-unmatch, Git still printed that entry, reported 31 misses and exited with code 1. Our tool did too. Ignore rules, symlinks and full-checkout status are still ahead.',
+    goal: 'With one match in 32 paths, git ls-files printed it and exited successfully. With --error-unmatch, it also reported 31 misses and exited with code 1. We matched both. Ignore rules, symlinks and full-checkout status remain open.',
   },
   {
     id: 'branch', title: 'Work across branches', state: 'Started', includes: ['worktree'],
