@@ -23,7 +23,7 @@ export const roadmap = [
   },
   {
     id: 'status', title: 'Show what changed', state: 'Now',
-    goal: 'Git showed one folder for 100 drafts. Stage one file and the listing jumps to 99 untracked files and one staged file. Our tool matched both views. Ignore rules, symlinks and full-checkout status are still ahead.',
+    goal: 'Unstage five new notes and all five disappear from git ls-files. They’re still on disk. Our tool checked the listing against the index and matched Git. Ignore rules, symlinks and full-checkout status are still ahead.',
   },
   {
     id: 'branch', title: 'Work across branches', state: 'Started', includes: ['worktree'],
