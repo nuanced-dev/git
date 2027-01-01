@@ -8,7 +8,7 @@ export const roadmap = [
   },
   {
     id: 'stage', title: 'Stage and unstage edits', state: 'Complete', includes: ['index'],
-    goal: 'Stage two files, edit them again, then run git restore --staged. Both drafts survive and the index matches Git’s. This covers ordinary files without conflicts.',
+    goal: 'Staged too much? We unstaged an edited README and seven new files, one at a time. The index entries matched Git’s after each step. All eight drafts stayed intact. This covers regular files without conflicts.',
     proof: ['linkedpairadd', 'linkedpairrestore'],
   },
   {
