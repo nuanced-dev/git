@@ -28,3 +28,12 @@ the pushed SHA before considering any manual retry. Only `public/` ships.
 Canonical and sharing URLs use https://gitverified.dev/.
 IBM Plex Mono Latin comes from @fontsource/ibm-plex-mono under the
 [Open Font License](assets/font-license.txt).
+
+## Command map
+
+Open /#map. Run `node commands.mjs --write` from this directory in a full
+checkout after changing the Git pin. Keep git.c order, aliases and helpers.
+The final cross fills the grid and is excluded from the name count.
+Review the selected operations in map.mjs against published evidence before
+adding a highlight. A comparison must exercise the candidate operation.
+Running Git as the reference alone does not qualify. Build and verify as above.

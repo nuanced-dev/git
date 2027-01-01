@@ -99,3 +99,25 @@ input, select { display: block; width: 100%; margin: 4px 0 12px; font-size: 16px
 button:enabled { cursor: pointer; color: var(--ink); }
 button:disabled { opacity: .55; }
 #evidence { margin-bottom: 24px; }
+
+#map { margin: 0 0 28px; scroll-margin-top: 24px; }
+.commands {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  gap: 4px;
+}
+.commands span {
+  aspect-ratio: 1;
+  border-radius: 23%;
+  background: #d8d8df;
+}
+.commands [data-check] { background: var(--ink); }
+.commands span:last-child {
+  background: linear-gradient(45deg, transparent 45%, #99999e 45% 55%, transparent 55%),
+              linear-gradient(-45deg, transparent 45%, #99999e 45% 55%, transparent 55%);
+  background-size: 64% 64%; background-position: center; background-repeat: no-repeat;
+}
+#map figcaption { margin-top: 10px; font-size: 13px; color: #595961; }
+@media (max-width: 550px) {
+  .commands { grid-template-columns: repeat(15, 1fr); }
+}

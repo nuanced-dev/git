@@ -55,3 +55,15 @@ const objects = execFileSync('git', ['cat-file', '--batch-check'], {
 }).trim().split('\n');
 objects.forEach((result, i) => assert.match(result, /^[a-f0-9]{40} blob [1-9]\d*$/, paths[i]));
 console.log(rows.size, 'checks,', sections.length, 'milestones,', paths.length, 'GitHub file links verified against', tip);
+
+import { commands } from './commands.mjs';
+const snapshot = JSON.parse(readFileSync('commands.json', 'utf8'));
+assert.deepEqual(snapshot, commands());
+const map = html.match(/<figure id="map">([\s\S]*?)<\/figure>/)[1];
+const cells = [...map.matchAll(/<span title="git ([^"]+)"(?: data-check="([^"]+)")?>/g)];
+assert.deepEqual(cells.map(cell => cell[1]), snapshot.names);
+const marked = cells.filter(cell => cell[2]);
+for (const [, name, check] of marked) assert(rows.has('check-' + check), name);
+assert(map.includes(marked.length + ' of ' + cells.length));
+assert.equal([...map.matchAll(/<span /g)].length, 150);
+console.log(marked.length, 'highlighted names from', snapshot.pin);

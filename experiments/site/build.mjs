@@ -1,3 +1,4 @@
+import { commandMap } from "./map.mjs";
 import { roadmap } from './roadmap.mjs';
 import { execFileSync } from 'node:child_process';
 import { cpSync, writeFileSync } from 'node:fs';
@@ -356,6 +357,7 @@ writeFileSync('public/index.html', `<!doctype html>
 <section id="overview">
 <p class="intro">${intro}</p>
 <p>Our tools can stage, commit and recover their own source files in a test repository. Now we’re working on git status.</p>
+${commandMap(seen)}
 <div class="heading"><h2>Milestones</h2><span>${complete} of ${roadmap.length} complete</span></div>
 <div class="timeline" data-checks="${log.length}">
 ${sections.join('\n')}
