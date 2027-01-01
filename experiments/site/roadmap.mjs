@@ -23,7 +23,7 @@ export const roadmap = [
   },
   {
     id: 'status', title: 'Show what changed', state: 'Now',
-    goal: 'Edit a file and add a new one beside it. Our status output matches Git’s in one folder. We still need to handle ignore rules, symlinks and a full checkout.',
+    goal: 'Delete a tracked file before staging. It’s still in the index, so git ls-files can list it as cached, deleted and modified. We matched Git in nine tests in one folder. Ignore rules, symlinks and full-checkout status remain open.',
   },
   {
     id: 'branch', title: 'Work across branches', state: 'Started', includes: ['worktree'],
