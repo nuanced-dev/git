@@ -23,7 +23,7 @@ export const roadmap = [
   },
   {
     id: 'status', title: 'Show what changed', state: 'Now',
-    goal: 'Delete a tracked file before staging. It’s still in the index, so git ls-files can list it as cached, deleted and modified. We matched Git in nine tests in one folder. Ignore rules, symlinks and full-checkout status remain open.',
+    goal: 'Stage work/note and Git lists the file where it once showed just work/. Our tool matched Git’s order in 13 listings of one directory. We still need ignore rules, symlinks and status across a full checkout.',
   },
   {
     id: 'branch', title: 'Work across branches', state: 'Started', includes: ['worktree'],
