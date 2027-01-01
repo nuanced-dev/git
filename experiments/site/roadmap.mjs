@@ -23,7 +23,7 @@ export const roadmap = [
   },
   {
     id: 'status', title: 'Show what changed', state: 'Now',
-    goal: 'Stage work/note and Git lists the file where it once showed just work/. Our tool matched Git’s order in 13 listings of one directory. We still need ignore rules, symlinks and status across a full checkout.',
+    goal: 'Git showed one folder for 100 drafts. Stage one file and the listing jumps to 99 untracked files and one staged file. Our tool matched both views. Ignore rules, symlinks and full-checkout status are still ahead.',
   },
   {
     id: 'branch', title: 'Work across branches', state: 'Started', includes: ['worktree'],
