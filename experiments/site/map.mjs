@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const {pin, names} = JSON.parse(readFileSync('commands.json', 'utf8'));
+const {names} = JSON.parse(readFileSync('commands.json', 'utf8'));
 
 // One public demonstration per highlighted operation. Never infer aliases,
 // count Git's own reference runs or promote an operation to a whole command.
@@ -43,6 +43,6 @@ export function commandMap(checks) {
 ${cells.join('\n')}
 <span aria-hidden="true"></span>
 </div>
-<figcaption>Each square is a Git built-in name at ${pin.slice(0, 10)}. Purple marks ${examples.size} of ${names.length} with a published Rattle example. No command is fully verified.</figcaption>
+<figcaption>Each square is a Git command. Purple marks ${examples.size} of ${names.length} where we’ve checked some behavior, not the full command.</figcaption>
 </figure>`;
 }
