@@ -43,6 +43,6 @@ export function commandMap(checks) {
 ${cells.join('\n')}
 <span aria-hidden="true"></span>
 </div>
-<figcaption>Each square is a Git command. Purple marks ${examples.size} of ${names.length} where we’ve checked some behavior, not the full command.</figcaption>
+<figcaption>Each square is a Git command. Purple marks in progress commands.</figcaption>
 </figure>`;
 }

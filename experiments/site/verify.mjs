@@ -64,6 +64,7 @@ const cells = [...map.matchAll(/<span title="git ([^"]+)"(?: data-check="([^"]+)
 assert.deepEqual(cells.map(cell => cell[1]), snapshot.names);
 const marked = cells.filter(cell => cell[2]);
 for (const [, name, check] of marked) assert(rows.has('check-' + check), name);
-assert(map.includes(marked.length + ' of ' + cells.length));
+assert(marked.length > 0);
+assert(map.includes('<figcaption>Each square is a Git command. Purple marks in progress commands.</figcaption>'));
 assert.equal([...map.matchAll(/<span /g)].length, 150);
 console.log(marked.length, 'highlighted names from', snapshot.pin);
